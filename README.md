@@ -105,4 +105,4 @@ sweetspot, vild, trend, scalper, majors, plus a separate Polymarket paper accoun
 
 ## Config
 Global: `data/config.json` (flat JSON). Strategy params: `data/arms.json` ({"vild": {"risk_pct": 3}}). Defaults in `krypto/config.py`.
-v1: code in `v1-code/`, data in `data-v1/` (incl. `v1_features.json`).
+v1: code in `v1-code/`, data in `data-v1/` (incl. `v1_features.json`). 
