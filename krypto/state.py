@@ -35,6 +35,9 @@ def ensure_accounts(st, cfg):
     for name in cfg.arms:
         if name not in accts:
             accts[name] = new_account(name, cfg)
+    # Separate paper book. Not an arm, so the learner cannot hand LIVE over to it.
+    if "polymarket" not in accts:
+        accts["polymarket"] = new_account("polymarket", cfg)
     return st
 
 
@@ -42,7 +45,7 @@ def load(cfg):
     p = DATA_DIR / "state.json"
     if p.exists():
         return ensure_accounts(json.loads(p.read_text()), cfg)
-    return new_state(cfg)
+    return ensure_accounts(new_state(cfg), cfg)
 
 
 def save(st):

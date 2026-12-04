@@ -124,7 +124,7 @@ def update(st, cfg):
     # --- discounted Thompson sampling over arms ---
     post = {}
     for name, acc in st["accounts"].items():
-        if name == "live":
+        if name == "live" or name not in cfg.arms:
             continue
         prior = float(getattr(cfg, "learner_prior", 4.0))
         a_, b_ = prior, prior

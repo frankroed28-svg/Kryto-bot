@@ -21,7 +21,7 @@ import sys
 import time
 from collections import Counter
 
-from krypto import config, data as D, engine as E, equity, learner, logger, regime, scanner, security, state
+from krypto import config, data as D, engine as E, equity, learner, logger, polymarket, regime, scanner, security, state
 from krypto.state import now
 
 cfg = config.load()
@@ -68,6 +68,8 @@ def tick():
     # 4 EXITS (all accounts)
     flow_close, flow_open, flow_rug, flow_size = [], [], [], []
     for name, a in accts.items():
+        if name == "polymarket":
+            continue
         for pos in list(a["positions"]):
             arm = cfg.arms.get(pos.get("arm"), live_arm)
             m = markets.get(pos["key"])
@@ -79,7 +81,7 @@ def tick():
                 if name == "live":
                     logger.event("EXECUTOR", f"LUK {pos['symbol']} {pct:+.1f}% (${pnl:+.2f}) | {why}")
     # 5 SIGNALS per arm (shadows use own params; LIVE uses the learner's arm)
-    plans = {n: (cfg.arms[n] if n != "live" else live_arm) for n in accts}
+    plans = {n: (cfg.arms[n] if n != "live" else live_arm) for n in accts if n != "polymarket"}
     cand = {}
     mfail = Counter()
     for k, m in markets.items():
@@ -168,6 +170,11 @@ def tick():
                 if n == "live":
                     opened.append(m["symbol"])
                     logger.event("EXECUTOR", f"KØB {m['symbol']} ${sz_usd:.2f} [{arm.label}] | {reason}")
+    # Polymarket is its own paper book. A dead API must not fail the crypto tick.
+    try:
+        polymarket.tick(st, cfg)
+    except Exception as exc:  # noqa
+        logger.event("POLYMARKET", f"tick sprunget over: {exc}")
     # 7 EQUITY
     vals = equity.update(st, "tick")
     st["ticks"] = st.get("ticks", 0) + 1

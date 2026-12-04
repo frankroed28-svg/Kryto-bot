@@ -53,7 +53,11 @@ def _jsonl(path, n=None):
 
 
 def _label(cfg, n):
-    return "LIVE" if n == "live" else cfg.arms[n].label
+    if n == "live":
+        return "LIVE"
+    if n == "polymarket":
+        return "Polymarket"
+    return cfg.arms[n].label
 
 
 def _cut(s, n=160):
@@ -246,7 +250,10 @@ def snapshot(cfg):
     def acct_row(n, a):
         eq = E.equity(a)
         tc = a["wins"] + a["losses"]
-        return {"id": n, "label": _label(cfg, n), "desc": ("Følger læringens valgte strategi" if n == "live" else cfg.arms[n].desc),
+        desc = ("Følger læringens valgte strategi" if n == "live"
+                else "Korte krypto Up/Down, papirpenge, små køb og par" if n == "polymarket"
+                else cfg.arms[n].desc)
+        return {"id": n, "label": _label(cfg, n), "desc": desc,
                 "equity": round(eq, 2), "pnlPct": round((eq / cfg.start_balance - 1) * 100, 2),
                 "realized": round(a["realized_pnl"], 2), "wins": a["wins"], "losses": a["losses"], "trades": tc,
                 "winRate": round(a["wins"] / tc * 100) if tc else None, "open": len(a["positions"]),
