@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One paper session: a tick about once a minute for TICK_WINDOW_SEC (default 55 min).
+# One paper session: a tick about once a minute for TICK_WINDOW_SEC (default 350 min).
 # Dashboard JSON and data/ are pushed about every 5 minutes, and again at the end.
 # A failed tick is logged and the loop continues. A failed push is retried next minute.
 cd "$(dirname "$0")/.."
@@ -8,7 +8,7 @@ export KRYPTO_NO_PNG="${KRYPTO_NO_PNG:-1}"
 export PYTHONUNBUFFERED=1
 export GIT_TERMINAL_PROMPT=0
 
-WINDOW="${TICK_WINDOW_SEC:-3300}"
+WINDOW="${TICK_WINDOW_SEC:-21000}"
 INTERVAL="${TICK_INTERVAL_SEC:-60}"
 COMMIT_EVERY="${COMMIT_EVERY_SEC:-300}"
 deadline=$((SECONDS + WINDOW))

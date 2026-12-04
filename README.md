@@ -22,14 +22,28 @@ Tick-workflow: https://github.com/frankroed28-svg/Kryto-bot/actions/workflows/ti
 Relay (kæden): https://github.com/frankroed28-svg/Kryto-bot/actions/workflows/tick-relay.yml
 Start/stop: https://github.com/frankroed28-svg/Kryto-bot/actions/workflows/control.yml
 
-`tick.yml` har cron `7,22,37,52 * * * *` (væk fra minut 0 og de travle 5-minutters-mærker) og `workflow_dispatch`.
-GitHub kan stadig springe cron over. Derfor kæder sessionerne sig selv:
+`tick.yml` har cron `7,22,37,52 * * * *` (UTC, væk fra minut 0) og `workflow_dispatch`.
+Cron har aldrig kørt. Workflow-filen er kun blevet pushet af Cursor-agenten (en GitHub App) og derefter af `github-actions[bot]`. GitHub registrerer ikke tidsplaner for et repo, før en rigtig bruger selv committer til `main`. Indtil da er kæden det, der holder botten i gang.
 
-1. **Paper tick** kører ca. 55 minutter: en tick hvert ~60. sekund, og commit+push af `data/` og `docs/data.json` ca. hvert 5. minut (og igen til sidst). En død datakilde logger fejlen og løkken fortsætter.
-2. Når den session er **success**, starter **Paper tick relay** (`workflow_run`). Den kalder `workflow_dispatch` på Paper tick (GITHUB_TOKEN må godt det, og det er en ny rod, så GitHubs loft på tre `workflow_run`-led ikke stopper kæden).
-3. Paper tick lytter også på relayets `workflow_run`, så næste session starter selv hvis dispatch skulle fejle inden for de tre led.
+1. **Paper tick** kører ca. 350 minutter (job-loft 360, GitHub stopper et job efter 6 timer): en tick hvert ~60. sekund, commit+push af `data/` og `docs/data.json` ca. hvert 5. minut. Hver tick er en ny Python-proces, og state-commit henter seneste `main` ind under `data/`, så ny kode og et nyere stop/start-flag bliver samlet op undervejs. En død datakilde logger fejlen og løkken fortsætter.
+2. Til sidst dispatcher jobbet næste session. Hemmeligheden `BOT_PAT` bruges, hvis den findes. Ellers bruges `GITHUB_TOKEN`, som godt kan starte én kørsel, men den kørsel udløser ikke en ny `workflow_run` eller en ny dispatch bagefter, så kæden dør.
+3. **Paper tick relay** er backup. Den venter 20 sekunder og dispatcher kun, hvis der ikke allerede ligger en session i kø. Concurrency-gruppen `krypto-paper-bot` (`cancel-in-progress: false`) sørger for, at to sessioner aldrig kører samtidig.
 
-Concurrency-gruppen `krypto-paper-bot` har `cancel-in-progress: false`. Én session kører. En ekstra trigger venter. En tredje erstatter den der venter, så der ikke hober sig køer op, og den kørende session bliver ikke slået ihjel.
+### BOT_PAT (ejeren skal gøre det én gang)
+Uden den hemmelighed stopper kæden, næste gang en session startet af `GITHUB_TOKEN` slutter.
+
+1. Åbn https://github.com/settings/personal-access-tokens/new (Fine-grained token).
+2. Token name: `Kryto-bot actions`. Resource owner: din bruger. Expiration: 90 dage eller mere.
+3. Repository access: **Only select repositories** → `Kryto-bot`.
+4. Permissions → Repository permissions → **Actions: Read and write**. Metadata (read) er obligatorisk og slået til. Ingen andre rettigheder.
+5. Generate token og kopiér værdien (`github_pat_...`). Den vises kun én gang.
+6. Åbn https://github.com/frankroed28-svg/Kryto-bot/settings/secrets/actions → **New repository secret**.
+7. Name: `BOT_PAT`. Secret: tokenet. **Add secret**.
+
+Næste session, der slutter efter hemmeligheden er gemt, starter den følgende med din token. Forny tokenet før det udløber, og læg den nye værdi i samme secret.
+
+### Hvis cron også skal virke
+Lav et hvilket som helst commit til `main` fra din egen GitHub-bruger (ikke fra agenten og ikke fra Actions). Det mindste er at åbne https://github.com/frankroed28-svg/Kryto-bot/edit/main/README.md i browseren, tilføje et mellemrum, og committe. Derefter kan tidsplanen `7,22,37,52` begynde at registrere.
 
 ### Start / stop i GitHub-UI
 1. Åbn https://github.com/frankroed28-svg/Kryto-bot/actions/workflows/control.yml
@@ -72,7 +86,7 @@ og bruger den nyeste. Den genindlæser ikke siden; den henter JSON igen hvert 45
 
 ### Hvis Actions ikke kan pushe state
 Settings → Actions → General → Workflow permissions → **Read and write permissions** → Save.
-Tick-workflowet sætter selv `contents: write` og `actions: write` (det sidste bruges af relayet til at starte næste session).
+Tick-workflowet sætter selv `contents: write` og `actions: write` (det sidste bruges til at starte næste session, når `BOT_PAT` ikke er sat).
 
 ## Agents
 SCANNER → SIGNAL (per strategy) → RUGCHECK v2 (top10 excl. pools, insiders, dev %, holders, mint/freeze, LP locked,

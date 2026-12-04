@@ -1,10 +1,10 @@
 name: Paper tick relay
 
-# Paper tick cannot workflow_run itself. This tiny workflow is the bridge:
-# Paper tick finishing starts the relay, and the relay finishing starts Paper tick.
-# GITHUB_TOKEN is allowed to raise workflow_run. It is also allowed to
-# workflow_dispatch, which starts a fresh chain and is not subject to GitHub's
-# three-level workflow_run cap (A → B → C → D, then the next hop is dropped).
+# Backup for the dispatch step at the end of Paper tick.
+# GitHub does not emit workflow_run when the finished run was started by
+# GITHUB_TOKEN, so this usually only fires after a user push or a BOT_PAT dispatch.
+# It waits, then dispatches only if nothing is already queued, so it does not
+# stack a second 350-minute session behind the one Paper tick just started.
 on:
   workflow_run:
     workflows: ["Paper tick"]
@@ -20,15 +20,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Start the next Paper tick session
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Dispatch the next session if none is waiting
         env:
+          BOT_PAT: ${{ secrets.BOT_PAT }}
           GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
           echo "Paper tick run ${{ github.event.workflow_run.id }} concluded ${{ github.event.workflow_run.conclusion }}."
-          echo "Dispatching the next session (new workflow root) and exiting so workflow_run can start it too."
-          gh api --method POST \
-            -H "Accept: application/vnd.github+json" \
-            "/repos/${GITHUB_REPOSITORY}/actions/workflows/tick.yml/dispatches" \
-            -f ref=main
-          echo "dispatch accepted"
+          sleep 20
+          bash scripts/dispatch_next.sh
