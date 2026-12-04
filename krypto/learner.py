@@ -147,6 +147,13 @@ def update(st, cfg):
         if any_trades and v["n"] < 1:
             continue
         elig[k] = v
+    # Don't hand LIVE to a book that is already down. A noisy Thompson sample
+    # was switching onto Sweet-spot (0 wins, -6.6%) every few minutes.
+    def _healthy(name):
+        acc = st["accounts"].get(name) or {}
+        eq = acc.get("equity_last") or cfg.start_balance
+        return eq >= cfg.start_balance * 0.99
+    elig = {k: v for k, v in elig.items() if _healthy(k)}
     if elig and now() - L.get("since", 0) >= cfg.learner_switch_min * 60:
         best = max(elig, key=lambda k: elig[k]["sample"])
         cur_n = post.get(cur, {}).get("n", 0)
@@ -194,8 +201,10 @@ def _idle_fallback(st, cfg, L, post):
         eq = acc.get("equity_last") or cfg.start_balance
         rs = acc.get("results") or []
         mean = sum(rs) / len(rs) if rs else 0.0
-        profitable = eq + 1e-6 >= cfg.start_balance or mean > 0
-        ranked.append((1 if profitable else 0, eq, recent, closed, name))
+        fresh = 1 if (acc.get("positions") or (recent and now() - recent < 6 * 3600)) else 0
+        # A brand-new fill can sit 1% under start because of the spread. That is still the live book.
+        healthy = eq >= cfg.start_balance * 0.985 or mean > 0
+        ranked.append((1 if healthy else 0, fresh, recent, eq, closed, name))
     if not ranked:
         return
     ranked.sort(reverse=True)
