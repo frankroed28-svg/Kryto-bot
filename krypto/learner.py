@@ -138,36 +138,9 @@ def update(st, cfg):
         post[name] = {"a": round(a_, 2), "b": round(b_, 2), "mean": round(a_ / (a_ + b_), 3), "n": len(hist),
                       "sample": round(random.betavariate(a_, b_), 3)}
     L["posterior"] = post
-    cur = L.get("arm", cfg.learner_default_arm)
-    any_trades = any(v["n"] >= 1 for v in post.values())
-    elig = {}
-    for k, v in post.items():
-        if v["n"] < cfg.learner_min_trades:
-            continue
-        if any_trades and v["n"] < 1:
-            continue
-        elig[k] = v
-    # Don't hand LIVE to a book that is already down. A noisy Thompson sample
-    # was switching onto Sweet-spot (0 wins, -6.6%) every few minutes.
-    def _healthy(name):
-        acc = st["accounts"].get(name) or {}
-        eq = acc.get("equity_last") or cfg.start_balance
-        return eq >= cfg.start_balance * 0.99
-    elig = {k: v for k, v in elig.items() if _healthy(k)}
-    if elig and now() - L.get("since", 0) >= cfg.learner_switch_min * 60:
-        best = max(elig, key=lambda k: elig[k]["sample"])
-        cur_n = post.get(cur, {}).get("n", 0)
-        cur_mean = post.get(cur, {}).get("mean", 0.5)
-        idle_arm = cur_n == 0
-        if best != cur and (idle_arm or elig[best]["mean"] >= cur_mean - 0.05):
-            _change(L, f"LIVE skifter strategi {cfg.arms[cur].label} → {cfg.arms[best].label}: "
-                       f"Thompson-sample {elig[best]['sample']:.2f} (gns. {elig[best]['mean']:.2f}, {elig[best]['n']} handler) "
-                       f"vs {cur_mean:.2f}")
-            L["arm"], L["since"] = best, now()
-            cur = best
-    _idle_fallback(st, cfg, L, post)
-    # --- quarter-Kelly multiplier from followed arm ---
-    res = st["accounts"].get(L["arm"], {}).get("results", [])[-30:]
+    # LIVE no longer copies a shadow arm. Posteriors stay on the dashboard.
+    # --- quarter-Kelly from LIVE's own closed trades ---
+    res = (st["accounts"].get("live") or {}).get("results", [])[-30:]
     L["kelly_mult"], L["kelly_note"] = 1.0, "for få handler (<8) → 1.0x"
     if len(res) >= 8:
         wins = [x for x in res if x > 0]

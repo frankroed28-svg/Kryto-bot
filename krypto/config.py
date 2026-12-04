@@ -104,11 +104,11 @@ ARMS = {
                  "h1_txns_min": 20, "h1_sells_min": 5, "m5_min": 1.2, "m5_max": 18, "m5_txns_min": 6,
                  "vol_x_min": 2.0, "risk_pct": 1.2, "assumed_stop_loss_pct": 12, "max_pos_pct": 10,
                  "tp1_pct": 9, "trail_act_pct": 9, "trail_pct": 5, "regime_min": 15},
-    "sweetspot": {"label": "Sweet-spot", "desc": "v1's bedste bucket: 1-6 t gamle, $20-50k likviditet",
+    "sweetspot": {"label": "Mellem-pool", "desc": "v1's bedste bucket: 1-6 t gamle, $20-50k likviditet",
                   "min_liq": 20000, "max_liq": 80000, "min_age_min": 45, "max_age_h": 8, "signal": "either",
                   "m5_max": 18, "risk_pct": 1.0, "assumed_stop_loss_pct": 14, "max_pos_pct": 8,
                   "max_pos_liq_pct": 1.0, "tp1_pct": 10, "regime_min": 15},
-    "vild": {"label": "Vild", "desc": "Tidlige mønter, stadig med rug-check og lille størrelse",
+    "vild": {"label": "Tidlig", "desc": "Tidlige mønter, stadig med rug-check og lille størrelse",
              "min_liq": 15000, "min_age_min": 20, "max_age_h": 24 * 14, "min_fdv": 15000, "signal": "either",
              "m5_min": 1.0, "m5_max": 25, "m5_txns_min": 6, "vol_x_min": 1.8, "vol_m5_min": 600,
              "top10_max": 45, "holders_min": 40, "insiders_max": 3, "h1_txns_min": 15, "h1_sells_min": 4,
@@ -121,7 +121,7 @@ ARMS = {
               "m5_min": 0.3, "m5_max": 8, "top10_max": 40, "risk_pct": 1.0, "assumed_stop_loss_pct": 12,
               "max_pos_pct": 10, "sl_pct": 8, "tp1_pct": 8, "trail_act_pct": 8, "trail_pct": 4,
               "stale_min": 30, "stale_gain_pct": 2, "time_stop_min": 120, "regime_min": 25},
-    "scalper": {"label": "Scalper", "desc": "Likviditet over $100k, kort 5m-udbrud, ude igen inden 25 min",
+    "scalper": {"label": "Scalping", "desc": "Likviditet over $100k, kort 5m-udbrud, ude igen inden 25 min",
                 "min_liq": 80000, "max_liq": 50_000_000, "min_age_min": 120, "max_age_h": 24 * 30,
                 "min_fdv": 20000, "max_fdv": 500_000_000, "signal": "momentum",
                 "h1_txns_min": 40, "h1_sells_min": 8, "holders_min": 150, "top10_max": 40,
@@ -132,7 +132,7 @@ ARMS = {
                 "tp1_pct": 5.5, "tp1_frac": 0.6, "trail_act_pct": 5.5, "trail_pct": 2.5,
                 "stale_min": 10, "stale_gain_pct": 1.2, "time_stop_min": 25, "cooldown_min": 20,
                 "regime_min": 0},
-    "majors": {"label": "Majors", "desc": "SOL, ETH, BTC på dybe DEX-par — små 5m-sving, stramt stop",
+    "majors": {"label": "Store mønter", "desc": "SOL, ETH, BTC på dybe DEX-par — små 5m-sving, stramt stop",
                "majors_only": True, "skip_fdv": True, "rug_mode": "major", "signal": "reversion",
                "min_liq": 400000, "max_liq": 1_000_000_000, "min_age_min": 0, "max_age_h": 24 * 365 * 5,
                "h1_txns_min": 20, "h1_sells_min": 5, "holders_min": 0, "top10_max": 100,
@@ -165,4 +165,22 @@ def load():
         d["name"] = name
         arms[name] = SimpleNamespace(**d)
     cfg["arms"] = arms
+    live = dict(ARM_BASE)
+    live.update({
+        "label": "Dip-køb",
+        "desc": "LIVE alene: køb et dip i en etableret optrend, stramt stop, trailing-gevinst",
+        "signal": "pullback",
+        "min_liq": 40000, "max_liq": 8_000_000, "min_age_min": 180, "max_age_h": 24 * 14,
+        "min_fdv": 80000, "max_fdv": 80_000_000,
+        "h1_txns_min": 40, "h1_sells_min": 10, "holders_min": 120, "top10_max": 35,
+        "insiders_max": 2, "m5_txns_min": 8, "vol_m5_min": 1500,
+        "risk_pct": 0.9, "assumed_stop_loss_pct": 7, "max_pos_pct": 8, "max_open": 4,
+        "max_total_pct": 32, "max_pos_liq_pct": 0.8,
+        "sl_pct": 5.5, "sl_cap": 8, "sl_vol_k": 0.85,
+        "tp1_pct": 6.5, "tp1_frac": 0.5, "trail_act_pct": 6, "trail_pct": 3.5,
+        "stale_min": 18, "stale_gain_pct": 1.5, "time_stop_min": 50, "cooldown_min": 40,
+        "regime_min": 25,
+    })
+    live["name"] = "live"
+    cfg["live_strategy"] = SimpleNamespace(**live)
     return SimpleNamespace(**cfg)

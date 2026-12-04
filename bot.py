@@ -64,7 +64,7 @@ def tick():
     rg = regime.update(st, markets, cfg)
     # 3 LEARNER (before entries)
     L = learner.update(st, cfg)
-    live_arm = cfg.arms[L["arm"]]
+    live_arm = cfg.live_strategy
     # 4 EXITS (all accounts)
     flow_close, flow_open, flow_rug, flow_size = [], [], [], []
     for name, a in accts.items():
@@ -228,7 +228,7 @@ def tick():
     }
     state.save(st)
     logger.event("TICK", ("[STOPPET] " if paused else "") + f"#{st['ticks']} {len(markets)} markeder, {len(cand)} kandidater, {fetched} sikkerhedsopslag, "
-                         f"regime {rg['label']} {rg['score']:.0f}, LIVE følger {live_arm.label}, "
+                         f"regime {rg['label']} {rg['score']:.0f}, LIVE {live_arm.label}, "
                          f"LIVE ${vals['live']:.2f} | " + " ".join(f"{n}=${v:.0f}" for n, v in vals.items() if n != "live")
                  + f" ({now()-t0:.0f}s)")
     return st
@@ -263,9 +263,15 @@ def stop_all(why="manuel stop"):
                 reason = why + " (ingen frisk kurs - sidste kendte pris brugt)"
             else:
                 reason = why
-            arm = cfg.arms.get(p.get("arm"), cfg.arms[cfg.learner_default_arm])
+            arm = cfg.arms.get(p.get("arm")) or (cfg.live_strategy if n == "live" else cfg.arms[cfg.learner_default_arm])
             pnl, pct = E.close(a, p, m, cfg, reason, arm.cooldown_min)
-            out.append(f"{'LIVE' if n == 'live' else cfg.arms[n].label}: {p['symbol']} {pct:+.1f}% (${pnl:+.2f})")
+            if n == "live":
+                lab = cfg.live_strategy.label
+            elif n == "polymarket":
+                lab = "Polymarket"
+            else:
+                lab = cfg.arms[n].label
+            out.append(f"{lab}: {p['symbol']} {pct:+.1f}% (${pnl:+.2f})")
         st["control"] = {"paused": True, "since": now(), "reason": why}
         equity.update(st, "stop")
         state.save(st)
@@ -290,7 +296,7 @@ def status_text():
         out.append(f"{lab:<11} ${E.equity(a):8.2f}  W/L {a['wins']}/{a['losses']}  åbne {len(a['positions'])}  "
                    f"realiseret ${a['realized_pnl']:+.2f}  gebyr ${a['fees_paid']:.2f} slip ${a['slip_cost']:.2f}")
     L = st.get("learner", {})
-    out.append(f"LIVE følger: {L.get('arm')}  Kelly {L.get('kelly_mult')}  blokeret: {list((L.get('blocked') or {}))}")
+    out.append(f"LIVE strategi: {cfg.live_strategy.label}  Kelly {L.get('kelly_mult')}  blokeret: {list((L.get('blocked') or {}))}")
     out.append("REGIME: " + regime.text(st.get("regime", {})))
     return "\n".join(out)
 

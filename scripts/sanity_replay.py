@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Offline check: hard rug gates still reject, loosened gates let liquid setups through,
 and loading a saved state keeps old balances while new arms start at $1000."""
+import json
 import os
 import shutil
 import sys
 import tempfile
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -56,13 +58,14 @@ def main():
     dst_dir = os.environ["KRYPTO_DATA_DIR"]
     os.makedirs(dst_dir, exist_ok=True)
     shutil.copy(src, os.path.join(dst_dir, "state.json"))
+    raw = json.loads(Path(src).read_text())
     st = state.load(cfg)
-    assert "scalper" in st["accounts"] and "majors" in st["accounts"]
-    assert st["accounts"]["scalper"]["cash"] == 1000
-    assert st["accounts"]["vild"]["wins"] == st["accounts"]["vild"]["wins"]
+    assert "scalper" in st["accounts"] and "majors" in st["accounts"] and "polymarket" in st["accounts"]
+    if "polymarket" not in raw["accounts"]:
+        assert st["accounts"]["polymarket"]["cash"] == 1000
+    assert st["accounts"]["vild"]["cash"] == raw["accounts"]["vild"]["cash"]
+    assert st["accounts"]["live"]["cash"] == raw["accounts"]["live"]["cash"]
     vild_cash = st["accounts"]["vild"]["cash"]
-    assert vild_cash != 1000 or st["accounts"]["vild"]["realized_pnl"] != 0 or True
-    assert st["accounts"]["live"]["wins"] == 0
     print(f"migration ok  vild cash ${vild_cash:.2f}  scalper ${st['accounts']['scalper']['cash']:.0f}  "
           f"majors ${st['accounts']['majors']['cash']:.0f}")
 
@@ -105,10 +108,19 @@ def main():
     print(f"  majors honeypot → {why}")
     assert not ok
 
-    # learner: zero-trade forsigtig loses to vild, idle fallback agrees
+    pull = market(ch_m5=-2.4, ch_h1=8, ch_h24=22, vol_ratio=2.1, vol_m5=4000, symbol="DIP")
+    rip = market(ch_m5=4, ch_h1=8, ch_h24=22, symbol="RIP")
+    ok, why = passes(cfg.live_strategy, pull)
+    print(f"\nLIVE pullback dip → {'PASS' if ok else why}")
+    assert ok, why
+    ok, why = passes(cfg.live_strategy, rip)
+    print(f"LIVE pullback rip → {why}")
+    assert not ok
+    before = st["accounts"]["live"]["cash"]
     L = learner_update(st, cfg)
-    print(f"\nlearner arm after update: {L['arm']}  blocked={list(L['blocked'])}")
-    assert L["arm"] == "vild", L["arm"]
+    assert st["accounts"]["live"]["cash"] == before
+    assert L.get("arm") != "polymarket"
+    print("LIVE balance unchanged", before, "learner arm left at", L.get("arm"))
     print("sanity replay passed")
 
 

@@ -54,6 +54,14 @@ def signal(m, a):
         ok = bool(m.get("major")) and (dip or pop)
         if ok:
             flags.append("major dip" if dip else f"major 5m {m['ch_m5']:+.1f}%")
+    elif a.signal == "pullback":
+        uptrend = 1.5 <= m["ch_h1"] <= 25 and 4 <= m["ch_h24"] <= 90
+        dip = -7.0 <= m["ch_m5"] <= -0.8
+        vol_ok = (r is not None and r >= 1.5 and m["vol_m5"] >= 1500) or m["vol_m5"] >= 3000
+        buyers = m["buys_h1"] >= m["sells_h1"] * 0.85
+        ok = uptrend and dip and vol_ok and buyers and not m.get("major")
+        if ok:
+            flags.append(f"tilbageslag 5m {m['ch_m5']:+.1f}% i optrend 1t {m['ch_h1']:+.0f}% 24t {m['ch_h24']:+.0f}%")
     else:
         ok = spike or mom
     if ok and m.get("is_new"):

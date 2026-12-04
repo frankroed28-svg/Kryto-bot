@@ -54,7 +54,7 @@ def _jsonl(path, n=None):
 
 def _label(cfg, n):
     if n == "live":
-        return "LIVE"
+        return cfg.live_strategy.label
     if n == "polymarket":
         return "Polymarket"
     return cfg.arms[n].label
@@ -162,7 +162,7 @@ def _agent_cards(st, cfg, live, rg, L, flow, stats):
         lr_badge, lr_tone = "UPDATE", "warm"
     else:
         lr_badge, lr_tone = "IDLE", "idle"
-    lr_detail = f"LIVE følger {_label(cfg, L.get('arm') or cfg.learner_default_arm)} · {len(blocked)} blokerede"
+    lr_detail = f"Dip-køb · {len(blocked)} blokerede"
 
     # LOGGER
     last_trade = None

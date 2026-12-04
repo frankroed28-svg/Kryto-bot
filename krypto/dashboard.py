@@ -15,7 +15,12 @@ def render(cfg):
     if rows:
         xs = [time.strftime("%H:%M", time.localtime(r[0])) for r in rows]
         for i, n in enumerate(head[1:], start=1):
-            label = "LIVE" if n == "live" else ("Polymarket" if n == "polymarket" else cfg.arms[n].label)
+            if n == "live":
+                label = cfg.live_strategy.label
+            elif n == "polymarket":
+                label = "Polymarket"
+            else:
+                label = cfg.arms[n].label
             ax.plot(range(len(rows)), [r[i] for r in rows], label=label,
                     linewidth=2.5 if n == "live" else 1.2)
         step = max(1, len(xs) // 8)

@@ -229,19 +229,6 @@
     padding: 12px 12px 8px;
     border-top: 4px solid var(--line);
   }
-  .acct-card.live {
-    flex: 1.4 1 210px;
-    min-width: 210px;
-    background: #fffdf8;
-    border-color: var(--ink);
-    border-top-color: var(--ink);
-    box-shadow: inset 0 0 0 1px var(--ink);
-  }
-  .acct-card.follow {
-    background: var(--green-bg);
-    border-color: var(--green);
-    border-top-color: var(--green);
-  }
   .acct-card .who {
     display: flex;
     justify-content: space-between;
@@ -259,7 +246,6 @@
     line-height: 1.05;
     margin-top: 8px;
   }
-  .acct-card.live .bal { font-size: 34px; }
   .acct-card .chg { font-size: 15px; font-weight: 600; margin-top: 2px; }
   .acct-card .meta {
     display: flex;
@@ -304,7 +290,7 @@
     .kpi.equity .num { font-size: 32px; }
     .kpi.trades .num { font-size: 28px; }
     .acct-rail { flex-wrap: nowrap; padding: 12px 10px 2px; }
-    .acct-card, .acct-card.live { flex: 0 0 78vw; min-width: 78vw; }
+    .acct-card { flex: 0 0 78vw; min-width: 78vw; }
     .logrow { grid-template-columns: auto auto 1fr; }
     .logrow .reason, .logrow .right { grid-column: 1 / -1; }
   }
@@ -572,14 +558,10 @@ function render(S) {
   }).join("")}</div>` : `<div class="empty">ingen handler i loggen endnu</div>`;
 
   const acctCards = arr(S.accounts).map((a) => {
-    const isLive = a.id === "live";
-    const followed = !!a.followed;
     const series = arr(S.curve && S.curve.series).find((s) => s.id === a.id);
-    const col = isLive ? "#1A1814" : (COLORS[a.id] || "#1A1814");
-    const cls = "acct-card" + (isLive ? " live" : "") + (followed ? " follow" : "");
-    const tag = isLive ? pill("LIVE", "ok") : (followed ? pill("LIVE følger", "ok") : "");
-    return `<article class="${cls}">
-      <div class="who"><span>${esc(a.label || a.id)}</span>${tag}</div>
+    const col = COLORS[a.id] || "#1A1814";
+    return `<article class="acct-card">
+      <div class="who"><span>${esc(a.label || a.id)}</span></div>
       <div class="bal ${clsPnl(num(a.pnlPct, 0))}">${esc(money(a.equity))}</div>
       <div class="chg ${clsPnl(num(a.pnlPct, 0))}">${esc(pct(a.pnlPct))} <span class="mute" style="font-weight:500">vs ${esc(money(start))}</span></div>
       <div class="meta"><span><b class="win">${esc(a.wins)}</b>V / <b class="loss">${esc(a.losses)}</b>L</span><span>${esc(a.open)} åbne</span></div>
@@ -682,7 +664,7 @@ function render(S) {
             <span style="color:${resultColor}">${esc(money(eq))}</span>
           </div>
           <div class="bar" aria-hidden="true"><span style="width:${winBar}%;background:${barColor}"></span></div>
-          <div class="mute" style="font-size:11px;margin-top:6px">LIVE følger ${esc(S.followLabel || S.follow || "—")}${S.controlReason ? " · " + esc(S.controlReason) : ""}</div>
+          <div class="mute" style="font-size:11px;margin-top:6px">Dip-køb${S.controlReason ? " · " + esc(S.controlReason) : ""}</div>
         </div>
       </section>
     </div>
