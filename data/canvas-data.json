@@ -1,11 +1,11 @@
 {
   "v": 2,
-  "updated": "4. dec. 2026 kl. 17:07 (Europe/Copenhagen)",
-  "updatedTs": 1796400444,
-  "lastTick": "4. dec. 2026 kl. 17:07 (Europe/Copenhagen)",
-  "lastTickTs": 1796400443,
-  "lastTickShort": "4/12 17:07",
-  "ticks": 26,
+  "updated": "4. dec. 2026 kl. 17:12 (Europe/Copenhagen)",
+  "updatedTs": 1796400747,
+  "lastTick": "4. dec. 2026 kl. 17:12 (Europe/Copenhagen)",
+  "lastTickTs": 1796400746,
+  "lastTickShort": "4/12 17:12",
+  "ticks": 31,
   "start": 1000.0,
   "createdTs": 1796398854,
   "running": true,
@@ -36,8 +36,8 @@
       "id": "forsigtig",
       "label": "Forsigtig",
       "desc": "Etablerede pools, 30m+, hårdt rug-tjek, små positioner",
-      "equity": 1000.24,
-      "pnlPct": 0.02,
+      "equity": 1000.99,
+      "pnlPct": 0.1,
       "realized": 0.0,
       "wins": 0,
       "losses": 0,
@@ -90,17 +90,17 @@
       "id": "vild",
       "label": "Tidlig",
       "desc": "Tidlige mønter, stadig med rug-check og lille størrelse",
-      "equity": 1000.29,
+      "equity": 1000.32,
       "pnlPct": 0.03,
       "realized": 0.0,
       "wins": 0,
       "losses": 0,
       "trades": 0,
       "winRate": null,
-      "open": 1,
-      "fees": 0.3,
-      "slip": 0.59,
-      "ddPct": 0.0,
+      "open": 2,
+      "fees": 0.6,
+      "slip": 0.84,
+      "ddPct": 0.1,
       "post": 0.5,
       "followed": false
     },
@@ -144,26 +144,26 @@
       "id": "majors",
       "label": "Store mønter",
       "desc": "SOL, ETH, BTC på dybe DEX-par — små 5m-sving, stramt stop",
-      "equity": 993.26,
-      "pnlPct": -0.67,
-      "realized": -5.31,
+      "equity": 990.73,
+      "pnlPct": -0.93,
+      "realized": -9.27,
       "wins": 0,
-      "losses": 2,
-      "trades": 2,
+      "losses": 4,
+      "trades": 4,
       "winRate": 0,
-      "open": 2,
-      "fees": 3.57,
-      "slip": 3.28,
-      "ddPct": 0.7,
-      "post": 0.493,
+      "open": 0,
+      "fees": 4.76,
+      "slip": 4.62,
+      "ddPct": 0.9,
+      "post": 0.484,
       "followed": false
     },
     {
       "id": "polymarket",
       "label": "Polymarket",
       "desc": "Korte krypto Up/Down, papirpenge",
-      "equity": 891.82,
-      "pnlPct": -10.82,
+      "equity": 900.1,
+      "pnlPct": -9.99,
       "realized": -72.93,
       "wins": 4,
       "losses": 4,
@@ -172,7 +172,7 @@
       "open": 8,
       "fees": 2.57,
       "slip": 2.2,
-      "ddPct": 11.7,
+      "ddPct": 10.8,
       "post": null,
       "followed": false
     }
@@ -204,13 +204,23 @@
       "17:04",
       "17:05",
       "17:06",
-      "17:07"
+      "17:07",
+      "17:08",
+      "17:09",
+      "17:10",
+      "17:11",
+      "17:12"
     ],
     "series": [
       {
         "id": "live",
         "label": "Dip-køb",
         "values": [
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
           1000.0,
           1000.0,
           1000.0,
@@ -268,13 +278,23 @@
           998.61,
           998.61,
           998.61,
-          1000.24
+          1000.24,
+          1000.24,
+          999.84,
+          1000.99,
+          1000.99,
+          1000.99
         ]
       },
       {
         "id": "momentum",
         "label": "Momentum",
         "values": [
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
           1000.0,
           1000.0,
           1000.0,
@@ -332,6 +352,11 @@
           1000.0,
           1000.0,
           1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
           1000.0
         ]
       },
@@ -364,13 +389,23 @@
           999.06,
           999.06,
           999.06,
-          1000.29
+          1000.29,
+          1000.29,
+          999.99,
+          1000.86,
+          1000.86,
+          1000.32
         ]
       },
       {
         "id": "trend",
         "label": "Trend",
         "values": [
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
           1000.0,
           1000.0,
           1000.0,
@@ -428,6 +463,11 @@
           1000.0,
           1000.0,
           1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
           1000.0
         ]
       },
@@ -460,7 +500,12 @@
           994.07,
           993.92,
           994.21,
-          993.26
+          993.26,
+          991.9,
+          991.87,
+          991.86,
+          990.73,
+          990.73
         ]
       },
       {
@@ -492,43 +537,28 @@
           909.49,
           902.92,
           897.88,
-          891.82
+          891.82,
+          898.53,
+          899.64,
+          900.96,
+          900.97,
+          900.1
         ]
       }
     ]
   },
   "regime": {
-    "score": 32.7,
+    "score": 35.6,
     "label": "kølig",
-    "sol": -6.72,
-    "eth": -3.88,
-    "bnb": -5.64,
-    "breadth": 0.31,
-    "active": 53,
-    "mult": 0.76,
-    "median_h1": -0.46
+    "sol": -6.18,
+    "eth": -3.49,
+    "bnb": -5.48,
+    "breadth": 0.341,
+    "active": 41,
+    "mult": 0.78,
+    "median_h1": -0.25
   },
   "regimeHist": [
-    [
-      "16:04",
-      47.2
-    ],
-    [
-      "16:05",
-      46.2
-    ],
-    [
-      "16:06",
-      45.0
-    ],
-    [
-      "16:07",
-      40.6
-    ],
-    [
-      "16:08",
-      40.4
-    ],
     [
       "16:10",
       43.2
@@ -748,6 +778,26 @@
     [
       "17:07",
       32.7
+    ],
+    [
+      "17:08",
+      34.7
+    ],
+    [
+      "17:09",
+      44.1
+    ],
+    [
+      "17:10",
+      43.2
+    ],
+    [
+      "17:11",
+      41.6
+    ],
+    [
+      "17:12",
+      35.6
     ]
   ],
   "agents": [
@@ -756,18 +806,18 @@
       "role": "Finder markeder",
       "badge": "SCAN",
       "tone": "blue",
-      "detail": "next $JUP · vol 1.1x",
-      "stat": "1484 tokens fundet",
+      "detail": "next $ANON · vol 3.0x",
+      "stat": "1799 tokens fundet",
       "icon": "scan",
       "active": false
     },
     {
       "name": "RUGCHECK",
       "role": "Holdere, insidere, LP",
-      "badge": "FAIL",
-      "tone": "bad",
-      "detail": "afvist $FIONA · insider-netværk 108",
-      "stat": "6 pass / 35 fail",
+      "badge": "PASS",
+      "tone": "ok",
+      "detail": "passed $ANON · top10 8%, 636 holdere, LP låst 100%",
+      "stat": "7 pass / 35 fail",
       "icon": "rug",
       "active": false
     },
@@ -776,28 +826,28 @@
       "role": "Markedshumør",
       "badge": "WAIT",
       "tone": "warn",
-      "detail": "kølig 33/100 · SOL -6.7% ETH -3.9%",
-      "stat": "størrelse x0.76",
+      "detail": "kølig 36/100 · SOL -6.2% ETH -3.5%",
+      "stat": "størrelse x0.78",
       "icon": "reg",
       "active": false
     },
     {
       "name": "SIZER",
       "role": "Rug-sikker størrelse",
-      "badge": "IDLE",
-      "tone": "idle",
-      "detail": "¼-Kelly 1.00x · regime x0.76",
-      "stat": "6 sized",
+      "badge": "LIVE",
+      "tone": "ok",
+      "detail": "6% eq · $ANON",
+      "stat": "7 sized",
       "icon": "size",
       "active": false
     },
     {
       "name": "EXECUTOR",
       "role": "Simulerede fills",
-      "badge": "WRITE",
-      "tone": "warn",
-      "detail": "EXIT $WBNB -1.8% · Store mønter",
-      "stat": "6 køb / 2 salg",
+      "badge": "LIVE",
+      "tone": "ok",
+      "detail": "LONG $ANON slip 0.4% · Tidlig",
+      "stat": "7 køb / 4 salg",
       "icon": "exec",
       "active": true
     },
@@ -816,8 +866,8 @@
       "role": "Ingen handel uden grund",
       "badge": "WRITE",
       "tone": "ok",
-      "detail": "line #78 · enter $XRP 15m Down",
-      "stat": "78 linjer",
+      "detail": "line #85 · enter $ANON",
+      "stat": "85 linjer",
       "icon": "log",
       "active": false
     },
@@ -826,8 +876,8 @@
       "role": "Saldo pr. konto",
       "badge": "UPDATE",
       "tone": "ok",
-      "detail": "-2.19 last close · $WBNB",
-      "stat": "26 ticks",
+      "detail": "$1 000.00 · 0 closes",
+      "stat": "31 ticks",
       "icon": "eq",
       "active": false
     }
@@ -839,12 +889,12 @@
       "chain": "ethereum",
       "size": 80.0,
       "cost": 80.0,
-      "pnlPct": 0.8,
-      "heldMin": 6,
+      "pnlPct": 1.8,
+      "heldMin": 11,
       "tp1": false,
       "trailing": false,
       "entry": 0.00011675409457350015,
-      "last": 0.0001177,
+      "last": 0.0001188,
       "slip": 1.17,
       "url": "https://dexscreener.com/ethereum/0xe898877656f0579ffc4cafd335134a38e8e270e4",
       "reason": "[Forsigtig] signal: volumen 2.5x, nyt par | rug-check v2 OK: top10 9%, 941 holdere, LP låst 100% | regime kølig 40 | størrelse 8.0% af egenkapital (loft: max/rug-loft; rug -100% koster 8.0%, multipli…"
@@ -855,47 +905,31 @@
       "chain": "ethereum",
       "size": 60.0,
       "cost": 60.0,
-      "pnlPct": 1.0,
-      "heldMin": 6,
+      "pnlPct": 1.9,
+      "heldMin": 11,
       "tp1": false,
       "trailing": false,
       "entry": 0.00011654098735862764,
-      "last": 0.0001177,
+      "last": 0.0001188,
       "slip": 0.99,
       "url": "https://dexscreener.com/ethereum/0xe898877656f0579ffc4cafd335134a38e8e270e4",
       "reason": "[Tidlig] signal: volumen 2.5x, nyt par | rug-check v2 OK: top10 9%, 941 holdere, LP låst 100% | regime kølig 40 | størrelse 6.0% af egenkapital (loft: risiko; rug -100% koster 6.0%, multiplikator 1.0…"
     },
     {
-      "acct": "Store mønter",
-      "symbol": "BTCB",
-      "chain": "bsc",
-      "size": 119.65,
-      "cost": 119.65,
-      "pnlPct": 0.2,
-      "heldMin": 19,
-      "tp1": false,
-      "trailing": false,
-      "entry": 51146.91087221597,
-      "last": 51252.15,
-      "slip": 0.39,
-      "url": "https://dexscreener.com/bsc/0x46cf1cf8c69595804ba91dfdd8d6b960c9b0a7c4",
-      "reason": "[Store mønter] signal: volumen 0.4x, 5m -0.3% køb/salg 0.6, major dip | rug-check v2 OK: major bsc | regime kølig 41 | størrelse 12.0% af egenkapital (loft: max/rug-loft; rug -100% koster 12.0%, mult…"
-    },
-    {
-      "acct": "Store mønter",
-      "symbol": "WETH",
-      "chain": "base",
-      "size": 119.64,
-      "cost": 119.64,
+      "acct": "Tidlig",
+      "symbol": "ANON",
+      "chain": "ethereum",
+      "size": 60.05,
+      "cost": 60.05,
       "pnlPct": -0.4,
-      "heldMin": 12,
+      "heldMin": 0,
       "tp1": false,
       "trailing": false,
-      "entry": 1565.350644592752,
-      "last": 1559.12,
-      "slip": 0.31,
-      "url": "https://dexscreener.com/base/0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
-      "reason": "[Store mønter] signal: volumen 0.5x, 5m +0.4% køb/salg 0.7, major 5m +0.4% | rug-check v2 OK: major base | regime kølig 43 | størrelse 12.0% af egenkapital (loft: max/rug-loft; rug -100% koster 12.0%…"
+      "entry": 0.0019267971078401084,
+      "last": 0.001919,
+      "slip": 0.41,
+      "url": "https://dexscreener.com/ethereum/0x66023c99b094aefb60152c2d6490ca8ebadc224bde5847042c3b9f1a15cf0382",
+      "reason": "[Tidlig] signal: volumen 3.0x | rug-check v2 OK: top10 8%, 636 holdere, LP låst 100% | regime kølig 36 | størrelse 6.0% af egenkapital (loft: risiko; rug -100% koster 6.0%, multiplikator 1.00x)"
     },
     {
       "acct": "Polymarket",
@@ -903,12 +937,12 @@
       "chain": "polymarket",
       "size": 37.35,
       "cost": 37.35,
-      "pnlPct": -25.7,
-      "heldMin": 6,
+      "pnlPct": -95.7,
+      "heldMin": 11,
       "tp1": false,
       "trailing": false,
       "entry": 0.5785955807750862,
-      "last": 0.43,
+      "last": 0.025,
       "slip": 0,
       "url": "https://polymarket.com/event/btc-updown-15m-1796400000",
       "reason": "papir: BTC 15m Down er moderat favorit (bedste ask 0.610, 13 min igen). Lille klip, ikke en sikker satsning. Gamma viste 0.51, ordrebogen 0.61."
@@ -919,12 +953,12 @@
       "chain": "polymarket",
       "size": 36.82,
       "cost": 36.82,
-      "pnlPct": -23.2,
-      "heldMin": 6,
+      "pnlPct": -97.4,
+      "heldMin": 11,
       "tp1": false,
       "trailing": false,
       "entry": 0.5726421653931015,
-      "last": 0.44,
+      "last": 0.015,
       "slip": 0.95,
       "url": "https://polymarket.com/event/eth-updown-15m-1796400000",
       "reason": "papir: ETH 15m Down er moderat favorit (bedste ask 0.580, 13 min igen). Lille klip, ikke en sikker satsning. Gamma viste 0.48, ordrebogen 0.58."
@@ -935,12 +969,12 @@
       "chain": "polymarket",
       "size": 18.45,
       "cost": 18.45,
-      "pnlPct": -31.7,
-      "heldMin": 5,
+      "pnlPct": -97.6,
+      "heldMin": 10,
       "tp1": false,
       "trailing": false,
       "entry": 0.63,
-      "last": 0.43,
+      "last": 0.015,
       "slip": 0,
       "url": "https://polymarket.com/event/sol-updown-15m-1796400000",
       "reason": "papir: SOL 15m Down er moderat favorit (bedste ask 0.630, 12 min igen). Lille klip, ikke en sikker satsning. Gamma viste 0.55, ordrebogen 0.63."
@@ -951,12 +985,12 @@
       "chain": "polymarket",
       "size": 18.36,
       "cost": 18.36,
-      "pnlPct": -20.1,
-      "heldMin": 4,
+      "pnlPct": 71.1,
+      "heldMin": 9,
       "tp1": false,
       "trailing": false,
       "entry": 0.5820557657686805,
-      "last": 0.46499999999999997,
+      "last": 0.996,
       "slip": 0.35,
       "url": "https://polymarket.com/event/xrp-updown-15m-1796400000",
       "reason": "papir: XRP 15m Up er moderat favorit (bedste ask 0.580, 11 min igen). Lille klip, ikke en sikker satsning."
@@ -967,12 +1001,12 @@
       "chain": "polymarket",
       "size": 35.11,
       "cost": 35.11,
-      "pnlPct": -2.9,
-      "heldMin": 3,
+      "pnlPct": 66.1,
+      "heldMin": 8,
       "tp1": false,
       "trailing": false,
       "entry": 0.5869833927474426,
-      "last": 0.5700000000000001,
+      "last": 0.975,
       "slip": 0,
       "url": "https://polymarket.com/event/btc-updown-15m-1796400000",
       "reason": "papir: BTC 15m Up er moderat favorit (bedste ask 0.560, 10 min igen). Lille klip, ikke en sikker satsning. Gamma viste 0.42, ordrebogen 0.56."
@@ -983,12 +1017,12 @@
       "chain": "polymarket",
       "size": 35.13,
       "cost": 35.13,
-      "pnlPct": -4.7,
-      "heldMin": 2,
+      "pnlPct": 67.6,
+      "heldMin": 7,
       "tp1": false,
       "trailing": false,
       "entry": 0.5875384455273238,
-      "last": 0.56,
+      "last": 0.985,
       "slip": 0,
       "url": "https://polymarket.com/event/eth-updown-15m-1796400000",
       "reason": "papir: ETH 15m Up er moderat favorit (bedste ask 0.560, 9 min igen). Lille klip, ikke en sikker satsning. Gamma viste 0.46, ordrebogen 0.56."
@@ -999,12 +1033,12 @@
       "chain": "polymarket",
       "size": 35.93,
       "cost": 35.93,
-      "pnlPct": -7.6,
-      "heldMin": 1,
+      "pnlPct": 59.7,
+      "heldMin": 6,
       "tp1": false,
       "trailing": false,
       "entry": 0.6169127613459017,
-      "last": 0.5700000000000001,
+      "last": 0.985,
       "slip": 1.44,
       "url": "https://polymarket.com/event/sol-updown-15m-1796400000",
       "reason": "papir: SOL 15m Up er moderat favorit (bedste ask 0.640, 8 min igen). Lille klip, ikke en sikker satsning. Gamma viste 0.48, ordrebogen 0.64."
@@ -1015,18 +1049,38 @@
       "chain": "polymarket",
       "size": 17.9,
       "cost": 17.9,
-      "pnlPct": -6.3,
-      "heldMin": 0,
+      "pnlPct": -99.3,
+      "heldMin": 5,
       "tp1": false,
       "trailing": false,
       "entry": 0.5547197788789094,
-      "last": 0.52,
+      "last": 0.004,
       "slip": 0.86,
       "url": "https://polymarket.com/event/xrp-updown-15m-1796400000",
       "reason": "papir: XRP 15m Down er moderat favorit (bedste ask 0.550, 7 min igen). Lille klip, ikke en sikker satsning. Gamma viste 0.42, ordrebogen 0.55."
     }
   ],
   "trades": [
+    {
+      "time": "4/12 17:11",
+      "acct": "Store mønter",
+      "symbol": "WETH",
+      "pnlPct": -1.9,
+      "pnlUsd": -2.23,
+      "heldMin": 16,
+      "exit": "LIKVIDITETSVAGT: pool faldt -97% på én tick → nødexit",
+      "entry": "[Store mønter] signal: volumen 0.5x, 5m +0.4% køb/salg 0.7, major 5m +0.4% | rug-check v2 OK: major base | regime kølig 43 | størrelse 12.0% af egenkapital (loft: max/ru…"
+    },
+    {
+      "time": "4/12 17:08",
+      "acct": "Store mønter",
+      "symbol": "BTCB",
+      "pnlPct": -1.4,
+      "pnlUsd": -1.73,
+      "heldMin": 20,
+      "exit": "theta-exit: ikke +0.8% inden 20 min (top +0.4%)",
+      "entry": "[Store mønter] signal: volumen 0.4x, 5m -0.3% køb/salg 0.6, major dip | rug-check v2 OK: major bsc | regime kølig 41 | størrelse 12.0% af egenkapital (loft: max/rug-loft…"
+    },
     {
       "time": "4/12 17:07",
       "acct": "Store mønter",
@@ -1185,59 +1239,67 @@
       {
         "id": "majors",
         "label": "Store mønter",
-        "mean": 0.493,
-        "n": 1,
-        "a": 4.43,
-        "b": 4.56
+        "mean": 0.484,
+        "n": 4,
+        "a": 5.73,
+        "b": 6.1
       }
     ],
     "table": [
       [
         "likviditet",
         "≥$50k",
-        1.0,
-        1,
-        -2.6,
+        4.0,
+        4,
+        -1.9,
         0
       ],
       [
         "alder",
         ">48t",
-        1.0,
-        1,
-        -2.6,
+        4.0,
+        4,
+        -1.9,
         0
       ],
       [
         "5m-momentum",
         "<5%",
-        1.0,
-        1,
-        -2.6,
+        4.0,
+        4,
+        -1.9,
         0
       ],
       [
         "volumen-spike",
         "<5x",
-        1.0,
-        1,
-        -2.6,
+        4.0,
+        4,
+        -1.9,
         0
       ],
       [
         "FDV",
         "≥$300k",
-        1.0,
-        1,
-        -2.6,
+        4.0,
+        4,
+        -1.9,
         0
       ],
       [
         "top10",
         "≥25%",
-        1.0,
-        1,
-        -2.6,
+        2.0,
+        2,
+        -2.0,
+        0
+      ],
+      [
+        "top10",
+        "<15%",
+        2.0,
+        2,
+        -1.8,
         0
       ],
       [
@@ -1249,42 +1311,82 @@
         0
       ],
       [
-        "regime",
-        "kølig",
+        "kæde",
+        "bsc",
+        2.0,
+        2,
+        -1.6,
+        0
+      ],
+      [
+        "kæde",
+        "base",
         1.0,
         1,
-        -2.6,
+        -1.9,
+        0
+      ],
+      [
+        "regime",
+        "kølig",
+        4.0,
+        4,
+        -1.9,
         0
       ]
     ]
   },
   "log": [
+    "[12-04 17:12:26] [TICK    ] #31 133 markeder, 2 kandidater, 1 sikkerhedsopslag, regime kølig 36, LIVE Dip-køb, LIVE $1000.00 | forsigtig=$1001 momentum=$1…",
+    "[12-04 17:11:23] [TICK    ] #30 143 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kølig 42, LIVE Dip-køb, LIVE $1000.00 | forsigtig=$1001 momentum=$1…",
+    "[12-04 17:11:23] [SCANNER ] datakilde-fejl: gecko bsc/newpool: 429 (rate limit, skipped rest)",
+    "[12-04 17:10:25] [TICK    ] #29 139 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kølig 43, LIVE Dip-køb, LIVE $1000.00 | forsigtig=$1001 momentum=$1…",
+    "[12-04 17:09:22] [TICK    ] #28 135 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kølig 44, LIVE Dip-køb, LIVE $1000.00 | forsigtig=$1000 momentum=$1…",
+    "[12-04 17:09:22] [SCANNER ] datakilde-fejl: gecko arbitrum/newpool: 429 (rate limit, skipped rest)",
+    "[12-04 17:08:24] [TICK    ] #27 131 markeder, 1 kandidater, 0 sikkerhedsopslag, regime kølig 35, LIVE Dip-køb, LIVE $1000.00 | forsigtig=$1000 momentum=$1…",
     "[12-04 17:07:23] [TICK    ] #26 129 markeder, 2 kandidater, 1 sikkerhedsopslag, regime kølig 33, LIVE Dip-køb, LIVE $1000.00 | forsigtig=$1000 momentum=$1…",
     "[12-04 17:07:23] [POLYMARKET] KØB XRP 15m Down $17.90 @ 0.555 slip 0.86% | papir: XRP 15m Down er moderat favorit (bedste ask 0.550, 7 min igen). Lille kl…",
     "[12-04 17:07:23] [POLYMARKET] KØB SOL 15m Up $17.91 @ 0.588 slip 1.44% | papir: SOL 15m Up er moderat favorit (bedste ask 0.580, 7 min igen). Lille klip, …",
     "[12-04 17:07:21] [SCANNER ] datakilde-fejl: gecko solana/newpool: 429 (rate limit, skipped rest)",
     "[12-04 17:06:21] [TICK    ] #25 141 markeder, 2 kandidater, 0 sikkerhedsopslag, regime kølig 34, LIVE Dip-køb, LIVE $1000.00 | forsigtig=$999 momentum=$10…",
     "[12-04 17:06:21] [POLYMARKET] KØB SOL 15m Up $18.02 @ 0.648 slip 1.28% | papir: SOL 15m Up er moderat favorit (bedste ask 0.640, 8 min igen). Lille klip, …",
-    "[12-04 17:06:21] [POLYMARKET] KØB ETH 15m Up $17.01 @ 0.620 slip 0.00% | papir: ETH 15m Up er moderat favorit (bedste ask 0.620, 8 min igen). Lille klip, …",
-    "[12-04 17:06:21] [POLYMARKET] LUK XRP 15m Up $-32.96 (-100.0%) | afgjort Down: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende",
-    "[12-04 17:06:21] [POLYMARKET] LUK XRP 15m Down $+15.62 (+38.7%) | afgjort Down: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende",
-    "[12-04 17:06:21] [SCANNER ] datakilde-fejl: gecko bsc/newpool: 429 (rate limit, skipped rest)",
-    "[12-04 17:05:21] [TICK    ] #24 133 markeder, 3 kandidater, 0 sikkerhedsopslag, regime kølig 37, LIVE Dip-køb, LIVE $1000.00 | forsigtig=$999 momentum=$10…",
-    "[12-04 17:05:21] [POLYMARKET] KØB BTC 15m Up $16.67 @ 0.620 slip 0.00% | papir: BTC 15m Up er moderat favorit (bedste ask 0.620, 9 min igen). Lille klip, …",
-    "[12-04 17:05:21] [POLYMARKET] KØB ETH 15m Up $18.12 @ 0.560 slip 0.00% | papir: ETH 15m Up er moderat favorit (bedste ask 0.560, 9 min igen). Lille klip, …",
-    "[12-04 17:05:21] [POLYMARKET] LUK ETH 15m Up $-33.18 (-100.0%) | afgjort Down: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende"
+    "[12-04 17:06:21] [POLYMARKET] KØB ETH 15m Up $17.01 @ 0.620 slip 0.00% | papir: ETH 15m Up er moderat favorit (bedste ask 0.620, 8 min igen). Lille klip, …"
   ],
   "tail": [
-    "[POLYMARKET] LUK XRP 15m Up $-32.96 (-100.0%) | afgjort Down: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende",
-    "[POLYMARKET] KØB ETH 15m Up $17.01 @ 0.620 slip 0.00% | papir: ETH 15m Up er moderat favorit (bedste ask 0.620, 8 min igen). Lille klip, ikke en sikker satsning. Gamma viste 0.46, ordrebogen 0.62.",
-    "[POLYMARKET] KØB SOL 15m Up $18.02 @ 0.648 slip 1.28% | papir: SOL 15m Up er moderat favorit (bedste ask 0.640, 8 min igen). Lille klip, ikke en sikker satsning. Gamma viste 0.48, ordrebogen 0.64.",
-    "[TICK    ] #25 141 markeder, 2 kandidater, 0 sikkerhedsopslag, regime kølig 34, LIVE Dip-køb, LIVE $1000.00 | forsigtig=$999 momentum=$1000 sweetspot=$1000 vild=$999 trend=$1000 scalper=$1000 majors=$994 polymarket=$898 (8s)",
-    "[SCANNER ] datakilde-fejl: gecko solana/newpool: 429 (rate limit, skipped rest)",
-    "[POLYMARKET] KØB SOL 15m Up $17.91 @ 0.588 slip 1.44% | papir: SOL 15m Up er moderat favorit (bedste ask 0.580, 7 min igen). Lille klip, ikke en sikker satsning. Gamma viste 0.48, ordrebogen 0.58.",
-    "[POLYMARKET] KØB XRP 15m Down $17.90 @ 0.555 slip 0.86% | papir: XRP 15m Down er moderat favorit (bedste ask 0.550, 7 min igen). Lille klip, ikke en sikker satsning. Gamma viste 0.42, ordrebogen 0.55.",
-    "[TICK    ] #26 129 markeder, 2 kandidater, 1 sikkerhedsopslag, regime kølig 33, LIVE Dip-køb, LIVE $1000.00 | forsigtig=$1000 momentum=$1000 sweetspot=$1000 vild=$1000 trend=$1000 scalper=$1000 majors=$993 polymarket=$892 (9s)"
+    "[TICK    ] #26 129 markeder, 2 kandidater, 1 sikkerhedsopslag, regime kølig 33, LIVE Dip-køb, LIVE $1000.00 | forsigtig=$1000 momentum=$1000 sweetspot=$1000 vild=$1000 trend=$1000 scalper=$1000 majors=$993 polymarket=$892 (9s)",
+    "[TICK    ] #27 131 markeder, 1 kandidater, 0 sikkerhedsopslag, regime kølig 35, LIVE Dip-køb, LIVE $1000.00 | forsigtig=$1000 momentum=$1000 sweetspot=$1000 vild=$1000 trend=$1000 scalper=$1000 majors=$992 polymarket=$899 (10s)",
+    "[SCANNER ] datakilde-fejl: gecko arbitrum/newpool: 429 (rate limit, skipped rest)",
+    "[TICK    ] #28 135 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kølig 44, LIVE Dip-køb, LIVE $1000.00 | forsigtig=$1000 momentum=$1000 sweetspot=$1000 vild=$1000 trend=$1000 scalper=$1000 majors=$992 polymarket=$900 (8s)",
+    "[TICK    ] #29 139 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kølig 43, LIVE Dip-køb, LIVE $1000.00 | forsigtig=$1001 momentum=$1000 sweetspot=$1000 vild=$1001 trend=$1000 scalper=$1000 majors=$992 polymarket=$901 (10s)",
+    "[SCANNER ] datakilde-fejl: gecko bsc/newpool: 429 (rate limit, skipped rest)",
+    "[TICK    ] #30 143 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kølig 42, LIVE Dip-køb, LIVE $1000.00 | forsigtig=$1001 momentum=$1000 sweetspot=$1000 vild=$1001 trend=$1000 scalper=$1000 majors=$991 polymarket=$901 (8s)",
+    "[TICK    ] #31 133 markeder, 2 kandidater, 1 sikkerhedsopslag, regime kølig 36, LIVE Dip-køb, LIVE $1000.00 | forsigtig=$1001 momentum=$1000 sweetspot=$1000 vild=$1000 trend=$1000 scalper=$1000 majors=$991 polymarket=$900 (10s)"
   ],
   "logRows": [
+    {
+      "time": "17:12:25",
+      "pill": "ENTER",
+      "symbol": "ANON",
+      "acct": "Tidlig",
+      "reason": "[Tidlig] signal: volumen 3.0x | rug-check v2 OK: top10 8%, 636 holdere, LP låst 100% | regime kølig 36 | størrelse 6.0% af egenkapital (lof…",
+      "right": "$60.05"
+    },
+    {
+      "time": "17:11:23",
+      "pill": "EXIT",
+      "symbol": "WETH",
+      "acct": "Store mønter",
+      "reason": "LIKVIDITETSVAGT: pool faldt -97% på én tick → nødexit",
+      "right": "-2.23 (-1.9%)"
+    },
+    {
+      "time": "17:08:23",
+      "pill": "EXIT",
+      "symbol": "BTCB",
+      "acct": "Store mønter",
+      "reason": "theta-exit: ikke +0.8% inden 20 min (top +0.4%)",
+      "right": "-1.73 (-1.4%)"
+    },
     {
       "time": "17:07:23",
       "pill": "ENTER",
@@ -1388,81 +1490,57 @@
       "acct": "Polymarket",
       "reason": "papir: BTC 15m Up er moderat favorit (bedste ask 0.560, 10 min igen). Lille klip, ikke en sikker satsning. Gamma viste 0.42, ordrebogen 0.5…",
       "right": "$18.44"
-    },
-    {
-      "time": "17:03:22",
-      "pill": "ENTER",
-      "symbol": "XRP 15m Up",
-      "acct": "Polymarket",
-      "reason": "papir: XRP 15m Up er moderat favorit (bedste ask 0.580, 11 min igen). Lille klip, ikke en sikker satsning.",
-      "right": "$18.36"
-    },
-    {
-      "time": "17:03:22",
-      "pill": "ENTER",
-      "symbol": "BTC 15m Down",
-      "acct": "Polymarket",
-      "reason": "papir: BTC 15m Down er moderat favorit (bedste ask 0.550, 11 min igen). Lille klip, ikke en sikker satsning.",
-      "right": "$18.59"
-    },
-    {
-      "time": "17:02:23",
-      "pill": "ENTER",
-      "symbol": "SOL 15m Down",
-      "acct": "Polymarket",
-      "reason": "papir: SOL 15m Down er moderat favorit (bedste ask 0.630, 12 min igen). Lille klip, ikke en sikker satsning. Gamma viste 0.55, ordrebogen 0…",
-      "right": "$18.45"
     }
   ],
-  "logLine": 78,
+  "logLine": 85,
   "headline": {
     "agent": "EXECUTOR",
-    "text": "EXIT $WBNB -1.8%",
-    "tone": "warn"
+    "text": "ENTERED $ANON (Tidlig)",
+    "tone": "ok"
   },
   "active": "EXECUTOR",
   "flow": {
     "tiles": [
       {
-        "sym": "GDLR",
-        "metric": "vol 35.3x",
-        "up": true,
-        "chain": "ethereum"
+        "sym": "SANTAHAT",
+        "metric": "vol 12.3x",
+        "up": false,
+        "chain": "solana"
       },
       {
-        "sym": "caveman",
-        "metric": "vol 5.5x",
+        "sym": "Cooke",
+        "metric": "vol 3.5x",
         "up": true,
         "chain": "solana"
       },
       {
-        "sym": "CELL",
-        "metric": "vol 2.9x",
-        "up": true,
-        "chain": "bsc"
+        "sym": "ANON",
+        "metric": "vol 3.0x",
+        "up": false,
+        "chain": "ethereum"
       },
       {
-        "sym": "WLFI",
-        "metric": "vol 2.5x",
-        "up": false,
+        "sym": "PEI",
+        "metric": "vol 2.6x",
+        "up": true,
         "chain": "ethereum"
       }
     ],
-    "checked": 16,
+    "checked": 17,
     "checkedTick": 1,
-    "filtered": 42,
+    "filtered": 56,
     "skipped": 1,
     "rug": {
-      "sym": "FIONA",
-      "ok": false,
-      "note": "insider-netværk 108",
-      "acct": "scalper"
+      "sym": "ANON",
+      "ok": true,
+      "note": "top10 8%, 636 holdere, LP låst 100%",
+      "acct": "vild"
     },
-    "sizer": "for få handler (<8) → 1.0x",
-    "lastClose": "-2.19 last close",
+    "sizer": "6% eq · $ANON",
+    "lastClose": "ingen LIVE-lukning endnu",
     "next": {
-      "sym": "JUP",
-      "metric": "vol 1.1x"
+      "sym": "ANON",
+      "metric": "vol 3.0x"
     }
   },
   "live": {
@@ -1473,7 +1551,7 @@
     "pnlPct": 0.0,
     "open": 0
   },
-  "watching": 129,
+  "watching": 133,
   "round": {
     "n": 1,
     "status": "running",
@@ -1485,18 +1563,18 @@
     "ended": false,
     "leaderboard": [
       {
-        "id": "vild",
-        "label": "Tidlig",
-        "equity": 1000.29,
-        "pnlPct": 0.03,
+        "id": "forsigtig",
+        "label": "Forsigtig",
+        "equity": 1000.99,
+        "pnlPct": 0.1,
         "wins": 0,
         "losses": 0
       },
       {
-        "id": "forsigtig",
-        "label": "Forsigtig",
-        "equity": 1000.24,
-        "pnlPct": 0.02,
+        "id": "vild",
+        "label": "Tidlig",
+        "equity": 1000.32,
+        "pnlPct": 0.03,
         "wins": 0,
         "losses": 0
       },
@@ -1543,21 +1621,25 @@
       {
         "id": "majors",
         "label": "Store mønter",
-        "equity": 993.26,
-        "pnlPct": -0.67,
+        "equity": 990.73,
+        "pnlPct": -0.93,
         "wins": 0,
-        "losses": 2
+        "losses": 4
       },
       {
         "id": "polymarket",
         "label": "Polymarket",
-        "equity": 891.82,
-        "pnlPct": -10.82,
+        "equity": 900.1,
+        "pnlPct": -9.99,
         "wins": 4,
         "losses": 4
       }
     ],
     "talk": [
+      {
+        "t": "17:11",
+        "text": "Polymarket: hold ca. 18 min."
+      },
       {
         "t": "17:07",
         "text": "Store mønter: tab ved solana, hold ca. 20 min. justerer tidsstop 30 min."
