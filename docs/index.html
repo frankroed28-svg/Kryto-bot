@@ -211,12 +211,68 @@
   }
   .bar span { display: block; height: 100%; border-radius: 99px; }
   .result-row { display: flex; justify-content: space-between; font-size: 16px; font-weight: 600; margin-top: 8px; }
+  .acct-rail {
+    display: flex;
+    gap: 10px;
+    padding: 14px 16px 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .acct-card {
+    flex: 1 1 168px;
+    min-width: 168px;
+    scroll-snap-align: start;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 12px 8px;
+    border-top: 4px solid var(--line);
+  }
+  .acct-card.live {
+    flex: 1.4 1 210px;
+    min-width: 210px;
+    background: #fffdf8;
+    border-color: var(--ink);
+    border-top-color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+  .acct-card.follow {
+    background: var(--green-bg);
+    border-color: var(--green);
+    border-top-color: var(--green);
+  }
+  .acct-card .who {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+  .acct-card .bal {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    margin-top: 8px;
+  }
+  .acct-card.live .bal { font-size: 34px; }
+  .acct-card .chg { font-size: 15px; font-weight: 600; margin-top: 2px; }
+  .acct-card .meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--mute);
+  }
+  .acct-card .meta b.win { color: var(--green); }
+  .acct-card .meta b.loss { color: var(--red); }
   .strip { padding: 4px 18px 16px; }
-  .strats { display: flex; flex-wrap: wrap; gap: 8px; }
-  .strat { flex: 1 1 150px; min-width: 146px; }
-  .strat.on { border-color: var(--green); }
-  .strat .eq { font-size: 16px; font-weight: 600; margin-top: 4px; }
-  .spark { width: 100%; height: 36px; display: block; margin-top: 6px; }
+  .spark { width: 100%; height: 36px; display: block; margin-top: 4px; }
   .chart-card { margin-top: 8px; }
   .chart-card svg { width: 100%; height: auto; display: block; }
   .legend { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 8px; font-size: 11px; }
@@ -247,6 +303,8 @@
     .desk { padding: 8px; }
     .kpi.equity .num { font-size: 32px; }
     .kpi.trades .num { font-size: 28px; }
+    .acct-rail { flex-wrap: nowrap; padding: 12px 10px 2px; }
+    .acct-card, .acct-card.live { flex: 0 0 78vw; min-width: 78vw; }
     .logrow { grid-template-columns: auto auto 1fr; }
     .logrow .reason, .logrow .right { grid-column: 1 / -1; }
   }
@@ -438,7 +496,6 @@ function render(S) {
   const regime = S.regime || {};
   const score = num(regime.score, 0);
   const positions = arr(S.positions);
-  const shadows = accounts.filter((a) => a.id !== "live");
   const decided = wins + losses;
   const winBar = decided ? (wins / decided) * 100 : Math.max(4, Math.min(100, (eq / Math.max(start, eq, 1)) * 100));
   const barColor = decided ? (wins >= losses ? "#217A4B" : "#C13B32") : (eq >= start ? "#217A4B" : "#C13B32");
@@ -514,20 +571,21 @@ function render(S) {
     </div>`;
   }).join("")}</div>` : `<div class="empty">ingen handler i loggen endnu</div>`;
 
-  const stratHtml = [{ id: "live", label: "LIVE", equity: eq, pnlPct: pnl, wins, losses, open: live.open, followed: false }]
-    .concat(shadows).map((a) => {
-      const series = arr(S.curve && S.curve.series).find((s) => s.id === a.id);
-      const col = COLORS[a.id] || "#1A1814";
-      return `<article class="card strat${a.followed ? " on" : ""}">
-        <div style="display:flex;justify-content:space-between;gap:6px;align-items:center">
-          <span style="font-weight:600">${esc(a.label || a.id)}</span>
-          ${a.followed ? pill("LIVE følger", "ok") : ""}
-        </div>
-        <div class="eq ${clsPnl(num(a.pnlPct, 0))}">${esc(money(a.equity))}</div>
-        <div class="mute" style="font-size:11px;margin-top:2px">${esc(pct(a.pnlPct))} · ${esc(a.wins)}W/${esc(a.losses)}L · ${esc(a.open)} åbne</div>
-        ${spark(series && series.values, col)}
-      </article>`;
-    }).join("");
+  const acctCards = arr(S.accounts).map((a) => {
+    const isLive = a.id === "live";
+    const followed = !!a.followed;
+    const series = arr(S.curve && S.curve.series).find((s) => s.id === a.id);
+    const col = isLive ? "#1A1814" : (COLORS[a.id] || "#1A1814");
+    const cls = "acct-card" + (isLive ? " live" : "") + (followed ? " follow" : "");
+    const tag = isLive ? pill("LIVE", "ok") : (followed ? pill("LIVE følger", "ok") : "");
+    return `<article class="${cls}">
+      <div class="who"><span>${esc(a.label || a.id)}</span>${tag}</div>
+      <div class="bal ${clsPnl(num(a.pnlPct, 0))}">${esc(money(a.equity))}</div>
+      <div class="chg ${clsPnl(num(a.pnlPct, 0))}">${esc(pct(a.pnlPct))} <span class="mute" style="font-weight:500">vs ${esc(money(start))}</span></div>
+      <div class="meta"><span><b class="win">${esc(a.wins)}</b>V / <b class="loss">${esc(a.losses)}</b>L</span><span>${esc(a.open)} åbne</span></div>
+      ${spark(series && series.values, col)}
+    </article>`;
+  }).join("");
 
   const sol = regime.sol, eth = regime.eth, bnb = regime.bnb;
   function maj(name, v) {
@@ -538,6 +596,7 @@ function render(S) {
   }
 
   return `
+    <section class="acct-rail" aria-label="Alle papirkonti">${acctCards}</section>
     <div class="pad">
       <div class="header">
         <div class="brand">
@@ -628,8 +687,7 @@ function render(S) {
       </section>
     </div>
     <section class="strip">
-      <div class="lbl" style="margin-bottom:8px">Strategier · LIVE + skygge</div>
-      <div class="strats">${stratHtml}</div>
+      <div class="lbl" style="margin-bottom:8px">Egenkapital · alle konti</div>
       ${equityChart(S)}
     </section>
     <section class="logwrap">
