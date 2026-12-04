@@ -20,7 +20,8 @@ DEFAULTS = {
     "watchlist_min_liq": 5000,
     "quote_symbols": ["SOL", "WSOL", "WETH", "ETH", "USDC", "USDT", "WBNB", "BNB", "DAI", "USD1"],
     "spread_flag_pct": 3.0,
-    "max_security_checks_per_tick": 10,  # RugCheck/GoPlus lookups per tick (cached)
+    "max_security_checks_per_tick": 16,  # RugCheck/GoPlus lookups per tick (cached)
+    "max_opens_per_tick": 1,             # new entries per account per tick
     "sec_cache_min": 20,
     "liqhist_len": 20,                   # ticks of liquidity history per token
     # --- costs (simulated) ---
@@ -33,17 +34,31 @@ DEFAULTS = {
     "regime_cache_min": 5,
     # --- LEARNER ---
     "learner_discount": 0.97,            # discounted Thompson sampling (per closed trade)
-    "learner_min_trades": 3,             # arm needs this many closed trades before LIVE may follow it
-    "learner_switch_min": 30,            # LIVE may change arm at most every N minutes
+    "learner_min_trades": 1,             # one closed shadow trade is enough to be eligible
+    "learner_switch_min": 8,             # LIVE may change arm at most every N minutes
     "learner_default_arm": "forsigtig",
-    "feature_min_samples": 6,            # bucket needs N samples before it can block LIVE entries
-    "feature_block_expectancy": -8.0,    # block bucket if mean P/L% below this
+    "learner_prior": 4.0,                # Beta(prior, prior) shrinkage toward 50/50
+    "live_idle_min": 12,                 # no LIVE entry for this long → follow an active winner
+    "feature_min_samples": 6,            # weighted n before a bucket can block LIVE
+    "feature_min_v2": 4,                 # v1 history alone cannot block; need this many v2 trades
+    "feature_block_expectancy": -12.0,   # block bucket if v2-backed mean P/L% is below this
     "v1_prior_weight": 0.6,              # weight of v1 trades in the feature table
     # --- LIVE risk overlay ---
     "dd_tiers": [[15, 0.75], [25, 0.5], [40, 0.25]],   # drawdown % from peak -> size multiplier
     "kelly_fraction": 0.25,
     "kill_switch_dd_pct": 60.0,          # LIVE stops new entries this far below start
     "http_timeout": 20,
+    # Large-cap bases quoted in USDC/USDT/ETH/SOL. Fetched every tick for the Majors arm.
+    "major_tokens": [
+        ["ethereum", "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"],   # WETH
+        ["ethereum", "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599"],   # WBTC
+        ["base", "0x4200000000000000000000000000000000000006"],       # WETH
+        ["arbitrum", "0x82aF49447D8a07e3bd95BD0d56f35241523fBab1"],   # WETH
+        ["bsc", "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"],         # WBNB
+        ["bsc", "0x7130d2A12B9BCbFAe4f2634d864A1Ee1Ce3Ead9c"],         # BTCB
+        ["solana", "So11111111111111111111111111111111111111112"],    # wSOL
+        ["solana", "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"],    # JUP
+    ],
 }
 
 # Base arm params; every arm overrides some.
@@ -59,44 +74,77 @@ ARM_BASE = {
     "vol_x_min": 3.0, "vol_m5_min": 1500, "m5_min": 2.0, "m5_max": 15.0, "m5_txns_min": 12, "m5_bs_min": 1.2,
     "liq_trend_min": 0.88,               # liq now / max(liq last ~10 ticks) must be >= this
     # security
-    "top10_max": 35.0, "insiders_max": 0, "creator_pct_max": 5.0, "sol_score_max": 40,
-    "lp_locked_min": 80.0, "evm_tax_max": 5.0, "holders_min": 150, "require_no_authority": True,
-    "regime_min": 35,
-    # sizing (rug-survivable)
-    "risk_pct": 3.0,                     # equity % lost at the *assumed realised* stop loss
-    "assumed_stop_loss_pct": 45.0,       # v1: stop fills averaged -49% -> assume ~45%
-    "max_pos_pct": 10.0,                 # = max equity lost on a -100% rug
-    "max_open": 3, "max_total_pct": 30.0, "max_pos_liq_pct": 1.2, "slip_cap": 2.5, "min_pos_usd": 10,
-    # exits
-    "sl_pct": 15.0, "tp1_pct": 20.0, "tp1_frac": 0.5, "be_after_tp1": True,
-    "trail_act_pct": 20.0, "trail_pct": 12.0,
-    "stale_min": 20, "stale_gain_pct": 5.0,       # theta exit: not +x% within N min -> out
-    "time_stop_min": 90, "liq_drain_pct": 25.0, "liq_tick_drop_pct": 12.0,
-    "cooldown_min": 120,
+    "top10_max": 40.0, "insiders_max": 2, "creator_pct_max": 8.0, "sol_score_max": 55,
+    "lp_locked_min": 80.0, "evm_tax_max": 5.0, "holders_min": 80, "require_no_authority": True,
+    "regime_min": 20,
+    "majors_only": False, "skip_fdv": False, "skip_liq_floor": False, "rug_mode": "full",
+    # sizing: 5-12% of equity, several positions. assumed stop ≈ the stop we actually place.
+    "risk_pct": 1.2,
+    "assumed_stop_loss_pct": 12.0,
+    "max_pos_pct": 10.0,
+    "max_open": 6, "max_total_pct": 55.0, "max_pos_liq_pct": 1.0, "slip_cap": 2.5, "min_pos_usd": 10,
+    # exits — quicker partials, flat trades don't sit
+    "sl_pct": 8.0, "sl_cap": 14.0, "sl_vol_k": 1.15,
+    "tp1_pct": 8.0, "tp1_frac": 0.5, "be_after_tp1": True,
+    "trail_act_pct": 8.0, "trail_pct": 5.0,
+    "stale_min": 15, "stale_gain_pct": 2.5,
+    "time_stop_min": 45, "liq_drain_pct": 25.0, "liq_tick_drop_pct": 12.0,
+    "cooldown_min": 45,
 }
 
 ARMS = {
-    "forsigtig": {"label": "Forsigtig", "desc": "Store pools, 1-48 t, streng holder-check, små positioner",
-                  "min_liq": 40000, "min_age_min": 60, "max_age_h": 48, "signal": "either",
-                  "top10_max": 30, "risk_pct": 2.0, "max_pos_pct": 8, "tp1_pct": 18, "regime_min": 40},
-    "momentum": {"label": "Momentum", "desc": "Volumen-spike + købspres, delvis TP, trailing",
-                 "min_liq": 25000, "min_age_min": 30, "max_age_h": 24, "signal": "both",
-                 "vol_x_min": 3.0, "m5_min": 3, "m5_max": 18, "risk_pct": 3.0, "max_pos_pct": 10,
-                 "tp1_pct": 25, "trail_act_pct": 25, "trail_pct": 12, "regime_min": 35},
+    "forsigtig": {"label": "Forsigtig", "desc": "Etablerede pools, 30m+, hårdt rug-tjek, små positioner",
+                  "min_liq": 25000, "min_age_min": 30, "max_age_h": 72, "signal": "either",
+                  "h1_txns_min": 25, "h1_sells_min": 6, "holders_min": 60, "top10_max": 40,
+                  "m5_min": 1.0, "m5_max": 20, "m5_txns_min": 6, "vol_x_min": 2.0, "vol_m5_min": 800,
+                  "risk_pct": 1.0, "assumed_stop_loss_pct": 10, "max_pos_pct": 8,
+                  "sl_pct": 7, "sl_cap": 12, "tp1_pct": 7, "regime_min": 15},
+    "momentum": {"label": "Momentum", "desc": "5m-købspres, delvis TP, trailing",
+                 "min_liq": 25000, "min_age_min": 20, "max_age_h": 48, "signal": "momentum",
+                 "h1_txns_min": 20, "h1_sells_min": 5, "m5_min": 1.2, "m5_max": 18, "m5_txns_min": 6,
+                 "vol_x_min": 2.0, "risk_pct": 1.2, "assumed_stop_loss_pct": 12, "max_pos_pct": 10,
+                 "tp1_pct": 9, "trail_act_pct": 9, "trail_pct": 5, "regime_min": 15},
     "sweetspot": {"label": "Sweet-spot", "desc": "v1's bedste bucket: 1-6 t gamle, $20-50k likviditet",
-                  "min_liq": 20000, "max_liq": 60000, "min_age_min": 60, "max_age_h": 6, "signal": "either",
-                  "m5_max": 15, "risk_pct": 2.5, "max_pos_pct": 8, "max_pos_liq_pct": 1.0,
-                  "tp1_pct": 20, "regime_min": 30},
-    "vild": {"label": "Vild", "desc": "v1-agtig aggressiv men med v2 rug-check og gap-sikker sizing",
-             "min_liq": 12000, "min_age_min": 10, "max_age_h": 72, "min_fdv": 15000, "signal": "either",
-             "m5_max": 25, "top10_max": 45, "holders_min": 80, "h1_txns_min": 40, "h1_sells_min": 8,
-             "risk_pct": 4.0, "max_pos_pct": 12, "max_open": 3, "max_pos_liq_pct": 1.5, "slip_cap": 3.5,
-             "tp1_pct": 30, "trail_act_pct": 30, "trail_pct": 15, "stale_min": 25, "regime_min": 0},
-    "trend": {"label": "Trend", "desc": "Ældre tokens (6 t-14 d) med stabil optrend, langsommere exits",
-              "min_liq": 60000, "min_age_min": 360, "max_age_h": 336, "signal": "trend",
-              "m5_min": 0.5, "m5_max": 8, "top10_max": 35, "risk_pct": 2.5, "max_pos_pct": 10,
-              "sl_pct": 12, "tp1_pct": 15, "trail_act_pct": 15, "trail_pct": 10, "stale_min": 45,
-              "stale_gain_pct": 3, "time_stop_min": 240, "regime_min": 45},
+                  "min_liq": 20000, "max_liq": 80000, "min_age_min": 45, "max_age_h": 8, "signal": "either",
+                  "m5_max": 18, "risk_pct": 1.0, "assumed_stop_loss_pct": 14, "max_pos_pct": 8,
+                  "max_pos_liq_pct": 1.0, "tp1_pct": 10, "regime_min": 15},
+    "vild": {"label": "Vild", "desc": "Tidlige mønter, stadig med rug-check og lille størrelse",
+             "min_liq": 15000, "min_age_min": 20, "max_age_h": 72, "min_fdv": 15000, "signal": "either",
+             "m5_min": 1.0, "m5_max": 25, "m5_txns_min": 6, "vol_x_min": 1.8, "vol_m5_min": 600,
+             "top10_max": 45, "holders_min": 40, "insiders_max": 3, "h1_txns_min": 15, "h1_sells_min": 4,
+             "risk_pct": 1.5, "assumed_stop_loss_pct": 25, "max_pos_pct": 10, "max_open": 6,
+             "max_pos_liq_pct": 1.2, "slip_cap": 3.5, "sl_pct": 10, "sl_cap": 16,
+             "tp1_pct": 12, "trail_act_pct": 12, "trail_pct": 7, "stale_min": 20, "time_stop_min": 50,
+             "regime_min": 0},
+    "trend": {"label": "Trend", "desc": "Ældre tokens (6 t-14 d) med stabil optrend",
+              "min_liq": 50000, "min_age_min": 360, "max_age_h": 336, "signal": "trend",
+              "m5_min": 0.3, "m5_max": 8, "top10_max": 40, "risk_pct": 1.0, "assumed_stop_loss_pct": 12,
+              "max_pos_pct": 10, "sl_pct": 8, "tp1_pct": 8, "trail_act_pct": 8, "trail_pct": 4,
+              "stale_min": 30, "stale_gain_pct": 2, "time_stop_min": 120, "regime_min": 25},
+    "scalper": {"label": "Scalper", "desc": "Likviditet over $100k, kort 5m-udbrud, ude igen inden 25 min",
+                "min_liq": 100000, "max_liq": 20_000_000, "min_age_min": 180, "max_age_h": 24 * 21,
+                "min_fdv": 20000, "max_fdv": 500_000_000, "signal": "momentum",
+                "h1_txns_min": 40, "h1_sells_min": 8, "holders_min": 150, "top10_max": 40,
+                "m5_min": 0.6, "m5_max": 7, "m5_txns_min": 8, "m5_bs_min": 1.05,
+                "vol_x_min": 1.4, "vol_m5_min": 2000,
+                "risk_pct": 0.7, "assumed_stop_loss_pct": 6, "max_pos_pct": 8, "max_open": 8,
+                "sl_pct": 4.5, "sl_cap": 7, "sl_vol_k": 1.1,
+                "tp1_pct": 5.5, "tp1_frac": 0.6, "trail_act_pct": 5.5, "trail_pct": 2.5,
+                "stale_min": 10, "stale_gain_pct": 1.2, "time_stop_min": 25, "cooldown_min": 20,
+                "regime_min": 0},
+    "majors": {"label": "Majors", "desc": "SOL, ETH, BTC på dybe DEX-par — små 5m-sving, stramt stop",
+               "majors_only": True, "skip_fdv": True, "rug_mode": "major", "signal": "reversion",
+               "min_liq": 400000, "max_liq": 1_000_000_000, "min_age_min": 0, "max_age_h": 24 * 365 * 5,
+               "h1_txns_min": 20, "h1_sells_min": 5, "holders_min": 0, "top10_max": 100,
+               "lp_locked_min": 0, "require_no_authority": False, "insiders_max": 10_000,
+               "vol24_liq_min": 0, "vol24_liq_max": 500, "h24_max": 5000, "h1_min": -20,
+               "m5_min": -4, "m5_max": 3, "m5_txns_min": 4, "m5_bs_min": 0.5, "vol_x_min": 0, "vol_m5_min": 0,
+               "risk_pct": 0.5, "assumed_stop_loss_pct": 4, "max_pos_pct": 12, "max_open": 4,
+               "max_pos_liq_pct": 0.3, "slip_cap": 1.2,
+               "sl_pct": 2.6, "sl_cap": 4.5, "sl_vol_k": 1.3,
+               "tp1_pct": 4.0, "tp1_frac": 0.5, "trail_act_pct": 4.0, "trail_pct": 1.6,
+               "stale_min": 20, "stale_gain_pct": 0.8, "time_stop_min": 40, "cooldown_min": 15,
+               "regime_min": 0},
 }
 
 

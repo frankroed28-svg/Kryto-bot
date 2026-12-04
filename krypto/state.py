@@ -26,10 +26,22 @@ def new_state(cfg):
             "stats": {}, "agents": {}}
 
 
+def ensure_accounts(st, cfg):
+    """Add arms that appeared after this state file was written. Never resets an existing account."""
+    from .engine import new_account
+    accts = st.setdefault("accounts", {})
+    if "live" not in accts:
+        accts["live"] = new_account("live", cfg)
+    for name in cfg.arms:
+        if name not in accts:
+            accts[name] = new_account(name, cfg)
+    return st
+
+
 def load(cfg):
     p = DATA_DIR / "state.json"
     if p.exists():
-        return json.loads(p.read_text())
+        return ensure_accounts(json.loads(p.read_text()), cfg)
     return new_state(cfg)
 
 

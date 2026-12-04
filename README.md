@@ -81,7 +81,10 @@ stop fills; rug -100 % costs ≤ 8-12 % equity; ≤1-1.5 % of pool; ¼-Kelly; dr
 fee 0.5 %/side, slippage model, partial TP → breakeven → trailing, theta exit, time stop, LIKVIDITETSVAGT) → EQUITY/LOGGER.
 LEARNER: features.jsonl per closed trade, feature-bucket table (v1 history weight 0.6) that blocks clearly losing buckets
 for LIVE, and discounted Thompson sampling over the 5 shadow strategies (forsigtig, momentum, sweetspot, vild, trend)
-to choose which one LIVE follows (min 3 trades, switch at most every 30 min).
+to choose which one LIVE follows (shrinkage prior, eligible after 1 closed shadow trade,
+switch at most every 8 min). If LIVE has not bought for 12 minutes it follows the most
+active shadow that is not losing. Shadow arms: forsigtig, momentum, sweetspot, vild, trend,
+scalper (liquid 5m bursts, out within 25 min), majors (SOL/ETH/BTC DEX pairs).
 
 ## Config
 Global: `data/config.json` (flat JSON). Strategy params: `data/arms.json` ({"vild": {"risk_pct": 3}}). Defaults in `krypto/config.py`.

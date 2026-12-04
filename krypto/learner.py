@@ -110,7 +110,9 @@ def update(st, cfg):
     cand = []
     for feat, bs in tab.items():
         for b, t in bs.items():
-            if t["n"] >= cfg.feature_min_samples and t["mean"] < cfg.feature_block_expectancy:
+            # v1 alone must not block the only buckets that still trade.
+            if (t["n"] >= cfg.feature_min_samples and t.get("n_v2", 0) >= cfg.feature_min_v2
+                    and t["mean"] < cfg.feature_block_expectancy):
                 cand.append((t["mean"], feat, b, t))
     cand.sort()
     new_block = {f"{feat}={b}": {"feat": feat, "bucket": b, "mean": t["mean"], "n": t["n"]} for _, feat, b, t in cand[:4]}
@@ -124,7 +126,8 @@ def update(st, cfg):
     for name, acc in st["accounts"].items():
         if name == "live":
             continue
-        a_, b_ = 1.0, 1.0
+        prior = float(getattr(cfg, "learner_prior", 4.0))
+        a_, b_ = prior, prior
         hist = acc.get("results", [])
         g = cfg.learner_discount
         for k, pct in enumerate(reversed(hist)):
@@ -136,15 +139,26 @@ def update(st, cfg):
                       "sample": round(random.betavariate(a_, b_), 3)}
     L["posterior"] = post
     cur = L.get("arm", cfg.learner_default_arm)
-    elig = {k: v for k, v in post.items() if v["n"] >= cfg.learner_min_trades}
+    any_trades = any(v["n"] >= 1 for v in post.values())
+    elig = {}
+    for k, v in post.items():
+        if v["n"] < cfg.learner_min_trades:
+            continue
+        if any_trades and v["n"] < 1:
+            continue
+        elig[k] = v
     if elig and now() - L.get("since", 0) >= cfg.learner_switch_min * 60:
         best = max(elig, key=lambda k: elig[k]["sample"])
+        cur_n = post.get(cur, {}).get("n", 0)
         cur_mean = post.get(cur, {}).get("mean", 0.5)
-        if best != cur and elig[best]["mean"] >= cur_mean - 0.02:
+        idle_arm = cur_n == 0
+        if best != cur and (idle_arm or elig[best]["mean"] >= cur_mean - 0.05):
             _change(L, f"LIVE skifter strategi {cfg.arms[cur].label} → {cfg.arms[best].label}: "
                        f"Thompson-sample {elig[best]['sample']:.2f} (gns. {elig[best]['mean']:.2f}, {elig[best]['n']} handler) "
                        f"vs {cur_mean:.2f}")
             L["arm"], L["since"] = best, now()
+            cur = best
+    _idle_fallback(st, cfg, L, post)
     # --- quarter-Kelly multiplier from followed arm ---
     res = st["accounts"].get(L["arm"], {}).get("results", [])[-30:]
     L["kelly_mult"], L["kelly_note"] = 1.0, "for få handler (<8) → 1.0x"
@@ -158,6 +172,41 @@ def update(st, cfg):
         L["kelly_mult"] = round(mult, 2)
         L["kelly_note"] = f"p={p:.2f}, gevinst/tab={bratio:.2f}, Kelly f={f:+.2f} → ¼-Kelly {mult:.2f}x"
     return L
+
+
+def _idle_fallback(st, cfg, L, post):
+    """If LIVE has not entered for a while, follow the busiest shadow that is not losing."""
+    live = st["accounts"].get("live") or {}
+    last = live.get("last_entry_ts") or 0
+    anchor = last or st.get("created") or 0
+    idle_min = (now() - anchor) / 60 if anchor else 1e9
+    need = float(getattr(cfg, "live_idle_min", 12))
+    if idle_min < need:
+        return
+    ranked = []
+    for name, acc in st["accounts"].items():
+        if name == "live" or name not in cfg.arms:
+            continue
+        closed = acc.get("trades_closed") or 0
+        recent = acc.get("last_entry_ts") or 0
+        if closed <= 0 and recent <= 0:
+            continue
+        eq = acc.get("equity_last") or cfg.start_balance
+        rs = acc.get("results") or []
+        mean = sum(rs) / len(rs) if rs else 0.0
+        profitable = eq + 1e-6 >= cfg.start_balance or mean > 0
+        ranked.append((1 if profitable else 0, eq, recent, closed, name))
+    if not ranked:
+        return
+    ranked.sort(reverse=True)
+    best = ranked[0][-1]
+    if best == L.get("arm"):
+        return
+    if not ranked[0][0]:
+        return  # nothing is making money; don't chase the least-bad loser
+    _change(L, f"LIVE har ikke købt i {idle_min:.0f} min → følger {cfg.arms[best].label} "
+               f"(aktiv og ikke i minus, saldo ${st['accounts'][best].get('equity_last', 0):.0f})")
+    L["arm"], L["since"] = best, now()
 
 
 def _change(L, msg):

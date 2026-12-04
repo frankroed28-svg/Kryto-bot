@@ -97,6 +97,7 @@ def tick():
     # 6 RUG CHECK v2 + SIZER + EXECUTOR
     fetched, opened, rejected = 0, [], Counter()
     skipped = 0
+    opened_n = Counter()
     paused = st.get("control", {}).get("paused", False)
     for k in ([] if paused else ranked):
         m = markets[k]
@@ -109,6 +110,9 @@ def tick():
         feats = learner.features(m, f, rg)
         for n, flags in cand[k].items():
             a, arm = accts[n], plans[n]
+            if opened_n[n] >= cfg.max_opens_per_tick:
+                skipped += 1
+                continue
             if any(p["key"] == k for p in a["positions"]) or a["cooldowns"].get(k, 0) > now():
                 skipped += 1
                 continue
@@ -158,6 +162,7 @@ def tick():
                       f"regime {rg['label']} {rg['score']:.0f} | størrelse {sz}")
             pos = E.open_pos(a, m, sz_usd, arm, cfg, reason, feats)
             if pos:
+                opened_n[n] += 1
                 bump(st, "EXECUTOR", "opens")
                 flow_open.append({"acct": n, "sym": m["symbol"], "size": sz_usd, "slip": pos["entry_slip"], "reason": reason})
                 if n == "live":

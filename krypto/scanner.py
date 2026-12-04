@@ -105,6 +105,11 @@ def refresh(st, cfg, extra_tokens=()):
     want = {k: (v["chain"], v["address"]) for k, v in wl.items()}
     for key, chain, addr in extra_tokens:
         want[key] = (chain, addr)
+    majors = set()
+    for chain, addr in getattr(cfg, "major_tokens", ()) or ():
+        key = f"{chain}:{addr}"
+        majors.add(key.lower())
+        want[key] = (chain, addr)
     by_chain = {}
     for k, (c, a) in want.items():
         by_chain.setdefault(c, []).append(a)
@@ -124,6 +129,7 @@ def refresh(st, cfg, extra_tokens=()):
             key = f"{chain}:{a}"
             m["src"] = wl.get(key, {}).get("src", [])
             m["is_new"] = wl.get(key, {}).get("new", False)
+            m["major"] = key.lower() in majors
             markets[key] = m
     # house-keeping on the watchlist
     for k, m in markets.items():

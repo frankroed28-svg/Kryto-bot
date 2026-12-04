@@ -27,6 +27,8 @@ def slippage(size_usd, liq, cfg, jitter=0.0):
 
 # ---------------- SIGNAL ----------------
 def signal(m, a):
+    if getattr(a, "majors_only", False) and not m.get("major"):
+        return False, []
     flags = []
     r = m.get("vol_ratio")
     spike = r is not None and r >= a.vol_x_min and m["vol_m5"] >= a.vol_m5_min
@@ -46,6 +48,12 @@ def signal(m, a):
               and m["buys_h1"] > m["sells_h1"])
         if ok:
             flags.append(f"trend 1t {m['ch_h1']:+.0f}% 24t {m['ch_h24']:+.0f}%")
+    elif a.signal == "reversion":
+        dip = -4.0 <= m["ch_m5"] <= -0.35 and m["ch_h1"] > -8
+        pop = 0.35 <= m["ch_m5"] <= 2.8 and m["ch_h1"] > -4
+        ok = bool(m.get("major")) and (dip or pop)
+        if ok:
+            flags.append("major dip" if dip else f"major 5m {m['ch_m5']:+.1f}%")
     else:
         ok = spike or mom
     if ok and m.get("is_new"):
@@ -100,10 +108,16 @@ def open_pos(acct, m, s, a, cfg, reason, feats):
     acct["cash"] -= s
     acct["fees_paid"] += fee
     acct["slip_cost"] += s * slip / 100
+    acct["last_entry_ts"] = now()
+    vol = abs(m.get("ch_m5") or 0.0)
+    floor = float(a.sl_pct)
+    cap = float(getattr(a, "sl_cap", max(floor + 4.0, floor * 1.8)))
+    sl_used = min(cap, max(floor, vol * float(getattr(a, "sl_vol_k", 1.15))))
     pos = {"id": pid, "key": f"{m['chain']}:{m['token']}", "chain": m["chain"], "token": m["token"],
            "symbol": m["symbol"], "url": m["url"], "dex": m["dex"], "opened": now(), "arm": a.name,
            "entry_price": fill, "signal_price": m["price"], "qty": qty, "cost": s, "cost_open": s, "proceeds": 0.0,
-           "entry_liq": m["liq"], "prev_liq": m["liq"], "sl": fill * (1 - a.sl_pct / 100), "tp1_done": False,
+           "entry_liq": m["liq"], "prev_liq": m["liq"], "sl": fill * (1 - sl_used / 100), "sl_used": round(sl_used, 2),
+           "tp1_done": False,
            "trailing": False, "last_price": m["price"], "max_price": m["price"], "min_price": m["price"],
            "missing": 0, "entry_reason": reason, "features": feats, "partials": [], "entry_slip": slip}
     acct["positions"].append(pos)

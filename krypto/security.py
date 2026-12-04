@@ -109,13 +109,17 @@ def facts(m, st, cfg):
 def market_rules(m, a, liqhist):
     fails = []
     liq = m["liq"]
-    if liq < a.min_liq:
+    hard_floor = 0 if getattr(a, "skip_liq_floor", False) else 8000
+    if liq < hard_floor:
+        fails.append(f"likviditet ${liq/1000:.0f}k under hårdt gulv")
+    elif liq < a.min_liq:
         fails.append(f"likviditet ${liq/1000:.0f}k < ${a.min_liq/1000:.0f}k")
     elif liq > a.max_liq:
         fails.append(f"likviditet ${liq/1000:.0f}k > ${a.max_liq/1000:.0f}k")
     age = m["age_min"]
     if age is None:
-        fails.append("alder ukendt")
+        if a.min_age_min > 0:
+            fails.append("alder ukendt")
     elif age < a.min_age_min:
         fails.append(f"for ny ({age:.0f}m)")
     elif age > a.max_age_h * 60:
@@ -124,9 +128,9 @@ def market_rules(m, a, liqhist):
         vl = m["vol_h24"] / liq
         if not (a.vol24_liq_min <= vl <= a.vol24_liq_max):
             fails.append(f"vol24/liq {vl:.1f}")
-        if m["fdv"] > 0 and m["fdv"] / liq > a.max_fdv_liq:
+        if not getattr(a, "skip_fdv", False) and m["fdv"] > 0 and m["fdv"] / liq > a.max_fdv_liq:
             fails.append(f"FDV/liq {m['fdv']/liq:.0f}")
-    if not (a.min_fdv <= m["fdv"] <= a.max_fdv):
+    if not getattr(a, "skip_fdv", False) and not (a.min_fdv <= m["fdv"] <= a.max_fdv):
         fails.append(f"FDV ${m['fdv']/1000:.0f}k")
     n1 = m["buys_h1"] + m["sells_h1"]
     if n1 < a.h1_txns_min:
@@ -153,6 +157,14 @@ def security_rules(f, a, chain):
     fails, notes = [], []
     if f is None:
         return ["ingen sikkerhedsdata (fail-closed)"], notes
+    if getattr(a, "rug_mode", "full") == "major":
+        # Large-cap pairs are not meme launches. Still refuse honeypots and rugged flags.
+        if f["rugged"]:
+            fails.append("markeret RUGGED")
+        if f["danger"]:
+            fails.append("fare: " + "; ".join(f["danger"][:3]))
+        notes.append(f"major {chain}")
+        return fails, notes
     if f["rugged"]:
         fails.append("markeret RUGGED")
     if f["danger"]:
