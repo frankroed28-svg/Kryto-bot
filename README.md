@@ -60,19 +60,22 @@ curl -X POST \
 ```
 
 ### Dashboard
-Statisk side i `docs/` (GitHub Pages, branch `main`, mappe `/docs`).
+Statisk side i `docs/`. Workflowet **Pages** lægger den på GitHub Pages, når `docs/index.html` eller selve workflowet ændres (ikke ved hvert state-commit).
 Siden henter `data.json` fra samme site og fra
 `https://raw.githubusercontent.com/frankroed28-svg/Kryto-bot/main/data/canvas-data.json?t=...`
 og bruger den nyeste. Den genindlæser ikke siden; den henter JSON igen hvert 45. sekund.
 "Sidst opdateret" er eksport-tiden i Europe/Copenhagen. Er filen eller seneste tick ældre end 15 minutter, vises en advarsel.
+Pages-workflow: https://github.com/frankroed28-svg/Kryto-bot/actions/workflows/pages.yml
 
 ### Hvis Actions ikke kan pushe state
 Settings → Actions → General → Workflow permissions → **Read and write permissions** → Save.
 Workflow-filerne sætter selv `contents: write`.
 
-### Hvis Pages ikke er slået til
-Settings → Pages → Build and deployment → Source: **Deploy from a branch** → Branch: `main`, folder: `/docs` → Save.
-Siden ligger derefter på https://frankroed28-svg.github.io/Kryto-bot/
+### Hvis Pages ikke bliver offentlig
+1. Åbn https://github.com/frankroed28-svg/Kryto-bot/actions/workflows/pages.yml og kør **Run workflow** på `main` (kræver at Actions må skrive).
+2. Hvis jobbet beder om godkendelse: https://github.com/frankroed28-svg/Kryto-bot/settings/environments → `github-pages` → ventende deployment → **Approve**.
+3. Hvis det stadig fejler: https://github.com/frankroed28-svg/Kryto-bot/settings/pages → Build and deployment → Source: **Deploy from a branch** → Branch: `main`, folder: `/docs` → Save.
+Siden er https://frankroed28-svg.github.io/Kryto-bot/
 
 ## Agents
 SCANNER → SIGNAL (per strategy) → RUGCHECK v2 (top10 excl. pools, insiders, dev %, holders, mint/freeze, LP locked,
