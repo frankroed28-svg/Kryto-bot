@@ -6,11 +6,6 @@ on:
     # This only runs after a human push registers the schedule. See README.
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
-  # Temporary kick. Removed once this run is in progress; that does not stop it.
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/tick.yml"
 
 permissions:
   contents: write
