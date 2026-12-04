@@ -9,12 +9,6 @@ on:
   workflow_run:
     workflows: ["Paper tick relay"]
     types: [completed]
-  # Temporary: this push starts a session now. Removed in the follow-up commit
-  # once the run is in progress; that does not stop the run or the relay chain.
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/tick.yml"
 
 permissions:
   contents: write
@@ -54,10 +48,7 @@ jobs:
           TZ: Europe/Copenhagen
           KRYPTO_NO_PNG: "1"
           PYTHONUNBUFFERED: "1"
-          # First run is short so the relay can be seen starting the next one.
-          # The follow-up commit sets this to 3300 (55 minutes) before that
-          # next session checks out main.
-          TICK_WINDOW_SEC: "420"
+          TICK_WINDOW_SEC: "3300"
           TICK_INTERVAL_SEC: "60"
           COMMIT_EVERY_SEC: "300"
         run: bash scripts/tick_loop.sh
