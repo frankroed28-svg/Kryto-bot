@@ -211,54 +211,72 @@
   }
   .bar span { display: block; height: 100%; border-radius: 99px; }
   .result-row { display: flex; justify-content: space-between; font-size: 16px; font-weight: 600; margin-top: 8px; }
-  .acct-rail {
+  .roundbar {
     display: flex;
-    gap: 10px;
-    padding: 14px 16px 4px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 12px;
+    padding: 8px 12px 0;
+    font-weight: 600;
+  }
+  .roundbar .rn { letter-spacing: 0.04em; }
+  .roundbar .count { font-variant-numeric: tabular-nums; }
+  .roundbar .pause { color: var(--red); }
+  .lb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px 10px;
+    padding: 2px 12px 0;
+    font-size: 11px;
+  }
+  .talk { padding: 4px 12px 0; }
+  .talk .line { font-size: 11px; padding: 1px 0; }
+  .acct-rail {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    padding: 8px 12px 2px;
+    overflow: visible;
   }
   .acct-card {
-    flex: 1 1 168px;
-    min-width: 168px;
-    scroll-snap-align: start;
+    min-width: 0;
     background: var(--paper);
     border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 12px 12px 8px;
-    border-top: 4px solid var(--line);
+    border-radius: 12px;
+    padding: 8px 8px 5px;
+    border-top: 3px solid var(--line);
   }
   .acct-card .who {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    font-size: 12px;
+    letter-spacing: 0.03em;
+    font-size: 11px;
     text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .acct-card .bal {
-    font-size: 28px;
+    font-size: 18px;
     font-weight: 600;
     letter-spacing: -0.04em;
     line-height: 1.05;
-    margin-top: 8px;
+    margin-top: 3px;
+    white-space: nowrap;
   }
-  .acct-card .chg { font-size: 15px; font-weight: 600; margin-top: 2px; }
+  .acct-card .chg { font-size: 12px; font-weight: 600; margin-top: 1px; }
   .acct-card .meta {
     display: flex;
     justify-content: space-between;
-    gap: 8px;
-    margin-top: 8px;
-    font-size: 12px;
+    gap: 4px;
+    margin-top: 2px;
+    font-size: 10px;
     color: var(--mute);
+    white-space: nowrap;
   }
   .acct-card .meta b.win { color: var(--green); }
   .acct-card .meta b.loss { color: var(--red); }
   .strip { padding: 4px 18px 16px; }
-  .spark { width: 100%; height: 36px; display: block; margin-top: 4px; }
+  .spark { width: 100%; height: 20px; display: block; margin-top: 2px; }
   .chart-card { margin-top: 8px; }
   .chart-card svg { width: 100%; height: auto; display: block; }
   .legend { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 8px; font-size: 11px; }
@@ -286,11 +304,19 @@
   }
   .empty { color: var(--mute); font-size: 12px; padding: 4px 2px; }
   @media (max-width: 720px) {
-    .desk { padding: 8px; }
     .kpi.equity .num { font-size: 32px; }
     .kpi.trades .num { font-size: 28px; }
-    .acct-rail { flex-wrap: nowrap; padding: 12px 10px 2px; }
-    .acct-card { flex: 0 0 78vw; min-width: 78vw; }
+    .desk { padding: 4px; }
+    .roundbar, .lb, .talk { padding-left: 8px; padding-right: 8px; }
+    .roundbar { padding-top: 6px; font-size: 13px; }
+    .acct-rail { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; padding: 6px 8px 2px; }
+    .acct-card { padding: 5px 5px 3px; border-radius: 9px; }
+    .acct-card .who { font-size: 9px; letter-spacing: 0.01em; }
+    .acct-card .bal { font-size: 13px; margin-top: 1px; }
+    .acct-card .chg { font-size: 10px; }
+    .acct-card .meta { font-size: 9px; margin-top: 1px; }
+    .spark { height: 14px; margin-top: 1px; }
+    .talk .line { font-size: 10px; }
     .logrow { grid-template-columns: auto auto 1fr; }
     .logrow .reason, .logrow .right { grid-column: 1 / -1; }
   }
@@ -394,10 +420,20 @@ function ageMin(ts) {
 }
 function clsPnl(n) { return n > 0 ? "win" : n < 0 ? "loss" : "flat"; }
 
+function fmtLeft(endTs) {
+  const s = Math.max(0, Math.round(Number(endTs) - Date.now() / 1000));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  if (h > 0) return h + "t " + pad2(m) + "m " + pad2(sec) + "s";
+  return m + "m " + pad2(sec) + "s";
+}
 function spark(values, color) {
   const v = arr(values).map(Number).filter(Number.isFinite);
-  if (v.length < 2) return "";
-  const w = 140, h = 36, pad = 2;
+  const w = 140, h = 22, pad = 1;
+  if (v.length < 2) {
+    return `<svg class="spark" viewBox="0 0 ${w} ${h}" aria-hidden="true"><line x1="2" y1="${h / 2}" x2="${w - 2}" y2="${h / 2}" stroke="${color}" stroke-width="1.6" opacity="0.45"/></svg>`;
+  }
   const min = Math.min(...v), max = Math.max(...v);
   const span = (max - min) || 1;
   const pts = v.map((val, i) => {
@@ -465,7 +501,10 @@ function render(S) {
   const live = S.live || {};
   const accounts = arr(S.accounts);
   const liveAcct = accounts.find((a) => a.id === "live") || {};
-  const running = S.running !== false;
+  const rnd = S.round || null;
+  const ended = !!(rnd && rnd.ended);
+  const starting = !!(rnd && rnd.handoff);
+  const running = S.running !== false && !ended;
   const eq = num(live.equity, 0);
   const start = num(S.start, 1000);
   const wins = num(live.wins, 0);
@@ -560,11 +599,11 @@ function render(S) {
   const acctCards = arr(S.accounts).map((a) => {
     const series = arr(S.curve && S.curve.series).find((s) => s.id === a.id);
     const col = COLORS[a.id] || "#1A1814";
-    return `<article class="acct-card">
-      <div class="who"><span>${esc(a.label || a.id)}</span></div>
+    return `<article class="acct-card" style="border-top-color:${col}">
+      <div class="who">${esc(a.label || a.id)}</div>
       <div class="bal ${clsPnl(num(a.pnlPct, 0))}">${esc(money(a.equity))}</div>
-      <div class="chg ${clsPnl(num(a.pnlPct, 0))}">${esc(pct(a.pnlPct))} <span class="mute" style="font-weight:500">vs ${esc(money(start))}</span></div>
-      <div class="meta"><span><b class="win">${esc(a.wins)}</b>V / <b class="loss">${esc(a.losses)}</b>L</span><span>${esc(a.open)} åbne</span></div>
+      <div class="chg ${clsPnl(num(a.pnlPct, 0))}">${esc(pct(a.pnlPct))}</div>
+      <div class="meta"><span><b class="win">${esc(a.wins)}</b>V/<b class="loss">${esc(a.losses)}</b>L</span><span>${esc(a.open)} åbne</span></div>
       ${spark(series && series.values, col)}
     </article>`;
   }).join("");
@@ -577,8 +616,24 @@ function render(S) {
     return `<span>${name} <b class="${cls}">${n > 0 ? "+" : ""}${n.toLocaleString("da-DK", { maximumFractionDigits: 1 })}%</b></span>`;
   }
 
+  const lb = ended ? `<div class="lb"><span class="lbl">Slutstilling</span>${arr(rnd.leaderboard).map((r) => `<span><b>${esc(r.label)}</b> ${esc(money(r.equity))}</span>`).join("")}</div>` : "";
+  const prev = rnd && rnd.prev ? `<div class="lb mute">Forrige runde ${esc(rnd.prev.n)}: ${arr(rnd.prev.rows).map((r) => `${esc(r.label)} ${esc(money(r.equity))}`).join(" · ")}</div>` : "";
+  const roundHtml = rnd ? `<div class="roundbar">
+      <span class="rn">Runde ${esc(rnd.n)}</span>
+      <span class="count" id="round-left" data-end="${esc(rnd.end || "")}">${esc(fmtLeft(rnd.end))}</span>
+      ${ended ? `<span class="pause">Pause — runde slut</span>` : ""}
+    </div>${lb}${prev}` : "";
+  const talkRows = arr(rnd && rnd.talk);
+  const talkHtml = `<section class="talk" aria-label="Agent-snak">
+      <div class="lbl">Agent-snak</div>
+      ${talkRows.length ? talkRows.map((n) => `<div class="line"><span class="mute">${esc(n.t || "")}</span> ${esc(n.text || "")}</div>`).join("") : `<div class="line mute">agenterne skriver her, når de har lukket handler</div>`}
+    </section>`;
+  const statusWord = ended ? "Pause — runde slut" : (starting ? "STARTER" : (running ? "KØRER" : "STOPPET"));
+
   return `
+    ${roundHtml}
     <section class="acct-rail" aria-label="Alle papirkonti">${acctCards}</section>
+    ${talkHtml}
     <div class="pad">
       <div class="header">
         <div class="brand">
@@ -586,7 +641,7 @@ function render(S) {
           <div>
             <h1>Grok Bot Terminal</h1>
             <div class="sub">
-              <span class="status ${running ? "run" : "stop"}"><i></i>${running ? "KØRER" : "STOPPET"}</span>
+              <span class="status ${(running || starting) && !ended ? "run" : "stop"}"><i></i>${statusWord}</span>
               <span class="mute" id="uptime">${S.createdTs ? esc(uptime(S.createdTs, Date.now())) : "—"}</span>
               ${head.text ? pill((head.agent ? head.agent + " · " : "") + head.text, headTone) : ""}
             </div>
@@ -664,7 +719,7 @@ function render(S) {
             <span style="color:${resultColor}">${esc(money(eq))}</span>
           </div>
           <div class="bar" aria-hidden="true"><span style="width:${winBar}%;background:${barColor}"></span></div>
-          <div class="mute" style="font-size:11px;margin-top:6px">Dip-køb${S.controlReason ? " · " + esc(S.controlReason) : ""}</div>
+          <div class="mute" style="font-size:11px;margin-top:6px">${rnd ? "Runde " + esc(rnd.n) : "Dip-køb"}${S.controlReason ? " · " + esc(S.controlReason) : ""}</div>
         </div>
       </section>
     </div>
@@ -685,6 +740,8 @@ function render(S) {
 }
 
 function paintChrome() {
+  const left = document.getElementById("round-left");
+  if (left && left.dataset.end) left.textContent = fmtLeft(left.dataset.end);
   const clock = document.getElementById("clock");
   if (clock) clock.textContent = cphClock(Date.now());
   const up = document.getElementById("uptime");

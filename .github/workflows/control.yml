@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "start genoptager køb. stop sælger alle åbne papir-positioner og pauser nye køb."
+        description: "start genoptager køb, eller starter næste 24t-runde hvis den forrige er slut. stop sælger alt og pauser."
         required: true
         type: choice
         default: start

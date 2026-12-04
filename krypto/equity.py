@@ -65,11 +65,14 @@ def _append_curves(names, vals, start):
 
 def read_curves():
     p = DATA_DIR / "curves.csv"
-    if not p.exists():
+    if not p.exists() or p.stat().st_size == 0:
         return [], []
     with open(p) as f:
         r = csv.reader(f)
-        head = next(r)
+        try:
+            head = next(r)
+        except StopIteration:
+            return [], []
         rows = []
         width = len(head)
         for row in r:

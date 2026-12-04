@@ -21,7 +21,7 @@ import sys
 import time
 from collections import Counter
 
-from krypto import config, data as D, engine as E, equity, learner, logger, polymarket, regime, scanner, security, state
+from krypto import config, data as D, engine as E, equity, learner, logger, polymarket, regime, rounds, scanner, security, state
 from krypto.state import now
 
 cfg = config.load()
@@ -37,8 +37,78 @@ def bump(st, agent, key, n=1):
     s[key] = s.get(key, 0) + n
 
 
+def acct_label(n):
+    if n == "live":
+        return cfg.live_strategy.label
+    if n == "polymarket":
+        return "Polymarket"
+    return cfg.arms[n].label
+
+
+def liquidate(st, why):
+    """Sell every open paper position at the latest quote, or the last mark if the quote is missing."""
+    pos = [(n, p) for n, a in st["accounts"].items() for p in a["positions"]]
+    by_chain = {}
+    for _, p in pos:
+        if p.get("chain") == "polymarket":
+            continue
+        by_chain.setdefault(p["chain"], set()).add(p["token"])
+    mk = {}
+    qs = {x.upper() for x in cfg.quote_symbols}
+    for chain, toks in by_chain.items():
+        try:
+            pairs = D.dex_tokens(chain, sorted(toks), cfg.http_timeout)
+        except Exception as e:  # noqa
+            logger.event("EXECUTOR", f"stop: kurs-opslag fejlede for {chain}: {e}")
+            continue
+        for t in toks:
+            pr = scanner.pick_pair(pairs, t, qs)
+            if pr:
+                mk[f"{chain}:{t}"] = scanner.summarize(pr, pairs)
+    out = []
+    for n, p in pos:
+        a = st["accounts"][n]
+        m = mk.get(p["key"])
+        if m is None:
+            m = {"price": p.get("last_price") or p.get("entry_price") or 0, "liq": p.get("prev_liq") or p.get("entry_liq") or 1}
+            reason = why + " (sidste kendte pris)" if why == "runde slut" else why + " (ingen frisk kurs - sidste kendte pris brugt)"
+        else:
+            reason = why
+        arm = cfg.arms.get(p.get("arm")) or (cfg.live_strategy if n == "live" else None)
+        cool = arm.cooldown_min if arm is not None else 0
+        pnl, pct = E.close(a, p, m, cfg, reason, cool)
+        rounds.remember(st, n, p, pct)
+        out.append(f"{acct_label(n)}: {p['symbol']} {pct:+.1f}% (${pnl:+.2f})")
+    return out
+
+
+def _idle(st, label):
+    st["ticks"] = st.get("ticks", 0) + 1
+    st["last_tick"] = now()
+    st["flow"] = {"tiles": [], "opens": [], "closes": [], "paused": True, "active": "LOGGER",
+                  "checked": 0, "checkedTick": 0, "filtered": 0, "skipped": 0}
+    equity.update(st, label)
+    state.save(st)
+
+
 def tick():
     st = state.load(cfg)
+    phase = rounds.prepare(st, cfg)
+    if phase == "end":
+        sold = liquidate(st, rounds.END_REASON)
+        rounds.share(st, cfg)
+        rounds.finish(st, cfg)
+        equity.update(st, "round-end")
+        st["ticks"] = st.get("ticks", 0) + 1
+        st["last_tick"] = now()
+        state.save(st)
+        logger.event("CONTROL", f"RUNDE SLUT: {len(sold)} positioner solgt, køb pauset"
+                     + (" | " + "; ".join(sold) if sold else ""))
+        return st
+    if phase == "idle":
+        _idle(st, "idle")
+        logger.event("TICK", f"[PAUSE] runde slut #{st['ticks']}")
+        return st
     accts = st["accounts"]
     t0 = now()
     ag = {}
@@ -76,6 +146,7 @@ def tick():
             why = E.manage(a, pos, m, arm, cfg)
             if why:
                 pnl, pct = E.close(a, pos, m, cfg, why, arm.cooldown_min)
+                rounds.remember(st, name, pos, pct)
                 bump(st, "EXECUTOR", "closes")
                 flow_close.append({"acct": name, "sym": pos["symbol"], "pnl": round(pnl, 2), "pct": round(pct, 1), "why": why})
                 if name == "live":
@@ -175,6 +246,7 @@ def tick():
         polymarket.tick(st, cfg)
     except Exception as exc:  # noqa
         logger.event("POLYMARKET", f"tick sprunget over: {exc}")
+    rounds.share(st, cfg)
     # 7 EQUITY
     vals = equity.update(st, "tick")
     st["ticks"] = st.get("ticks", 0) + 1
@@ -238,40 +310,7 @@ def stop_all(why="manuel stop"):
     """Close ALL open paper positions in every account at the current price and pause new entries."""
     with state.lock(wait=True):
         st = state.load(cfg)
-        pos = [(n, p) for n, a in st["accounts"].items() for p in a["positions"]]
-        by_chain = {}
-        for _, p in pos:
-            by_chain.setdefault(p["chain"], set()).add(p["token"])
-        mk = {}
-        qs = {x.upper() for x in cfg.quote_symbols}
-        for chain, toks in by_chain.items():
-            try:
-                pairs = D.dex_tokens(chain, sorted(toks), cfg.http_timeout)
-            except Exception as e:  # noqa
-                logger.event("EXECUTOR", f"stop: kurs-opslag fejlede for {chain}: {e}")
-                continue
-            for t in toks:
-                pr = scanner.pick_pair(pairs, t, qs)
-                if pr:
-                    mk[f"{chain}:{t}"] = scanner.summarize(pr, pairs)
-        out = []
-        for n, p in pos:
-            a = st["accounts"][n]
-            m = mk.get(p["key"])
-            if m is None:  # no quote now: sell at last known price (not 0) - flagged in the reason
-                m = {"price": p["last_price"], "liq": p.get("prev_liq") or p["entry_liq"]}
-                reason = why + " (ingen frisk kurs - sidste kendte pris brugt)"
-            else:
-                reason = why
-            arm = cfg.arms.get(p.get("arm")) or (cfg.live_strategy if n == "live" else cfg.arms[cfg.learner_default_arm])
-            pnl, pct = E.close(a, p, m, cfg, reason, arm.cooldown_min)
-            if n == "live":
-                lab = cfg.live_strategy.label
-            elif n == "polymarket":
-                lab = "Polymarket"
-            else:
-                lab = cfg.arms[n].label
-            out.append(f"{lab}: {p['symbol']} {pct:+.1f}% (${pnl:+.2f})")
+        out = liquidate(st, why)
         st["control"] = {"paused": True, "since": now(), "reason": why}
         equity.update(st, "stop")
         state.save(st)
@@ -282,21 +321,34 @@ def stop_all(why="manuel stop"):
 def start_trading():
     with state.lock(wait=True):
         st = state.load(cfg)
-        st["control"] = {"paused": False, "since": now(), "reason": "manuel start"}
-        state.save(st)
-        logger.event("CONTROL", "START: handel genoptaget (PAPIRPENGE)")
+        rnd = st.get("round") or {}
+        if rnd.get("status") == "finished":
+            n_prev = rnd.get("n")
+            rounds.begin_round(st, cfg, keep_learning=True)
+            rounds.wipe_history()
+            n = st["round"]["n"]
+            st["control"] = {"paused": False, "since": now(), "reason": f"runde {n}"}
+            st["resetGen"] = st["control"]["since"]
+            state.save(st)
+            logger.event("CONTROL", f"START: runde {n} (efter runde {n_prev}), saldo nulstillet, læring beholdt")
+        else:
+            st["control"] = {"paused": False, "since": now(), "reason": "manuel start"}
+            state.save(st)
+            logger.event("CONTROL", "START: handel genoptaget (PAPIRPENGE)")
 
 
 def status_text():
     st = state.load(cfg)
     c = st.get("control", {})
     out = [("STOPPET (nye køb pauset) — " if c.get("paused") else "KØRER — ") + "PAPIRPENGE v2 — " + time.strftime("%Y-%m-%d %H:%M", time.localtime(st.get("last_tick") or now()))]
+    rnd = st.get("round") or {}
+    if rnd:
+        out.append(f"RUNDE {rnd.get('n')} {rnd.get('status')}  {rounds.cph(rnd.get('start') or now())} → {rounds.cph(rnd.get('end') or now())} København")
     for n, a in st["accounts"].items():
-        lab = "LIVE" if n == "live" else cfg.arms[n].label
-        out.append(f"{lab:<11} ${E.equity(a):8.2f}  W/L {a['wins']}/{a['losses']}  åbne {len(a['positions'])}  "
+        out.append(f"{acct_label(n):<12} ${E.equity(a):8.2f}  W/L {a['wins']}/{a['losses']}  åbne {len(a['positions'])}  "
                    f"realiseret ${a['realized_pnl']:+.2f}  gebyr ${a['fees_paid']:.2f} slip ${a['slip_cost']:.2f}")
     L = st.get("learner", {})
-    out.append(f"LIVE strategi: {cfg.live_strategy.label}  Kelly {L.get('kelly_mult')}  blokeret: {list((L.get('blocked') or {}))}")
+    out.append(f"Dip-køb  Kelly {L.get('kelly_mult')}  blokeret: {list((L.get('blocked') or {}))}")
     out.append("REGIME: " + regime.text(st.get("regime", {})))
     return "\n".join(out)
 
@@ -338,6 +390,17 @@ def main():
         n = int(sys.argv[2]) if len(sys.argv) > 2 else 10
         for line in (p.read_text().splitlines()[-n:] if p.exists() else []):
             print(line)
+    elif cmd == "round-reset":
+        if (state.load(cfg).get("round") or {}).get("status") == "running" and os.environ.get("KRYPTO_FORCE_RESET") != "1":
+            raise SystemExit("en runde kører allerede")
+        with state.lock(wait=True):
+            st = state.load(cfg)
+            rounds.wipe_history()
+            rounds.begin_round(st, cfg, keep_learning=False)
+            st["control"] = {"paused": False, "since": now(), "reason": f"runde {st['round']['n']}"}
+            st["resetGen"] = st["control"]["since"]
+            state.save(st)
+        print(f"runde {st['round']['n']}  {rounds.cph(st['round']['start'])} → {rounds.cph(st['round']['end'])} København")
     elif cmd == "reset":
         if DATA.exists():
             dst = DATA.parent / f"{DATA.name}-archive-{time.strftime('%Y%m%d-%H%M%S')}"

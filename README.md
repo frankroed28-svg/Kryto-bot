@@ -48,8 +48,11 @@ Lav et hvilket som helst commit til `main` fra din egen GitHub-bruger (ikke fra 
 ### Start / stop i GitHub-UI
 1. Åbn https://github.com/frankroed28-svg/Kryto-bot/actions/workflows/control.yml
 2. **Run workflow** → Branch: `main` → action: `start` eller `stop` → **Run workflow**.
-`stop` sælger alle åbne papir-positioner (LIVE og skygge) til seneste kurs med grunden "manuel stop" og pauser nye køb.
-`start` genoptager køb fra næste tick. Den lange session bliver ved med at ticke under pause (exits og overvågning). Control kører ved siden af sessionen og committer flaget med det samme. Næste tick (inden for ca. et minut) henter flaget fra `main`. Er det nyere end sessionens egen kopi, overtager sessionen den tilstand, så et stop ikke bliver overskrevet af næste state-push.
+`stop` sælger alle åbne papir-positioner til seneste kurs med grunden "manuel stop" og pauser nye køb.
+`start` genoptager køb, hvis runden stadig kører. Er runden slut, starter `start` næste 24-timers runde: alle konti tilbage på $1.000, uden positioner, men med den gemte læring. Den lange session bliver ved med at ticke under pause. Control committer flaget med det samme. Næste tick henter det, hvis det er nyere end sessionens kopi, så et stop eller en nulstilling ikke bliver overskrevet.
+
+### Runder
+Hver runde varer 24 timer fra `round.start` til `round.end` i `data/state.json` (UTC). Uret følger state, ikke den enkelte Actions-proces. Ved slut sælges alt med grunden "runde slut", køb pauser, og et kort resumé gemmes i `data/rounds/round-N.json`. Dashboardet viser "Runde N", en nedtælling og — når den er slut — "Pause — runde slut" plus slutstillingen. Strategierne deler korte noter ("Agent-snak") og må kun flytte deres egne greb (stop, størrelse, holdetid). Rug-filtrene røres ikke.
 
 ### Start / stop via API
 Token skal have `actions:write` (en klassisk PAT eller fine-grained token med Actions: Read and write).

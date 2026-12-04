@@ -65,7 +65,7 @@ def record(acct_name, pos, pnl_pct, reason):
         fh.write(json.dumps(rec, default=str) + "\n")
 
 
-def _rows(cfg):
+def _rows(cfg, include_v1=True):
     rows = []
     p = DATA_DIR / "features.jsonl"
     if p.exists():
@@ -74,18 +74,17 @@ def _rows(cfg):
                 r = json.loads(line)
             except ValueError:
                 continue
-            if r.get("acct") == "live":
-                continue  # live mirrors an arm -> avoid double counting
             rows.append({"x": r["x"], "pct": r["pct"], "w": 1.0, "src": "v2"})
-    for r in _v1_rows():
-        r["w"] = cfg.v1_prior_weight
-        rows.append(r)
+    if include_v1:
+        for r in _v1_rows():
+            r["w"] = cfg.v1_prior_weight
+            rows.append(r)
     return rows
 
 
-def feature_table(cfg):
+def feature_table(cfg, include_v1=True):
     tab = {}
-    for r in _rows(cfg):
+    for r in _rows(cfg, include_v1=include_v1):
         for feat, b in buckets(r["x"]).items():
             if b is None:
                 continue
@@ -104,7 +103,7 @@ def feature_table(cfg):
 
 def update(st, cfg):
     L = st.setdefault("learner", {"arm": cfg.learner_default_arm, "since": now(), "changes": [], "blocked": {}})
-    tab = feature_table(cfg)
+    tab = feature_table(cfg, include_v1=not st.get("round"))
     L["table"] = tab
     # --- feature blocks (guardrail: min samples, clearly negative expectancy, max 4 blocks) ---
     cand = []

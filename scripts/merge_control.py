@@ -21,6 +21,13 @@ def _since(st):
         return 0.0
 
 
+def _gen(st):
+    try:
+        return float(st.get("resetGen") or 0)
+    except (TypeError, ValueError):
+        return 0.0
+
+
 def _run(args):
     return subprocess.run(args, cwd=ROOT, capture_output=True, text=True)
 
@@ -42,8 +49,11 @@ def main():
         print(f"merge-control: unreadable state ({exc}), keeping local")
         return 0
     rs, ls = _since(remote), _since(local)
+    rg, lg = _gen(remote), _gen(local)
     rc = remote.get("control") or {}
-    if rs <= ls:
+    # A newer start/stop OR a newer full reset (round clock, fresh books) wins.
+    # The session must not push its older in-memory books over that commit.
+    if rs <= ls and rg <= lg:
         print(f"merge-control: keep local paused={bool((local.get('control') or {}).get('paused'))} since={ls:.0f}")
         return 0
     checked = _run(["git", "checkout", "origin/main", "--", "data", "docs/data.json"])

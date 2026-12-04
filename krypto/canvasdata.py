@@ -7,7 +7,7 @@ import json
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from . import engine as E
+from . import engine as E, rounds
 from .config import DATA_DIR, ROOT
 from .equity import read_curves
 from .regime import text as regime_text
@@ -250,8 +250,8 @@ def snapshot(cfg):
     def acct_row(n, a):
         eq = E.equity(a)
         tc = a["wins"] + a["losses"]
-        desc = ("Følger læringens valgte strategi" if n == "live"
-                else "Korte krypto Up/Down, papirpenge, små køb og par" if n == "polymarket"
+        desc = ("Køb et dip i en optrend" if n == "live"
+                else "Korte krypto Up/Down, papirpenge" if n == "polymarket"
                 else cfg.arms[n].desc)
         return {"id": n, "label": _label(cfg, n), "desc": desc,
                 "equity": round(eq, 2), "pnlPct": round((eq / cfg.start_balance - 1) * 100, 2),
@@ -261,7 +261,8 @@ def snapshot(cfg):
                 "ddPct": round((1 - eq / a["peak_equity"]) * 100, 1) if a["peak_equity"] else 0,
                 "post": post.get(n, {}).get("mean"), "followed": n == follow}
 
-    rows = [acct_row(n, a) for n, a in accts.items()]
+    order = ["live", *list(cfg.arms), "polymarket"]
+    rows = [acct_row(n, accts[n]) for n in order if n in accts]
     head, crow = read_curves()
     if len(crow) > 120:
         step = len(crow) / 120.0
@@ -328,8 +329,11 @@ def snapshot(cfg):
     # headline pill
     opens = flow.get("opens") or []
     closes = flow.get("closes") or []
+    round_view = rounds.view(st, cfg, rows)
     running = not st.get("control", {}).get("paused", False)
-    if not running:
+    if round_view and round_view.get("ended"):
+        headline = {"agent": "CONTROL", "text": "Pause — runde slut", "tone": "bad"}
+    elif not running:
         headline = {"agent": "CONTROL", "text": "STOPPET · alle solgt / ingen nye køb", "tone": "bad"}
     elif opens:
         o = opens[-1]
@@ -392,6 +396,7 @@ def snapshot(cfg):
         "live": {"equity": live_row["equity"], "wins": live_row["wins"], "losses": live_row["losses"],
                  "trades": live_row["trades"], "pnlPct": live_row["pnlPct"], "open": live_row["open"]},
         "watching": (st.get("agents") or {}).get("scanner", {}).get("markets") or 0,
+        "round": round_view,
     }
 
 

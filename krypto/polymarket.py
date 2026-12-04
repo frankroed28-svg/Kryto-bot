@@ -231,6 +231,11 @@ def _settle(acct, pos, won, reason):
     acct["wins" if pnl > 0 else "losses"] += 1
     acct["results"].append(round(pct, 2))
     del acct["results"][:-200]
+    acct.setdefault("_round_closes", []).append({
+        "acct": NAME, "symbol": pos.get("symbol") or "?", "pct": round(pct, 2),
+        "held": round((now() - pos["opened"]) / 60, 1),
+        "x": {}, "ts": now(),
+    })
     acct["positions"] = [p for p in acct["positions"] if p["id"] != pos["id"]]
     _log_trade(acct, "close", reason, id=pos["id"], symbol=pos["symbol"], size_usd=round(cost, 2),
                entry_price=pos["entry_price"], exit_price=1.0 if won else 0.0,
@@ -311,12 +316,12 @@ def _exposure(acct, condition):
     return sum(p["cost_open"] for p in acct["positions"] if p.get("condition") == condition)
 
 
-def _maybe_buy(acct, m, books, cfg):
+def _maybe_buy(acct, m, books, cfg, clip_pct=0.02):
     """One modest clip: either the moderate favourite, or the other side to lock a pair."""
     eq = equity(acct)
     if eq <= 0 or acct["cash"] < 5:
         return 0
-    clip = max(5.0, min(eq * 0.02, eq * 0.03))  # about 2% , never above 3%
+    clip = max(5.0, min(eq * clip_pct, eq * 0.03))
     cap = eq * 0.08
     if _exposure(acct, m["condition"]) >= cap - 1:
         return 0
@@ -466,13 +471,14 @@ def _tick(st, cfg):
     # entries, at most two clips, and never while the operator has paused buying
     if st.get("control", {}).get("paused"):
         return
+    from . import rounds
+    stake = rounds.clip_pct(st)
     n = 0
     ordered = sorted(markets.values(), key=lambda m: (0 if m["kind"] == "15m" else 1, _end_ts(m)))
     for m in ordered:
         if n >= 2 or m["closed"] or _winner(m) is not None:
             continue
-        # attach books onto sides via token lookup inside _maybe_buy
-        got = _maybe_buy(acct, m, books, cfg)
+        got = _maybe_buy(acct, m, books, cfg, stake)
         n += got
     st.setdefault("polymarket_note", {})
     st["polymarket_note"] = {
