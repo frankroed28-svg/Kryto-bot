@@ -5,10 +5,6 @@ on:
     # GitHub may start this late. That is fine: each run still ticks ~once a minute.
     - cron: "*/5 * * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/tick.yml"
 
 permissions:
   contents: write

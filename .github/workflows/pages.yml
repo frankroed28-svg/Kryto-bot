@@ -28,8 +28,28 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Enable Pages for the Actions deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          gh api "repos/${GITHUB_REPOSITORY}/pages" >/tmp/pages.json
+          code=$?
+          set -e
+          if [[ "$code" -eq 0 ]]; then
+            echo "Pages already enabled"
+            cat /tmp/pages.json
+            exit 0
+          fi
+          echo "Pages API status $code — trying to create a workflow site"
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages" --input - <<'JSON'
+          {"build_type":"workflow"}
+          JSON
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
