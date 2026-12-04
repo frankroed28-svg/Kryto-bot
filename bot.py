@@ -1,0 +1,352 @@
+#!/usr/bin/env python3
+"""Krypto PAPER-trading bot v2 — PAPIRPENGE ONLY. No exchange keys, no wallets, no real orders.
+
+Usage:
+  python bot.py tick                   one full pipeline pass (all accounts)
+  python bot.py status                 balances for LIVE + shadow strategies
+  python bot.py trades [N]             last N LIVE trade records
+  python bot.py dashboard              render data/dashboard.png
+  python bot.py reset                  archive data/ and start fresh ($1000 per account)
+  python bot.py stop                   sell ALL open paper positions now ("manuel stop") + pause new entries
+  python bot.py start                  resume trading
+  python bot.py check                  data-source health check
+  python bot.py canvas-data            build the Page SNAPSHOT line (UPDATE/NOOP/NO_OLD)
+  python bot.py canvas-mark-published  after a successful EditCanvas
+"""
+import json
+import os
+import re
+import shutil
+import sys
+import time
+from collections import Counter
+
+from krypto import config, data as D, engine as E, equity, learner, logger, regime, scanner, security, state
+from krypto.state import now
+
+cfg = config.load()
+DATA = config.DATA_DIR
+
+
+def cat(x):
+    return re.sub(r"\s+", " ", re.sub(r"(^|\s)([$0-9<>≥+(?-][^\s]*)", " ", x.split(";")[0])).strip()
+
+
+def bump(st, agent, key, n=1):
+    s = st.setdefault("stats", {}).setdefault(agent, {})
+    s[key] = s.get(key, 0) + n
+
+
+def tick():
+    st = state.load(cfg)
+    accts = st["accounts"]
+    t0 = now()
+    ag = {}
+    all_pos = [(n, p) for n, a in accts.items() for p in a["positions"]]
+    st["_pos_keys"] = {p["key"] for _, p in all_pos}
+    extra = [(p["key"], p["chain"], p["token"]) for _, p in all_pos]
+    # 1 SCANNER
+    markets, sstats = scanner.refresh(st, cfg, extra)
+    st.pop("_pos_keys", None)
+    for e in sstats["errors"][:3]:
+        logger.event("SCANNER", f"datakilde-fejl: {e}")
+    bump(st, "SCANNER", "ticks")
+    bump(st, "SCANNER", "new_tokens", sstats["new"])
+    lh = st.setdefault("liqhist", {})
+    for k, m in markets.items():
+        h = lh.setdefault(k, [])
+        h.append([round(t0), round(m["liq"]), m["price"]])
+        del h[:-cfg.liqhist_len]
+    for k in list(lh):
+        if k not in markets and k not in st["watchlist"]:
+            del lh[k]
+    # 2 REGIME
+    rg = regime.update(st, markets, cfg)
+    # 3 LEARNER (before entries)
+    L = learner.update(st, cfg)
+    live_arm = cfg.arms[L["arm"]]
+    # 4 EXITS (all accounts)
+    flow_close, flow_open, flow_rug, flow_size = [], [], [], []
+    for name, a in accts.items():
+        for pos in list(a["positions"]):
+            arm = cfg.arms.get(pos.get("arm"), live_arm)
+            m = markets.get(pos["key"])
+            why = E.manage(a, pos, m, arm, cfg)
+            if why:
+                pnl, pct = E.close(a, pos, m, cfg, why, arm.cooldown_min)
+                bump(st, "EXECUTOR", "closes")
+                flow_close.append({"acct": name, "sym": pos["symbol"], "pnl": round(pnl, 2), "pct": round(pct, 1), "why": why})
+                if name == "live":
+                    logger.event("EXECUTOR", f"LUK {pos['symbol']} {pct:+.1f}% (${pnl:+.2f}) | {why}")
+    # 5 SIGNALS per arm (shadows use own params; LIVE uses the learner's arm)
+    plans = {n: (cfg.arms[n] if n != "live" else live_arm) for n in accts}
+    cand = {}
+    mfail = Counter()
+    for k, m in markets.items():
+        for n, arm in plans.items():
+            ok, flags = E.signal(m, arm)
+            if not ok:
+                continue
+            fails = security.market_rules(m, arm, lh.get(k, [])[:-1])
+            if fails:
+                mfail[cat(fails[0])] += 1
+                continue
+            cand.setdefault(k, {})[n] = flags
+    bump(st, "SIGNAL", "signals", len(cand))
+    ranked = sorted(cand, key=lambda k: (len(cand[k]), markets[k].get("vol_ratio") or 0, markets[k]["vol_m5"]), reverse=True)
+    # 6 RUG CHECK v2 + SIZER + EXECUTOR
+    fetched, opened, rejected = 0, [], Counter()
+    skipped = 0
+    paused = st.get("control", {}).get("paused", False)
+    for k in ([] if paused else ranked):
+        m = markets[k]
+        cached = (st.get("seccache", {}).get(k) or {})
+        if fetched >= cfg.max_security_checks_per_tick and not cached:
+            skipped += 1
+            continue
+        f, err, did = security.facts(m, st, cfg)
+        fetched += 1 if did else 0
+        feats = learner.features(m, f, rg)
+        for n, flags in cand[k].items():
+            a, arm = accts[n], plans[n]
+            if any(p["key"] == k for p in a["positions"]) or a["cooldowns"].get(k, 0) > now():
+                skipped += 1
+                continue
+            fails, notes = security.security_rules(f, arm, m["chain"]) if not err else ([err], [])
+            if fails:
+                rejected[cat(fails[0])] += 1
+                bump(st, "RUGCHECK", "fail")
+                flow_rug.append({"sym": m["symbol"], "ok": False, "note": "; ".join(fails[:2]), "acct": n})
+                if n == "live":
+                    logger.event("RUGCHECK", f"{m['symbol']} AFVIST: " + "; ".join(fails[:3]))
+                continue
+            bump(st, "RUGCHECK", "pass")
+            flow_rug.append({"sym": m["symbol"], "ok": True, "note": ", ".join(notes[:3]), "acct": n})
+            if n == "live" and rg["score"] < arm.regime_min:  # shadows explore every regime (learner sees regime as a feature)
+                skipped += 1
+                logger.event("REGIME", f"{m['symbol']}: springer over, regime {rg['score']:.0f} < {arm.regime_min}")
+                continue
+            mult = 1.0
+            if n == "live":
+                why = learner.blocked_reason(L, feats)
+                if why:
+                    logger.event("LEARNER", f"{m['symbol']}: {why}")
+                    bump(st, "LEARNER", "blocked")
+                    skipped += 1
+                    continue
+                eq = E.equity(a)
+                if eq < cfg.start_balance * (1 - cfg.kill_switch_dd_pct / 100):
+                    skipped += 1
+                    continue
+                dd = (1 - eq / a["peak_equity"]) * 100 if a["peak_equity"] else 0
+                ddm = 1.0
+                for lim, mm in cfg.dd_tiers:
+                    if dd >= lim:
+                        ddm = mm
+                mult = round(rg["mult"] * L["kelly_mult"] * ddm, 2)
+            sz_usd, sz = E.size(a, m, arm, cfg, mult)
+            if sz_usd <= 0:
+                bump(st, "SIZER", "rejected")
+                flow_size.append({"sym": m["symbol"], "ok": False, "note": sz, "acct": n, "pct": 0})
+                if n == "live":
+                    logger.event("SIZER", f"{m['symbol']}: {sz}")
+                continue
+            bump(st, "SIZER", "sized")
+            eq_now = max(E.equity(a), 1e-9)
+            flow_size.append({"sym": m["symbol"], "ok": True, "note": sz, "acct": n, "pct": round(sz_usd / eq_now * 100, 1)})
+            reason = (f"[{arm.label}] signal: {', '.join(flags)} | rug-check v2 OK: {', '.join(notes)} | "
+                      f"regime {rg['label']} {rg['score']:.0f} | størrelse {sz}")
+            pos = E.open_pos(a, m, sz_usd, arm, cfg, reason, feats)
+            if pos:
+                bump(st, "EXECUTOR", "opens")
+                flow_open.append({"acct": n, "sym": m["symbol"], "size": sz_usd, "slip": pos["entry_slip"], "reason": reason})
+                if n == "live":
+                    opened.append(m["symbol"])
+                    logger.event("EXECUTOR", f"KØB {m['symbol']} ${sz_usd:.2f} [{arm.label}] | {reason}")
+    # 7 EQUITY
+    vals = equity.update(st, "tick")
+    st["ticks"] = st.get("ticks", 0) + 1
+    st["last_tick"] = now()
+    st["agents"] = {
+        "scanner": {"markets": len(markets), "new": sstats["new"], "errors": len(sstats["errors"])},
+        "signal": {"candidates": len(cand), "market_fail_top": mfail.most_common(4)},
+        "rugcheck": {"fetched": fetched, "rejected_top": rejected.most_common(4)},
+        "regime": {k: rg.get(k) for k in ("score", "label", "sol", "eth", "breadth", "active", "mult")},
+        "learner": {"arm": L["arm"], "kelly": L["kelly_mult"], "blocked": list(L["blocked"])},
+        "executor": {"opened": opened}, "tick_s": round(now() - t0, 1),
+    }
+    tiles, seen = [], set()
+    for m in sorted(markets.values(), key=lambda x: (x.get("vol_ratio") or 0, x["vol_m5"]), reverse=True):
+        if m["symbol"] in seen:
+            continue
+        seen.add(m["symbol"])
+        metric = f"vol {m['vol_ratio']:.1f}x" if m.get("vol_ratio") else f"5m {m['ch_m5']:+.1f}%"
+        tiles.append({"sym": m["symbol"], "metric": metric, "up": m["ch_m5"] >= 0, "chain": m["chain"]})
+        if len(tiles) >= 4:
+            break
+    nxt = None
+    if ranked:
+        m0 = markets[ranked[0]]
+        nxt = {"sym": m0["symbol"], "metric": (f"vol {m0['vol_ratio']:.1f}x" if m0.get("vol_ratio") else f"5m {m0['ch_m5']:+.1f}%")}
+    bump(st, "RUGCHECK", "checked", fetched)
+    if flow_open:
+        active = "EXECUTOR"
+    elif flow_close:
+        active = "EXECUTOR"
+    elif flow_rug:
+        active = "RUGCHECK"
+    elif fetched:
+        active = "RUGCHECK"
+    elif paused:
+        active = "LOGGER"
+    else:
+        active = "SCANNER"
+    st["flow"] = {
+        "tiles": tiles, "next": nxt,
+        "checkedTick": fetched,
+        "checked": st["stats"].get("RUGCHECK", {}).get("checked", fetched),
+        "filtered": int(sum(mfail.values())),
+        "skipped": skipped + (len(cand) if paused else 0),
+        "rug": flow_rug[-1] if flow_rug else None,
+        "sizer": flow_size[-1] if flow_size else None,
+        "opens": flow_open, "closes": flow_close,
+        "candidates": [{"sym": markets[k]["symbol"], "vol_x": markets[k].get("vol_ratio"), "n": len(v)} for k, v in list(cand.items())[:6]],
+        "active": active, "paused": paused, "tick_s": round(now() - t0, 1),
+        "marketFails": mfail.most_common(4),
+    }
+    state.save(st)
+    logger.event("TICK", ("[STOPPET] " if paused else "") + f"#{st['ticks']} {len(markets)} markeder, {len(cand)} kandidater, {fetched} sikkerhedsopslag, "
+                         f"regime {rg['label']} {rg['score']:.0f}, LIVE følger {live_arm.label}, "
+                         f"LIVE ${vals['live']:.2f} | " + " ".join(f"{n}=${v:.0f}" for n, v in vals.items() if n != "live")
+                 + f" ({now()-t0:.0f}s)")
+    return st
+
+
+def stop_all(why="manuel stop"):
+    """Close ALL open paper positions in every account at the current price and pause new entries."""
+    with state.lock(wait=True):
+        st = state.load(cfg)
+        pos = [(n, p) for n, a in st["accounts"].items() for p in a["positions"]]
+        by_chain = {}
+        for _, p in pos:
+            by_chain.setdefault(p["chain"], set()).add(p["token"])
+        mk = {}
+        qs = {x.upper() for x in cfg.quote_symbols}
+        for chain, toks in by_chain.items():
+            try:
+                pairs = D.dex_tokens(chain, sorted(toks), cfg.http_timeout)
+            except Exception as e:  # noqa
+                logger.event("EXECUTOR", f"stop: kurs-opslag fejlede for {chain}: {e}")
+                continue
+            for t in toks:
+                pr = scanner.pick_pair(pairs, t, qs)
+                if pr:
+                    mk[f"{chain}:{t}"] = scanner.summarize(pr, pairs)
+        out = []
+        for n, p in pos:
+            a = st["accounts"][n]
+            m = mk.get(p["key"])
+            if m is None:  # no quote now: sell at last known price (not 0) - flagged in the reason
+                m = {"price": p["last_price"], "liq": p.get("prev_liq") or p["entry_liq"]}
+                reason = why + " (ingen frisk kurs - sidste kendte pris brugt)"
+            else:
+                reason = why
+            arm = cfg.arms.get(p.get("arm"), cfg.arms[cfg.learner_default_arm])
+            pnl, pct = E.close(a, p, m, cfg, reason, arm.cooldown_min)
+            out.append(f"{'LIVE' if n == 'live' else cfg.arms[n].label}: {p['symbol']} {pct:+.1f}% (${pnl:+.2f})")
+        st["control"] = {"paused": True, "since": now(), "reason": why}
+        equity.update(st, "stop")
+        state.save(st)
+        logger.event("CONTROL", f"STOP: {len(out)} positioner solgt, nye køb pauset" + (" | " + "; ".join(out) if out else ""))
+    return out
+
+
+def start_trading():
+    with state.lock(wait=True):
+        st = state.load(cfg)
+        st["control"] = {"paused": False, "since": now(), "reason": "manuel start"}
+        state.save(st)
+        logger.event("CONTROL", "START: handel genoptaget (PAPIRPENGE)")
+
+
+def status_text():
+    st = state.load(cfg)
+    c = st.get("control", {})
+    out = [("STOPPET (nye køb pauset) — " if c.get("paused") else "KØRER — ") + "PAPIRPENGE v2 — " + time.strftime("%Y-%m-%d %H:%M", time.localtime(st.get("last_tick") or now()))]
+    for n, a in st["accounts"].items():
+        lab = "LIVE" if n == "live" else cfg.arms[n].label
+        out.append(f"{lab:<11} ${E.equity(a):8.2f}  W/L {a['wins']}/{a['losses']}  åbne {len(a['positions'])}  "
+                   f"realiseret ${a['realized_pnl']:+.2f}  gebyr ${a['fees_paid']:.2f} slip ${a['slip_cost']:.2f}")
+    L = st.get("learner", {})
+    out.append(f"LIVE følger: {L.get('arm')}  Kelly {L.get('kelly_mult')}  blokeret: {list((L.get('blocked') or {}))}")
+    out.append("REGIME: " + regime.text(st.get("regime", {})))
+    return "\n".join(out)
+
+
+def check():
+    ok = True
+    for name, fn in (("DexScreener", lambda: D.dex_discovery(15)), ("CoinGecko", lambda: D.coingecko_prices()),
+                     ("RugCheck", lambda: D.rugcheck_summary("So11111111111111111111111111111111111111112"))):
+        try:
+            fn()
+            print("OK  ", name)
+        except Exception as e:  # noqa
+            ok = False
+            print("FAIL", name, e)
+    return ok
+
+
+def main():
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "help"
+    if cmd == "tick":
+        with state.lock():
+            tick()
+        print(status_text())
+        if os.environ.get("KRYPTO_NO_PNG") == "1":
+            print("dashboard skipped: KRYPTO_NO_PNG=1")
+        else:
+            try:
+                from krypto import dashboard
+                dashboard.render(cfg)
+            except Exception as e:  # noqa
+                print("dashboard skipped:", e)
+    elif cmd == "status":
+        print(status_text())
+    elif cmd == "dashboard":
+        from krypto import dashboard
+        print(dashboard.render(cfg))
+    elif cmd == "trades":
+        p = DATA / "trades.jsonl"
+        n = int(sys.argv[2]) if len(sys.argv) > 2 else 10
+        for line in (p.read_text().splitlines()[-n:] if p.exists() else []):
+            print(line)
+    elif cmd == "reset":
+        if DATA.exists():
+            dst = DATA.parent / f"{DATA.name}-archive-{time.strftime('%Y%m%d-%H%M%S')}"
+            shutil.move(str(DATA), str(dst))
+            print("archived to", dst)
+        print("fresh state: $%.0f paper per account" % cfg.start_balance)
+    elif cmd == "stop":
+        sold = stop_all()
+        print(f"STOPPET: {len(sold)} papir-positioner solgt (manuel stop); nye køb pauset til 'python bot.py start'.")
+        for x in sold:
+            print("  ", x)
+    elif cmd == "start":
+        start_trading()
+        print("KØRER: handel genoptaget fra næste tick.")
+    elif cmd == "check":
+        sys.exit(0 if check() else 1)
+    elif cmd == "canvas-data":
+        from krypto import canvasdata
+        d, status = canvasdata.write(cfg)
+        print(f"{status} lastTick={d['lastTick']} -> {DATA / 'canvas-new.txt'} (published copy: {DATA / 'canvas-old.txt'})")
+    elif cmd == "canvas-mark-published":
+        from krypto import canvasdata
+        canvasdata.mark_published()
+        print("marked published")
+    else:
+        print(__doc__)
+
+
+if __name__ == "__main__":
+    main()

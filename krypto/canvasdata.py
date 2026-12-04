@@ -1,0 +1,428 @@
+"""Export the v2 snapshot for the Canvas Page (PAPIRPENGE only).
+  python bot.py canvas-data   -> data/canvas-data.json + data/canvas-new.txt (ONE line: const SNAPSHOT: Snapshot = {...};)
+  python bot.py canvas-mark-published -> copies canvas-new.txt to canvas-old.txt (= what the Page contains)"""
+from __future__ import annotations
+
+import json
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+from . import engine as E
+from .config import DATA_DIR, ROOT
+from .equity import read_curves
+from .regime import text as regime_text
+from .state import load, now
+
+ZONE = ZoneInfo("Europe/Copenhagen")
+ZONE_LABEL = "Europe/Copenhagen"
+MONTHS = ["jan.", "feb.", "mar.", "apr.", "maj", "jun.", "jul.", "aug.", "sep.", "okt.", "nov.", "dec."]
+
+
+def _dt(ts):
+    return datetime.fromtimestamp(float(ts), ZONE)
+
+
+def _full(ts):
+    if not ts:
+        return "—"
+    d = _dt(ts)
+    return f"{d.day}. {MONTHS[d.month - 1]} {d.year} kl. {d.strftime('%H:%M')} ({ZONE_LABEL})"
+
+
+def _short(ts):
+    if not ts:
+        return "—"
+    d = _dt(ts)
+    return f"{d.day}/{d.month} {d.strftime('%H:%M')}"
+
+
+def _hm(ts):
+    return _dt(ts).strftime("%H:%M:%S") if ts else "—"
+
+
+def _jsonl(path, n=None):
+    if not path.exists():
+        return []
+    out = []
+    for line in path.read_text().splitlines():
+        try:
+            out.append(json.loads(line))
+        except ValueError:
+            pass
+    return out[-n:] if n else out
+
+
+def _label(cfg, n):
+    return "LIVE" if n == "live" else cfg.arms[n].label
+
+
+def _cut(s, n=160):
+    s = str(s or "")
+    return s if len(s) <= n else s[: n - 1] + "…"
+
+
+def _count_lines(path):
+    if not path.exists():
+        return 0
+    return sum(1 for _ in open(path))
+
+
+def _agent_cards(st, cfg, live, rg, L, flow, stats):
+    """Real badges + one-line details from the last tick / cumulative stats."""
+    sc, sg, rc = st.get("agents", {}).get("scanner", {}), st.get("agents", {}).get("signal", {}), st.get("agents", {}).get("rugcheck", {})
+    paused = bool((st.get("control") or {}).get("paused") or flow.get("paused"))
+    nxt = flow.get("next") or {}
+    rug = flow.get("rug")
+    sizer = flow.get("sizer")
+    opens = flow.get("opens") or []
+    closes = flow.get("closes") or []
+    n_markets = sc.get("markets") or 0
+    n_cand = sg.get("candidates") or 0
+    log_n = _count_lines(DATA_DIR / "log.txt")
+    live_eq = E.equity(live)
+    n_closes_live = live["trades_closed"]
+    open_n = sum(len(a["positions"]) for a in st["accounts"].values())
+
+    # SCANNER
+    if n_markets:
+        scan_badge, scan_tone = "SCAN", "blue"
+        if nxt:
+            scan_detail = f"next ${nxt['sym']} · {nxt['metric']}"
+        elif n_cand:
+            scan_detail = f"{n_cand} kandidater · {n_markets} markeder"
+        else:
+            scan_detail = f"{n_markets} markeder overvåget · {sc.get('new', 0)} nye"
+    else:
+        scan_badge, scan_tone, scan_detail = "IDLE", "idle", "ingen markeder denne tick"
+
+    # RUGCHECK
+    if rug:
+        if rug["ok"]:
+            rug_badge, rug_tone, rug_detail = "PASS", "ok", f"passed ${rug['sym']}" + (f" · {rug['note']}" if rug.get("note") else "")
+        else:
+            rug_badge, rug_tone, rug_detail = "FAIL", "bad", f"afvist ${rug['sym']}" + (f" · {rug['note']}" if rug.get("note") else "")
+    elif rc.get("fetched"):
+        rug_badge, rug_tone, rug_detail = "SCAN", "blue", f"{rc['fetched']} opslag denne tick"
+    else:
+        top = (rc.get("rejected_top") or sg.get("market_fail_top") or [])
+        extra = (", ".join(f"{k} ({v})" for k, v in top[:2]) if top else "ingen opslag")
+        rug_badge, rug_tone, rug_detail = "IDLE", "idle", extra
+
+    # REGIME
+    score = rg.get("score") or 0
+    lab = rg.get("label") or "?"
+    if score >= 60:
+        reg_badge, reg_tone = "LIVE", "ok"
+    elif score >= 45:
+        reg_badge, reg_tone = "UPDATE", "warm"
+    else:
+        reg_badge, reg_tone = "WAIT", "warn"
+    reg_detail = f"{lab} {score:.0f}/100 · SOL {rg.get('sol', 0):+.1f}% ETH {rg.get('eth', 0):+.1f}%"
+
+    # SIZER
+    if sizer and sizer.get("ok"):
+        size_badge, size_tone = "LIVE", "ok"
+        size_detail = f"{sizer['pct']:g}% of ${live_eq:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") if False else f"{sizer['pct']:g}% eq · ${sizer['sym']}"
+        size_detail = f"{sizer['pct']:g}% eq · ${sizer['sym']}"
+    elif sizer:
+        size_badge, size_tone, size_detail = "IDLE", "idle", _cut(sizer.get("note") or "ingen størrelse", 90)
+    else:
+        size_badge, size_tone = "IDLE", "idle"
+        size_detail = f"¼-Kelly {L.get('kelly_mult', 1):.2f}x · regime x{rg.get('mult', 1):.2f}"
+
+    # EXECUTOR
+    if paused:
+        ex_badge, ex_tone, ex_detail = "STOP", "bad", "pauset — ingen nye køb"
+    elif opens:
+        o = opens[-1]
+        acct = "LIVE" if o["acct"] == "live" else _label(cfg, o["acct"])
+        ex_badge, ex_tone = "LIVE", "ok"
+        ex_detail = f"LONG ${o['sym']} slip {o.get('slip', 0):.1f}% · {acct}"
+    elif closes:
+        c = closes[-1]
+        ex_badge, ex_tone = "WRITE", "warn"
+        ex_detail = f"EXIT ${c['sym']} {c['pct']:+.1f}% · {_label(cfg, c['acct'])}"
+    elif open_n:
+        # leftover open (shadow or live) from earlier ticks
+        pos = next(p for a in st["accounts"].values() for p in a["positions"])
+        pnl = (pos["last_price"] / pos["entry_price"] - 1) * 100 if pos["entry_price"] else 0
+        ex_badge, ex_tone = "LIVE", "ok"
+        ex_detail = f"LONG ${pos['symbol']} {pnl:+.1f}% live · slip {pos.get('entry_slip', 0):.1f}%"
+    else:
+        ex_badge, ex_tone, ex_detail = "IDLE", "idle", "ingen åben LIVE-handel"
+
+    # LEARNER
+    blocked = list((L.get("blocked") or {}))
+    chg = L.get("changes") or []
+    if chg and now() - chg[-1]["ts"] < 15 * 60:
+        lr_badge, lr_tone = "UPDATE", "warm"
+    else:
+        lr_badge, lr_tone = "IDLE", "idle"
+    lr_detail = f"LIVE følger {_label(cfg, L.get('arm') or cfg.learner_default_arm)} · {len(blocked)} blokerede"
+
+    # LOGGER
+    last_trade = None
+    for rec in reversed(_jsonl(DATA_DIR / "trades.jsonl") + _jsonl(DATA_DIR / "shadow_trades.jsonl")):
+        last_trade = rec
+        break
+    if last_trade:
+        log_badge, log_tone = "WRITE", "ok"
+        kind = "enter" if last_trade.get("type") == "open" else ("exit" if last_trade.get("type") == "close" else last_trade.get("type"))
+        log_detail = f"line #{log_n} · {kind} ${last_trade.get('symbol', '?')}"
+    else:
+        log_badge, log_tone, log_detail = "IDLE", "idle", f"line #{log_n} · venter på første handel"
+
+    # EQUITY
+    eq_badge, eq_tone = "UPDATE", "ok"
+    if closes:
+        c = closes[-1]
+        eq_detail = f"{c['pnl']:+.2f} last close · ${c['sym']}"
+    else:
+        eq_detail = f"${live_eq:,.2f} · {n_closes_live} closes".replace(",", " ")
+
+    active = flow.get("active") or ("LOGGER" if paused else "SCANNER")
+    cards = [
+        {"name": "SCANNER", "role": "Finder markeder", "badge": scan_badge, "tone": scan_tone,
+         "detail": scan_detail, "stat": f"{stats.get('SCANNER', {}).get('new_tokens', 0)} tokens fundet", "icon": "scan"},
+        {"name": "RUGCHECK", "role": "Holdere, insidere, LP", "badge": rug_badge, "tone": rug_tone,
+         "detail": _cut(rug_detail, 90), "stat": f"{stats.get('RUGCHECK', {}).get('pass', 0)} pass / {stats.get('RUGCHECK', {}).get('fail', 0)} fail", "icon": "rug"},
+        {"name": "REGIME", "role": "Markedshumør", "badge": reg_badge, "tone": reg_tone,
+         "detail": reg_detail, "stat": f"størrelse x{rg.get('mult', 1):.2f}", "icon": "reg"},
+        {"name": "SIZER", "role": "Rug-sikker størrelse", "badge": size_badge, "tone": size_tone,
+         "detail": _cut(size_detail, 90), "stat": f"{stats.get('SIZER', {}).get('sized', 0)} sized", "icon": "size"},
+        {"name": "EXECUTOR", "role": "Simulerede fills", "badge": ex_badge, "tone": ex_tone,
+         "detail": ex_detail, "stat": f"{stats.get('EXECUTOR', {}).get('opens', 0)} køb / {stats.get('EXECUTOR', {}).get('closes', 0)} salg", "icon": "exec"},
+        {"name": "LEARNER", "role": "Lærer af handler", "badge": lr_badge, "tone": lr_tone,
+         "detail": lr_detail, "stat": f"{len(chg)} ændringer", "icon": "learn"},
+        {"name": "LOGGER", "role": "Ingen handel uden grund", "badge": log_badge, "tone": log_tone,
+         "detail": log_detail, "stat": f"{log_n} linjer", "icon": "log"},
+        {"name": "EQUITY", "role": "Saldo pr. konto", "badge": eq_badge, "tone": eq_tone,
+         "detail": eq_detail, "stat": f"{st.get('ticks', 0)} ticks", "icon": "eq"},
+    ]
+    for c in cards:
+        c["active"] = c["name"] == active
+        if paused and c["name"] == "EXECUTOR":
+            c["active"] = True
+    return cards, log_n, active
+
+
+
+def _uniq_tiles(tiles):
+    out, seen = [], set()
+    for t in tiles:
+        k = t.get("sym")
+        if k in seen:
+            continue
+        seen.add(k)
+        out.append(t)
+    return out[:4]
+
+
+def _pad_tiles(tiles, positions):
+    seen = {t["sym"] for t in tiles}
+    for p in positions:
+        if len(tiles) >= 4:
+            break
+        if p["symbol"] in seen:
+            continue
+        seen.add(p["symbol"])
+        tiles.append({"sym": p["symbol"], "metric": f"{p['pnlPct']:+.1f}% live", "up": p["pnlPct"] >= 0, "chain": p["chain"]})
+    return tiles[:4]
+
+
+def snapshot(cfg):
+    st = load(cfg)
+    accts = st["accounts"]
+    L = st.get("learner", {})
+    rg = st.get("regime", {})
+    stats = st.get("stats", {})
+    flow = st.get("flow") or {}
+    lt = st.get("last_tick")
+    follow = L.get("arm", cfg.learner_default_arm)
+    post = L.get("posterior", {})
+    live = accts["live"]
+    cards, log_n, active = _agent_cards(st, cfg, live, rg, L, flow, stats)
+
+    def acct_row(n, a):
+        eq = E.equity(a)
+        tc = a["wins"] + a["losses"]
+        return {"id": n, "label": _label(cfg, n), "desc": ("Følger læringens valgte strategi" if n == "live" else cfg.arms[n].desc),
+                "equity": round(eq, 2), "pnlPct": round((eq / cfg.start_balance - 1) * 100, 2),
+                "realized": round(a["realized_pnl"], 2), "wins": a["wins"], "losses": a["losses"], "trades": tc,
+                "winRate": round(a["wins"] / tc * 100) if tc else None, "open": len(a["positions"]),
+                "fees": round(a["fees_paid"], 2), "slip": round(a.get("slip_cost", 0), 2),
+                "ddPct": round((1 - eq / a["peak_equity"]) * 100, 1) if a["peak_equity"] else 0,
+                "post": post.get(n, {}).get("mean"), "followed": n == follow}
+
+    rows = [acct_row(n, a) for n, a in accts.items()]
+    head, crow = read_curves()
+    if len(crow) > 120:
+        step = len(crow) / 120.0
+        crow = [crow[int(i * step)] for i in range(120)] + [crow[-1]]
+    curve = {"t": [_hm(r[0])[:5] for r in crow], "series": [{"id": n, "label": _label(cfg, n),
+                                                           "values": [round(r[i], 2) for r in crow]}
+                                                          for i, n in enumerate(head[1:], start=1)]}
+
+    positions = []
+    for n, a in accts.items():
+        for p in a["positions"]:
+            pnl = (p["last_price"] / p["entry_price"] - 1) * 100 if p["entry_price"] else 0
+            positions.append({
+                "acct": _label(cfg, n), "symbol": p["symbol"], "chain": p["chain"],
+                "size": round(p.get("cost_open") or p["cost"], 2), "cost": round(p["cost"], 2),
+                "pnlPct": round(pnl, 1),
+                "heldMin": round((now() - p["opened"]) / 60),
+                "tp1": bool(p.get("tp1_done")), "trailing": bool(p.get("trailing")),
+                "entry": p["entry_price"], "last": p["last_price"],
+                "slip": round(p.get("entry_slip") or 0, 2),
+                "url": p.get("url"), "reason": _cut(p["entry_reason"], 200),
+            })
+
+    raw = []
+    for r in _jsonl(DATA_DIR / "trades.jsonl"):
+        r = dict(r)
+        r["acct"] = r.get("acct") or "live"
+        raw.append(r)
+    for r in _jsonl(DATA_DIR / "shadow_trades.jsonl"):
+        raw.append(r)
+    raw.sort(key=lambda r: r.get("ts") or 0)
+    log_rows = []
+    trades = []
+    for r in raw:
+        kind = r.get("type")
+        pill = "ENTER" if kind == "open" else ("EXIT" if kind == "close" else "PART")
+        right = money_plain(r.get("size_usd") or r.get("net") or 0) if pill != "EXIT" else (
+            f"{r.get('pnl_usd', 0):+.2f} ({r.get('pnl_pct', 0):+.1f}%)"
+        )
+        log_rows.append({
+            "time": _hm(r.get("ts")),
+            "pill": pill,
+            "symbol": r.get("symbol", "?"),
+            "acct": _label(cfg, r.get("acct", "live")),
+            "reason": _cut(r.get("reason") or r.get("entry_reason") or "", 140),
+            "right": right,
+        })
+        if kind == "close":
+            trades.append({"time": _short(r["ts"]), "acct": _label(cfg, r["acct"]), "symbol": r["symbol"],
+                           "pnlPct": round(r["pnl_pct"], 1), "pnlUsd": round(r["pnl_usd"], 2),
+                           "heldMin": round(r.get("held_min", 0)),
+                           "exit": _cut(r["reason"], 90), "entry": _cut(r.get("entry_reason", ""), 170)})
+    trades = trades[-16:][::-1]
+    log_rows = log_rows[-16:][::-1]
+
+    table = []
+    for feat, bs in (L.get("table") or {}).items():
+        for b, t in bs.items():
+            table.append([feat, b, t["n"], t["n_v2"], t["mean"], t["winrate"]])
+    logs = [_cut(x, 160) for x in ((DATA_DIR / "log.txt").read_text().splitlines()[-14:] if (DATA_DIR / "log.txt").exists() else [])]
+    tail = [x.split("] ", 1)[-1] if "] " in x else x for x in (
+        (DATA_DIR / "log.txt").read_text().splitlines()[-8:] if (DATA_DIR / "log.txt").exists() else [])]
+
+    # headline pill
+    opens = flow.get("opens") or []
+    closes = flow.get("closes") or []
+    running = not st.get("control", {}).get("paused", False)
+    if not running:
+        headline = {"agent": "CONTROL", "text": "STOPPET · alle solgt / ingen nye køb", "tone": "bad"}
+    elif opens:
+        o = opens[-1]
+        who = "" if o["acct"] == "live" else f" ({_label(cfg, o['acct'])})"
+        headline = {"agent": "EXECUTOR", "text": f"ENTERED ${o['sym']}{who}", "tone": "ok"}
+    elif closes:
+        c = closes[-1]
+        headline = {"agent": "EXECUTOR", "text": f"EXIT ${c['sym']} {c['pct']:+.1f}%", "tone": "warn"}
+    elif n_cand := (st.get("agents", {}).get("signal", {}) or {}).get("candidates"):
+        headline = {"agent": "SCANNER", "text": f"WATCHING {flow.get('tiles') and flow['tiles'][0]['sym'] or (str(n_cand) + ' kandidater')}", "tone": "ok"}
+    else:
+        headline = {"agent": "SCANNER", "text": f"{(st.get('agents') or {}).get('scanner', {}).get('markets', 0)} MARKETS", "tone": "ok"}
+
+    sizer_box = "ingen size denne tick"
+    if flow.get("sizer") and flow["sizer"].get("ok"):
+        sizer_box = f"{flow['sizer']['pct']:g}% eq · ${flow['sizer']['sym']}"
+    elif L.get("kelly_note"):
+        sizer_box = L["kelly_note"]
+    last_close = None
+    if closes:
+        last_close = f"{closes[-1]['pnl']:+.2f} last close"
+    elif live["trades_closed"] == 0:
+        last_close = "ingen LIVE-lukning endnu"
+
+    live_row = next(r for r in rows if r["id"] == "live")
+    return {
+        "v": 2, "updated": _full(now()), "updatedTs": round(now()), "lastTick": _full(lt), "lastTickTs": round(lt or 0),
+        "lastTickShort": _short(lt), "ticks": st.get("ticks", 0), "start": cfg.start_balance,
+        "createdTs": round(st.get("created") or now()),
+        "running": running,
+        "controlSince": _full(st.get("control", {}).get("since")), "controlReason": st.get("control", {}).get("reason", ""),
+        "follow": follow, "followLabel": _label(cfg, follow), "accounts": rows, "curve": curve,
+        "regime": {k: rg.get(k) for k in ("score", "label", "sol", "eth", "bnb", "breadth", "active", "mult", "median_h1")},
+        "regimeHist": [[_hm(t)[:5], sc_] for t, sc_ in st.get("regime_hist", [])[-60:]],
+        "agents": cards,
+        "positions": positions, "trades": trades,
+        "learner": {"kelly": L.get("kelly_mult", 1), "kellyNote": L.get("kelly_note", ""),
+                    "blocked": [{"k": k, "mean": v["mean"], "n": v["n"]} for k, v in (L.get("blocked") or {}).items()],
+                    "changes": [{"t": _short(c["ts"]), "msg": c["msg"]} for c in L.get("changes", [])[-10:]][::-1],
+                    "post": [{"id": k, "label": _label(cfg, k), "mean": v["mean"], "n": v["n"], "a": v["a"], "b": v["b"]}
+                             for k, v in post.items()],
+                    "table": table},
+        "log": [_cut(x, 170).replace("[2026-", "[") for x in logs][::-1],
+        "tail": tail,
+        "logRows": log_rows,
+        "logLine": log_n,
+        "headline": headline,
+        "active": active,
+        "flow": {
+            "tiles": _pad_tiles(_uniq_tiles(flow.get("tiles") or []), positions),
+            "checked": flow.get("checked") or 0,
+            "checkedTick": flow.get("checkedTick") or 0,
+            "filtered": flow.get("filtered") or 0,
+            "skipped": flow.get("skipped") or 0,
+            "rug": flow.get("rug"),
+            "sizer": sizer_box,
+            "lastClose": last_close,
+            "next": flow.get("next"),
+        },
+        "live": {"equity": live_row["equity"], "wins": live_row["wins"], "losses": live_row["losses"],
+                 "trades": live_row["trades"], "pnlPct": live_row["pnlPct"], "open": live_row["open"]},
+        "watching": (st.get("agents") or {}).get("scanner", {}).get("markets") or 0,
+    }
+
+
+def money_plain(x):
+    try:
+        return f"${float(x):,.2f}"
+    except (TypeError, ValueError):
+        return "$0.00"
+
+
+def line(data):
+    return "const SNAPSHOT: Snapshot = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";"
+
+
+def write(cfg):
+    data = snapshot(cfg)
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    payload = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+    (DATA_DIR / "canvas-data.json").write_text(payload)
+    docs = ROOT / "docs"
+    docs.mkdir(parents=True, exist_ok=True)
+    (docs / "data.json").write_text(payload)
+    (DATA_DIR / "canvas-new.txt").write_text(line(data))
+    old = DATA_DIR / "canvas-old.txt"
+    status = "UPDATE"
+    if old.exists():
+        try:
+            prev = json.loads(old.read_text()[len("const SNAPSHOT: Snapshot = "):-1])
+            if (prev.get("lastTickTs") == data.get("lastTickTs") and prev.get("positions") == data.get("positions")
+                    and prev.get("log") == data.get("log")):
+                status = "NOOP"
+        except Exception:  # noqa
+            status = "UPDATE"
+    else:
+        status = "NO_OLD"
+    return data, status
+
+
+def mark_published():
+    new, old = DATA_DIR / "canvas-new.txt", DATA_DIR / "canvas-old.txt"
+    old.write_text(new.read_text())

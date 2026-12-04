@@ -1,0 +1,67 @@
+name: Control
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "start genoptager køb. stop sælger alle åbne papir-positioner og pauser nye køb."
+        required: true
+        type: choice
+        default: start
+        options:
+          - start
+          - stop
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+# Same group as the tick workflow: never overlap a running tick.
+concurrency:
+  group: krypto-paper-bot
+  cancel-in-progress: false
+
+jobs:
+  control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: true
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Start or stop paper trading
+        env:
+          TZ: Europe/Copenhagen
+          KRYPTO_NO_PNG: "1"
+          ACTION: ${{ inputs.action }}
+        run: |
+          set -euo pipefail
+          case "$ACTION" in
+            start|stop)
+              python bot.py "$ACTION"
+              python bot.py status
+              ;;
+            *)
+              echo "ukendt action: $ACTION" >&2
+              exit 1
+              ;;
+          esac
+
+      - name: Commit paper state back to main
+        env:
+          TZ: Europe/Copenhagen
+        run: bash scripts/commit_state.sh
