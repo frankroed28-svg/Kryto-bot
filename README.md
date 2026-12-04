@@ -19,19 +19,23 @@ Stop/start persist in `data/state.json` ("control"); ticks keep running (exits/m
 
 Dashboard: https://frankroed28-svg.github.io/Kryto-bot/
 Tick-workflow: https://github.com/frankroed28-svg/Kryto-bot/actions/workflows/tick.yml
+Relay (kæden): https://github.com/frankroed28-svg/Kryto-bot/actions/workflows/tick-relay.yml
 Start/stop: https://github.com/frankroed28-svg/Kryto-bot/actions/workflows/control.yml
 
-`tick.yml` kører på cron `*/5 * * * *` og ved manuel `workflow_dispatch`. GitHub må gerne starte cron sent.
-Hver kørsel tager en tick ca. hvert 60. sekund i ~5 minutter, bygger dashboard-JSON og committer `data/` plus `docs/data.json` til `main`.
-En fejlende datakilde må ikke vælte jobbet: den enkelte tick logges, og løkken fortsætter.
-Tick og Control deler concurrency-gruppen `krypto-paper-bot` (`cancel-in-progress: false`), så de aldrig overlapper.
-Stop kan derfor vente på den igangværende tick-session (op til ca. 6 minutter) før den sælger og committer.
+`tick.yml` har cron `7,22,37,52 * * * *` (væk fra minut 0 og de travle 5-minutters-mærker) og `workflow_dispatch`.
+GitHub kan stadig springe cron over. Derfor kæder sessionerne sig selv:
+
+1. **Paper tick** kører ca. 55 minutter: en tick hvert ~60. sekund, og commit+push af `data/` og `docs/data.json` ca. hvert 5. minut (og igen til sidst). En død datakilde logger fejlen og løkken fortsætter.
+2. Når den session er **success**, starter **Paper tick relay** (`workflow_run`). Den kalder `workflow_dispatch` på Paper tick (GITHUB_TOKEN må godt det, og det er en ny rod, så GitHubs loft på tre `workflow_run`-led ikke stopper kæden).
+3. Paper tick lytter også på relayets `workflow_run`, så næste session starter selv hvis dispatch skulle fejle inden for de tre led.
+
+Concurrency-gruppen `krypto-paper-bot` har `cancel-in-progress: false`. Én session kører. En ekstra trigger venter. En tredje erstatter den der venter, så der ikke hober sig køer op, og den kørende session bliver ikke slået ihjel.
 
 ### Start / stop i GitHub-UI
 1. Åbn https://github.com/frankroed28-svg/Kryto-bot/actions/workflows/control.yml
 2. **Run workflow** → Branch: `main` → action: `start` eller `stop` → **Run workflow**.
 `stop` sælger alle åbne papir-positioner (LIVE og skygge) til seneste kurs med grunden "manuel stop" og pauser nye køb.
-`start` genoptager køb fra næste tick. Ticks kører videre under pause, så exits og overvågning stadig sker.
+`start` genoptager køb fra næste tick. Den lange session bliver ved med at ticke under pause (exits og overvågning). Control kører ved siden af sessionen og committer flaget med det samme. Næste tick (inden for ca. et minut) henter flaget fra `main`. Er det nyere end sessionens egen kopi, overtager sessionen den tilstand, så et stop ikke bliver overskrevet af næste state-push.
 
 ### Start / stop via API
 Token skal have `actions:write` (en klassisk PAT eller fine-grained token med Actions: Read and write).
@@ -60,22 +64,15 @@ curl -X POST \
 ```
 
 ### Dashboard
-Statisk side i `docs/`. Workflowet **Pages** lægger den på GitHub Pages, når `docs/index.html` eller selve workflowet ændres (ikke ved hvert state-commit).
+Statisk side i `docs/` via GitHub Pages, branch `main`, mappe `/docs`.
 Siden henter `data.json` fra samme site og fra
 `https://raw.githubusercontent.com/frankroed28-svg/Kryto-bot/main/data/canvas-data.json?t=...`
 og bruger den nyeste. Den genindlæser ikke siden; den henter JSON igen hvert 45. sekund.
 "Sidst opdateret" er eksport-tiden i Europe/Copenhagen. Er filen eller seneste tick ældre end 15 minutter, vises en advarsel.
-Pages-workflow: https://github.com/frankroed28-svg/Kryto-bot/actions/workflows/pages.yml
 
 ### Hvis Actions ikke kan pushe state
 Settings → Actions → General → Workflow permissions → **Read and write permissions** → Save.
-Workflow-filerne sætter selv `contents: write`.
-
-### Hvis Pages ikke bliver offentlig
-1. Åbn https://github.com/frankroed28-svg/Kryto-bot/actions/workflows/pages.yml og kør **Run workflow** på `main` (kræver at Actions må skrive).
-2. Hvis jobbet beder om godkendelse: https://github.com/frankroed28-svg/Kryto-bot/settings/environments → `github-pages` → ventende deployment → **Approve**.
-3. Hvis det stadig fejler: https://github.com/frankroed28-svg/Kryto-bot/settings/pages → Build and deployment → Source: **Deploy from a branch** → Branch: `main`, folder: `/docs` → Save.
-Siden er https://frankroed28-svg.github.io/Kryto-bot/
+Tick-workflowet sætter selv `contents: write` og `actions: write` (det sidste bruges af relayet til at starte næste session).
 
 ## Agents
 SCANNER → SIGNAL (per strategy) → RUGCHECK v2 (top10 excl. pools, insiders, dev %, holders, mint/freeze, LP locked,

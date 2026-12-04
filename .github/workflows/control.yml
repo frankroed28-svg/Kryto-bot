@@ -14,12 +14,11 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
-# Same group as the tick workflow: never overlap a running tick.
+# Not the tick group. A 55-minute session must not block stop/start.
+# The running session fetches this control flag before every tick.
 concurrency:
-  group: krypto-paper-bot
+  group: krypto-paper-control
   cancel-in-progress: false
 
 jobs:
@@ -43,25 +42,9 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
 
-      - name: Start or stop paper trading
+      - name: Start or stop paper trading and commit
         env:
           TZ: Europe/Copenhagen
           KRYPTO_NO_PNG: "1"
           ACTION: ${{ inputs.action }}
-        run: |
-          set -euo pipefail
-          case "$ACTION" in
-            start|stop)
-              python bot.py "$ACTION"
-              python bot.py status
-              ;;
-            *)
-              echo "ukendt action: $ACTION" >&2
-              exit 1
-              ;;
-          esac
-
-      - name: Commit paper state back to main
-        env:
-          TZ: Europe/Copenhagen
-        run: bash scripts/commit_state.sh
+        run: bash scripts/commit_control.sh

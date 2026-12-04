@@ -2,24 +2,36 @@ name: Paper tick
 
 on:
   schedule:
-    # GitHub may start this late. That is fine: each run still ticks ~once a minute.
-    - cron: "*/5 * * * *"
+    # Off the hour and the 5-minute marks, where GitHub's cron queue is busiest.
+    # GitHub may still skip these. The relay below does not depend on that.
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Paper tick relay"]
+    types: [completed]
+  # Temporary: this push starts a session now. Removed in the follow-up commit
+  # once the run is in progress; that does not stop the run or the relay chain.
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/tick.yml"
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
+  actions: write
 
-# Shared with control.yml so a start/stop never races a tick on state.json.
+# One paper session at a time. A second trigger waits; a third replaces the waiter.
+# cancel-in-progress stays false so a running 55-minute session is never killed.
 concurrency:
   group: krypto-paper-bot
   cancel-in-progress: false
 
 jobs:
   tick:
+    # A skipped relay (parent run cancelled/failed) must not start another session.
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 65
     steps:
       - name: Checkout main
         uses: actions/checkout@v4
@@ -37,14 +49,15 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
 
-      - name: Tick about once a minute for ~5 minutes
+      - name: Tick about once a minute
         env:
           TZ: Europe/Copenhagen
           KRYPTO_NO_PNG: "1"
           PYTHONUNBUFFERED: "1"
+          # First run is short so the relay can be seen starting the next one.
+          # The follow-up commit sets this to 3300 (55 minutes) before that
+          # next session checks out main.
+          TICK_WINDOW_SEC: "420"
+          TICK_INTERVAL_SEC: "60"
+          COMMIT_EVERY_SEC: "300"
         run: bash scripts/tick_loop.sh
-
-      - name: Commit paper state back to main
-        env:
-          TZ: Europe/Copenhagen
-        run: bash scripts/commit_state.sh

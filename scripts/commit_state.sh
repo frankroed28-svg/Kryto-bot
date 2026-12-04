@@ -27,6 +27,13 @@ trim_csv() {
   fi
 }
 
+python3 scripts/merge_control.py
+mrc=$?
+if [[ "$mrc" -eq 10 ]]; then
+  echo "remote start/stop is newer — not overlaying this session's state"
+  exit 0
+fi
+
 trim_file data/log.txt 1500
 trim_file data/events.jsonl 4000
 trim_csv data/curves.csv 20000
@@ -48,7 +55,12 @@ git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
 publish() {
-  git fetch --depth=1 origin main || return 1
+  python3 scripts/merge_control.py
+  mrc=$?
+  if [[ "$mrc" -eq 10 ]]; then
+    return 10
+  fi
+  git fetch --depth=1 origin "+refs/heads/main:refs/remotes/origin/main" || return 1
   git checkout -f -B main origin/main || return 1
   mkdir -p data docs
   # Replace tracked state with the session we just ran. --delete drops files
@@ -70,7 +82,8 @@ attempt=1
 while (( attempt <= 6 )); do
   publish
   rc=$?
-  if [[ "$rc" -eq 2 ]]; then
+  if [[ "$rc" -eq 2 || "$rc" -eq 10 ]]; then
+    echo "nothing to push (rc=${rc})"
     exit 0
   fi
   if [[ "$rc" -eq 0 ]] && git push origin HEAD:main; then

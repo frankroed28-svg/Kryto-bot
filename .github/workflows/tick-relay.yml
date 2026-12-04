@@ -1,0 +1,34 @@
+name: Paper tick relay
+
+# Paper tick cannot workflow_run itself. This tiny workflow is the bridge:
+# Paper tick finishing starts the relay, and the relay finishing starts Paper tick.
+# GITHUB_TOKEN is allowed to raise workflow_run. It is also allowed to
+# workflow_dispatch, which starts a fresh chain and is not subject to GitHub's
+# three-level workflow_run cap (A → B → C → D, then the next hop is dropped).
+on:
+  workflow_run:
+    workflows: ["Paper tick"]
+    types: [completed]
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  relay:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Start the next Paper tick session
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo "Paper tick run ${{ github.event.workflow_run.id }} concluded ${{ github.event.workflow_run.conclusion }}."
+          echo "Dispatching the next session (new workflow root) and exiting so workflow_run can start it too."
+          gh api --method POST \
+            -H "Accept: application/vnd.github+json" \
+            "/repos/${GITHUB_REPOSITORY}/actions/workflows/tick.yml/dispatches" \
+            -f ref=main
+          echo "dispatch accepted"
