@@ -1,18 +1,18 @@
 {
   "v": 2,
-  "updated": "4. dec. 2026 kl. 10:53 (Europe/Copenhagen)",
-  "updatedTs": 1796378031,
-  "lastTick": "4. dec. 2026 kl. 10:53 (Europe/Copenhagen)",
-  "lastTickTs": 1796378030,
-  "lastTickShort": "4/12 10:53",
-  "ticks": 91,
+  "updated": "4. dec. 2026 kl. 10:58 (Europe/Copenhagen)",
+  "updatedTs": 1796378333,
+  "lastTick": "4. dec. 2026 kl. 10:58 (Europe/Copenhagen)",
+  "lastTickTs": 1796378333,
+  "lastTickShort": "4/12 10:58",
+  "ticks": 96,
   "start": 1000.0,
   "createdTs": 1796328095,
   "running": true,
   "controlSince": "3. dec. 2026 kl. 21:16 (Europe/Copenhagen)",
   "controlReason": "manuel start",
-  "follow": "forsigtig",
-  "followLabel": "Forsigtig",
+  "follow": "vild",
+  "followLabel": "Vild",
   "accounts": [
     {
       "id": "live",
@@ -35,7 +35,7 @@
     {
       "id": "forsigtig",
       "label": "Forsigtig",
-      "desc": "Store pools, 1-48 t, streng holder-check, små positioner",
+      "desc": "Etablerede pools, 30m+, hårdt rug-tjek, små positioner",
       "equity": 1000.0,
       "pnlPct": 0.0,
       "realized": 0.0,
@@ -48,12 +48,12 @@
       "slip": 0.0,
       "ddPct": 0.0,
       "post": 0.5,
-      "followed": true
+      "followed": false
     },
     {
       "id": "momentum",
       "label": "Momentum",
-      "desc": "Volumen-spike + købspres, delvis TP, trailing",
+      "desc": "5m-købspres, delvis TP, trailing",
       "equity": 1000.0,
       "pnlPct": 0.0,
       "realized": 0.0,
@@ -83,13 +83,13 @@
       "fees": 0.78,
       "slip": 1.52,
       "ddPct": 6.6,
-      "post": 0.252,
+      "post": 0.401,
       "followed": false
     },
     {
       "id": "vild",
       "label": "Vild",
-      "desc": "v1-agtig aggressiv men med v2 rug-check og gap-sikker sizing",
+      "desc": "Tidlige mønter, stadig med rug-check og lille størrelse",
       "equity": 1176.29,
       "pnlPct": 17.63,
       "realized": 176.29,
@@ -101,13 +101,13 @@
       "fees": 4.45,
       "slip": 10.87,
       "ddPct": 3.0,
-      "post": 0.344,
-      "followed": false
+      "post": 0.423,
+      "followed": true
     },
     {
       "id": "trend",
       "label": "Trend",
-      "desc": "Ældre tokens (6 t-14 d) med stabil optrend, langsommere exits",
+      "desc": "Ældre tokens (6 t-14 d) med stabil optrend",
       "equity": 1000.0,
       "pnlPct": 0.0,
       "realized": 0.0,
@@ -119,6 +119,42 @@
       "fees": 0.0,
       "slip": 0.0,
       "ddPct": 0.0,
+      "post": 0.5,
+      "followed": false
+    },
+    {
+      "id": "scalper",
+      "label": "Scalper",
+      "desc": "Likviditet over $100k, kort 5m-udbrud, ude igen inden 25 min",
+      "equity": 1000.0,
+      "pnlPct": 0.0,
+      "realized": 0.0,
+      "wins": 0,
+      "losses": 0,
+      "trades": 0,
+      "winRate": null,
+      "open": 0,
+      "fees": 0.0,
+      "slip": 0.0,
+      "ddPct": 0.0,
+      "post": 0.5,
+      "followed": false
+    },
+    {
+      "id": "majors",
+      "label": "Majors",
+      "desc": "SOL, ETH, BTC på dybe DEX-par — små 5m-sving, stramt stop",
+      "equity": 997.46,
+      "pnlPct": -0.25,
+      "realized": 0.0,
+      "wins": 0,
+      "losses": 0,
+      "trades": 0,
+      "winRate": null,
+      "open": 2,
+      "fees": 1.2,
+      "slip": 1.11,
+      "ddPct": 0.3,
       "post": 0.5,
       "followed": false
     }
@@ -216,13 +252,23 @@
       "10:50",
       "10:51",
       "10:52",
-      "10:53"
+      "10:53",
+      "10:54",
+      "10:55",
+      "10:56",
+      "10:57",
+      "10:58"
     ],
     "series": [
       {
         "id": "live",
         "label": "LIVE",
         "values": [
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
           1000.0,
           1000.0,
           1000.0,
@@ -412,6 +458,11 @@
           1000.0,
           1000.0,
           1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
           1000.0
         ]
       },
@@ -419,6 +470,11 @@
         "id": "momentum",
         "label": "Momentum",
         "values": [
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
           1000.0,
           1000.0,
           1000.0,
@@ -608,6 +664,11 @@
           934.04,
           934.04,
           934.04,
+          934.04,
+          934.04,
+          934.04,
+          934.04,
+          934.04,
           934.04
         ]
       },
@@ -656,6 +717,11 @@
           939.13,
           1234.55,
           1212.99,
+          1176.29,
+          1176.29,
+          1176.29,
+          1176.29,
+          1176.29,
           1176.29,
           1176.29,
           1176.29,
@@ -804,43 +870,234 @@
           1000.0,
           1000.0,
           1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
           1000.0
+        ]
+      },
+      {
+        "id": "scalper",
+        "label": "Scalper",
+        "values": [
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0
+        ]
+      },
+      {
+        "id": "majors",
+        "label": "Majors",
+        "values": [
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          998.87,
+          999.0,
+          998.77,
+          998.68,
+          997.46
         ]
       }
     ]
   },
   "regime": {
-    "score": 64.8,
-    "label": "varm",
-    "sol": 1.58,
-    "eth": 0.27,
-    "bnb": -4.96,
-    "breadth": 0.627,
-    "active": 35,
-    "mult": 1.02,
-    "median_h1": 0.39
+    "score": 58.9,
+    "label": "neutral",
+    "sol": 3.23,
+    "eth": 2.24,
+    "bnb": -3.08,
+    "breadth": 0.474,
+    "active": 46,
+    "mult": 0.97,
+    "median_h1": 0.0
   },
   "regimeHist": [
-    [
-      "22:29",
-      63.1
-    ],
-    [
-      "22:30",
-      59.9
-    ],
-    [
-      "22:31",
-      61.1
-    ],
-    [
-      "22:32",
-      65.1
-    ],
-    [
-      "23:04",
-      63.6
-    ],
     [
       "23:05",
       56.1
@@ -1060,6 +1317,26 @@
     [
       "10:53",
       64.8
+    ],
+    [
+      "10:54",
+      68.4
+    ],
+    [
+      "10:55",
+      63.8
+    ],
+    [
+      "10:56",
+      61.6
+    ],
+    [
+      "10:57",
+      60.5
+    ],
+    [
+      "10:58",
+      58.9
     ]
   ],
   "agents": [
@@ -1068,58 +1345,58 @@
       "role": "Finder markeder",
       "badge": "SCAN",
       "tone": "blue",
-      "detail": "126 markeder overvåget · 76 nye",
-      "stat": "6322 tokens fundet",
+      "detail": "next $SQI · vol 4.1x",
+      "stat": "6662 tokens fundet",
       "icon": "scan",
-      "active": true
+      "active": false
     },
     {
       "name": "RUGCHECK",
       "role": "Holdere, insidere, LP",
-      "badge": "IDLE",
-      "tone": "idle",
-      "detail": "likviditet (23), for ny (11)",
-      "stat": "5 pass / 20 fail",
+      "badge": "PASS",
+      "tone": "ok",
+      "detail": "passed $WBNB · major bsc",
+      "stat": "7 pass / 23 fail",
       "icon": "rug",
       "active": false
     },
     {
       "name": "REGIME",
       "role": "Markedshumør",
-      "badge": "LIVE",
-      "tone": "ok",
-      "detail": "varm 65/100 · SOL +1.6% ETH +0.3%",
-      "stat": "størrelse x1.02",
+      "badge": "UPDATE",
+      "tone": "warm",
+      "detail": "neutral 59/100 · SOL +3.2% ETH +2.2%",
+      "stat": "størrelse x0.97",
       "icon": "reg",
       "active": false
     },
     {
       "name": "SIZER",
       "role": "Rug-sikker størrelse",
-      "badge": "IDLE",
-      "tone": "idle",
-      "detail": "¼-Kelly 1.00x · regime x1.02",
-      "stat": "5 sized",
+      "badge": "LIVE",
+      "tone": "ok",
+      "detail": "12% eq · $WBNB",
+      "stat": "7 sized",
       "icon": "size",
       "active": false
     },
     {
       "name": "EXECUTOR",
       "role": "Simulerede fills",
-      "badge": "IDLE",
-      "tone": "idle",
-      "detail": "ingen åben LIVE-handel",
-      "stat": "6 køb / 6 salg",
+      "badge": "LIVE",
+      "tone": "ok",
+      "detail": "LONG $WBNB slip 0.5% · Majors",
+      "stat": "8 køb / 6 salg",
       "icon": "exec",
-      "active": false
+      "active": true
     },
     {
       "name": "LEARNER",
       "role": "Lærer af handler",
-      "badge": "IDLE",
-      "tone": "idle",
-      "detail": "LIVE følger Forsigtig · 4 blokerede",
-      "stat": "16 ændringer",
+      "badge": "UPDATE",
+      "tone": "warm",
+      "detail": "LIVE følger Vild · 0 blokerede",
+      "stat": "22 ændringer",
       "icon": "learn",
       "active": false
     },
@@ -1128,8 +1405,8 @@
       "role": "Ingen handel uden grund",
       "badge": "WRITE",
       "tone": "ok",
-      "detail": "line #114 · exit $Jesus",
-      "stat": "114 linjer",
+      "detail": "line #126 · enter $WBNB",
+      "stat": "126 linjer",
       "icon": "log",
       "active": false
     },
@@ -1139,12 +1416,45 @@
       "badge": "UPDATE",
       "tone": "ok",
       "detail": "$1 000.00 · 0 closes",
-      "stat": "91 ticks",
+      "stat": "96 ticks",
       "icon": "eq",
       "active": false
     }
   ],
-  "positions": [],
+  "positions": [
+    {
+      "acct": "Majors",
+      "symbol": "BTCB",
+      "chain": "bsc",
+      "size": 120.0,
+      "cost": 120.0,
+      "pnlPct": -0.6,
+      "heldMin": 4,
+      "tp1": false,
+      "trailing": false,
+      "entry": 50802.84288254402,
+      "last": 50476.63,
+      "slip": 0.45,
+      "url": "https://dexscreener.com/bsc/0x46cf1cf8c69595804ba91dfdd8d6b960c9b0a7c4",
+      "reason": "[Majors] signal: volumen 0.5x, 5m -0.4% køb/salg 2.2, major dip | rug-check v2 OK: major bsc | regime varm 68 | størrelse 12.0% af egenkapital (loft: max/rug-loft; rug -100% koster 12.0%, multiplikat…"
+    },
+    {
+      "acct": "Majors",
+      "symbol": "WBNB",
+      "chain": "bsc",
+      "size": 119.84,
+      "cost": 119.84,
+      "pnlPct": -0.5,
+      "heldMin": 0,
+      "tp1": false,
+      "trailing": false,
+      "entry": 497.67928379202016,
+      "last": 495.3,
+      "slip": 0.48,
+      "url": "https://dexscreener.com/bsc/0x172fcd41e0913e95784454622d1c3724f546f849",
+      "reason": "[Majors] signal: volumen 0.8x, 5m -0.4% køb/salg 4.3, major dip | rug-check v2 OK: major bsc | regime neutral 59 | størrelse 12.0% af egenkapital (loft: max/rug-loft; rug -100% koster 12.0%, multipli…"
+    }
+  ],
   "trades": [
     {
       "time": "4/12 08:04",
@@ -1210,29 +1520,32 @@
   "learner": {
     "kelly": 1.0,
     "kellyNote": "for få handler (<8) → 1.0x",
-    "blocked": [
-      {
-        "k": "5m-momentum=<5%",
-        "mean": -23.8,
-        "n": 6.4
-      },
-      {
-        "k": "alder=1-6t",
-        "mean": -19.0,
-        "n": 6.6
-      },
-      {
-        "k": "kæde=bsc",
-        "mean": -16.4,
-        "n": 8.6
-      },
-      {
-        "k": "FDV=<$50k",
-        "mean": -15.2,
-        "n": 7.8
-      }
-    ],
+    "blocked": [],
     "changes": [
+      {
+        "t": "4/12 10:54",
+        "msg": "LIVE har ikke købt i 833 min → følger Vild (aktiv og ikke i minus, saldo $1176)"
+      },
+      {
+        "t": "4/12 10:54",
+        "msg": "LIVE skifter strategi Forsigtig → Sweet-spot: Thompson-sample 0.42 (gns. 0.40, 2 handler) vs 0.50"
+      },
+      {
+        "t": "4/12 10:54",
+        "msg": "Fjerner blokering kæde=bsc (statistikken er ikke længere klart negativ)"
+      },
+      {
+        "t": "4/12 10:54",
+        "msg": "Fjerner blokering alder=1-6t (statistikken er ikke længere klart negativ)"
+      },
+      {
+        "t": "4/12 10:54",
+        "msg": "Fjerner blokering FDV=<$50k (statistikken er ikke længere klart negativ)"
+      },
+      {
+        "t": "4/12 10:54",
+        "msg": "Fjerner blokering 5m-momentum=<5% (statistikken er ikke længere klart negativ)"
+      },
       {
         "t": "4/12 08:05",
         "msg": "Fjerner blokering volumen-spike=<5x (statistikken er ikke længere klart negativ)"
@@ -1248,30 +1561,6 @@
       {
         "t": "4/12 08:05",
         "msg": "Blokerer alder=1-6t for LIVE: gns. -19.0% over 6.6 handler"
-      },
-      {
-        "t": "4/12 08:05",
-        "msg": "Blokerer FDV=<$50k for LIVE: gns. -15.2% over 7.8 handler"
-      },
-      {
-        "t": "4/12 08:05",
-        "msg": "Blokerer kæde=bsc for LIVE: gns. -16.4% over 8.6 handler"
-      },
-      {
-        "t": "3/12 22:08",
-        "msg": "Fjerner blokering kæde=bsc (statistikken er ikke længere klart negativ)"
-      },
-      {
-        "t": "3/12 22:08",
-        "msg": "Fjerner blokering FDV=<$50k (statistikken er ikke længere klart negativ)"
-      },
-      {
-        "t": "3/12 22:08",
-        "msg": "Blokerer FDV=$50-300k for LIVE: gns. -19.4% over 12.4 handler"
-      },
-      {
-        "t": "3/12 22:08",
-        "msg": "Blokerer 5m-momentum=<5% for LIVE: gns. -23.8% over 6.4 handler"
       }
     ],
     "post": [
@@ -1280,40 +1569,56 @@
         "label": "Forsigtig",
         "mean": 0.5,
         "n": 0,
-        "a": 1.0,
-        "b": 1.0
+        "a": 4.0,
+        "b": 4.0
       },
       {
         "id": "momentum",
         "label": "Momentum",
         "mean": 0.5,
         "n": 0,
-        "a": 1.0,
-        "b": 1.0
+        "a": 4.0,
+        "b": 4.0
       },
       {
         "id": "sweetspot",
         "label": "Sweet-spot",
-        "mean": 0.252,
+        "mean": 0.401,
         "n": 2,
-        "a": 1.0,
-        "b": 2.97
+        "a": 4.0,
+        "b": 5.97
       },
       {
         "id": "vild",
         "label": "Vild",
-        "mean": 0.344,
+        "mean": 0.423,
         "n": 4,
-        "a": 2.0,
-        "b": 3.82
+        "a": 5.0,
+        "b": 6.82
       },
       {
         "id": "trend",
         "label": "Trend",
         "mean": 0.5,
         "n": 0,
-        "a": 1.0,
-        "b": 1.0
+        "a": 4.0,
+        "b": 4.0
+      },
+      {
+        "id": "scalper",
+        "label": "Scalper",
+        "mean": 0.5,
+        "n": 0,
+        "a": 4.0,
+        "b": 4.0
+      },
+      {
+        "id": "majors",
+        "label": "Majors",
+        "mean": 0.5,
+        "n": 0,
+        "a": 4.0,
+        "b": 4.0
       }
     ],
     "table": [
@@ -1528,32 +1833,48 @@
     ]
   },
   "log": [
+    "[12-04 10:58:52] [TICK    ] #96 139 markeder, 3 kandidater, 2 sikkerhedsopslag, regime neutral 59, LIVE følger Vild, LIVE $1000.00 | forsigtig=$1000 momen…",
+    "[12-04 10:58:52] [RUGCHECK] SQI AFVIST: insider-netværk 51",
+    "[12-04 10:57:52] [TICK    ] #95 129 markeder, 1 kandidater, 0 sikkerhedsopslag, regime varm 60, LIVE følger Vild, LIVE $1000.00 | forsigtig=$1000 momentum…",
+    "[12-04 10:56:51] [TICK    ] #94 129 markeder, 0 kandidater, 0 sikkerhedsopslag, regime varm 62, LIVE følger Vild, LIVE $1000.00 | forsigtig=$1000 momentum…",
+    "[12-04 10:55:51] [TICK    ] #93 129 markeder, 0 kandidater, 0 sikkerhedsopslag, regime varm 64, LIVE følger Vild, LIVE $1000.00 | forsigtig=$1000 momentum…",
+    "[12-04 10:54:52] [TICK    ] #92 141 markeder, 1 kandidater, 1 sikkerhedsopslag, regime varm 68, LIVE følger Vild, LIVE $1000.00 | forsigtig=$1000 momentum…",
+    "[12-04 10:54:51] [LEARNER ] LIVE har ikke købt i 833 min → følger Vild (aktiv og ikke i minus, saldo $1176)",
+    "[12-04 10:54:51] [LEARNER ] LIVE skifter strategi Forsigtig → Sweet-spot: Thompson-sample 0.42 (gns. 0.40, 2 handler) vs 0.50",
+    "[12-04 10:54:51] [LEARNER ] Fjerner blokering kæde=bsc (statistikken er ikke længere klart negativ)",
+    "[12-04 10:54:51] [LEARNER ] Fjerner blokering alder=1-6t (statistikken er ikke længere klart negativ)",
+    "[12-04 10:54:51] [LEARNER ] Fjerner blokering FDV=<$50k (statistikken er ikke længere klart negativ)",
+    "[12-04 10:54:51] [LEARNER ] Fjerner blokering 5m-momentum=<5% (statistikken er ikke længere klart negativ)",
     "[12-04 10:53:50] [TICK    ] #91 126 markeder, 0 kandidater, 0 sikkerhedsopslag, regime varm 65, LIVE følger Forsigtig, LIVE $1000.00 | forsigtig=$1000 mom…",
-    "[12-04 10:52:50] [TICK    ] #90 125 markeder, 0 kandidater, 0 sikkerhedsopslag, regime varm 69, LIVE følger Forsigtig, LIVE $1000.00 | forsigtig=$1000 mom…",
-    "[12-04 10:51:49] [TICK    ] #89 122 markeder, 0 kandidater, 0 sikkerhedsopslag, regime varm 67, LIVE følger Forsigtig, LIVE $1000.00 | forsigtig=$1000 mom…",
-    "[12-04 10:50:49] [TICK    ] #88 122 markeder, 0 kandidater, 0 sikkerhedsopslag, regime varm 63, LIVE følger Forsigtig, LIVE $1000.00 | forsigtig=$1000 mom…",
-    "[12-04 10:49:50] [TICK    ] #87 138 markeder, 1 kandidater, 1 sikkerhedsopslag, regime varm 66, LIVE følger Forsigtig, LIVE $1000.00 | forsigtig=$1000 mom…",
-    "[12-04 10:48:49] [TICK    ] #86 128 markeder, 0 kandidater, 0 sikkerhedsopslag, regime varm 67, LIVE følger Forsigtig, LIVE $1000.00 | forsigtig=$1000 mom…",
-    "[12-04 10:47:50] [TICK    ] #85 126 markeder, 1 kandidater, 1 sikkerhedsopslag, regime varm 64, LIVE følger Forsigtig, LIVE $1000.00 | forsigtig=$1000 mom…",
-    "[12-04 10:46:50] [TICK    ] #84 122 markeder, 0 kandidater, 0 sikkerhedsopslag, regime varm 65, LIVE følger Forsigtig, LIVE $1000.00 | forsigtig=$1000 mom…",
-    "[12-04 10:45:55] [TICK    ] #83 123 markeder, 0 kandidater, 0 sikkerhedsopslag, regime varm 64, LIVE følger Forsigtig, LIVE $1000.00 | forsigtig=$1000 mom…",
-    "[12-04 10:44:49] [TICK    ] #82 137 markeder, 0 kandidater, 0 sikkerhedsopslag, regime varm 63, LIVE følger Forsigtig, LIVE $1000.00 | forsigtig=$1000 mom…",
-    "[12-04 10:43:49] [TICK    ] #81 127 markeder, 0 kandidater, 0 sikkerhedsopslag, regime varm 66, LIVE følger Forsigtig, LIVE $1000.00 | forsigtig=$1000 mom…",
-    "[12-04 10:42:48] [TICK    ] #80 126 markeder, 0 kandidater, 0 sikkerhedsopslag, regime varm 67, LIVE følger Forsigtig, LIVE $1000.00 | forsigtig=$1000 mom…",
-    "[12-04 10:41:48] [TICK    ] #79 123 markeder, 0 kandidater, 0 sikkerhedsopslag, regime varm 66, LIVE følger Forsigtig, LIVE $1000.00 | forsigtig=$1000 mom…",
-    "[12-04 10:40:49] [TICK    ] #78 124 markeder, 1 kandidater, 1 sikkerhedsopslag, regime varm 63, LIVE følger Forsigtig, LIVE $1000.00 | forsigtig=$1000 mom…"
+    "[12-04 10:52:50] [TICK    ] #90 125 markeder, 0 kandidater, 0 sikkerhedsopslag, regime varm 69, LIVE følger Forsigtig, LIVE $1000.00 | forsigtig=$1000 mom…"
   ],
   "tail": [
-    "[TICK    ] #84 122 markeder, 0 kandidater, 0 sikkerhedsopslag, regime varm 65, LIVE følger Forsigtig, LIVE $1000.00 | forsigtig=$1000 momentum=$1000 sweetspot=$934 vild=$1176 trend=$1000 (9s)",
-    "[TICK    ] #85 126 markeder, 1 kandidater, 1 sikkerhedsopslag, regime varm 64, LIVE følger Forsigtig, LIVE $1000.00 | forsigtig=$1000 momentum=$1000 sweetspot=$934 vild=$1176 trend=$1000 (10s)",
-    "[TICK    ] #86 128 markeder, 0 kandidater, 0 sikkerhedsopslag, regime varm 67, LIVE følger Forsigtig, LIVE $1000.00 | forsigtig=$1000 momentum=$1000 sweetspot=$934 vild=$1176 trend=$1000 (9s)",
-    "[TICK    ] #87 138 markeder, 1 kandidater, 1 sikkerhedsopslag, regime varm 66, LIVE følger Forsigtig, LIVE $1000.00 | forsigtig=$1000 momentum=$1000 sweetspot=$934 vild=$1176 trend=$1000 (9s)",
-    "[TICK    ] #88 122 markeder, 0 kandidater, 0 sikkerhedsopslag, regime varm 63, LIVE følger Forsigtig, LIVE $1000.00 | forsigtig=$1000 momentum=$1000 sweetspot=$934 vild=$1176 trend=$1000 (9s)",
-    "[TICK    ] #89 122 markeder, 0 kandidater, 0 sikkerhedsopslag, regime varm 67, LIVE følger Forsigtig, LIVE $1000.00 | forsigtig=$1000 momentum=$1000 sweetspot=$934 vild=$1176 trend=$1000 (9s)",
-    "[TICK    ] #90 125 markeder, 0 kandidater, 0 sikkerhedsopslag, regime varm 69, LIVE følger Forsigtig, LIVE $1000.00 | forsigtig=$1000 momentum=$1000 sweetspot=$934 vild=$1176 trend=$1000 (9s)",
-    "[TICK    ] #91 126 markeder, 0 kandidater, 0 sikkerhedsopslag, regime varm 65, LIVE følger Forsigtig, LIVE $1000.00 | forsigtig=$1000 momentum=$1000 sweetspot=$934 vild=$1176 trend=$1000 (9s)"
+    "[LEARNER ] LIVE skifter strategi Forsigtig → Sweet-spot: Thompson-sample 0.42 (gns. 0.40, 2 handler) vs 0.50",
+    "[LEARNER ] LIVE har ikke købt i 833 min → følger Vild (aktiv og ikke i minus, saldo $1176)",
+    "[TICK    ] #92 141 markeder, 1 kandidater, 1 sikkerhedsopslag, regime varm 68, LIVE følger Vild, LIVE $1000.00 | forsigtig=$1000 momentum=$1000 sweetspot=$934 vild=$1176 trend=$1000 scalper=$1000 majors=$999 (10s)",
+    "[TICK    ] #93 129 markeder, 0 kandidater, 0 sikkerhedsopslag, regime varm 64, LIVE følger Vild, LIVE $1000.00 | forsigtig=$1000 momentum=$1000 sweetspot=$934 vild=$1176 trend=$1000 scalper=$1000 majors=$999 (9s)",
+    "[TICK    ] #94 129 markeder, 0 kandidater, 0 sikkerhedsopslag, regime varm 62, LIVE følger Vild, LIVE $1000.00 | forsigtig=$1000 momentum=$1000 sweetspot=$934 vild=$1176 trend=$1000 scalper=$1000 majors=$999 (9s)",
+    "[TICK    ] #95 129 markeder, 1 kandidater, 0 sikkerhedsopslag, regime varm 60, LIVE følger Vild, LIVE $1000.00 | forsigtig=$1000 momentum=$1000 sweetspot=$934 vild=$1176 trend=$1000 scalper=$1000 majors=$999 (9s)",
+    "[RUGCHECK] SQI AFVIST: insider-netværk 51",
+    "[TICK    ] #96 139 markeder, 3 kandidater, 2 sikkerhedsopslag, regime neutral 59, LIVE følger Vild, LIVE $1000.00 | forsigtig=$1000 momentum=$1000 sweetspot=$934 vild=$1176 trend=$1000 scalper=$1000 majors=$997 (9s)"
   ],
   "logRows": [
+    {
+      "time": "10:58:52",
+      "pill": "ENTER",
+      "symbol": "WBNB",
+      "acct": "Majors",
+      "reason": "[Majors] signal: volumen 0.8x, 5m -0.4% køb/salg 4.3, major dip | rug-check v2 OK: major bsc | regime neutral 59 | størrelse 12.0% af egenk…",
+      "right": "$119.84"
+    },
+    {
+      "time": "10:54:52",
+      "pill": "ENTER",
+      "symbol": "BTCB",
+      "acct": "Majors",
+      "reason": "[Majors] signal: volumen 0.5x, 5m -0.4% køb/salg 2.2, major dip | rug-check v2 OK: major bsc | regime varm 68 | størrelse 12.0% af egenkapi…",
+      "right": "$120.00"
+    },
     {
       "time": "08:04:22",
       "pill": "EXIT",
@@ -1665,58 +1986,58 @@
       "acct": "Vild",
       "reason": "delvis TP +30%: sælger 50%",
       "right": "$61.01"
-    },
-    {
-      "time": "21:08:25",
-      "pill": "ENTER",
-      "symbol": "BUFFVAULT",
-      "acct": "Vild",
-      "reason": "[Vild] signal: 5m +5.5% køb/salg 2.1, nyt par | rug-check v2 OK: top10 20%, 734 holdere, LP låst 100% | regime kold 30 | størrelse 8.9% af …",
-      "right": "$88.89"
     }
   ],
-  "logLine": 114,
+  "logLine": 126,
   "headline": {
-    "agent": "SCANNER",
-    "text": "126 MARKETS",
+    "agent": "EXECUTOR",
+    "text": "ENTERED $WBNB (Majors)",
     "tone": "ok"
   },
-  "active": "SCANNER",
+  "active": "EXECUTOR",
   "flow": {
     "tiles": [
       {
-        "sym": "Pois",
-        "metric": "vol 51.0x",
+        "sym": "POKÉMON",
+        "metric": "vol 48.3x",
         "up": true,
         "chain": "bsc"
       },
       {
-        "sym": "POISHOUSE",
-        "metric": "vol 30.2x",
-        "up": true,
-        "chain": "base"
-      },
-      {
-        "sym": "CAT🐯",
-        "metric": "vol 17.4x",
+        "sym": "加密永",
+        "metric": "vol 20.1x",
         "up": true,
         "chain": "bsc"
       },
       {
-        "sym": "2027",
-        "metric": "vol 7.6x",
+        "sym": "QEPE",
+        "metric": "vol 19.5x",
         "up": true,
+        "chain": "solana"
+      },
+      {
+        "sym": "加密永存",
+        "metric": "vol 6.1x",
+        "up": false,
         "chain": "bsc"
       }
     ],
-    "checked": 16,
-    "checkedTick": 0,
-    "filtered": 45,
-    "skipped": 0,
-    "rug": null,
-    "sizer": "for få handler (<8) → 1.0x",
+    "checked": 19,
+    "checkedTick": 2,
+    "filtered": 76,
+    "skipped": 1,
+    "rug": {
+      "sym": "WBNB",
+      "ok": true,
+      "note": "major bsc",
+      "acct": "majors"
+    },
+    "sizer": "12% eq · $WBNB",
     "lastClose": "ingen LIVE-lukning endnu",
-    "next": null
+    "next": {
+      "sym": "SQI",
+      "metric": "vol 4.1x"
+    }
   },
   "live": {
     "equity": 1000.0,
@@ -1726,5 +2047,5 @@
     "pnlPct": 0.0,
     "open": 0
   },
-  "watching": 126
+  "watching": 139
 }
