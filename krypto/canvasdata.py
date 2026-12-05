@@ -83,7 +83,29 @@ def _prev_summary(n):
                             for x in r.get("leaderboard") or []]}
 
 
-def snapshot_samlet(cfg, st):
+def snapshot_preview(cfg, st):
+    """Runde 1 er slut, og runde 2 er ikke startet: vis den samlede bot, klar til start."""
+    rnd = st.get("round") or {}
+    n_next = int(rnd.get("n") or 1) + 1
+    tmp = {"accounts": samlet.new_accounts(cfg), "regime": st.get("regime") or {},
+           "round": {"n": n_next, "status": "klar", "start": now()}, "control": {"paused": True, "reason": "klar"},
+           "samlet": {"results": (st.get("samlet") or {}).get("results") or {}, "log": [], "reviews": []},
+           "knowledge": [{"ts": now(), "acct": "samlet", "text":
+                          f"Runde {rnd.get('n')} er slut. Den samlede bot er klar til runde {n_next} og venter på, at du trykker start."}],
+           "last_tick": st.get("last_tick"), "agents": st.get("agents") or {}}
+    score = float((st.get("regime") or {}).get("score") or 50)
+    bname, cap, allowed = samlet.band(score)
+    w = samlet.weights(tmp, allowed, samlet.backtest())
+    tmp["samlet"]["now"] = {"band": bname, "capPct": cap, "allowed": list(allowed), "investedPct": 0.0,
+                            "score": score, "weights": {k: round(v, 3) for k, v in w.items()}}
+    d = snapshot_samlet(cfg, tmp, preview=True)
+    d["prev"] = _prev_summary(rnd.get("n") or 1)
+    d["ready"] = True
+    d["pauseReason"] = f"klar til runde {n_next} · tryk start"
+    return d
+
+
+def snapshot_samlet(cfg, st, preview=False):
     """Runde 2+: dashboard-data for ÉN samlet bot."""
     samlet.install(cfg)
     accts = st["accounts"]
@@ -99,7 +121,7 @@ def snapshot_samlet(cfg, st):
             sl = float(p.get("sl_used") or 0)
             pnl = E.pos_pnl_pct(p)
             positions.append({
-                "acctId": n, "strat": p.get("arm"), "stratLabel": names.get(p.get("arm"), "Polymarket-test"),
+                "acctId": n, "strat": p.get("arm"), "stratLabel": names.get(p.get("arm"), "Polymarket"),
                 "symbol": p["symbol"], "chain": p.get("chain"), "size": round(p.get("cost_open") or p["cost"], 2),
                 "pnlPct": round(pnl, 1), "r": round(pnl / sl, 2) if sl else None,
                 "heldMin": round((now() - p["opened"]) / 60), "tp1": bool(p.get("tp1_done")),
@@ -109,7 +131,7 @@ def snapshot_samlet(cfg, st):
             })
     start_r = float(rnd.get("start") or 0)
     trades = []
-    for r in _jsonl(DATA_DIR / "shadow_trades.jsonl"):
+    for r in ([] if preview else _jsonl(DATA_DIR / "shadow_trades.jsonl")):
         if r.get("type") != "close" or r.get("acct") not in (samlet.NAME, samlet.PM) or (r.get("ts") or 0) < start_r:
             continue
         sl = None
@@ -117,13 +139,13 @@ def snapshot_samlet(cfg, st):
             sl = float(samlet.STRATS.get(r.get("arm"), {}).get("sl_pct") or 0) or None
         pct = float(r.get("pnl_pct") or 0)
         trades.append({"time": _short(r.get("ts")), "ts": r.get("ts"), "acctId": r.get("acct"),
-                       "strat": r.get("arm"), "stratLabel": names.get(r.get("arm"), "Polymarket-test"),
+                       "strat": r.get("arm"), "stratLabel": names.get(r.get("arm"), "Polymarket"),
                        "symbol": r.get("symbol", "?"), "pnlPct": round(pct, 1), "pnlUsd": round(r.get("pnl_usd") or 0, 2),
                        "r": round(pct / sl, 2) if sl else None, "size": round(r.get("size_usd") or 0, 2),
                        "heldMin": round(r.get("held_min") or 0), "exit": _cut(r.get("reason"), 160),
                        "entry": _cut(r.get("entry_reason", ""), 400), "url": r.get("url")})
     trades = trades[-200:][::-1]
-    head, crow = read_curves()
+    head, crow = ([], []) if preview else read_curves()
     idx = [i for i, n in enumerate(head) if n in (samlet.NAME, samlet.PM)]
     if len(crow) > 160:
         step = len(crow) / 160.0
@@ -133,7 +155,7 @@ def snapshot_samlet(cfg, st):
             for k in (st.get("knowledge") or [])[-20:]][::-1]
     tail = []
     log_path = DATA_DIR / "log.txt"
-    if log_path.exists():
+    if log_path.exists() and not preview:
         tail = [x.replace("[2026-", "[") for x in log_path.read_text().splitlines()[-14:]]
     prev_n = (rnd.get("n") or 2) - 1
     return {
@@ -338,6 +360,8 @@ def snapshot(cfg):
     st = load(cfg)
     if st.get("mode") == "samlet":
         return snapshot_samlet(cfg, st)
+    if getattr(cfg, "mode", "") == "samlet" and (st.get("round") or {}).get("status") == "finished":
+        return snapshot_preview(cfg, st)
     accts = st["accounts"]
     L = st.get("learner", {})
     rg = st.get("regime", {})

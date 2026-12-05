@@ -33,7 +33,7 @@ from .state import now
 NAME = "samlet"
 PM = "polymarket"
 LABEL = "Samlet bot"
-PM_START = 50.0                 # af startbeløbet går til Polymarket-testen
+PM_START = 0.0                  # Polymarket handles fra samme konto (højst 5 % af den)
 RISK_PCT = 1.0                  # % af kontoen, der tabes, hvis stoppet rammes
 MAX_POS_PCT = 20.0              # højst så stor en del af kontoen i én handel
 POOL_PCT = 0.5                  # højst så stor en del af poolens likviditet
@@ -115,13 +115,25 @@ def install(cfg):
 
 
 def new_accounts(cfg):
+    """ÉN konto. Krypto og Polymarket handles herfra."""
     a = E.new_account(NAME, cfg)
-    a["cash"] = a["start"] = float(cfg.start_balance) - PM_START
+    a["cash"] = a["start"] = float(cfg.start_balance)
     a["peak_equity"] = a["cash"]
-    p = E.new_account(PM, cfg)
-    p["cash"] = p["start"] = PM_START
-    p["peak_equity"] = PM_START
-    return {NAME: a, PM: p}
+    return {NAME: a}
+
+
+def drain_pm_log(st):
+    a = st["accounts"].get(NAME) or {}
+    rows = a.pop("_samlet_log", None) or []
+    b = box(st)
+    for r in rows:
+        b["log"].append(r)
+        if r.get("kind") == "luk":
+            pm = b.setdefault("pm", {"n": 0, "wins": 0, "usd": 0.0})
+            pm["n"] += 1
+            pm["wins"] += 1 if (r.get("usd") or 0) > 0 else 0
+            pm["usd"] = round(pm["usd"] + float(r.get("usd") or 0), 2)
+    del b["log"][:-300]
 
 
 def box(st):
@@ -255,6 +267,9 @@ def note(st, text):
 
 def record_close(st, pos, pct, reason):
     sid = pos.get("arm")
+    if pos.get("chain") == "polymarket":
+        log(st, "luk", sym=pos.get("symbol"), strat=PM, pct=round(pct, 1), why=str(reason)[:140])
+        return 0.0
     r = pct / max(float(pos.get("sl_used") or STRATS.get(sid, {}).get("sl_pct") or 5.0), 0.1)
     b = box(st)
     b["results"].setdefault(sid, []).append(round(r, 2))
@@ -500,7 +515,10 @@ def view(st, cfg):
         })
     return {
         "equity": round(eq, 2), "start": start, "pnlPct": round((eq / start - 1) * 100, 2),
-        "pnlUsd": round(eq - start, 2), "crypto": round(E.equity(a), 2) if a else 0, "pm": round(E.equity(pm), 2) if pm else 0,
+        "pnlUsd": round(eq - start, 2), "cash": round(float(a.get("cash") or 0), 2),
+        "pm": {**(b.get("pm") or {"n": 0, "wins": 0, "usd": 0.0}),
+               "open": sum(1 for p in a.get("positions", []) if p.get("chain") == "polymarket"),
+               "invested": round(sum(p.get("cost_open") or 0 for p in a.get("positions", []) if p.get("chain") == "polymarket"), 2)},
         "realized": round(float(a.get("realized_pnl") or 0) + float(pm.get("realized_pnl") or 0), 2),
         "fees": round(float(a.get("fees_paid") or 0) + float(pm.get("fees_paid") or 0), 2),
         "slip": round(float(a.get("slip_cost") or 0), 2),
@@ -528,7 +546,7 @@ RULES_TEXT = [
     "25 % størrelse, indtil backtest (PF ≥ 1,1 på 20+ handler) eller egne handler (PF ≥ 1,2 på 10+) godkender strategien. Underkendt i backtest (PF < 0,8 på 20+): 10 % størrelse.",
     "-10 % fra toppen: alt sælges, og botten handler ikke mere i runden.",
     "Kapital flyttes mod den strategi, der virker bedst (profit factor i R).",
-    "Polymarket kun som test ($50): køb kun, når modellens chance er 10 point over prisen.",
+    "Polymarket fra samme konto: højst 5 % af kontoen, $4 pr. køb, kun når modellens chance er 10 point over prisen.",
 ]
 
 
