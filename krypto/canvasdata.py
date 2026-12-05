@@ -263,7 +263,8 @@ def snapshot(cfg):
                 "tweak": (st.get("tweaks") or {}).get(n) or "",
                 "strategy": (st.get("strategies") or {}).get(n) or ""}
 
-    order = ["live", *list(cfg.arms), "polymarket"]
+    # LIVE (Dip-køb) er fjernet fra visningen.
+    order = [*list(cfg.arms), "polymarket"]
     rows = [acct_row(n, accts[n]) for n in order if n in accts]
     head, crow = read_curves()
     if len(crow) > 120:
@@ -271,14 +272,16 @@ def snapshot(cfg):
         crow = [crow[int(i * step)] for i in range(120)] + [crow[-1]]
     curve = {"t": [_hm(r[0])[:5] for r in crow], "series": [{"id": n, "label": _label(cfg, n),
                                                            "values": [round(r[i], 2) for r in crow]}
-                                                          for i, n in enumerate(head[1:], start=1)]}
+                                                          for i, n in enumerate(head[1:], start=1) if n != "live"]}
 
     positions = []
     for n, a in accts.items():
+        if n == "live":
+            continue
         for p in a["positions"]:
             pnl = (p["last_price"] / p["entry_price"] - 1) * 100 if p["entry_price"] else 0
             positions.append({
-                "acct": _label(cfg, n), "symbol": p["symbol"], "chain": p["chain"],
+                "acct": _label(cfg, n), "acctId": n, "symbol": p["symbol"], "chain": p["chain"],
                 "size": round(p.get("cost_open") or p["cost"], 2), "cost": round(p["cost"], 2),
                 "pnlPct": round(pnl, 1),
                 "heldMin": round((now() - p["opened"]) / 60),
@@ -288,16 +291,12 @@ def snapshot(cfg):
                 "url": p.get("url"), "reason": _cut(p["entry_reason"], 200),
             })
 
-    raw = []
-    for r in _jsonl(DATA_DIR / "trades.jsonl"):
-        r = dict(r)
-        r["acct"] = r.get("acct") or "live"
-        raw.append(r)
-    for r in _jsonl(DATA_DIR / "shadow_trades.jsonl"):
-        raw.append(r)
+    raw = [r for r in _jsonl(DATA_DIR / "shadow_trades.jsonl") if r.get("acct") and r.get("acct") != "live"]
     raw.sort(key=lambda r: r.get("ts") or 0)
     log_rows = []
     trades = []
+    round_start = float((st.get("round") or {}).get("start") or 0)
+    acct_trades = {r["id"]: [] for r in rows}
     for r in raw:
         kind = r.get("type")
         pill = "ENTER" if kind == "open" else ("EXIT" if kind == "close" else "PART")
@@ -308,16 +307,24 @@ def snapshot(cfg):
             "time": _hm(r.get("ts")),
             "pill": pill,
             "symbol": r.get("symbol", "?"),
-            "acct": _label(cfg, r.get("acct", "live")),
+            "acct": _label(cfg, r["acct"]),
             "reason": _cut(r.get("reason") or r.get("entry_reason") or "", 140),
             "right": right,
         })
+        if kind == "close" and r["acct"] in acct_trades and (r.get("ts") or 0) >= round_start:
+            acct_trades[r["acct"]].append({
+                "time": _short(r["ts"]), "symbol": r.get("symbol", "?"),
+                "pnlPct": round(r.get("pnl_pct") or 0, 1), "pnlUsd": round(r.get("pnl_usd") or 0, 2),
+                "size": round(r.get("size_usd") or 0, 2), "heldMin": round(r.get("held_min") or 0),
+                "exit": _cut(r.get("reason"), 110), "entry": _cut(r.get("entry_reason", ""), 220),
+                "url": r.get("url")})
         if kind == "close":
-            trades.append({"time": _short(r["ts"]), "acct": _label(cfg, r["acct"]), "symbol": r["symbol"],
+            trades.append({"time": _short(r["ts"]), "acct": _label(cfg, r["acct"]), "acctId": r["acct"], "symbol": r["symbol"],
                            "pnlPct": round(r["pnl_pct"], 1), "pnlUsd": round(r["pnl_usd"], 2),
                            "heldMin": round(r.get("held_min", 0)),
                            "exit": _cut(r["reason"], 90), "entry": _cut(r.get("entry_reason", ""), 170)})
     trades = trades[-16:][::-1]
+    acct_trades = {k: v[-150:][::-1] for k, v in acct_trades.items()}
     log_rows = log_rows[-16:][::-1]
 
     table = []
@@ -339,7 +346,7 @@ def snapshot(cfg):
         headline = {"agent": "CONTROL", "text": "STOPPET · alle solgt / ingen nye køb", "tone": "bad"}
     elif opens:
         o = opens[-1]
-        who = "" if o["acct"] == "live" else f" ({_label(cfg, o['acct'])})"
+        who = f" ({_label(cfg, o['acct'])})"
         headline = {"agent": "EXECUTOR", "text": f"ENTERED ${o['sym']}{who}", "tone": "ok"}
     elif closes:
         c = closes[-1]
@@ -357,10 +364,6 @@ def snapshot(cfg):
     last_close = None
     if closes:
         last_close = f"{closes[-1]['pnl']:+.2f} last close"
-    elif live["trades_closed"] == 0:
-        last_close = "ingen LIVE-lukning endnu"
-
-    live_row = next(r for r in rows if r["id"] == "live")
     return {
         "v": 2, "updated": _full(now()), "updatedTs": round(now()), "lastTick": _full(lt), "lastTickTs": round(lt or 0),
         "lastTickShort": _short(lt), "ticks": st.get("ticks", 0), "start": cfg.start_balance,
@@ -371,7 +374,7 @@ def snapshot(cfg):
         "regime": {k: rg.get(k) for k in ("score", "label", "sol", "eth", "bnb", "breadth", "active", "mult", "median_h1")},
         "regimeHist": [[_hm(t)[:5], sc_] for t, sc_ in st.get("regime_hist", [])[-60:]],
         "agents": cards,
-        "positions": positions, "trades": trades,
+        "positions": positions, "trades": trades, "acctTrades": acct_trades,
         "learner": {"kelly": L.get("kelly_mult", 1), "kellyNote": L.get("kelly_note", ""),
                     "blocked": [{"k": k, "mean": v["mean"], "n": v["n"]} for k, v in (L.get("blocked") or {}).items()],
                     "changes": [{"t": _short(c["ts"]), "msg": c["msg"]} for c in L.get("changes", [])[-10:]][::-1],
@@ -395,8 +398,6 @@ def snapshot(cfg):
             "lastClose": last_close,
             "next": flow.get("next"),
         },
-        "live": {"equity": live_row["equity"], "wins": live_row["wins"], "losses": live_row["losses"],
-                 "trades": live_row["trades"], "pnlPct": live_row["pnlPct"], "open": live_row["open"]},
         "watching": (st.get("agents") or {}).get("scanner", {}).get("markets") or 0,
         "round": round_view,
     }

@@ -3,7 +3,7 @@
 
 Usage:
   python bot.py tick                   one full pipeline pass (all accounts)
-  python bot.py status                 balances for LIVE + shadow strategies
+  python bot.py status                 balances for all paper accounts
   python bot.py trades [N]             last N LIVE trade records
   python bot.py dashboard              render data/dashboard.png
   python bot.py reset                  archive data/ and start fresh ($1000 per account)
@@ -154,8 +154,8 @@ def tick():
                 flow_close.append({"acct": name, "sym": pos["symbol"], "pnl": round(pnl, 2), "pct": round(pct, 1), "why": why})
                 if name == "live":
                     logger.event("EXECUTOR", f"LUK {pos['symbol']} {pct:+.1f}% (${pnl:+.2f}) | {why}")
-    # 5 SIGNALS per arm (shadows use own params; LIVE uses the learner's arm)
-    plans = {n: (cfg.arms[n] if n != "live" else live_arm) for n in accts if n != "polymarket"}
+    # 5 SIGNALS per arm. LIVE (Dip-køb) er slået fra: den køber ikke længere og vises ikke.
+    plans = {n: cfg.arms[n] for n in accts if n not in ("polymarket", "live")}
     cand = {}
     mfail = Counter()
     for k, m in markets.items():
@@ -307,8 +307,7 @@ def tick():
     }
     state.save(st)
     logger.event("TICK", ("[STOPPET] " if paused else "") + f"#{st['ticks']} {len(markets)} markeder, {len(cand)} kandidater, {fetched} sikkerhedsopslag, "
-                         f"regime {rg['label']} {rg['score']:.0f}, LIVE {live_arm.label}, "
-                         f"LIVE ${vals['live']:.2f} | " + " ".join(f"{n}=${v:.0f}" for n, v in vals.items() if n != "live")
+                         f"regime {rg['label']} {rg['score']:.0f} | " + " ".join(f"{n}=${v:.0f}" for n, v in vals.items() if n != "live")
                  + f" ({now()-t0:.0f}s)")
     return st
 
@@ -352,10 +351,10 @@ def status_text():
     if rnd:
         out.append(f"RUNDE {rnd.get('n')} {rnd.get('status')}  {rounds.cph(rnd.get('start') or now())} → {rounds.cph(rnd.get('end') or now())} København")
     for n, a in st["accounts"].items():
+        if n == "live":
+            continue
         out.append(f"{acct_label(n):<12} ${E.equity(a):8.2f}  W/L {a['wins']}/{a['losses']}  åbne {len(a['positions'])}  "
                    f"realiseret ${a['realized_pnl']:+.2f}  gebyr ${a['fees_paid']:.2f} slip ${a['slip_cost']:.2f}")
-    L = st.get("learner", {})
-    out.append(f"Dip-køb  Kelly {L.get('kelly_mult')}  blokeret: {list((L.get('blocked') or {}))}")
     out.append("REGIME: " + regime.text(st.get("regime", {})))
     return "\n".join(out)
 
