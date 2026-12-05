@@ -157,7 +157,7 @@ def snapshot_samlet(cfg, st, preview=False):
     log_path = DATA_DIR / "log.txt"
     if log_path.exists() and not preview:
         tail = [x.replace("[2026-", "[") for x in log_path.read_text().splitlines()[-14:]]
-    prev_n = (rnd.get("n") or 2) - 1
+    prev_n = (st.get("prevRound") or {}).get("n") or (rnd.get("n") or 2) - 1
     return {
         "mode": "samlet",
         "updated": _full(now()), "updatedTs": now(),
