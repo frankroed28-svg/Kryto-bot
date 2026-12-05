@@ -1,10 +1,10 @@
 {
   "mode": "samlet",
-  "updated": "5. dec. 2026 kl. 22:01 (Europe/Copenhagen)",
-  "updatedTs": 1796504512.9441738,
-  "lastTick": "5. dec. 2026 kl. 22:01 (Europe/Copenhagen)",
-  "lastTickTs": 1796504512.4405158,
-  "lastTickShort": "5/12 22:01",
+  "updated": "5. dec. 2026 kl. 22:03 (Europe/Copenhagen)",
+  "updatedTs": 1796504623.736733,
+  "lastTick": "5. dec. 2026 kl. 22:02 (Europe/Copenhagen)",
+  "lastTickTs": 1796504572.2349474,
+  "lastTickShort": "5/12 22:02",
   "running": true,
   "paused": false,
   "pauseReason": "runde 3",
@@ -30,7 +30,7 @@
     "band": "køligt",
     "capPct": 30.0,
     "investedPct": 0.4,
-    "score": 42.1,
+    "score": 45.0,
     "strategies": [
       {
         "id": "mellem",
@@ -199,7 +199,7 @@
       "size": 4.01,
       "pnlPct": -98.3,
       "r": null,
-      "heldMin": 6,
+      "heldMin": 8,
       "tp1": false,
       "trailing": false,
       "entry": 0.3,
@@ -224,7 +224,8 @@
       "21:58",
       "21:59",
       "22:00",
-      "22:01"
+      "22:01",
+      "22:02"
     ],
     "values": [
       1000.0,
@@ -238,15 +239,16 @@
       1000.06,
       1000.06,
       996.06,
+      996.06,
       996.06
     ]
   },
   "regime": {
-    "score": 42.1,
-    "label": "kølig",
+    "score": 45.0,
+    "label": "neutral",
     "sol": -9.37,
     "eth": -14.07,
-    "text": "kølig 42/100 · SOL -9.4% ETH -14.1% (24t) · bredde 61% grønne (1t) · 59 aktive"
+    "text": "neutral 45/100 · SOL -9.4% ETH -14.1% (24t) · bredde 66% grønne (1t) · 59 aktive"
   },
   "round": {
     "n": 3,
@@ -266,7 +268,6 @@
     }
   ],
   "tail": [
-    "[12-05 21:50:26] [CONTROL ] RUNDE SLUT: 0 positioner solgt, køb pauset",
     "[12-05 21:51:26] [TICK    ] [PAUSE] runde slut #2",
     "[12-05 21:52:29] [TICK    ] [PAUSE] runde slut #3",
     "[12-05 21:53:29] [TICK    ] [PAUSE] runde slut #4",
@@ -279,7 +280,8 @@
     "[12-05 21:58:44] [TICK    ] #4 203 markeder, 0 kandidater, humør køligt 42 (loft 30.0%, investeret 0.4%) | samlet=$1000 (9s)",
     "[12-05 21:59:47] [TICK    ] #5 211 markeder, 0 kandidater, humør køligt 45 (loft 30.0%, investeret 0.4%) | samlet=$1000 (8s)",
     "[12-05 22:00:48] [TICK    ] #6 211 markeder, 0 kandidater, humør køligt 44 (loft 30.0%, investeret 0.4%) | samlet=$996 (9s)",
-    "[12-05 22:01:52] [TICK    ] #7 208 markeder, 0 kandidater, humør køligt 42 (loft 30.0%, investeret 0.4%) | samlet=$996 (9s)"
+    "[12-05 22:01:52] [TICK    ] #7 208 markeder, 0 kandidater, humør køligt 42 (loft 30.0%, investeret 0.4%) | samlet=$996 (9s)",
+    "[12-05 22:02:52] [TICK    ] #8 210 markeder, 0 kandidater, humør køligt 45 (loft 30.0%, investeret 0.4%) | samlet=$996 (9s)"
   ],
   "prev": {
     "n": 1,
@@ -394,16 +396,20 @@
       }
     ]
   },
-  "markets": 208,
+  "markets": 210,
   "candidates": [],
   "marketFails": [
     [
       "likviditet under $50k",
-      128
+      129
     ],
     [
       "for",
       3
+    ],
+    [
+      "ustabil likviditet",
+      1
     ],
     [
       "FDV/liq",
