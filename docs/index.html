@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Kryto-bot — papir-trading med 8 konti. Ingen rigtige penge.">
+<meta name="description" content="Kryto-bot — papir-trading med 9 konti. Ingen rigtige penge.">
 <meta name="theme-color" content="#F4F2ED">
 <title>Kryto-bot · papirpenge</title>
 <style>
@@ -89,6 +89,7 @@
   .acct:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
   .acct .stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
   .acct .name { font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; gap: 6px; align-items: center; }
+  .acct .strat { font-size: 11px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .acct .rank { color: var(--mute); font-weight: 600; font-size: 12px; }
   .acct .bal { font-size: 22px; font-weight: 700; letter-spacing: -.02em; margin-top: 6px; line-height: 1.1; }
   .acct .chg { font-size: 13px; font-weight: 700; margin-top: 2px; }
@@ -342,6 +343,7 @@ function render(S) {
     return `<button type="button" class="acct" data-acct="${esc(a.id)}" aria-label="Se handler for ${esc(a.label)}">
       <span class="stripe" style="background:${col(a.id)}"></span>
       <div class="name"><span class="rank">#${i + 1}</span>${esc(a.label || a.id)}</div>
+      ${a.strategy ? `<div class="strat">${esc(a.strategy)}</div>` : ""}
       <div class="bal ${cls(p)}">${esc(money(a.equity))}</div>
       <div class="chg ${cls(p)}">${esc(pct(p))}</div>
       ${spark(seriesFor(S, a.id), col(a.id))}
