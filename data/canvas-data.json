@@ -1,36 +1,36 @@
 {
   "mode": "samlet",
   "updated": "6. dec. 2026 kl. 00:16 (Europe/Copenhagen)",
-  "updatedTs": 1796512587.572714,
-  "lastTick": "6. dec. 2026 kl. 00:15 (Europe/Copenhagen)",
-  "lastTickTs": 1796512540.0519106,
-  "lastTickShort": "6/12 00:15",
+  "updatedTs": 1796512602.1607769,
+  "lastTick": "6. dec. 2026 kl. 00:16 (Europe/Copenhagen)",
+  "lastTickTs": 1796512601.6673908,
+  "lastTickShort": "6/12 00:16",
   "running": true,
   "paused": false,
   "pauseReason": "runde 3",
   "start": 1000.0,
   "samlet": {
-    "equity": 954.9,
+    "equity": 954.83,
     "start": 1000.0,
-    "pnlPct": -4.51,
-    "pnlUsd": -45.1,
+    "pnlPct": -4.52,
+    "pnlUsd": -45.17,
     "cash": 906.73,
     "pm": {
-      "n": 20,
+      "n": 21,
       "wins": 7,
-      "usd": -35.38,
-      "open": 2,
-      "invested": 8.02
+      "usd": -39.39,
+      "open": 1,
+      "invested": 4.01
     },
-    "realized": -36.22,
+    "realized": -40.23,
     "fees": 0.54,
     "slip": 0.09,
     "wins": 7,
-    "losses": 14,
+    "losses": 15,
     "band": "køligt",
     "capPct": 30.0,
-    "investedPct": 6.4,
-    "score": 38.9,
+    "investedPct": 6.0,
+    "score": 41.0,
     "strategies": [
       {
         "id": "mellem",
@@ -268,6 +268,16 @@
     "ddPct": 4.52,
     "ddStop": 10.0,
     "log": [
+      {
+        "ts": 1796512601,
+        "kind": "luk",
+        "sym": "ETH 15m Down",
+        "strat": "polymarket",
+        "size": 4.01,
+        "usd": -4.01,
+        "pct": -100.0,
+        "why": "afgjort Up: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende"
+      },
       {
         "ts": 1796512539,
         "kind": "luk",
@@ -779,36 +789,17 @@
       "symbol": "BTC",
       "chain": "cex",
       "size": 49.03,
-      "pnlPct": -1.9,
-      "r": -0.37,
+      "pnlPct": -1.8,
+      "r": -0.36,
       "heldMin": 114,
       "tp1": false,
       "trailing": false,
       "entry": 43637.777985,
-      "last": 42830.41,
+      "last": 42848.54,
       "stop": 0,
       "slPct": 5.0,
       "url": "https://www.coinbase.com/advanced-trade/spot/BTC-USD",
       "reason": "[Sentiment] Fear & Greed 6 → 9 (ekstrem frygt vender), kurs over 20 EMA. Stop -5 %, trailing -3 %, højst 48 t."
-    },
-    {
-      "acctId": "samlet",
-      "strat": "polymarket",
-      "stratLabel": "Polymarket",
-      "symbol": "ETH 15m Down",
-      "chain": "polymarket",
-      "size": 4.01,
-      "pnlPct": -97.9,
-      "r": null,
-      "heldMin": 13,
-      "tp1": false,
-      "trailing": false,
-      "entry": 0.71,
-      "last": 0.015,
-      "stop": 0,
-      "slPct": null,
-      "url": "https://polymarket.com/event/eth-updown-15m-1796511600",
-      "reason": "papir (samlet bot): ETH 15m Down til 0.710. Modellen siger 94 % (kalibreret, rå 79 %; kurs vs. vinduets start, 11 min tilbage), kant 23 point over prisen. Lille beløb: kun en test."
     },
     {
       "acctId": "samlet",
@@ -831,6 +822,22 @@
     }
   ],
   "trades": [
+    {
+      "time": "6/12 00:16",
+      "ts": 1796512600.9351835,
+      "acctId": "samlet",
+      "strat": "polymarket",
+      "stratLabel": "Polymarket",
+      "symbol": "ETH 15m Down",
+      "pnlPct": -100.0,
+      "pnlUsd": -4.01,
+      "r": null,
+      "size": 4.01,
+      "heldMin": 13,
+      "exit": "afgjort Up: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende",
+      "entry": "",
+      "url": "https://polymarket.com/event/eth-updown-15m-1796511600"
+    },
     {
       "time": "6/12 00:15",
       "ts": 1796512539.2514737,
@@ -1311,7 +1318,8 @@
       "00:12",
       "00:13",
       "00:14",
-      "00:15"
+      "00:15",
+      "00:16"
     ],
     "values": [
       1000.0,
@@ -1455,15 +1463,16 @@
       955.54,
       956.79,
       956.7,
-      954.9
+      954.9,
+      954.83
     ]
   },
   "regime": {
-    "score": 38.9,
+    "score": 41.0,
     "label": "kølig",
     "sol": 1.04,
     "eth": -4.74,
-    "text": "kølig 39/100 · SOL +1.0% ETH -4.7% (24t) · bredde 30% grønne (1t) · 78 aktive"
+    "text": "kølig 41/100 · SOL +1.0% ETH -4.7% (24t) · bredde 33% grønne (1t) · 77 aktive"
   },
   "round": {
     "n": 3,
@@ -1483,8 +1492,6 @@
     }
   ],
   "tail": [
-    "[12-06 00:04:18] [TICK    ] #126 192 markeder, 0 kandidater, humør køligt 43 (loft 30.0%, investeret 5.9%) | samlet=$966 (10s)",
-    "[12-06 00:05:20] [TICK    ] #127 204 markeder, 0 kandidater, humør køligt 44 (loft 30.0%, investeret 6.3%) | samlet=$965 (9s)",
     "[12-06 00:06:21] [TICK    ] #128 187 markeder, 0 kandidater, humør køligt 43 (loft 30.0%, investeret 6.3%) | samlet=$966 (10s)",
     "[12-06 00:07:25] [TICK    ] #129 189 markeder, 0 kandidater, humør køligt 42 (loft 30.0%, investeret 6.3%) | samlet=$962 (10s)",
     "[12-06 00:08:24] [TICK    ] #130 199 markeder, 1 kandidater, humør køligt 41 (loft 30.0%, investeret 6.4%) | samlet=$961 (9s)",
@@ -1496,16 +1503,18 @@
     "[12-06 00:14:48] [SCANNER ] datakilde-fejl: pump.fun last_trade_timestamp: 404 Client Error: Not Found for url: https://frontend-api-v3.pump.fun/coins?offset=0&limit=50&sort=last_trade_timestamp&order=DESC&includeNsfw=false&complete=true",
     "[12-06 00:14:50] [TICK    ] #136 264 markeder, 1 kandidater, humør køligt 40 (loft 30.0%, investeret 6.4%) | samlet=$957 (23s)",
     "[12-06 00:15:39] [POLYMARKET] LUK BTC 15m Down $-4.05 (-100.0%) | afgjort Up: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende",
-    "[12-06 00:15:40] [TICK    ] #137 248 markeder, 0 kandidater, humør køligt 39 (loft 30.0%, investeret 6.4%) | samlet=$955 (12s)"
+    "[12-06 00:15:40] [TICK    ] #137 248 markeder, 0 kandidater, humør køligt 39 (loft 30.0%, investeret 6.4%) | samlet=$955 (12s)",
+    "[12-06 00:16:40] [POLYMARKET] LUK ETH 15m Down $-4.01 (-100.0%) | afgjort Up: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende",
+    "[12-06 00:16:41] [TICK    ] #138 245 markeder, 0 kandidater, humør køligt 41 (loft 30.0%, investeret 6.0%) | samlet=$955 (11s)"
   ],
   "agents": {
     "scanner": {
-      "markets": 248,
-      "new": 45,
+      "markets": 245,
+      "new": 48,
       "errors": 0,
       "sources": {
         "trending": 83,
-        "newpool": 79,
+        "newpool": 82,
         "search": 49,
         "pumpfun": 39,
         "profile": 15,
@@ -1517,7 +1526,7 @@
     },
     "regime": {
       "band": "køligt",
-      "score": 38.9,
+      "score": 41.0,
       "cap": 30.0,
       "allowed": [
         "trend",
@@ -1538,11 +1547,15 @@
       "fails": [
         [
           "likviditet under $25k",
-          98
+          95
         ],
         [
           "ustabil likviditet",
           5
+        ],
+        [
+          "likviditet",
+          1
         ],
         [
           "for",
@@ -1564,7 +1577,7 @@
     "majors": {
       "coins": {
         "BTC": {
-          "px": 42830.41,
+          "px": 42848.54,
           "rsi": 42.0,
           "range24": 12.2,
           "drop": 7.1,
@@ -1575,26 +1588,26 @@
           "funding": 11.0
         },
         "ETH": {
-          "px": 1321.49,
+          "px": 1322.14,
           "rsi": 47.0,
           "range24": 14.3,
-          "drop": 7.8,
+          "drop": 7.7,
           "grid": false,
           "dca": false,
           "emaUp": false,
           "emaCross": false,
-          "funding": -0.5
+          "funding": -0.1
         },
         "SOL": {
-          "px": 56.11,
+          "px": 56.09,
           "rsi": 47.0,
           "range24": 9.4,
-          "drop": 3.6,
+          "drop": 3.7,
           "grid": false,
           "dca": false,
           "emaUp": true,
           "emaCross": false,
-          "funding": 3.9
+          "funding": 3.5
         }
       },
       "fng": [
@@ -1608,50 +1621,60 @@
         "funding",
         "sentiment"
       ],
-      "ts": 1796512539
+      "ts": 1796512600
     },
     "pm": [
       {
         "m": "BTC 1h",
-        "pUp": 0.744,
-        "raw": 0.626,
+        "pUp": 0.682,
+        "raw": 0.606,
         "askUp": null,
-        "askDown": 0.52,
-        "min": 44
+        "askDown": null,
+        "min": 43
       },
       {
         "m": "ETH 1h",
-        "pUp": 0.894,
-        "raw": 0.719,
+        "pUp": 0.876,
+        "raw": 0.703,
         "askUp": null,
-        "askDown": 0.4,
-        "min": 44
+        "askDown": null,
+        "min": 43
       },
       {
         "m": "SOL 1h",
-        "pUp": 0.646,
-        "raw": 0.595,
-        "askUp": 0.64,
-        "askDown": 0.5,
-        "min": 44
+        "pUp": 0.575,
+        "raw": 0.572,
+        "askUp": null,
+        "askDown": null,
+        "min": 43
       },
       {
         "m": "XRP 1h",
-        "pUp": 0.779,
-        "raw": 0.638,
-        "askUp": 0.67,
-        "askDown": 0.53,
-        "min": 44
+        "pUp": 0.683,
+        "raw": 0.607,
+        "askUp": null,
+        "askDown": null,
+        "min": 43
       }
     ],
     "risk": {
       "dd": null,
-      "invested": 6.4,
+      "invested": 6.0,
       "cap": 30.0
     },
-    "tickS": 12.1
+    "tickS": 11.3
   },
   "feed": [
+    {
+      "t": "00:16",
+      "agent": "TICK",
+      "text": "#138 245 markeder, 0 kandidater, humør køligt 41 (loft 30.0%, investeret 6.0%) | samlet=$955 (11s)"
+    },
+    {
+      "t": "00:16",
+      "agent": "POLYMARK",
+      "text": "] LUK ETH 15m Down $-4.01 (-100.0%) | afgjort Up: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende"
+    },
     {
       "t": "00:15",
       "agent": "TICK",
@@ -1791,16 +1814,6 @@
       "t": "23:56",
       "agent": "TICK",
       "text": "#118 205 markeder, 1 kandidater, humør køligt 47 (loft 30.0%, investeret 6.3%) | samlet=$967 (10s)"
-    },
-    {
-      "t": "23:55",
-      "agent": "TICK",
-      "text": "#117 199 markeder, 0 kandidater, humør køligt 46 (loft 30.0%, investeret 6.3%) | samlet=$967 (9s)"
-    },
-    {
-      "t": "23:54",
-      "agent": "TICK",
-      "text": "#116 198 markeder, 0 kandidater, humør køligt 46 (loft 30.0%, investeret 6.3%) | samlet=$967 (10s)"
     }
   ],
   "prev": {
@@ -1916,16 +1929,20 @@
       }
     ]
   },
-  "markets": 248,
+  "markets": 245,
   "candidates": [],
   "marketFails": [
     [
       "likviditet under $25k",
-      98
+      95
     ],
     [
       "ustabil likviditet",
       5
+    ],
+    [
+      "likviditet",
+      1
     ],
     [
       "for",
