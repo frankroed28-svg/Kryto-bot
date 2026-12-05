@@ -20,6 +20,7 @@ RISK_X = 1.5
 POS_X = 1.5
 POS_CAP = 15.0
 SL_X = 1.2
+STAR_ALLIN_POS = 40.0
 
 
 def perf(acct):
@@ -69,9 +70,33 @@ def transfer_once(st, cfg, star_id, label_of):
 
 
 def boost(cfg, star_id):
-    """Alle bots tager større chancer denne tick (stjernen har sin egen, større størrelse)."""
+    """ALL IN (ejerens ønske 5/12 kl. 11:46): alle bots tager større chancer denne tick.
+
+    - Alle: 1,5x risiko og størrelse (højst 15 %), stop 20 % længere væk,
+      handler i ethvert marked (intet regime-krav) og kortere pause på samme mønt.
+    - Løsere rug-krav på de bløde punkter: top-10 andel +10 point, flere insidere,
+      større udvikler-andel, lavere holder-krav og højere RugCheck-score.
+      De hårde punkter bliver: mint/freeze-rettigheder, låst likviditet, skat/honeypot
+      og likviditetsgulvet på $8k. Dem kan man ikke overleve at slække på.
+    - Stjernen: bredere marked (pools $15k-300k, mønter op til 48 t), så den finder
+      flere handler, op til 40 % af saldoen pr. handel og 100 % i spil.
+    """
     for name, arm in cfg.arms.items():
+        arm.regime_min = 0
+        arm.cooldown_min = min(float(arm.cooldown_min), 20)
+        if hasattr(arm, "top10_max"):
+            arm.top10_max = float(arm.top10_max) + 10
+            arm.insiders_max = int(arm.insiders_max) + 2
+            arm.creator_pct_max = float(arm.creator_pct_max) + 5
+            arm.sol_score_max = float(arm.sol_score_max) + 15
+            arm.holders_min = int(float(arm.holders_min) * 0.5)
         if name == star_id:
+            arm.min_liq = max(15000.0, min(float(arm.min_liq), 15000.0))
+            arm.max_liq = max(float(arm.max_liq), 300000.0)
+            arm.max_age_h = max(float(arm.max_age_h), 48.0)
+            arm.max_pos_pct = max(float(arm.max_pos_pct), STAR_ALLIN_POS)
+            arm.max_total_pct = max(float(arm.max_total_pct), 100.0)
+            arm.max_open = max(int(arm.max_open), 6)
             continue
         arm.risk_pct = float(arm.risk_pct) * RISK_X
         arm.max_pos_pct = min(POS_CAP, float(arm.max_pos_pct) * POS_X)
