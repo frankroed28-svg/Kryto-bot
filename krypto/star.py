@@ -33,7 +33,7 @@ def apply(st, cfg, lead, label_of):
     if box.get("id") != lead:
         old = box.get("id")
         box.update({"id": lead, "since": now()})
-        text = (f"STJERNE: {label_of(lead)} er holdets bedste og handler nu med op til "
+        text = (f"STJERNE: {label_of(lead)} har holdets kapital og handler nu med op til "
                 f"{STAR_POS_PCT:.0f}% af saldoen pr. handel (4,5x risiko)"
                 + (f". Overtager efter {label_of(old)}." if old else "."))
         st.setdefault("knowledge", []).append({"ts": now(), "acct": "hold", "text": text})
