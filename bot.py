@@ -129,7 +129,7 @@ def tick():
         logger.event("TICK", f"[PAUSE] runde slut #{st['ticks']}")
         return st
     winding = phase == "wind"  # runden er slut: ingen nye køb, kun salg i 20 min
-    st["_no_buy"] = winding
+    st["_no_buy"] = winding or chance.PM_OFF  # læses kun af Polymarket
     lab.sync(st, cfg)
     vote.apply(st, cfg)  # holdets vedtagne fælles regler
     pressure.apply(st, cfg, acct_label)  # profit-mål og sult: står en bot stille, løsner den op
@@ -182,14 +182,18 @@ def tick():
                 if name == "live":
                     logger.event("EXECUTOR", f"LUK {pos['symbol']} {pct:+.1f}% (${pnl:+.2f}) | {why}")
     # 5 SIGNALS per arm. LIVE (Dip-køb) er slået fra: den køber ikke længere og vises ikke.
-    plans = {n: cfg.arms[n] for n in accts if n in cfg.arms}
+    plans = {n: cfg.arms[n] for n in accts if n in cfg.arms and n not in chance.PAUSED}
     # Bot nr. 9 handler med reglerne fra den bot, der står bedst lige nu.
     lead = leader.pick(st, cfg)
-    star_id = star.apply(st, cfg, lead, acct_label)  # den bedste bot handler stort
+    star_id = star.apply(st, cfg, chance.STAR_FIXED, acct_label)  # Mellem-pool handler stort
     note = chance.transfer_once(st, cfg, star_id, acct_label)  # én gang: kapital til stjernen
     if note:
         logger.event("KAPITAL", note)
+    note = chance.transfer_bleeders(st, cfg, acct_label)
+    if note:
+        logger.event("KAPITAL", note)
     chance.boost(cfg, star_id)  # alle tager større chancer
+    chance.cost_rules(cfg, star_id)  # gevinster skal kunne betale gebyr og slippage
     if leader.NAME in accts and lead:
         plans[leader.NAME] = leader.arm(cfg, lead)
     cand = {}

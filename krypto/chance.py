@@ -14,6 +14,12 @@ from .engine import equity
 from .state import now
 
 TRANSFER_ID = "2026-12-05-stjerne"
+TRANSFER2_ID = "2026-12-05-stop-bloedning"
+STAR_FIXED = "sweetspot"            # ejeren: Mellem-pool handler stort, uanset hvem der leder
+PAUSED = ("majors",)                # 1 gevinst i 92: køber ikke mere
+PM_OFF = True                       # Polymarket -38 %: ingen nye væddemål
+FROM2 = ("majors", "polymarket")
+FRACTION2 = 0.80
 FROM = ("majors", "polymarket", "vild", "forsigtig")
 FRACTION = 0.40
 RISK_X = 1.5
@@ -67,6 +73,55 @@ def transfer_once(st, cfg, star_id, label_of):
             + "Det tæller ikke som gevinst eller tab for nogen.")
     st.setdefault("knowledge", []).append({"ts": now(), "acct": "hold", "text": text})
     return text
+
+
+def transfer_bleeders(st, cfg, label_of):
+    """Én gang: de to bots, der er sat på pause, sender 80 % af kontanterne til Mellem-pool."""
+    done = st.setdefault("transfers", {})
+    if TRANSFER2_ID in done:
+        return None
+    rnd = st.get("round") or {}
+    if rnd.get("status") != "running" or now() >= float(rnd.get("end") or 0):
+        return None
+    accts = st["accounts"]
+    if STAR_FIXED not in accts:
+        return None
+    moved, parts = 0.0, []
+    for name in FROM2:
+        if name not in accts:
+            continue
+        a = accts[name]
+        amt = round(max(0.0, float(a["cash"])) * FRACTION2, 2)
+        if amt < 1:
+            continue
+        a["cash"] -= amt
+        a["capital_adj"] = round(float(a.get("capital_adj") or 0) - amt, 2)
+        a["peak_equity"] = max(equity(a), float(a.get("peak_equity") or 0) * (1 - FRACTION2))
+        moved += amt
+        parts.append(f"{label_of(name)} $" + f"{amt:,.0f}".replace(",", "."))
+    s = accts[STAR_FIXED]
+    s["cash"] += moved
+    s["capital_adj"] = round(float(s.get("capital_adj") or 0) + moved, 2)
+    s["peak_equity"] = float(s.get("peak_equity") or 0) + moved
+    done[TRANSFER2_ID] = {"ts": now(), "to": STAR_FIXED, "usd": round(moved, 2), "from": parts}
+    text = (f"KAPITAL: Store mønter og Polymarket stopper med at købe, fordi de taber. "
+            f"{', '.join(parts)} går til {label_of(STAR_FIXED)}, i alt $" + f"{moved:,.0f}".replace(",", ".") + ".")
+    st.setdefault("knowledge", []).append({"ts": now(), "acct": "hold", "text": text})
+    return text
+
+
+def cost_rules(cfg, star_id):
+    """Gevinster skal kunne betale for handlen. Gebyr + slippage koster ca. 2-4 % pr. handel,
+    så ingen bot tager gevinst under 8 %, og trailing-stoppet får plads til at lade vinderne løbe.
+    Dyre, tynde pools springes over: højst 1,5 % slippage (stjernen 2 %)."""
+    for name, arm in cfg.arms.items():
+        if name in PAUSED:
+            continue
+        arm.tp1_pct = max(float(arm.tp1_pct), 8.0)
+        arm.trail_act_pct = max(float(arm.trail_act_pct), 8.0)
+        arm.trail_pct = max(float(arm.trail_pct), 3.0)
+        arm.slip_cap = min(float(arm.slip_cap), 2.0 if name == star_id else 1.5)
+        arm.max_pos_liq_pct = min(float(arm.max_pos_liq_pct), 1.5 if name == star_id else 1.0)
 
 
 def boost(cfg, star_id):
