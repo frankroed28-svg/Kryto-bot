@@ -597,7 +597,7 @@ function render(S) {
   const talk = arr(rnd && rnd.talk);
   const agents = arr(S.agents);
   const tail = arr(S.tail);
-  const lb = ended ? `<div class="meta">Slutstilling: ${arr(rnd.leaderboard).map((r) => `${esc(r.label)} ${esc(money(r.equity))}`).join(" · ")}</div>` : "";
+  const lb = ended ? `<div class="meta">Slutstilling, egen gevinst/tab: ${arr(rnd.leaderboard).map((r) => `${esc(r.label)} ${esc(r.pnlUsd != null ? moneySigned(r.pnlUsd) : money(r.equity))}`).join(" · ")}</div>` : "";
   const prev = rnd && rnd.prev ? `<div class="meta">Forrige runde ${esc(rnd.prev.n)}: ${arr(rnd.prev.rows).map((r) => `${esc(r.label)} ${esc(money(r.equity))}`).join(" · ")}</div>` : "";
 
   return `
@@ -620,9 +620,9 @@ function render(S) {
           <div class="mute" style="font-size:12px;margin-top:2px">${rnd.winding ? "ingen nye køb · resten sælges når tiden er gået" : "køb stopper " + esc(rnd.endLabel || "") + " · derefter 20 min salg"}</div>
         </div>` : ""}
       </div>
-      ${S.leader ? `<div class="meta" style="color:var(--ink)"><span>Holdets leder: <b>${esc(S.leader.label)}</b> · Følg lederen kopierer dens regler (siden ${esc(S.leader.since)})</span></div>` : ""}
+      ${!ended && S.leader ? `<div class="meta" style="color:var(--ink)"><span>Holdets leder: <b>${esc(S.leader.label)}</b> · Følg lederen kopierer dens regler (siden ${esc(S.leader.since)})</span></div>` : ""}
       ${!ended && S.pressure && S.pressure.goal && S.pressure.goal.needPerHour > 0 ? `<div class="meta" style="color:var(--red);font-weight:600"><span>Profit-mål: holdet skal tjene ${esc(money(S.pressure.goal.needPerHour))} i timen for at nå over start${S.pressure.goal.lastHour != null ? " · seneste time " + esc(moneySigned(S.pressure.goal.lastHour)) : ""}</span></div>` : ""}
-      ${S.team ? `<div class="meta"><span>Holdet har lært af hinanden: sprunget over ${esc(num(S.team.skipped, 0))}× efter andres tab · fulgt en vinder ${esc(num(S.team.followed, 0))}×</span></div>` : ""}
+      ${!ended && S.team ? `<div class="meta"><span>Holdet har lært af hinanden: sprunget over ${esc(num(S.team.skipped, 0))}× efter andres tab · fulgt en vinder ${esc(num(S.team.followed, 0))}×</span></div>` : ""}
       <div class="meta">
         <span>${esc(totalOpen)} åbne positioner</span>
         <span>seneste tick ${esc(S.lastTickShort || "—")}</span>
