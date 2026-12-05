@@ -545,7 +545,7 @@ def view(st, cfg):
     return {
         "equity": round(eq, 2), "start": start, "pnlPct": round((eq / start - 1) * 100, 2),
         "pnlUsd": round(eq - start, 2), "cash": round(float(a.get("cash") or 0), 2),
-        "pm": {**(b.get("pm") or {"n": 0, "wins": 0, "usd": 0.0}),
+        "pm": {**(b.get("pm") or {"n": 0, "wins": 0, "usd": 0.0}), "shadow": b.get("pmShadow") or {"n": 0, "hits": 0, "pnl": 0.0},
                "open": sum(1 for p in a.get("positions", []) if p.get("chain") == "polymarket"),
                "invested": round(sum(p.get("cost_open") or 0 for p in a.get("positions", []) if p.get("chain") == "polymarket"), 2)},
         "realized": round(float(a.get("realized_pnl") or 0) + float(pm.get("realized_pnl") or 0), 2),
@@ -575,7 +575,7 @@ RULES_TEXT = [
     "25 % størrelse, indtil backtest (PF ≥ 1,1 på 20+ handler) eller egne handler (PF ≥ 1,2 på 10+) godkender strategien. Underkendt i backtest (PF < 0,8 på 20+): 10 % størrelse.",
     "-10 % fra toppen: alt sælges, og botten handler ikke mere i runden.",
     "Kapital flyttes mod den strategi, der virker bedst (profit factor i R).",
-    "Polymarket fra samme konto: højst 5 % af kontoen, $4 pr. køb, kun når modellens chance er 10 point over prisen.",
+    "Polymarket: i skygge (ingen penge) siden 6/12 00:50, fordi modellen ramte 5 af 20. Den registrerer sine forudsigelser og om de holdt.",
     "Store mønter (BTC, ETH, SOL via Coinbase-kurser): Grid i sidelæns marked, Smart DCA i fald (højst 3 ekstra køb, stop -15 %), "
     "EMA/RSI-trend, Sentiment (Fear & Greed), Funding-arbitrage (Hyperliquid) og Short i nedtrend "
     "(lån 0,01 %/t, ikke i stærkt marked). Omkostning 0,1 % + 0,05 % pr. vej.",

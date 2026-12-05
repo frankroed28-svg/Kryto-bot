@@ -348,7 +348,12 @@ def _exposure(acct, condition):
 
 
 # Inde i den samlede bot: højst 5 % af kontoen i Polymarket, $4 pr. køb, 3 åbne.
-MODEL_LIMITS = {"model": True, "clip": 4.0, "max_open": 3, "book_cap": 0.05, "ask_min": 0.15, "ask_max": 0.90}
+MODEL_LIMITS = {"model": True, "clip": 4.0, "max_open": 3, "book_cap": 0.05, "ask_min": 0.15, "ask_max": 0.90,
+                # SKYGGE (6/12 00:50): modellen sagde 85-96 %, men ramte 5 af 20 på 15 min (-$42).
+                # Ingen penge, før skyggen har vist, at forudsigelserne holder.
+                "shadow": True}
+SHADOW_MIN_N = 30          # forudsigelser før vi tør bruge penge igen
+SHADOW_MIN_HIT = 0.75      # og de skal ramme mindst så ofte (når modellen siger >= 80 %)
 
 
 def _model_buy(acct, m, books, limits):
@@ -403,6 +408,13 @@ def _model_buy(acct, m, books, limits):
         # Kun den side, modellen selv tror på. Den billige side tabte 4 af 4 i runde 3's første time.
         if p < 0.5 or p - ask < pmodel.EDGE:
             continue
+        if limits.get("shadow"):
+            sh = acct.setdefault("_pm_shadow", [])
+            if not any(x["slug"] == m["slug"] and x["side"] == side["name"] for x in sh):
+                sh.append({"slug": m["slug"], "side": side["name"], "p": round(p, 3), "ask": ask,
+                           "m": f"{LABEL.get(m['asset'], m['asset'])} {m['kind']}", "ts": round(now()), "min": int(left // 60)})
+                del sh[:-40]
+            return 0
         usd = min(limits["clip"], acct["cash"])
         if usd < 1:
             return 0
@@ -603,6 +615,24 @@ def _tick(st, cfg):
                     why = (f"tog gevinst før afgørelsen: bud {bid:.2f} mod købt {avg:.2f} "
                            f"({(bid / avg - 1) * 100:+.0f} %), {int((_end_ts(m) - now()) // 60)} min tilbage")
                     _sell_early(acct, pos, q, m, why)
+    # Skygge-forudsigelser: blev de til noget? (Kun registrering, ingen penge.)
+    sh = acct.get("_pm_shadow") or []
+    if sh:
+        box = st.setdefault("samlet", {}).setdefault("pmShadow", {"n": 0, "hits": 0, "pnl": 0.0, "last": []})
+        keep = []
+        for x in sh:
+            m = by_slug.get(x["slug"])
+            win = _winner(m) if m else None
+            if win is None:
+                if now() - x["ts"] < 3 * 3600:
+                    keep.append(x)
+                continue
+            hit = m["sides"][win]["name"] == x["side"]
+            box["n"] += 1
+            box["hits"] += 1 if hit else 0
+            box["pnl"] = round(box["pnl"] + ((1 - x["ask"]) / x["ask"] if hit else -1.0) * 4.0, 2)  # som om $4 var sat
+            box["last"] = (box.get("last") or [])[-19:] + [{**x, "hit": hit}]
+        acct["_pm_shadow"] = keep
     # entries, at most two clips, and never while the operator has paused buying
     if st.get("control", {}).get("paused") or st.get("_no_buy"):
         return
