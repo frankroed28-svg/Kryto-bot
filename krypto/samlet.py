@@ -132,6 +132,9 @@ def drain_pm_log(st):
     a = st["accounts"].get(NAME) or {}
     rows = a.pop("_samlet_log", None) or []
     b = box(st)
+    seen = a.pop("_pm_seen", None)
+    if seen is not None:
+        b["pmSeen"] = seen[-6:]
     for r in rows:
         b["log"].append(r)
         if r.get("kind") == "luk":

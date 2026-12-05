@@ -182,19 +182,19 @@
   @media (max-width: 820px) { .strats { grid-template-columns: 1fr; } .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
   .h2 { padding: 14px; }
-  .hrow { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .hrow { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px 10px; flex-wrap: wrap; }
   .h2 .big { font-size: clamp(26px, 8.5vw, 34px); margin-top: 0; white-space: nowrap; }
   .h2 .chg { font-size: 14px; font-weight: 700; margin-top: 4px; }
-  .rclock { text-align: right; flex: 0 0 auto; }
+  .rclock { text-align: right; flex: 0 0 auto; margin-left: auto; }
   .rclock .count { font-size: 17px; font-weight: 700; margin-top: 2px; }
   .chart.mini svg { margin-top: 6px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .c2 { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; background: var(--soft); border: 1px solid var(--line); border-radius: 99px; padding: 4px 10px; }
   .mbar { display: inline-block; width: 34px; height: 6px; border-radius: 99px; background: #E4E0D6; overflow: hidden; vertical-align: middle; }
   .mbar b { display: block; height: 100%; background: var(--blue); }
-  .tabs { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
+  .tabs { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px;
     margin: 12px 0 10px; padding: 4px; background: #E9E5DB; border-radius: 12px; }
-  .tabs button { border: 0; background: none; border-radius: 9px; padding: 8px 4px; font-size: 13px; font-weight: 600; color: var(--mute); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tabs button { border: 0; background: none; border-radius: 9px; padding: 8px 2px; font-size: 12px; font-weight: 600; color: var(--mute); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tabs button.on { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
   .lrow2 { padding: 9px 0; border-top: 1px solid var(--line); min-width: 0; }
   .lrow2:first-of-type { border-top: 0; }
@@ -211,6 +211,28 @@
   .tg-grid, .tg-ema { background: #E3ECE8; color: #1F6B5A; }
   .tg-dca, .tg-sentiment { background: #F1E4E9; color: #8A3A5C; }
   .lbl + .lrow2 { border-top: 0; }
+
+  .agents { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ag { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px; min-width: 0; }
+  .ag.on { border-color: #B9D8C5; }
+  .ag-h { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+  .ag-i { font-size: 15px; }
+  .ag-dot { margin-left: auto; width: 8px; height: 8px; border-radius: 99px; background: #D6D1C4; }
+  .ag.on .ag-dot { background: var(--green); animation: pulse 1.6s ease-in-out infinite; }
+  .ag-now { font-size: 13px; margin-top: 6px; }
+  .ag-d { font-size: 12px; color: var(--mute); margin-top: 4px; display: flex; flex-direction: column; gap: 4px; }
+  .cr { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font-size: 12px; color: var(--ink); padding-top: 4px; border-top: 1px solid var(--line); }
+  .cr:first-child { border-top: 0; }
+  .feed { margin-top: 6px; }
+  .fd { display: grid; grid-template-columns: 40px 74px minmax(0, 1fr); gap: 6px; font-size: 12px; padding: 5px 0; border-top: 1px solid var(--line); }
+  .fd:first-child { border-top: 0; }
+  .fa { font-size: 10px; font-weight: 700; letter-spacing: .03em; padding: 2px 5px; border-radius: 6px; background: #ECE9E1; color: var(--mute); text-align: center; align-self: start; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fa-samlet { background: var(--green-bg); color: var(--green); }
+  .fa-polymarket { background: var(--blue-bg); color: var(--blue); }
+  .fa-scanner { background: #E3ECE8; color: #1F6B5A; }
+  .ft { min-width: 0; }
+  @media (max-width: 560px) { .agents { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .ag.on .ag-dot { animation: none; } }
 
   /* sheet */
   .scrim { position: fixed; inset: 0; background: rgba(23,21,15,.38); z-index: 20; opacity: 0; pointer-events: none; transition: opacity .18s; }
@@ -480,11 +502,61 @@ function nextCard(N) {
   </section>`;
 }
 
-let tab = "handler";
+let tab = "agenter";
 const STRAT_NAME = { mellem: "Mellem-pool-trend", dyk: "Dyk i optrend", trend: "Trend-følger", polymarket: "Polymarket",
   grid: "Grid", dca: "Smart DCA", ema: "EMA/RSI", sentiment: "Sentiment", funding: "Funding-arb." };
 function chip(label, value, extra) { return `<span class="c2"><span class="mute">${esc(label)}</span> <b>${value}</b>${extra || ""}</span>`; }
 function tagS(id) { return `<span class="tg tg-${esc(id)}">${esc(STRAT_NAME[id] || id || "")}</span>`; }
+
+function agentCard(icon, name, active, now, detail) {
+  return `<div class="ag${active ? " on" : ""}">
+    <div class="ag-h"><span class="ag-i">${icon}</span><b>${esc(name)}</b><span class="ag-dot" title="${active ? "arbejdede i seneste tick" : "venter"}"></span></div>
+    <div class="ag-now">${now}</div>${detail ? `<div class="ag-d">${detail}</div>` : ""}</div>`;
+}
+function renderAgents(S) {
+  const A = S.agents || {};
+  const sc = A.scanner || {}, rg = A.regime || {}, sg = A.signal || {}, rug = A.rug || {}, ex = A.executor || {};
+  const mx = A.majors || {}, coins = mx.coins || {}, pmS = arr(A.pm);
+  const allowed = `<div style="display:flex;flex-wrap:wrap;gap:4px">${arr(rg.allowed).map((x) => tagS(x)).join("")}</div>`;
+  const fails = arr(sg.fails).map((f) => `${esc(f[0])} ${esc(f[1])}`).join(" · ");
+  const coinRows = Object.keys(coins).map((k) => {
+    const c = coins[k];
+    const tags = [c.grid ? `<span class="tg tg-grid">grid klar</span>` : "", c.dca ? `<span class="tg tg-dca">dyk</span>` : "",
+      c.emaCross ? `<span class="tg tg-ema">EMA-kryds</span>` : c.emaUp ? `<span class="tg">EMA ↑</span>` : `<span class="tg">EMA ↓</span>`].join(" ");
+    return `<div class="cr"><b>${esc(k)}</b><span>$${esc(fmt(num(c.px, 0), num(c.px, 0) > 100 ? 0 : 2))}</span><span class="mute">RSI ${esc(c.rsi ?? "—")}</span>
+      <span class="mute">24t ${esc(fmt(num(c.range24, 0), 1))} %</span>${tags}${c.funding != null ? `<span class="mute">funding ${esc(fmt(num(c.funding, 0), 0))} %/år</span>` : ""}</div>`;
+  }).join("");
+  const pmRows = pmS.slice(-3).reverse().map((e) => {
+    const up = num(e.pUp, 0.5), au = e.askUp, ad = e.askDown;
+    const fav = up >= 0.5 ? "Up" : "Down", pf = up >= 0.5 ? up : 1 - up, ask = up >= 0.5 ? au : ad;
+    const buy = ask != null && pf - ask >= 0.10;
+    return `<div class="cr"><b>${esc(e.m)}</b><span>${esc(fav)} ${esc(fmt(pf * 100, 0))} %</span><span class="mute">pris ${ask != null ? esc(fmt(num(ask, 0), 2)) : "—"}</span>
+      <span class="mute">${esc(e.min)} min</span>${buy ? `<span class="tg ok">køb</span>` : `<span class="tg">ingen kant</span>`}</div>`;
+  }).join("");
+  const opens = arr(ex.opens), closes = arr(ex.closes);
+  const exNow = opens.length || closes.length
+    ? [...opens.map((o) => `køb ${esc(o.sym)} ${esc(money(o.size))} ${tagS(o.strat)}`), ...closes.map((c) => `solgt ${esc(c.sym)} <b class="${cls(num(c.pnl, 0))}">${esc(moneySigned(c.pnl))}</b>`)].join(" · ")
+    : "ingen handel i dette tick";
+  const sz = A.sizer;
+  let tickShown = false;
+  const feed = arr(S.feed).filter((f) => {
+    if (f.agent !== "TICK") return true;
+    if (tickShown) return false;
+    tickShown = true;
+    return true;
+  }).slice(0, 18).map((f) => `<div class="fd"><span class="mute">${esc(f.t)}</span><span class="fa fa-${esc(String(f.agent).toLowerCase())}">${esc(f.agent)}</span><span class="ft">${esc(f.text)}</span></div>`).join("");
+  return `<section class="agents">
+      ${agentCard("🔭", "Scanner", true, `kigger på <b>${esc(sc.markets || 0)}</b> markeder`, `${esc(sc.new || 0)} nye mønter fundet · ${esc(sc.errors || 0)} datafejl`)}
+      ${agentCard("🌡️", "Markedshumør", true, `<b>${esc(rg.band || "—")}</b> ${esc(fmt(num(rg.score, 0), 0))}/100 → højst <b>${esc(fmt(num(rg.cap, 0), 0))} %</b> investeret`, allowed)}
+      ${agentCard("📡", "Memecoin-signal", num(sg.candidates, 0) > 0, `<b>${esc(sg.candidates || 0)}</b> kandidater`, fails ? "sorteret fra: " + fails : "")}
+      ${agentCard("🛡️", "Rug-tjek", num(rug.fetched, 0) > 0, `${esc(rug.fetched || 0)} tjekket i dette tick`, rug.last ? `${esc(rug.last.sym)}: ${rug.last.ok ? "godkendt" : "afvist"} · ${esc(rug.last.note || "")}` : "")}
+      ${agentCard("📈", "Store mønter", true, mx.fng ? `Fear &amp; Greed <b>${esc(mx.fng[0])}</b> (i går ${esc(mx.fng[1])})` : "BTC · ETH · SOL", coinRows)}
+      ${agentCard("🎯", "Polymarket-model", pmS.length > 0, pmS.length ? "vurderer 15-min markeder" : "venter på et marked", pmRows)}
+      ${agentCard("⚖️", "Størrelse", !!(sz && sz.ok), sz ? `${esc(sz.sym)}: ${esc(sz.note)}` : "ingen at regne på", "risiko 1 % pr. handel · højst 20 % i én")}
+      ${agentCard("⚡", "Udfører", opens.length + closes.length > 0, exNow, "")}
+    </section>
+    <section class="card" style="margin-top:10px"><div class="lbl">Lige nu · seneste hændelser</div><div class="feed">${feed || `<div class="empty">ingen hændelser endnu</div>`}</div></section>`;
+}
 
 function renderSamlet(S) {
   const B = S.samlet || {};
@@ -528,12 +600,14 @@ function renderSamlet(S) {
       <div class="meta"><span>seneste tick ${esc(S.lastTickShort || "—")}</span><span>hentet <span id="fetched">lige nu</span></span></div>
     </section>
     <nav class="tabs" role="tablist">
-      ${[["handler", "Handler" + (pos.length ? " · " + pos.length : "")], ["log", "Logbog"], ["strat", "Strategier"], ["mere", "Mere"]]
+      ${[["agenter", "Agenter"], ["handler", "Handler" + (pos.length ? " " + pos.length : "")], ["log", "Logbog"], ["strat", "Strategi"], ["mere", "Mere"]]
         .map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${tab === k}" class="${tab === k ? "on" : ""}">${esc(l)}</button>`).join("")}
     </nav>`;
 
   let body = "";
-  if (tab === "handler") {
+  if (tab === "agenter") {
+    body = renderAgents(S);
+  } else if (tab === "handler") {
     const openHtml = pos.map((x) => `<div class="lrow2">
         <div class="l1"><b>${esc(x.symbol)}</b>${tagS(x.strat)}<span class="r ${cls(num(x.pnlPct, 0))}">${esc(pct(x.pnlPct))}${x.r != null ? " · " + esc(rTxt(x.r)) : ""}</span></div>
         <div class="l2 mute">${esc(money(x.size))} · ${esc(held(x.heldMin))}${x.tp1 ? " · halvt solgt" : ""}${x.trailing ? " · trailing" : ""}${x.url ? ` · <a href="${esc(x.url)}" target="_blank" rel="noopener">kurs ↗</a>` : ""}</div>
