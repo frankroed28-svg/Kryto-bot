@@ -1,36 +1,36 @@
 {
   "mode": "samlet",
   "updated": "5. dec. 2026 kl. 22:18 (Europe/Copenhagen)",
-  "updatedTs": 1796505487.8634355,
-  "lastTick": "5. dec. 2026 kl. 22:17 (Europe/Copenhagen)",
-  "lastTickTs": 1796505437.312051,
-  "lastTickShort": "5/12 22:17",
+  "updatedTs": 1796505502.501681,
+  "lastTick": "5. dec. 2026 kl. 22:18 (Europe/Copenhagen)",
+  "lastTickTs": 1796505501.9957635,
+  "lastTickShort": "5/12 22:18",
   "running": true,
   "paused": false,
   "pauseReason": "runde 3",
   "start": 1000.0,
   "samlet": {
-    "equity": 983.99,
+    "equity": 983.61,
     "start": 1000.0,
-    "pnlPct": -1.6,
-    "pnlUsd": -16.01,
-    "cash": 983.93,
+    "pnlPct": -1.64,
+    "pnlUsd": -16.39,
+    "cash": 979.88,
     "pm": {
       "n": 3,
       "wins": 0,
       "usd": -12.03,
-      "open": 1,
-      "invested": 4.05
+      "open": 2,
+      "invested": 8.1
     },
     "realized": -12.02,
-    "fees": 0.07,
+    "fees": 0.12,
     "slip": 0.0,
     "wins": 0,
     "losses": 3,
     "band": "køligt",
     "capPct": 30.0,
-    "investedPct": 1.2,
-    "score": 40.2,
+    "investedPct": 0.4,
+    "score": 43.0,
     "strategies": [
       {
         "id": "mellem",
@@ -119,9 +119,19 @@
     ],
     "halted": false,
     "peak": 1000.06,
-    "ddPct": 1.61,
+    "ddPct": 1.64,
     "ddStop": 10.0,
     "log": [
+      {
+        "ts": 1796505501,
+        "kind": "køb",
+        "sym": "BTC 15m Down",
+        "strat": "polymarket",
+        "size": 4.05,
+        "usd": null,
+        "pct": null,
+        "why": "papir (samlet bot): BTC 15m Down til 0.490. Modellen siger 63 % (kurs vs. vinduets start, 11 min tilbage), kant 14 point over prisen. Lille beløb: kun en test."
+      },
       {
         "ts": 1796505437,
         "kind": "luk",
@@ -268,6 +278,25 @@
       "slPct": null,
       "url": "https://polymarket.com/event/btc-updown-15m-1796504400",
       "reason": "papir (samlet bot): BTC 15m Down til 0.360. Modellen siger 60 % (kurs vs. vinduets start, 5 min tilbage), kant 24 point over prisen. Lille beløb: kun en test."
+    },
+    {
+      "acctId": "samlet",
+      "strat": "polymarket",
+      "stratLabel": "Polymarket",
+      "symbol": "BTC 15m Down",
+      "chain": "polymarket",
+      "size": 4.05,
+      "pnlPct": -8.2,
+      "r": null,
+      "heldMin": 0,
+      "tp1": false,
+      "trailing": false,
+      "entry": 0.49,
+      "last": 0.45,
+      "stop": 0,
+      "slPct": null,
+      "url": "https://polymarket.com/event/btc-updown-15m-1796505300",
+      "reason": "papir (samlet bot): BTC 15m Down til 0.490. Modellen siger 63 % (kurs vs. vinduets start, 11 min tilbage), kant 14 point over prisen. Lille beløb: kun en test."
     }
   ],
   "trades": [
@@ -348,7 +377,8 @@
       "22:14",
       "22:15",
       "22:16",
-      "22:17"
+      "22:17",
+      "22:18"
     ],
     "values": [
       1000.0,
@@ -377,15 +407,16 @@
       993.55,
       990.33,
       990.33,
-      983.99
+      983.99,
+      983.61
     ]
   },
   "regime": {
-    "score": 40.2,
+    "score": 43.0,
     "label": "kølig",
     "sol": -7.87,
     "eth": -12.68,
-    "text": "kølig 40/100 · SOL -7.9% ETH -12.7% (24t) · bredde 58% grønne (1t) · 65 aktive"
+    "text": "kølig 43/100 · SOL -7.9% ETH -12.7% (24t) · bredde 63% grønne (1t) · 62 aktive"
   },
   "round": {
     "n": 3,
@@ -405,8 +436,6 @@
     }
   ],
   "tail": [
-    "[12-05 22:09:02] [POLYMARKET] KØB BTC 15m Down $4.05 @ 0.360 slip 0.00% | papir (samlet bot): BTC 15m Down til 0.360. Modellen siger 60 % (kurs vs. vinduets start, 5 min tilbage), kant 24 point over prisen. Lille beløb: kun en test.",
-    "[12-05 22:09:03] [POLYMARKET] KØB XRP 15m Down $4.01 @ 0.170 slip 0.00% | papir (samlet bot): XRP 15m Down til 0.170. Modellen siger 28 % (kurs vs. vinduets start, 5 min tilbage), kant 11 point over prisen. Lille beløb: kun en test.",
     "[12-05 22:09:03] [TICK    ] #14 192 markeder, 0 kandidater, humør køligt 38 (loft 30.0%, investeret 0.0%) | samlet=$996 (10s)",
     "[12-05 22:10:06] [POLYMARKET] KØB SOL 15m Down $4.01 @ 0.480 slip 0.00% | papir (samlet bot): SOL 15m Down til 0.480. Modellen siger 60 % (kurs vs. vinduets start, 4 min tilbage), kant 12 point over prisen. Lille beløb: kun en test.",
     "[12-05 22:10:06] [TICK    ] #15 215 markeder, 0 kandidater, humør køligt 39 (loft 30.0%, investeret 0.8%) | samlet=$992 (10s)",
@@ -418,7 +447,9 @@
     "[12-05 22:16:16] [TICK    ] #21 194 markeder, 0 kandidater, humør køligt 45 (loft 30.0%, investeret 1.2%) | samlet=$990 (9s)",
     "[12-05 22:17:16] [POLYMARKET] LUK XRP 15m Down $-4.01 (-100.0%) | afgjort Up: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende",
     "[12-05 22:17:16] [POLYMARKET] LUK SOL 15m Down $-4.01 (-100.0%) | afgjort Up: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende",
-    "[12-05 22:17:17] [TICK    ] #22 212 markeder, 0 kandidater, humør køligt 40 (loft 30.0%, investeret 1.2%) | samlet=$984 (10s)"
+    "[12-05 22:17:17] [TICK    ] #22 212 markeder, 0 kandidater, humør køligt 40 (loft 30.0%, investeret 1.2%) | samlet=$984 (10s)",
+    "[12-05 22:18:21] [POLYMARKET] KØB BTC 15m Down $4.05 @ 0.490 slip 0.00% | papir (samlet bot): BTC 15m Down til 0.490. Modellen siger 63 % (kurs vs. vinduets start, 11 min tilbage), kant 14 point over prisen. Lille beløb: kun en test.",
+    "[12-05 22:18:22] [TICK    ] #23 209 markeder, 0 kandidater, humør køligt 43 (loft 30.0%, investeret 0.4%) | samlet=$984 (11s)"
   ],
   "prev": {
     "n": 1,
@@ -533,12 +564,12 @@
       }
     ]
   },
-  "markets": 212,
+  "markets": 209,
   "candidates": [],
   "marketFails": [
     [
       "likviditet under $50k",
-      128
+      125
     ],
     [
       "ustabil likviditet",
