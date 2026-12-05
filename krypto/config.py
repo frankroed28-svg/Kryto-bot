@@ -29,6 +29,9 @@ DEFAULTS = {
     "base_slippage_pct": 0.3,
     "short_min_liq": 50000.0,            # SHORT kun på majors eller pools med mindst så meget likviditet
     "short_borrow_pct_h": 0.05,          # lånegebyr pr. time for en short (papir)
+    "team_size_mult": 1.0,               # sættes af holdets afstemning (krypto/vote.py)
+    "team_sl_mult": 1.0,
+    "team_short_bias": 1.0,
     "slippage_jitter_pct": 0.3,
     "gap_model": True,                   # stop fills at the tick price (can gap far below the stop)
     "missing_exit_ticks": 3,

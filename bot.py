@@ -21,7 +21,7 @@ import sys
 import time
 from collections import Counter
 
-from krypto import config, data as D, engine as E, equity, lab, leader, learner, logger, polymarket, regime, rounds, scanner, security, sides, state, team
+from krypto import config, data as D, engine as E, equity, lab, leader, learner, logger, polymarket, regime, rounds, scanner, security, sides, state, team, vote
 from krypto.state import now
 
 cfg = config.load()
@@ -129,6 +129,7 @@ def tick():
         logger.event("TICK", f"[PAUSE] runde slut #{st['ticks']}")
         return st
     lab.sync(st, cfg)
+    vote.apply(st, cfg)  # holdets vedtagne fælles regler
     accts = st["accounts"]
     t0 = now()
     ag = {}
@@ -254,7 +255,8 @@ def tick():
                 skipped += 1
                 logger.event("REGIME", f"{m['symbol']}: springer over, regime {rg['score']:.0f} < {arm.regime_min}")
                 continue
-            mult = sides.size_mult(st, n, side, rg) * team_mult
+            mult = (sides.size_mult(st, n, side, rg) * team_mult * cfg.team_size_mult
+                    * (cfg.team_short_bias if side == "short" else 1.0))
             if n == "live":
                 why = learner.blocked_reason(L, feats)
                 if why:
@@ -297,6 +299,8 @@ def tick():
                     logger.event("EXECUTOR", f"KØB {m['symbol']} ${sz_usd:.2f} [{arm.label}] | {reason}")
     for note in sides.review(st, acct_label):
         logger.event("RETNING", note)
+    for note in vote.run(st, cfg, acct_label):
+        logger.event("AFSTEMNING", note)
     # Polymarket is its own paper book. A dead API must not fail the crypto tick.
     try:
         polymarket.tick(st, cfg)

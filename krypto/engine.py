@@ -159,8 +159,9 @@ def open_pos(acct, m, s, a, cfg, reason, feats, side="long"):
     if getattr(a, "rug_mode", "") == "major":
         # 5m noise is too small. Use half the last hour so the stop sits outside the usual swing.
         vol = max(vol, abs(m.get("ch_h1") or 0.0) * 0.5, 1.5)
-    floor = float(a.sl_pct)
-    cap = float(getattr(a, "sl_cap", max(floor + 4.0, floor * 1.8)))
+    k = float(getattr(cfg, "team_sl_mult", 1.0))  # holdets vedtagne stop-afstand
+    floor = float(a.sl_pct) * k
+    cap = float(getattr(a, "sl_cap", max(a.sl_pct + 4.0, a.sl_pct * 1.8))) * k
     sl_used = min(cap, max(floor, vol * float(getattr(a, "sl_vol_k", 1.15))))
     sl_px = fill * (1 + sl_used / 100) if short else fill * (1 - sl_used / 100)
     pos = {"id": pid, "key": f"{m['chain']}:{m['token']}", "chain": m["chain"], "token": m["token"],
