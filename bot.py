@@ -129,7 +129,9 @@ def tick():
         logger.event("TICK", f"[PAUSE] runde slut #{st['ticks']}")
         return st
     winding = phase == "wind"  # runden er slut: ingen nye køb, kun salg i 20 min
-    st["_no_buy"] = winding or chance.PM_OFF  # læses kun af Polymarket
+    free = chance.free_now() and not winding  # FRIT SLAG: ingen regler til 16:23
+    chance.free_note(st)
+    st["_no_buy"] = winding or (chance.PM_OFF and not free)  # læses kun af Polymarket
     lab.sync(st, cfg)
     vote.apply(st, cfg)  # holdets vedtagne fælles regler
     pressure.apply(st, cfg, acct_label)  # profit-mål og sult: står en bot stille, løsner den op
@@ -182,7 +184,7 @@ def tick():
                 if name == "live":
                     logger.event("EXECUTOR", f"LUK {pos['symbol']} {pct:+.1f}% (${pnl:+.2f}) | {why}")
     # 5 SIGNALS per arm. LIVE (Dip-køb) er slået fra: den køber ikke længere og vises ikke.
-    plans = {n: cfg.arms[n] for n in accts if n in cfg.arms and n not in chance.PAUSED}
+    plans = {n: cfg.arms[n] for n in accts if n in cfg.arms and (free or n not in chance.PAUSED)}
     # Bot nr. 9 handler med reglerne fra den bot, der står bedst lige nu.
     lead = leader.pick(st, cfg)
     star_id = star.apply(st, cfg, chance.STAR_FIXED, acct_label)  # Mellem-pool handler stort
@@ -205,9 +207,9 @@ def tick():
         for n, arm in plans.items():
             # Hver bot ser markedet begge veje og vælger selv: LONG hvis kursen ser ud til at stige,
             # SHORT hvis det spejlvendte marked giver signal (kursen ser ud til at falde).
-            lok, lflags = E.signal(m, arm) if sides.allowed(st, n, "long") else (False, [])
-            can_short = m.get("major") or m["liq"] >= short_floor
-            sok, sflags = E.signal(mm, arm) if can_short and sides.allowed(st, n, "short") else (False, [])
+            lok, lflags = E.signal(m, arm) if free or sides.allowed(st, n, "long") else (False, [])
+            can_short = free or m.get("major") or m["liq"] >= short_floor
+            sok, sflags = E.signal(mm, arm) if can_short and (free or sides.allowed(st, n, "short")) else (False, [])
             if lok and sok:
                 # Begge veje giver signal (fx kun en volumen-spike): kursens retning afgør.
                 lok, sok = (m["ch_m5"] >= 0), (m["ch_m5"] < 0)
@@ -217,7 +219,7 @@ def tick():
                 side, view, flags = "short", mm, ["SHORT"] + [short_flag(f) for f in sflags]
             else:
                 continue
-            fails = security.market_rules(view, arm, hist)
+            fails = [] if free else security.market_rules(view, arm, hist)
             if fails:
                 mfail[cat(fails[0])] += 1
                 continue
@@ -244,18 +246,21 @@ def tick():
             if opened_n[n] >= cfg.max_opens_per_tick:
                 skipped += 1
                 continue
-            if any(p["key"] == k for p in a["positions"]) or a["cooldowns"].get(k, 0) > now():
+            if any(p["key"] == k for p in a["positions"]) or (not free and a["cooldowns"].get(k, 0) > now()):
                 skipped += 1
                 continue
-            if lab.sitting_out(st, n) or rounds.repair_blocks(st, n, view, arm):
+            if not free and (lab.sitting_out(st, n) or rounds.repair_blocks(st, n, view, arm)):
                 skipped += 1
                 continue
             # Spørg holdet: har de andre allerede lært noget om denne mønt i denne retning?
-            team_ok, team_mult, team_why = team.check(st, n, k, side, m["symbol"], accts, acct_label)
+            team_ok, team_mult, team_why = (True, 1.0, "") if free else team.check(st, n, k, side, m["symbol"], accts, acct_label)
             if not team_ok:
                 skipped += 1
                 continue
-            fails, notes = security.security_rules(f, arm, m["chain"]) if not err else ([err], [])
+            if free:
+                fails, notes = [], ["frit slag: ingen rug-tjek"]
+            else:
+                fails, notes = security.security_rules(f, arm, m["chain"]) if not err else ([err], [])
             if fails:
                 rejected[cat(fails[0])] += 1
                 bump(st, "RUGCHECK", "fail")
