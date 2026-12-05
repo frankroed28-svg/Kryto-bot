@@ -45,8 +45,12 @@ def apply(st, cfg):
     team.MAX_CROWD = int(r["max_crowd"])
 
 
+RECENT_SEC = 2 * 3600   # kun de seneste 2 timers handler tæller i en stemme
+
+
 def _closes(names):
     out = {n: [] for n in names}
+    cut = now() - RECENT_SEC
     p = DATA_DIR / "shadow_trades.jsonl"
     if not p.exists():
         return out
@@ -55,7 +59,7 @@ def _closes(names):
             r = json.loads(line)
         except ValueError:
             continue
-        if r.get("type") == "close" and r.get("acct") in out:
+        if r.get("type") == "close" and r.get("acct") in out and float(r.get("ts") or 0) >= cut:
             out[r["acct"]].append(r)
     return {n: rows[-15:] for n, rows in out.items()}
 
@@ -114,6 +118,17 @@ def run(st, cfg, label_of):
     names = [n for n in st.get("accounts", {}) if n not in VOTERS_SKIP]
     closes = _closes(names)
     ballots = {n: _ballot(rows) for n, rows in closes.items() if len(rows) >= MIN_CLOSES}
+    # En bot uden nok nye handler, der har stået stille i 45 min, mens holdet er bagud,
+    # stemmer for at løsne op: større positioner og flere bots i samme mønt.
+    from .pressure import team_status
+    eq, start = team_status(st, cfg)
+    for n in names:
+        if n in ballots:
+            continue
+        acct = st["accounts"].get(n) or {}
+        idle = now() - max(float(acct.get("last_entry_ts") or 0), float((st.get("round") or {}).get("start") or 0))
+        if idle >= 45 * 60 and eq < start:
+            ballots[n] = {"size_mult": 1, "max_crowd": 1, "sl_mult": 0, "short_bias": 0, "short_min_liq": -1}
     rules = current(st)
     notes, tally_view = [], {}
     for key, (_start, lo, hi, step, text, _u) in RULES.items():

@@ -379,6 +379,7 @@ function render(S) {
       <div class="chg ${cls(p)}">${esc(pct(p))}</div>
       ${spark(seriesFor(S, a.id), col(a.id))}
       <div class="row"><span><b class="win">${esc(a.wins)}</b> / <b class="loss">${esc(a.losses)}</b></span>${num(a.open, 0) ? `<span class="open-dot">● ${esc(a.open)} åben</span>` : `<span>${a.winRate != null ? esc(a.winRate) + "% vundet" : "ingen handler"}</span>`}</div>
+      ${S.pressure && S.pressure.levels && S.pressure.levels[a.id] ? `<div class="follows" style="color:var(--amber);font-weight:700">sulten ${esc(S.pressure.levels[a.id])}/4 · løsner op</div>` : ""}
       <div class="go">Se handler ›</div>
     </button>`;
   }).join("");
@@ -424,6 +425,7 @@ function render(S) {
         </div>` : ""}
       </div>
       ${S.leader ? `<div class="meta" style="color:var(--ink)"><span>Holdets leder: <b>${esc(S.leader.label)}</b> · Følg lederen kopierer dens regler (siden ${esc(S.leader.since)})</span></div>` : ""}
+      ${S.pressure && S.pressure.goal && S.pressure.goal.needPerHour > 0 ? `<div class="meta" style="color:var(--red);font-weight:600"><span>Profit-mål: holdet skal tjene ${esc(money(S.pressure.goal.needPerHour))} i timen for at nå over start${S.pressure.goal.lastHour != null ? " · seneste time " + esc(moneySigned(S.pressure.goal.lastHour)) : ""}</span></div>` : ""}
       ${S.team ? `<div class="meta"><span>Holdet har lært af hinanden: sprunget over ${esc(num(S.team.skipped, 0))}× efter andres tab · fulgt en vinder ${esc(num(S.team.followed, 0))}×</span></div>` : ""}
       <div class="meta">
         <span>${esc(totalOpen)} åbne positioner</span>

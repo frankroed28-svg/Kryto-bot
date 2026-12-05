@@ -21,7 +21,7 @@ import sys
 import time
 from collections import Counter
 
-from krypto import config, data as D, engine as E, equity, lab, leader, learner, logger, polymarket, regime, rounds, scanner, security, sides, state, team, vote
+from krypto import config, data as D, engine as E, equity, lab, leader, learner, logger, polymarket, regime, rounds, scanner, pressure, security, sides, state, team, vote
 from krypto.state import now
 
 cfg = config.load()
@@ -132,6 +132,7 @@ def tick():
     st["_no_buy"] = winding
     lab.sync(st, cfg)
     vote.apply(st, cfg)  # holdets vedtagne fælles regler
+    pressure.apply(st, cfg, acct_label)  # profit-mål og sult: står en bot stille, løsner den op
     accts = st["accounts"]
     t0 = now()
     ag = {}
