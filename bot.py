@@ -173,8 +173,10 @@ def tick():
                                    "side": pos.get("side", "long")})
                 if name == "live":
                     logger.event("EXECUTOR", f"LUK {pos['symbol']} {pct:+.1f}% (${pnl:+.2f}) | {why}")
-    # 5 SIGNALS per arm. LIVE (Dip-køb) er slået fra: den køber ikke længere og vises ikke.
+    # 5 SIGNALS. Dip-køb bruger sin egen tilbageslags-strategi. Polymarket er for sig selv.
     plans = {n: cfg.arms[n] for n in accts if n in cfg.arms}
+    if "live" in accts:
+        plans["live"] = live_arm
     # Bot nr. 9 handler med reglerne fra den bot, der står bedst lige nu.
     lead = leader.pick(st, cfg)
     if leader.NAME in accts and lead:
@@ -189,7 +191,8 @@ def tick():
             # Hver bot ser markedet begge veje og vælger selv: LONG hvis kursen ser ud til at stige,
             # SHORT hvis det spejlvendte marked giver signal (kursen ser ud til at falde).
             lok, lflags = E.signal(m, arm) if sides.allowed(st, n, "long") else (False, [])
-            can_short = m.get("major") or m["liq"] >= short_floor
+            # Dip-køb køber kun dip i en optrend. Den shorter ikke.
+            can_short = n != "live" and (m.get("major") or m["liq"] >= short_floor)
             sok, sflags = E.signal(mm, arm) if can_short and sides.allowed(st, n, "short") else (False, [])
             if lok and sok:
                 # Begge veje giver signal (fx kun en volumen-spike): kursens retning afgør.
@@ -348,7 +351,8 @@ def tick():
     }
     state.save(st)
     logger.event("TICK", ("[STOPPET] " if paused else "") + f"#{st['ticks']} {len(markets)} markeder, {len(cand)} kandidater, {fetched} sikkerhedsopslag, "
-                         f"regime {rg['label']} {rg['score']:.0f} | " + " ".join(f"{n}=${v:.0f}" for n, v in vals.items() if n != "live")
+                         f"regime {rg['label']} {rg['score']:.0f}, Dip-køb ${vals.get('live', 0):.2f} | "
+                         + " ".join(f"{n}=${v:.0f}" for n, v in vals.items() if n != "live")
                  + f" ({now()-t0:.0f}s)")
     return st
 
@@ -392,8 +396,6 @@ def status_text():
     if rnd:
         out.append(f"RUNDE {rnd.get('n')} {rnd.get('status')}  {rounds.cph(rnd.get('start') or now())} → {rounds.cph(rnd.get('end') or now())} København")
     for n, a in st["accounts"].items():
-        if n == "live":
-            continue
         out.append(f"{acct_label(n):<12} ${E.equity(a):8.2f}  W/L {a['wins']}/{a['losses']}  åbne {len(a['positions'])}  "
                    f"realiseret ${a['realized_pnl']:+.2f}  gebyr ${a['fees_paid']:.2f} slip ${a['slip_cost']:.2f}")
     out.append("REGIME: " + regime.text(st.get("regime", {})))

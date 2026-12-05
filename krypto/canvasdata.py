@@ -271,8 +271,7 @@ def snapshot(cfg):
                              else (st.get("strategies") or {}).get(n) or ""),
                 "isLeader": n == lead_id}
 
-    # LIVE (Dip-køb) er fjernet fra visningen.
-    order = [*list(cfg.arms), "leder", "polymarket"]
+    order = ["live", *list(cfg.arms), "leder", "polymarket"]
     rows = [acct_row(n, accts[n]) for n in order if n in accts]
     head, crow = read_curves()
     if len(crow) > 120:
@@ -280,12 +279,10 @@ def snapshot(cfg):
         crow = [crow[int(i * step)] for i in range(120)] + [crow[-1]]
     curve = {"t": [_hm(r[0])[:5] for r in crow], "series": [{"id": n, "label": _label(cfg, n),
                                                            "values": [round(r[i], 2) for r in crow]}
-                                                          for i, n in enumerate(head[1:], start=1) if n != "live"]}
+                                                          for i, n in enumerate(head[1:], start=1)]}
 
     positions = []
     for n, a in accts.items():
-        if n == "live":
-            continue
         for p in a["positions"]:
             pnl = E.pos_pnl_pct(p)
             positions.append({
@@ -300,7 +297,15 @@ def snapshot(cfg):
                 "url": p.get("url"), "reason": _cut(p["entry_reason"], 200),
             })
 
-    raw = [r for r in _jsonl(DATA_DIR / "shadow_trades.jsonl") if r.get("acct") and r.get("acct") != "live"]
+    raw = []
+    for r in _jsonl(DATA_DIR / "trades.jsonl"):
+        r = dict(r)
+        r["acct"] = r.get("acct") or "live"
+        raw.append(r)
+    for r in _jsonl(DATA_DIR / "shadow_trades.jsonl"):
+        if (r.get("acct") or "") == "live":
+            continue
+        raw.append(r)
     raw.sort(key=lambda r: r.get("ts") or 0)
     log_rows = []
     trades = []
