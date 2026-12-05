@@ -14,7 +14,7 @@ from .state import now
 
 STAR_POS_PCT = 30.0
 STAR_TOTAL_PCT = 90.0
-STAR_RISK_X = 4.5
+STAR_RISK_X = 6.0
 STAR_LIQ_PCT = 2.0
 STAR_SLIP_CAP = 3.0
 

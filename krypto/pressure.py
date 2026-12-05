@@ -12,7 +12,7 @@
 from .engine import equity
 from .state import now
 
-STEP_MIN = 30
+STEP_MIN = 15          # all in: sulten hurtigere
 MAX_LEVEL = 4
 LOOSEN = 0.15          # 15 % løsere krav pr. trin
 NOTE_EVERY = 30 * 60
