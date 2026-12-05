@@ -318,6 +318,57 @@ def _exposure(acct, condition):
     return sum(p["cost_open"] for p in acct["positions"] if p.get("condition") == condition)
 
 
+MODEL_LIMITS = {"model": True, "clip": 4.0, "max_open": 3, "book_cap": 0.30, "ask_min": 0.15, "ask_max": 0.90}
+
+
+def _model_buy(acct, m, books, limits):
+    """Samlet bot: køb kun når modellens vinderchance er mindst pmodel.EDGE over prisen.
+
+    Runde 1 vandt 57 % af væddemålene, men købte omkring 0,66-0,74 og tabte derfor penge.
+    Her købes kun, hvor sandsynligheden (fra Coinbase-kursen siden vinduet åbnede) slår prisen.
+    """
+    from . import pmodel
+    eq = equity(acct)
+    if len(acct["positions"]) >= limits["max_open"]:
+        return 0
+    if sum(p.get("cost_open") or 0 for p in acct["positions"]) >= eq * limits["book_cap"]:
+        return 0
+    end = _end_ts(m)
+    span = 900 if m["kind"] == "15m" else 3600
+    start = end - span
+    left = end - now()
+    if m["kind"] == "15m" and not (90 < left < 12 * 60):
+        return 0
+    if m["kind"] == "1h" and not (5 * 60 < left < 50 * 60):
+        return 0
+    if _exposure(acct, m["condition"]) > 0:
+        return 0
+    p_up = pmodel.live_prob(m["asset"], start, end)
+    if p_up is None:
+        return 0
+    for side in m["sides"]:
+        q = _tradable(books.get(side["token"]), side.get("gamma"))
+        if not q or not q.get("ask") or not q.get("asks"):
+            continue
+        ask, bid = q["ask"], q.get("bid")
+        if bid is not None and ask - bid > 0.06:
+            continue
+        if not (limits["ask_min"] <= ask <= limits["ask_max"]):
+            continue
+        p = p_up if str(side["name"]).lower().startswith("up") else 1 - p_up
+        if p - ask < pmodel.EDGE:
+            continue
+        usd = min(limits["clip"], eq * 0.1, acct["cash"])
+        if usd < 1:
+            return 0
+        reason = (f"papir (samlet test): {LABEL.get(m['asset'], m['asset'])} {m['kind']} {side['name']} til {ask:.3f}. "
+                  f"Modellen siger {p * 100:.0f} % (kurs vs. vinduets start, {int(left // 60)} min tilbage), "
+                  f"kant {(p - ask) * 100:.0f} point over prisen. Lille beløb: kun en test.")
+        if _fill(acct, m, side, q, usd, reason):
+            return 1
+    return 0
+
+
 def _maybe_buy(acct, m, books, cfg, clip_pct=0.02, limits=None):
     """One modest clip: either the moderate favourite, or the other side to lock a pair.
 
@@ -325,6 +376,8 @@ def _maybe_buy(acct, m, books, cfg, clip_pct=0.02, limits=None):
     Cheap contracts lost money even with a winning record, because each loss
     costs the whole stake and each win only pays the leftover to $1.
     """
+    if (limits or {}).get("model"):
+        return _model_buy(acct, m, books, limits)
     eq = equity(acct)
     if eq <= 0 or acct["cash"] < 5:
         return 0
@@ -499,8 +552,11 @@ def _tick(st, cfg):
         return
     from . import lab, rounds
     stake = rounds.clip_pct(st)
-    limits = rounds.pm_limits(st)
-    limits.update(lab.pm_overlay(st))
+    if st.get("mode") == "samlet":
+        limits = dict(MODEL_LIMITS)
+    else:
+        limits = rounds.pm_limits(st)
+        limits.update(lab.pm_overlay(st))
     n = 0
     ordered = sorted(markets.values(), key=lambda m: (0 if m["kind"] == "15m" else 1, _end_ts(m)))
     for m in ordered:

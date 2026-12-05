@@ -498,5 +498,34 @@ def view(st, cfg):
         "ddStop": DD_STOP,
         "log": b["log"][-60:][::-1],
         "reviews": b["reviews"][-4:][::-1],
-        "backtest": {"ts": bt.get("ts"), "note": bt.get("note"), "polymarket": bt.get("polymarket")},
+        "backtest": {"ts": bt.get("ts"), "note": bt.get("note"), "pools": bt.get("pools"),
+                     "polymarket": bt.get("polymarket")},
+        "rules": RULES_TEXT,
     }
+
+
+RULES_TEXT = [
+    "Rug-tjek som i runde 1 (uændret).",
+    "Stop -1R, halvt salg ved +2R (stop til breakeven), trailing efter +1R.",
+    "Målet (+2R) skal være mindst 1,5x gebyr + slippage (~2 % pr. tur).",
+    "Risiko: højst 1 % af kontoen tabt, hvis stoppet rammes. Højst 20 % i én handel.",
+    "Pulje mindst $50k, stabil likviditet de seneste ticks, handlen højst 0,5 % af puljen.",
+    "Markedshumør: svagt 15 % · køligt 30 % · neutralt 45 % · stærkt 60 % investeret.",
+    "25 % størrelse, indtil backtest (PF ≥ 1,1 på 20+ handler) eller egne handler godkender strategien.",
+    "-10 % fra toppen: alt sælges, og botten handler ikke mere i runden.",
+    "Kapital flyttes mod den strategi, der virker bedst (profit factor i R).",
+    "Polymarket kun som test ($50): køb kun, når modellens chance er 10 point over prisen.",
+]
+
+
+def preview(st, cfg):
+    """Til dashboardet, før runde 2 er startet: hvad den samlede bot vil gøre."""
+    bt = backtest()
+    strategies = []
+    for sid, s in STRATS.items():
+        ok, why = approved(st, sid, bt)
+        strategies.append({"id": sid, "label": s["label"], "desc": s["desc"], "slPct": s["sl_pct"],
+                           "approved": ok, "approvedWhy": why, "backtest": (bt.get("strategies") or {}).get(sid)})
+    return {"strategies": strategies, "rules": RULES_TEXT, "start": float(cfg.start_balance), "pmStart": PM_START,
+            "backtest": {"ts": bt.get("ts"), "note": bt.get("note"), "pools": bt.get("pools"),
+                         "polymarket": bt.get("polymarket")}}
