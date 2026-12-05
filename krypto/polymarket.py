@@ -339,6 +339,9 @@ def _model_buy(acct, m, books, limits):
     mine = [p for p in acct["positions"] if p.get("chain") == "polymarket"]
     if len(mine) >= limits["max_open"]:
         return 0
+    from .samlet import MAX_OPEN
+    if len(acct["positions"]) >= MAX_OPEN:
+        return 0
     if sum(p.get("cost_open") or 0 for p in mine) >= eq * limits["book_cap"]:
         return 0
     end = _end_ts(m)
