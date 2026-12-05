@@ -1,13 +1,13 @@
 {
   "mode": "samlet",
   "updated": "5. dec. 2026 kl. 21:54 (Europe/Copenhagen)",
-  "updatedTs": 1796504073.4034593,
+  "updatedTs": 1796504079.5795,
   "lastTick": "5. dec. 2026 kl. 21:54 (Europe/Copenhagen)",
-  "lastTickTs": 1796504072.9668884,
+  "lastTickTs": 1796504079.27136,
   "lastTickShort": "5/12 21:54",
-  "running": false,
-  "paused": true,
-  "pauseReason": "runde slut",
+  "running": true,
+  "paused": false,
+  "pauseReason": "runde 3",
   "start": 1000.0,
   "samlet": {
     "equity": 1000.0,
@@ -122,34 +122,7 @@
     "ddPct": 0.0,
     "ddStop": 10.0,
     "log": [],
-    "reviews": [
-      {
-        "ts": 1796503827,
-        "final": true,
-        "round": 3,
-        "equity": 1000.0,
-        "pnlPct": 0.0,
-        "total": {
-          "n": 0
-        },
-        "strategies": {
-          "mellem": {
-            "n": 0
-          },
-          "dyk": {
-            "n": 0
-          },
-          "trend": {
-            "n": 0
-          }
-        },
-        "lessons": [
-          "Mellem-pool-trend: for få handler (0) til en konklusion.",
-          "Dyk i optrend: for få handler (0) til en konklusion.",
-          "Trend-følger: for få handler (0) til en konklusion."
-        ]
-      }
-    ],
+    "reviews": [],
     "backtest": {
       "ts": 1796501814,
       "note": "Kun puljer, der findes i dag (overlevelses-skævhed). Likviditet er dagens tal. Køb/salg-flow og rug-tjek kan ikke backtestes. Godkendt = PF >= 1,1 på mindst 20 handler.",
@@ -232,27 +205,19 @@
   },
   "round": {
     "n": 3,
-    "status": "finished",
-    "start": 1796503804.7544732,
+    "status": "running",
+    "start": 1796504079.27136,
     "end": null,
-    "startLabel": "2026-12-05 21:50",
+    "startLabel": "2026-12-05 21:54",
     "endLabel": "",
     "sellUntil": null,
-    "ended": true,
+    "ended": false,
     "winding": false
   },
   "talk": [
     {
-      "t": "21:50",
-      "text": "Samlet bot: +0,0% · 0/0 · gevinst +0,0% mod tab +0,0%. Fører. Holder grebene."
-    },
-    {
-      "t": "21:50",
-      "text": "GENNEMGANG (rundeslut): $1.000 (+0,0 %), 0 handler. Mellem-pool-trend: for få handler (0) til en konklusion. Dyk i optrend: for få handler (0) til en konklusion. Trend-følger: for få handler (0) til en konklusion."
-    },
-    {
-      "t": "21:50",
-      "text": "RUNDE 3 STARTER: ÉN samlet bot med Mellem-pool-trend, Dyk i optrend, Trend-følger og Polymarket fra samme konto, uden tidsgrænse. Bygget på lektierne fra runde 1: få, stramme handler, mål større end omkostningerne, ingen tynde pools og ingen frit slag."
+      "t": "21:54",
+      "text": "RUNDE 3 STARTER: ÉN samlet bot med Mellem-pool-trend, Dyk i optrend, Trend-følger og Polymarket fra samme konto, uden tidsgrænse. Bygget på lektierne fra runde 3: få, stramme handler, mål større end omkostningerne, ingen tynde pools og ingen frit slag."
     }
   ],
   "tail": [
@@ -261,7 +226,8 @@
     "[12-05 21:51:26] [TICK    ] [PAUSE] runde slut #2",
     "[12-05 21:52:29] [TICK    ] [PAUSE] runde slut #3",
     "[12-05 21:53:29] [TICK    ] [PAUSE] runde slut #4",
-    "[12-05 21:54:32] [TICK    ] [PAUSE] runde slut #5"
+    "[12-05 21:54:32] [TICK    ] [PAUSE] runde slut #5",
+    "[12-05 21:54:39] [CONTROL ] START: runde 3 (efter runde 3), saldo nulstillet, læring beholdt"
   ],
   "prev": {
     "n": 1,
