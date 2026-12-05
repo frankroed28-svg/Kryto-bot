@@ -1,20 +1,20 @@
 {
   "mode": "samlet",
   "updated": "5. dec. 2026 kl. 22:22 (Europe/Copenhagen)",
-  "updatedTs": 1796505735.8864822,
-  "lastTick": "5. dec. 2026 kl. 22:21 (Europe/Copenhagen)",
-  "lastTickTs": 1796505686.3435042,
-  "lastTickShort": "5/12 22:21",
+  "updatedTs": 1796505750.5649552,
+  "lastTick": "5. dec. 2026 kl. 22:22 (Europe/Copenhagen)",
+  "lastTickTs": 1796505750.083202,
+  "lastTickShort": "5/12 22:22",
   "running": true,
   "paused": false,
   "pauseReason": "runde 3",
   "start": 1000.0,
   "samlet": {
-    "equity": 980.58,
+    "equity": 979.18,
     "start": 1000.0,
-    "pnlPct": -1.94,
-    "pnlUsd": -19.42,
-    "cash": 975.87,
+    "pnlPct": -2.08,
+    "pnlUsd": -20.82,
+    "cash": 926.85,
     "pm": {
       "n": 4,
       "wins": 0,
@@ -23,14 +23,14 @@
       "invested": 8.06
     },
     "realized": -16.07,
-    "fees": 0.13,
-    "slip": 0.0,
+    "fees": 0.18,
+    "slip": 0.02,
     "wins": 0,
     "losses": 4,
     "band": "køligt",
     "capPct": 30.0,
-    "investedPct": 0.4,
-    "score": 47.5,
+    "investedPct": 0.8,
+    "score": 47.1,
     "strategies": [
       {
         "id": "mellem",
@@ -39,7 +39,7 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.479,
+        "weight": 0.185,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 4,75 på 4 handler - 25 % størrelse",
@@ -58,7 +58,8 @@
           "label": "Mellem-pool-trend",
           "approved": false
         },
-        "slPct": 6.0
+        "slPct": 6.0,
+        "group": "meme"
       },
       {
         "id": "dyk",
@@ -67,7 +68,7 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.329,
+        "weight": 0.127,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 1,03 på 9 handler - 25 % størrelse",
@@ -86,7 +87,8 @@
           "label": "Dyk i optrend",
           "approved": false
         },
-        "slPct": 5.0
+        "slPct": 5.0,
+        "group": "meme"
       },
       {
         "id": "trend",
@@ -95,7 +97,7 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.192,
+        "weight": 0.074,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,60 på 53 handler - underkendt, 10 % størrelse",
@@ -114,14 +116,108 @@
           "label": "Trend-følger",
           "approved": false
         },
-        "slPct": 7.0
+        "slPct": 7.0,
+        "group": "meme"
+      },
+      {
+        "id": "grid",
+        "label": "Grid trading",
+        "desc": "Sidelæns marked: køb på gitterlinjer, sælg en linje højere",
+        "stats": {
+          "n": 0
+        },
+        "weight": 0.123,
+        "active": true,
+        "approved": false,
+        "approvedWhy": "ingen backtest endnu - 25 % størrelse",
+        "sizeMult": 0.25,
+        "open": 0,
+        "backtest": null,
+        "slPct": 8.0,
+        "group": "major"
+      },
+      {
+        "id": "dca",
+        "label": "Smart DCA",
+        "desc": "Køb dyk, køb mere ved -3/-6/-9 %, sælg samlet ved +2 %",
+        "stats": {
+          "n": 0
+        },
+        "weight": 0.123,
+        "active": true,
+        "approved": false,
+        "approvedWhy": "ingen backtest endnu - 25 % størrelse",
+        "sizeMult": 0.25,
+        "open": 0,
+        "backtest": null,
+        "slPct": 15.0,
+        "group": "major"
+      },
+      {
+        "id": "ema",
+        "label": "EMA/RSI-trend",
+        "desc": "20 EMA over 50 EMA og RSI 50-70 på 15 min",
+        "stats": {
+          "n": 0
+        },
+        "weight": 0.123,
+        "active": true,
+        "approved": false,
+        "approvedWhy": "ingen backtest endnu - 25 % størrelse",
+        "sizeMult": 0.25,
+        "open": 0,
+        "backtest": null,
+        "slPct": 3.0,
+        "group": "major"
+      },
+      {
+        "id": "sentiment",
+        "label": "Sentiment",
+        "desc": "Fear & Greed: køb BTC, når ekstrem frygt vender",
+        "stats": {
+          "n": 0
+        },
+        "weight": 0.123,
+        "active": true,
+        "approved": false,
+        "approvedWhy": "ingen backtest endnu - 25 % størrelse",
+        "sizeMult": 0.25,
+        "open": 1,
+        "backtest": null,
+        "slPct": 5.0,
+        "group": "major"
+      },
+      {
+        "id": "funding",
+        "label": "Funding-arbitrage",
+        "desc": "Spot long + perp short: tjen fundingrenten, prisneutral",
+        "stats": {
+          "n": 0
+        },
+        "weight": 0.123,
+        "active": true,
+        "approved": false,
+        "approvedWhy": "ingen backtest endnu - 25 % størrelse",
+        "sizeMult": 0.25,
+        "open": 0,
+        "backtest": null,
+        "slPct": 2.0,
+        "group": "major"
       }
     ],
     "halted": false,
     "peak": 1000.06,
-    "ddPct": 1.95,
+    "ddPct": 2.09,
     "ddStop": 10.0,
     "log": [
+      {
+        "ts": 1796505749,
+        "kind": "køb",
+        "sym": "BTC",
+        "strat": "sentiment",
+        "size": 49.03,
+        "why": "[Sentiment] Fear & Greed 6 → 9 (ekstrem frygt vender), kurs over 20 EMA. Stop -5 %, trailing -3 %, højst 48 t."
+      },
       {
         "ts": 1796505685,
         "kind": "køb",
@@ -276,7 +372,8 @@
       "25 % størrelse, indtil backtest (PF ≥ 1,1 på 20+ handler) eller egne handler (PF ≥ 1,2 på 10+) godkender strategien. Underkendt i backtest (PF < 0,8 på 20+): 10 % størrelse.",
       "-10 % fra toppen: alt sælges, og botten handler ikke mere i runden.",
       "Kapital flyttes mod den strategi, der virker bedst (profit factor i R).",
-      "Polymarket fra samme konto: højst 5 % af kontoen, $4 pr. køb, kun når modellens chance er 10 point over prisen."
+      "Polymarket fra samme konto: højst 5 % af kontoen, $4 pr. køb, kun når modellens chance er 10 point over prisen.",
+      "Store mønter (BTC, ETH, SOL via Coinbase-kurser): Grid i sidelæns marked, Smart DCA i fald (højst 3 ekstra køb, stop -15 %), EMA/RSI-trend, Sentiment (Fear & Greed) og Funding-arbitrage (Hyperliquid). Omkostning 0,1 % + 0,05 % pr. vej."
     ]
   },
   "positions": [
@@ -287,13 +384,13 @@
       "symbol": "BTC 15m Down",
       "chain": "polymarket",
       "size": 4.05,
-      "pnlPct": -60.2,
+      "pnlPct": -68.4,
       "r": null,
       "heldMin": 4,
       "tp1": false,
       "trailing": false,
       "entry": 0.49,
-      "last": 0.195,
+      "last": 0.155,
       "stop": 0,
       "slPct": null,
       "url": "https://polymarket.com/event/btc-updown-15m-1796505300",
@@ -306,17 +403,36 @@
       "symbol": "ETH 15m Down",
       "chain": "polymarket",
       "size": 4.01,
-      "pnlPct": -22.2,
+      "pnlPct": -47.2,
       "r": null,
       "heldMin": 1,
       "tp1": false,
       "trailing": false,
       "entry": 0.18,
-      "last": 0.14,
+      "last": 0.095,
       "stop": 0,
       "slPct": null,
       "url": "https://polymarket.com/event/eth-updown-15m-1796505300",
       "reason": "papir (samlet bot): ETH 15m Down til 0.180. Modellen siger 38 % (kurs vs. vinduets start, 8 min tilbage), kant 20 point over prisen. Lille beløb: kun en test."
+    },
+    {
+      "acctId": "samlet",
+      "strat": "sentiment",
+      "stratLabel": "Sentiment",
+      "symbol": "BTC",
+      "chain": "cex",
+      "size": 49.03,
+      "pnlPct": -0.0,
+      "r": -0.01,
+      "heldMin": 0,
+      "tp1": false,
+      "trailing": false,
+      "entry": 43637.777985,
+      "last": 43615.97,
+      "stop": 0,
+      "slPct": 5.0,
+      "url": "https://www.coinbase.com/advanced-trade/spot/BTC-USD",
+      "reason": "[Sentiment] Fear & Greed 6 → 9 (ekstrem frygt vender), kurs over 20 EMA. Stop -5 %, trailing -3 %, højst 48 t."
     }
   ],
   "trades": [
@@ -417,7 +533,8 @@
       "22:18",
       "22:19",
       "22:20",
-      "22:21"
+      "22:21",
+      "22:22"
     ],
     "values": [
       1000.0,
@@ -450,15 +567,16 @@
       983.61,
       983.12,
       983.27,
-      980.58
+      980.58,
+      979.18
     ]
   },
   "regime": {
-    "score": 47.5,
+    "score": 47.1,
     "label": "neutral",
     "sol": -7.6,
     "eth": -12.62,
-    "text": "neutral 48/100 · SOL -7.6% ETH -12.6% (24t) · bredde 70% grønne (1t) · 84 aktive"
+    "text": "neutral 47/100 · SOL -7.6% ETH -12.6% (24t) · bredde 70% grønne (1t) · 83 aktive"
   },
   "round": {
     "n": 3,
@@ -478,7 +596,6 @@
     }
   ],
   "tail": [
-    "[12-05 22:13:10] [TICK    ] #18 207 markeder, 0 kandidater, humør køligt 43 (loft 30.0%, investeret 1.2%) | samlet=$989 (10s)",
     "[12-05 22:14:12] [TICK    ] #19 202 markeder, 0 kandidater, humør køligt 43 (loft 30.0%, investeret 1.2%) | samlet=$994 (9s)",
     "[12-05 22:15:12] [TICK    ] #20 217 markeder, 0 kandidater, humør køligt 45 (loft 30.0%, investeret 1.2%) | samlet=$990 (9s)",
     "[12-05 22:16:16] [TICK    ] #21 194 markeder, 0 kandidater, humør køligt 45 (loft 30.0%, investeret 1.2%) | samlet=$990 (9s)",
@@ -491,7 +608,8 @@
     "[12-05 22:20:24] [POLYMARKET] LUK BTC 15m Down $-4.05 (-100.0%) | afgjort Up: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende",
     "[12-05 22:20:25] [TICK    ] #25 201 markeder, 0 kandidater, humør køligt 45 (loft 30.0%, investeret 0.8%) | samlet=$983 (11s)",
     "[12-05 22:21:25] [POLYMARKET] KØB ETH 15m Down $4.01 @ 0.180 slip 0.00% | papir (samlet bot): ETH 15m Down til 0.180. Modellen siger 38 % (kurs vs. vinduets start, 8 min tilbage), kant 20 point over prisen. Lille beløb: kun en test.",
-    "[12-05 22:21:26] [TICK    ] #26 209 markeder, 0 kandidater, humør køligt 48 (loft 30.0%, investeret 0.4%) | samlet=$981 (10s)"
+    "[12-05 22:21:26] [TICK    ] #26 209 markeder, 0 kandidater, humør køligt 48 (loft 30.0%, investeret 0.4%) | samlet=$981 (10s)",
+    "[12-05 22:22:30] [TICK    ] #27 210 markeder, 0 kandidater, humør køligt 47 (loft 30.0%, investeret 0.8%) | samlet=$979 (12s)"
   ],
   "prev": {
     "n": 1,
@@ -606,7 +724,7 @@
       }
     ]
   },
-  "markets": 209,
+  "markets": 210,
   "candidates": [],
   "marketFails": [
     [
@@ -615,7 +733,7 @@
     ],
     [
       "for",
-      1
+      2
     ],
     [
       "likviditet",
