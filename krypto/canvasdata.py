@@ -7,7 +7,7 @@ import json
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from . import engine as E, rounds
+from . import engine as E, rounds, sides
 from .config import DATA_DIR, ROOT
 from .equity import read_curves
 from .regime import text as regime_text
@@ -143,7 +143,7 @@ def _agent_cards(st, cfg, live, rg, L, flow, stats):
         o = opens[-1]
         acct = "LIVE" if o["acct"] == "live" else _label(cfg, o["acct"])
         ex_badge, ex_tone = "LIVE", "ok"
-        ex_detail = f"LONG ${o['sym']} slip {o.get('slip', 0):.1f}% · {acct}"
+        ex_detail = f"{(o.get('side') or 'long').upper()} ${o['sym']} slip {o.get('slip', 0):.1f}% · {acct}"
     elif closes:
         c = closes[-1]
         ex_badge, ex_tone = "WRITE", "warn"
@@ -151,9 +151,9 @@ def _agent_cards(st, cfg, live, rg, L, flow, stats):
     elif open_n:
         # leftover open (shadow or live) from earlier ticks
         pos = next(p for a in st["accounts"].values() for p in a["positions"])
-        pnl = (pos["last_price"] / pos["entry_price"] - 1) * 100 if pos["entry_price"] else 0
+        pnl = E.pos_pnl_pct(pos)
         ex_badge, ex_tone = "LIVE", "ok"
-        ex_detail = f"LONG ${pos['symbol']} {pnl:+.1f}% live · slip {pos.get('entry_slip', 0):.1f}%"
+        ex_detail = f"{(pos.get('side') or 'long').upper()} ${pos['symbol']} {pnl:+.1f}% live · slip {pos.get('entry_slip', 0):.1f}%"
     else:
         ex_badge, ex_tone, ex_detail = "IDLE", "idle", "ingen åben LIVE-handel"
 
@@ -287,8 +287,9 @@ def snapshot(cfg):
         if n == "live":
             continue
         for p in a["positions"]:
-            pnl = (p["last_price"] / p["entry_price"] - 1) * 100 if p["entry_price"] else 0
+            pnl = E.pos_pnl_pct(p)
             positions.append({
+                "side": p.get("side", "long"),
                 "acct": _label(cfg, n), "acctId": n, "symbol": p["symbol"], "chain": p["chain"],
                 "size": round(p.get("cost_open") or p["cost"], 2), "cost": round(p["cost"], 2),
                 "pnlPct": round(pnl, 1),
@@ -325,9 +326,10 @@ def snapshot(cfg):
                 "pnlPct": round(r.get("pnl_pct") or 0, 1), "pnlUsd": round(r.get("pnl_usd") or 0, 2),
                 "size": round(r.get("size_usd") or 0, 2), "heldMin": round(r.get("held_min") or 0),
                 "exit": _cut(r.get("reason"), 110), "entry": _cut(r.get("entry_reason", ""), 220),
-                "url": r.get("url")})
+                "url": r.get("url"), "side": r.get("side", "long")})
         if kind == "close":
             trades.append({"time": _short(r["ts"]), "acct": _label(cfg, r["acct"]), "acctId": r["acct"], "symbol": r["symbol"],
+                           "side": r.get("side", "long"),
                            "pnlPct": round(r["pnl_pct"], 1), "pnlUsd": round(r["pnl_usd"], 2),
                            "heldMin": round(r.get("held_min", 0)),
                            "exit": _cut(r["reason"], 90), "entry": _cut(r.get("entry_reason", ""), 170)})
@@ -408,6 +410,7 @@ def snapshot(cfg):
         },
         "watching": (st.get("agents") or {}).get("scanner", {}).get("markets") or 0,
         "round": round_view,
+        "sides": sides.view(st),
         "leader": ({"id": lead_id, "label": _label(cfg, lead_id), "since": _short(lead_box.get("since")),
                     "switches": len(lead_box.get("switches") or [])} if lead_id else None),
     }

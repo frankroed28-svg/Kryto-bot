@@ -121,6 +121,8 @@
   .trow.open .more { display: block; }
   .trow .more p { margin: 6px 0 0; word-break: break-word; }
   .tag { display: inline-block; width: 8px; height: 8px; border-radius: 99px; margin-right: 6px; vertical-align: middle; }
+  .side { font-size: 10px; font-weight: 700; letter-spacing: .05em; padding: 1px 6px; border-radius: 6px; background: var(--green-bg); color: var(--green); vertical-align: 2px; margin-left: 4px; }
+  .side.short { background: var(--red-bg); color: var(--red); }
   .empty { color: var(--mute); font-size: 14px; padding: 10px 2px; }
 
   .gauge { position: relative; height: 10px; border-radius: 99px; margin-top: 10px;
@@ -304,13 +306,16 @@ function lineChart(S, ids, H) {
 }
 
 /* ---------- trade rows ---------- */
+function sideTag(side) {
+  return side === "short" ? ` <span class="side short">SHORT</span>` : ` <span class="side">LONG</span>`;
+}
 function tradeRow(t, key, showAcct, S) {
   const open = openRows.has(key);
   const acctLabel = showAcct ? (arr(S.accounts).find((a) => a.id === t.acctId) || {}).label || t.acct || "" : "";
   return `<div class="trow${open ? " open" : ""}" data-key="${esc(key)}">
     <button type="button" data-toggle="${esc(key)}" aria-expanded="${open}">
       <span style="min-width:0">
-        <div class="sym">${showAcct ? `<i class="tag" style="background:${col(t.acctId)}"></i>` : ""}${esc(t.symbol)}</div>
+        <div class="sym">${showAcct ? `<i class="tag" style="background:${col(t.acctId)}"></i>` : ""}${esc(t.symbol)}${sideTag(t.side)}</div>
         <div class="sub">${esc(t.time)}${showAcct ? " · " + esc(acctLabel) : ""}${t.heldMin != null ? " · " + esc(held(t.heldMin)) : ""}</div>
       </span>
       <span class="res ${cls(num(t.pnlUsd, 0))}">${esc(moneySigned(t.pnlUsd))}<small>${esc(pct(t.pnlPct))}</small></span>
@@ -465,9 +470,16 @@ function renderSheet(S, id) {
   const losses = all.filter((t) => num(t.pnlUsd, 0) <= 0);
   const avgLoss = losses.length ? losses.reduce((s, t) => s + num(t.pnlUsd, 0), 0) / losses.length : 0;
   const costs = num(a.fees, 0) + num(a.slip, 0);
+  const sd = (S.sides && S.sides[id]) || null;
+  const sideLine = (k) => {
+    const x = sd && sd[k];
+    const paused = sd && arr(sd.blocked).includes(k);
+    if (!x || !x.n) return `<div class="s">${k}: ingen endnu${paused ? " · pause" : ""}</div>`;
+    return `<div class="s">${k}: ${esc(x.n)} handler, snit <b class="${cls(x.mean)}">${esc(pct(x.mean))}</b>${paused ? ` · <b class="loss">pause</b>` : ""}</div>`;
+  };
 
   const posHtml = pos.length ? pos.map((x) => `<div class="pos">
-      <div class="hd"><span>${esc(x.symbol)} <span class="mute" style="font-weight:400;font-size:12px">${esc(x.chain)}</span></span><span class="${cls(num(x.pnlPct, 0))}">${esc(pct(x.pnlPct))}</span></div>
+      <div class="hd"><span>${esc(x.symbol)}${sideTag(x.side)} <span class="mute" style="font-weight:400;font-size:12px">${esc(x.chain)}</span></span><span class="${cls(num(x.pnlPct, 0))}">${esc(pct(x.pnlPct))}</span></div>
       <div class="facts">
         <span>${esc(money(x.size))}</span><span>${esc(held(x.heldMin))}</span>
         <span>købt ${esc(fmtPx(x.entry))}</span><span>nu ${esc(fmtPx(x.last))}</span>
@@ -498,6 +510,10 @@ function renderSheet(S, id) {
         <div class="stat"><div class="lbl">Gns. gevinst</div><div class="v win">${esc(moneySigned(avgWin))}</div><div class="s">bedste ${best ? esc(best.symbol) + " " + esc(moneySigned(best.pnlUsd)) : "—"}</div></div>
         <div class="stat"><div class="lbl">Gns. tab</div><div class="v loss">${esc(moneySigned(avgLoss))}</div><div class="s">værste ${worst ? esc(worst.symbol) + " " + esc(moneySigned(worst.pnlUsd)) : "—"}</div></div>
         <div class="stat"><div class="lbl">Fald fra top</div><div class="v">${esc(fmt(num(a.ddPct, 0), 1))} %</div><div class="s">drawdown</div></div>
+        <div class="stat wide" style="display:block">
+          <div class="lbl">Retning · botten vælger selv</div>
+          ${sideLine("long")}${sideLine("short")}
+        </div>
       </div>
       <section class="card chart"><div class="lbl">Saldo over tid</div>${lineChart(S, [id], 170)}</section>
       <section class="card"><div class="lbl">Åbne positioner (${pos.length})</div>${posHtml}</section>

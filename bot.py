@@ -21,7 +21,7 @@ import sys
 import time
 from collections import Counter
 
-from krypto import config, data as D, engine as E, equity, lab, leader, learner, logger, polymarket, regime, rounds, scanner, security, state
+from krypto import config, data as D, engine as E, equity, lab, leader, learner, logger, polymarket, regime, rounds, scanner, security, sides, state
 from krypto.state import now
 
 cfg = config.load()
@@ -30,6 +30,20 @@ DATA = config.DATA_DIR
 
 def cat(x):
     return re.sub(r"\s+", " ", re.sub(r"(^|\s)([$0-9<>≥+(?-][^\s]*)", " ", x.split(";")[0])).strip()
+
+
+def short_flag(f):
+    """Signal-tekst fra det spejlvendte marked, skrevet som det rigtige fald."""
+    if f.startswith("tilbageslag"):
+        # Spejlet tilbageslag = et kort opspring i en nedtrend.
+        f = f.replace("tilbageslag 5m -", "opspring 5m +").replace("i optrend", "i nedtrend")
+        return re.sub(r"(1t|24t) \+", r"\1 -", f)
+    if f.startswith("major dip 5m -"):
+        return f.replace("major dip 5m -", "major pop 5m +")
+    f = f.replace("køb/salg", "salg/køb")
+    if f.startswith("trend "):
+        f = "fald " + f[len("trend "):]
+    return re.sub(r"(5m|1t|24t) \+", r"\1 -", f)
 
 
 def bump(st, agent, key, n=1):
@@ -79,6 +93,7 @@ def liquidate(st, why):
         arm = cfg.arms.get(p.get("arm")) or (cfg.live_strategy if n == "live" else None)
         cool = arm.cooldown_min if arm is not None else 0
         pnl, pct = E.close(a, p, m, cfg, reason, cool)
+        sides.record(st, n, p.get("side"), pct)
         rounds.remember(st, n, p, pct)
         lab.record(st, n, pct, p.get("lab"))
         out.append(f"{acct_label(n)}: {p['symbol']} {pct:+.1f}% (${pnl:+.2f})")
@@ -150,10 +165,12 @@ def tick():
             why = E.manage(a, pos, m, arm, cfg)
             if why:
                 pnl, pct = E.close(a, pos, m, cfg, why, arm.cooldown_min)
+                sides.record(st, name, pos.get("side"), pct)
                 rounds.remember(st, name, pos, pct)
                 lab.record(st, name, pct, pos.get("lab"))
                 bump(st, "EXECUTOR", "closes")
-                flow_close.append({"acct": name, "sym": pos["symbol"], "pnl": round(pnl, 2), "pct": round(pct, 1), "why": why})
+                flow_close.append({"acct": name, "sym": pos["symbol"], "pnl": round(pnl, 2), "pct": round(pct, 1), "why": why,
+                                   "side": pos.get("side", "long")})
                 if name == "live":
                     logger.event("EXECUTOR", f"LUK {pos['symbol']} {pct:+.1f}% (${pnl:+.2f}) | {why}")
     # 5 SIGNALS per arm. LIVE (Dip-køb) er slået fra: den køber ikke længere og vises ikke.
@@ -164,16 +181,30 @@ def tick():
         plans[leader.NAME] = leader.arm(cfg, lead)
     cand = {}
     mfail = Counter()
+    short_floor = float(getattr(cfg, "short_min_liq", 50000))
     for k, m in markets.items():
+        mm = E.mirror(m)
+        hist = lh.get(k, [])[:-1]
         for n, arm in plans.items():
-            ok, flags = E.signal(m, arm)
-            if not ok:
+            # Hver bot ser markedet begge veje og vælger selv: LONG hvis kursen ser ud til at stige,
+            # SHORT hvis det spejlvendte marked giver signal (kursen ser ud til at falde).
+            lok, lflags = E.signal(m, arm) if sides.allowed(st, n, "long") else (False, [])
+            can_short = m.get("major") or m["liq"] >= short_floor
+            sok, sflags = E.signal(mm, arm) if can_short and sides.allowed(st, n, "short") else (False, [])
+            if lok and sok:
+                # Begge veje giver signal (fx kun en volumen-spike): kursens retning afgør.
+                lok, sok = (m["ch_m5"] >= 0), (m["ch_m5"] < 0)
+            if lok:
+                side, view, flags = "long", m, lflags
+            elif sok:
+                side, view, flags = "short", mm, ["SHORT"] + [short_flag(f) for f in sflags]
+            else:
                 continue
-            fails = security.market_rules(m, arm, lh.get(k, [])[:-1])
+            fails = security.market_rules(view, arm, hist)
             if fails:
                 mfail[cat(fails[0])] += 1
                 continue
-            cand.setdefault(k, {})[n] = flags
+            cand.setdefault(k, {})[n] = (flags, side)
     bump(st, "SIGNAL", "signals", len(cand))
     ranked = sorted(cand, key=lambda k: (len(cand[k]), markets[k].get("vol_ratio") or 0, markets[k]["vol_m5"]), reverse=True)
     # 6 RUG CHECK v2 + SIZER + EXECUTOR
@@ -190,15 +221,16 @@ def tick():
         f, err, did = security.facts(m, st, cfg)
         fetched += 1 if did else 0
         feats = learner.features(m, f, rg)
-        for n, flags in cand[k].items():
+        for n, (flags, side) in cand[k].items():
             a, arm = accts[n], plans[n]
+            view = m if side == "long" else E.mirror(m)
             if opened_n[n] >= cfg.max_opens_per_tick:
                 skipped += 1
                 continue
             if any(p["key"] == k for p in a["positions"]) or a["cooldowns"].get(k, 0) > now():
                 skipped += 1
                 continue
-            if lab.sitting_out(st, n) or rounds.repair_blocks(st, n, m, arm):
+            if lab.sitting_out(st, n) or rounds.repair_blocks(st, n, view, arm):
                 skipped += 1
                 continue
             fails, notes = security.security_rules(f, arm, m["chain"]) if not err else ([err], [])
@@ -215,7 +247,7 @@ def tick():
                 skipped += 1
                 logger.event("REGIME", f"{m['symbol']}: springer over, regime {rg['score']:.0f} < {arm.regime_min}")
                 continue
-            mult = 1.0
+            mult = sides.size_mult(st, n, side, rg)
             if n == "live":
                 why = learner.blocked_reason(L, feats)
                 if why:
@@ -243,17 +275,20 @@ def tick():
             bump(st, "SIZER", "sized")
             eq_now = max(E.equity(a), 1e-9)
             flow_size.append({"sym": m["symbol"], "ok": True, "note": sz, "acct": n, "pct": round(sz_usd / eq_now * 100, 1)})
-            reason = (f"[{arm.label}] signal: {', '.join(flags)} | rug-check v2 OK: {', '.join(notes)} | "
+            reason = (f"[{arm.label}]{' SHORT' if side == 'short' else ''} signal: {', '.join(flags)} | rug-check v2 OK: {', '.join(notes)} | "
                       f"regime {rg['label']} {rg['score']:.0f} | størrelse {sz}")
-            pos = E.open_pos(a, m, sz_usd, arm, cfg, reason, feats)
+            pos = E.open_pos(a, m, sz_usd, arm, cfg, reason, feats, side=side)
             if pos:
                 pos["lab"] = lab.active_id(st, n)
                 opened_n[n] += 1
                 bump(st, "EXECUTOR", "opens")
-                flow_open.append({"acct": n, "sym": m["symbol"], "size": sz_usd, "slip": pos["entry_slip"], "reason": reason})
+                flow_open.append({"acct": n, "sym": m["symbol"], "size": sz_usd, "slip": pos["entry_slip"], "reason": reason,
+                                  "side": side})
                 if n == "live":
                     opened.append(m["symbol"])
                     logger.event("EXECUTOR", f"KØB {m['symbol']} ${sz_usd:.2f} [{arm.label}] | {reason}")
+    for note in sides.review(st, acct_label):
+        logger.event("RETNING", note)
     # Polymarket is its own paper book. A dead API must not fail the crypto tick.
     try:
         polymarket.tick(st, cfg)
