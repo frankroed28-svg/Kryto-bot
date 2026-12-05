@@ -1,10 +1,10 @@
 {
   "mode": "samlet",
-  "updated": "5. dec. 2026 kl. 22:06 (Europe/Copenhagen)",
-  "updatedTs": 1796504760.017973,
-  "lastTick": "5. dec. 2026 kl. 22:05 (Europe/Copenhagen)",
-  "lastTickTs": 1796504759.534114,
-  "lastTickShort": "5/12 22:05",
+  "updated": "5. dec. 2026 kl. 22:07 (Europe/Copenhagen)",
+  "updatedTs": 1796504869.7790036,
+  "lastTick": "5. dec. 2026 kl. 22:06 (Europe/Copenhagen)",
+  "lastTickTs": 1796504819.2885287,
+  "lastTickShort": "5/12 22:06",
   "running": true,
   "paused": false,
   "pauseReason": "runde 3",
@@ -29,8 +29,8 @@
     "losses": 1,
     "band": "køligt",
     "capPct": 30.0,
-    "investedPct": 0.4,
-    "score": 45.6,
+    "investedPct": 0.0,
+    "score": 42.5,
     "strategies": [
       {
         "id": "mellem",
@@ -235,6 +235,7 @@
       "22:02",
       "22:03",
       "22:04",
+      "22:06",
       "22:06"
     ],
     "values": [
@@ -253,15 +254,16 @@
       996.06,
       996.06,
       996.06,
+      995.99,
       995.99
     ]
   },
   "regime": {
-    "score": 45.6,
-    "label": "neutral",
+    "score": 42.5,
+    "label": "kølig",
     "sol": -8.69,
     "eth": -13.34,
-    "text": "neutral 46/100 · SOL -8.7% ETH -13.3% (24t) · bredde 67% grønne (1t) · 66 aktive"
+    "text": "kølig 42/100 · SOL -8.7% ETH -13.3% (24t) · bredde 62% grønne (1t) · 65 aktive"
   },
   "round": {
     "n": 3,
@@ -281,7 +283,6 @@
     }
   ],
   "tail": [
-    "[12-05 21:54:39] [CONTROL ] START: runde 3 (efter runde 3), saldo nulstillet, læring beholdt",
     "[12-05 21:55:43] [POLYMARKET] KØB ETH 15m Down $4.01 @ 0.300 slip 0.00% | papir (samlet bot): ETH 15m Down til 0.300. Modellen siger 44 % (kurs vs. vinduets start, 4 min tilbage), kant 14 point over prisen. Lille beløb: kun en test.",
     "[12-05 21:55:43] [TICK    ] #1 207 markeder, 0 kandidater, humør køligt 44 (loft 30.0%, investeret 0.0%) | samlet=$1000 (11s)",
     "[12-05 21:56:42] [TICK    ] #2 181 markeder, 0 kandidater, humør køligt 46 (loft 30.0%, investeret 0.4%) | samlet=$998 (10s)",
@@ -294,7 +295,8 @@
     "[12-05 22:03:55] [TICK    ] #9 204 markeder, 0 kandidater, humør køligt 44 (loft 30.0%, investeret 0.4%) | samlet=$996 (9s)",
     "[12-05 22:04:56] [TICK    ] #10 213 markeder, 0 kandidater, humør køligt 45 (loft 30.0%, investeret 0.4%) | samlet=$996 (9s)",
     "[12-05 22:05:58] [POLYMARKET] LUK ETH 15m Down $-4.01 (-100.0%) | afgjort Up: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende",
-    "[12-05 22:05:59] [TICK    ] #11 198 markeder, 0 kandidater, humør køligt 46 (loft 30.0%, investeret 0.4%) | samlet=$996 (10s)"
+    "[12-05 22:05:59] [TICK    ] #11 198 markeder, 0 kandidater, humør køligt 46 (loft 30.0%, investeret 0.4%) | samlet=$996 (10s)",
+    "[12-05 22:06:59] [TICK    ] #12 197 markeder, 0 kandidater, humør køligt 42 (loft 30.0%, investeret 0.0%) | samlet=$996 (10s)"
   ],
   "prev": {
     "n": 1,
@@ -409,7 +411,7 @@
       }
     ]
   },
-  "markets": 198,
+  "markets": 197,
   "candidates": [],
   "marketFails": [
     [
@@ -418,10 +420,14 @@
     ],
     [
       "for",
-      2
+      3
     ],
     [
       "ustabil likviditet",
+      2
+    ],
+    [
+      "likviditet",
       1
     ]
   ]
