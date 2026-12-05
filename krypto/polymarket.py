@@ -141,6 +141,7 @@ def _book(token, timeout):
         "ask": asks[0][0] if asks else None,
         "ask_size": asks[0][1] if asks else 0.0,
         "asks": asks[:6],
+        "bids": bids[:6],
         "min_size": float(book.get("min_order_size") or 0),
     }
 
@@ -225,9 +226,31 @@ def _log_trade(acct, kind, reason, **data):
         logger.event("POLYMARKET", f"LUK {sym} ${data.get('pnl_usd', 0):+.2f} ({data.get('pnl_pct', 0):+.1f}%) | {reason}")
 
 
-def _settle(acct, pos, won, reason):
-    """Paper payout: $1 per winning share, $0 per losing share."""
-    payout = pos["qty"] * (1.0 if won else 0.0)
+TP_BID = 0.95          # sælg, når andelen næsten er sikker (byd >= 0,95)
+TP_GAIN = 0.30         # eller når budet er mindst 30 % over købsprisen
+
+
+def _sell_early(acct, pos, quote, m, reason):
+    """Tag gevinst før afgørelsen: sælg andelene til de bedste bud i ordrebogen (papir)."""
+    left, got = pos["qty"], 0.0
+    for price, size in quote.get("bids") or []:
+        if left <= 0:
+            break
+        take = min(left, size)
+        got += take * price
+        left -= take
+    if left > 0.01 or got <= 0:
+        return None          # for lidt dybde i budene: vent
+    fee = _fee_usd(got / pos["qty"], got, m.get("fee") or {}, m.get("fees_on"))
+    acct["fees_paid"] += fee
+    return _settle(acct, pos, None, reason, payout=got - fee, exit_price=got / pos["qty"])
+
+
+def _settle(acct, pos, won, reason, payout=None, exit_price=None):
+    """Paper payout: $1 per winning share, $0 per losing share (eller et salg før afgørelsen)."""
+    if payout is None:
+        payout = pos["qty"] * (1.0 if won else 0.0)
+        exit_price = 1.0 if won else 0.0
     acct["cash"] += payout
     cost = pos["cost"]
     pnl = payout - cost
@@ -245,7 +268,7 @@ def _settle(acct, pos, won, reason):
     acct.setdefault("_lab_rows", []).append({"pct": round(pct, 2), "lab": pos.get("lab")})
     acct["positions"] = [p for p in acct["positions"] if p["id"] != pos["id"]]
     _log_trade(acct, "close", reason, id=pos["id"], symbol=pos["symbol"], size_usd=round(cost, 2),
-               entry_price=pos["entry_price"], exit_price=1.0 if won else 0.0,
+               entry_price=pos["entry_price"], exit_price=exit_price,
                pnl_usd=round(pnl, 2), pnl_pct=round(pct, 2), slippage_pct=pos.get("entry_slip") or 0,
                held_min=round((now() - pos["opened"]) / 60, 1), url=pos.get("url"))
     return pnl
@@ -571,6 +594,15 @@ def _tick(st, cfg):
                 won = m["sides"][win]["name"] == pos.get("outcome")
                 side = m["sides"][win]["name"]
                 _settle(acct, pos, won, f"afgjort {side}: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende")
+            elif st.get("mode") == "samlet" and not m.get("closed"):
+                # Tag gevinst i stedet for at vente på afgørelsen.
+                tok = next((s["token"] for s in m["sides"] if s["name"] == pos.get("outcome")), None)
+                q = books.get(tok) or {}
+                bid, avg = q.get("bid"), pos.get("avg_px") or pos["entry_price"]
+                if bid and (bid >= TP_BID or bid >= avg * (1 + TP_GAIN)):
+                    why = (f"tog gevinst før afgørelsen: bud {bid:.2f} mod købt {avg:.2f} "
+                           f"({(bid / avg - 1) * 100:+.0f} %), {int((_end_ts(m) - now()) // 60)} min tilbage")
+                    _sell_early(acct, pos, q, m, why)
     # entries, at most two clips, and never while the operator has paused buying
     if st.get("control", {}).get("paused") or st.get("_no_buy"):
         return
