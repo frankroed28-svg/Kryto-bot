@@ -546,7 +546,8 @@ function renderAgents(S) {
     return true;
   }).slice(0, 18).map((f) => `<div class="fd"><span class="mute">${esc(f.t)}</span><span class="fa fa-${esc(String(f.agent).toLowerCase())}">${esc(f.agent)}</span><span class="ft">${esc(f.text)}</span></div>`).join("");
   return `<section class="agents">
-      ${agentCard("🔭", "Scanner", true, `kigger på <b>${esc(sc.markets || 0)}</b> markeder`, `${esc(sc.new || 0)} nye mønter fundet · ${esc(sc.errors || 0)} datafejl`)}
+      ${agentCard("🔭", "Scanner", true, `kigger på <b>${esc(sc.markets || 0)}</b> markeder`, `${esc(sc.new || 0)} nye mønter fundet · ${esc(sc.errors || 0)} datafejl`
+        + (sc.sources ? `<div style="display:flex;flex-wrap:wrap;gap:4px">${Object.entries(sc.sources).map(([k, v]) => `<span class="tg">${esc({ pumpfun: "pump.fun", search: "DexScreener-søgning", trending: "GeckoTerminal trending", newpool: "nye puljer", profile: "DexScreener-profil", boost: "boost", topboost: "top-boost", takeover: "takeover", ad: "annonce" }[k] || k)} ${esc(v)}</span>`).join("")}</div>` : ""))}
       ${agentCard("🌡️", "Markedshumør", true, `<b>${esc(rg.band || "—")}</b> ${esc(fmt(num(rg.score, 0), 0))}/100 → højst <b>${esc(fmt(num(rg.cap, 0), 0))} %</b> investeret`, allowed)}
       ${agentCard("📡", "Memecoin-signal", num(sg.candidates, 0) > 0, `<b>${esc(sg.candidates || 0)}</b> kandidater`, fails ? "sorteret fra: " + fails : "")}
       ${agentCard("🛡️", "Rug-tjek", num(rug.fetched, 0) > 0, `${esc(rug.fetched || 0)} tjekket i dette tick`, rug.last ? `${esc(rug.last.sym)}: ${rug.last.ok ? "godkendt" : "afvist"} · ${esc(rug.last.note || "")}` : "")}

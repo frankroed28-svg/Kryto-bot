@@ -177,7 +177,10 @@ def snapshot_samlet(cfg, st, preview=False):
             feed.append({"t": t, "agent": tag, "text": _cut(text, 220)})
         feed = feed[-30:][::-1]
     agents = {
-        "scanner": ag.get("scanner") or {},
+        "scanner": {**(ag.get("scanner") or {}),
+                    "sources": dict(sorted(__import__("collections").Counter(
+                        s_ for w in (st.get("watchlist") or {}).values() for s_ in (w.get("src") or [])).items(),
+                        key=lambda kv: -kv[1]))},
         "regime": {"band": nw.get("band"), "score": nw.get("score"), "cap": nw.get("capPct"),
                    "allowed": nw.get("allowed") or [], "label": rg.get("label"), "sol": rg.get("sol"), "eth": rg.get("eth")},
         "signal": {"candidates": (ag.get("signal") or {}).get("candidates", 0),

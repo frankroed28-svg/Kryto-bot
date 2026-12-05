@@ -11,11 +11,11 @@ _s = requests.Session()
 _s.headers["User-Agent"] = "krypto-paper-bot/1.0 (paper trading, read-only)"
 
 
-def get_json(url, timeout=20, retries=2):
+def get_json(url, timeout=20, retries=2, params=None):
     last = None
     for i in range(retries + 1):
         try:
-            r = _s.get(url, timeout=timeout)
+            r = _s.get(url, timeout=timeout, params=params)
             if r.status_code == 429:
                 time.sleep(2 + 3 * i)
                 last = RuntimeError("429 rate limited")
@@ -45,6 +45,51 @@ def dex_discovery(timeout=20):
                 d["src"].add(name)
         except Exception as e:  # noqa
             out.setdefault("_errors", []).append(f"{name}: {e}")
+    return out
+
+
+PUMP = "https://frontend-api-v3.pump.fun"
+SEARCH_TERMS = ("pumpswap", "pump", "raydium", "meteora")
+
+
+def dex_search(chains, min_liq=20000, timeout=20):
+    """DexScreener-søgning: aktive memecoin-puljer (bl.a. pump.fun-mønter på PumpSwap) -> {key: info}."""
+    out = {}
+    for term in SEARCH_TERMS:
+        try:
+            pairs = (get_json(f"{DEX}/latest/dex/search", timeout, params={"q": term}) or {}).get("pairs") or []
+        except Exception as e:  # noqa
+            out.setdefault("_errors", []).append(f"search {term}: {e}")
+            continue
+        for p in pairs:
+            chain = p.get("chainId")
+            base = (p.get("baseToken") or {}).get("address")
+            liq = float((p.get("liquidity") or {}).get("usd") or 0)
+            if chain not in chains or not base or liq < min_liq:
+                continue
+            src = "pumpfun" if str(p.get("dexId", "")).startswith("pump") or base.endswith("pump") else "search"
+            d = out.setdefault(f"{chain}:{base}", {"chain": chain, "address": base, "src": set()})
+            d["src"].add(src)
+    return out
+
+
+def pumpfun_discovery(timeout=20):
+    """pump.fun: mønter, der har forladt bonding-kurven (complete) og kan handles i en pulje på Solana.
+    Mønter, der stadig er på bonding-kurven, springes over: de har ingen pulje at måle likviditet i."""
+    out = {}
+    for sort in ("last_trade_timestamp", "market_cap"):
+        try:
+            coins = get_json(f"{PUMP}/coins", timeout, params={
+                "offset": 0, "limit": 50, "sort": sort, "order": "DESC", "includeNsfw": "false", "complete": "true"})
+        except Exception as e:  # noqa
+            out.setdefault("_errors", []).append(f"pump.fun {sort}: {e}")
+            continue
+        for c in coins or []:
+            mint = c.get("mint")
+            if not mint or not c.get("complete"):
+                continue
+            d = out.setdefault(f"solana:{mint}", {"chain": "solana", "address": mint, "src": set()})
+            d["src"].add("pumpfun")
     return out
 
 
