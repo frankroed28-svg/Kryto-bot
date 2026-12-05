@@ -1,11 +1,11 @@
 {
   "v": 2,
-  "updated": "5. dec. 2026 kl. 16:57 (Europe/Copenhagen)",
-  "updatedTs": 1796486265,
-  "lastTick": "5. dec. 2026 kl. 16:56 (Europe/Copenhagen)",
-  "lastTickTs": 1796486213,
-  "lastTickShort": "5/12 16:56",
-  "ticks": 1440,
+  "updated": "5. dec. 2026 kl. 16:58 (Europe/Copenhagen)",
+  "updatedTs": 1796486329,
+  "lastTick": "5. dec. 2026 kl. 16:57 (Europe/Copenhagen)",
+  "lastTickTs": 1796486277,
+  "lastTickShort": "5/12 16:57",
+  "ticks": 1441,
   "start": 1000.0,
   "createdTs": 1796398854,
   "running": true,
@@ -335,7 +335,7 @@
       "16:20",
       "16:32",
       "16:45",
-      "16:56"
+      "16:57"
     ],
     "series": [
       {
@@ -1484,21 +1484,17 @@
     ]
   },
   "regime": {
-    "score": 19.2,
+    "score": 20.1,
     "label": "kold",
     "sol": -15.5,
     "eth": -16.85,
     "bnb": -16.86,
-    "breadth": 0.252,
-    "active": 73,
-    "mult": 0.65,
-    "median_h1": -1.26
+    "breadth": 0.268,
+    "active": 75,
+    "mult": 0.66,
+    "median_h1": -1.37
   },
   "regimeHist": [
-    [
-      "15:54",
-      46.6
-    ],
     [
       "15:55",
       44.4
@@ -1734,6 +1730,10 @@
     [
       "16:56",
       19.2
+    ],
+    [
+      "16:57",
+      20.1
     ]
   ],
   "agents": [
@@ -1742,8 +1742,8 @@
       "role": "Finder markeder",
       "badge": "SCAN",
       "tone": "blue",
-      "detail": "209 markeder overvåget · 59 nye",
-      "stat": "99736 tokens fundet",
+      "detail": "202 markeder overvåget · 44 nye",
+      "stat": "99780 tokens fundet",
       "icon": "scan",
       "active": true
     },
@@ -1752,7 +1752,7 @@
       "role": "Holdere, insidere, LP",
       "badge": "IDLE",
       "tone": "idle",
-      "detail": "likviditet (41), for ny (26)",
+      "detail": "likviditet (43), for ny (24)",
       "stat": "1322 pass / 607 fail",
       "icon": "rug",
       "active": false
@@ -1762,8 +1762,8 @@
       "role": "Markedshumør",
       "badge": "WAIT",
       "tone": "warn",
-      "detail": "kold 19/100 · SOL -15.5% ETH -16.9%",
-      "stat": "størrelse x0.65",
+      "detail": "kold 20/100 · SOL -15.5% ETH -16.9%",
+      "stat": "størrelse x0.66",
       "icon": "reg",
       "active": false
     },
@@ -1772,7 +1772,7 @@
       "role": "Rug-sikker størrelse",
       "badge": "IDLE",
       "tone": "idle",
-      "detail": "¼-Kelly 1.00x · regime x0.65",
+      "detail": "¼-Kelly 1.00x · regime x0.66",
       "stat": "329 sized",
       "icon": "size",
       "active": false
@@ -1813,7 +1813,7 @@
       "badge": "UPDATE",
       "tone": "ok",
       "detail": "$1 002.90 · 1 closes",
-      "stat": "1440 ticks",
+      "stat": "1441 ticks",
       "icon": "eq",
       "active": false
     }
@@ -8114,6 +8114,7 @@
     ]
   },
   "log": [
+    "[12-05 16:57:57] [TICK    ] [SALGSVINDUE] #1441 202 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kold 20 | forsigtig=$559 momentum=$954 sweetspot=$1…",
     "[12-05 16:56:52] [TICK    ] [SALGSVINDUE] #1440 209 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kold 19 | forsigtig=$559 momentum=$954 sweetspot=$1…",
     "[12-05 16:55:52] [TICK    ] [SALGSVINDUE] #1439 212 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kold 20 | forsigtig=$559 momentum=$954 sweetspot=$1…",
     "[12-05 16:54:48] [TICK    ] [SALGSVINDUE] #1438 208 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kold 20 | forsigtig=$559 momentum=$954 sweetspot=$1…",
@@ -8126,18 +8127,17 @@
     "[12-05 16:48:28] [TICK    ] [SALGSVINDUE] #1432 181 markeder, 1 kandidater, 0 sikkerhedsopslag, regime kold 24 | forsigtig=$559 momentum=$954 sweetspot=$1…",
     "[12-05 16:47:25] [TICK    ] [SALGSVINDUE] #1431 196 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kold 24 | forsigtig=$559 momentum=$954 sweetspot=$1…",
     "[12-05 16:46:22] [TICK    ] [SALGSVINDUE] #1430 194 markeder, 1 kandidater, 0 sikkerhedsopslag, regime kold 26 | forsigtig=$559 momentum=$954 sweetspot=$1…",
-    "[12-05 16:45:22] [TICK    ] [SALGSVINDUE] #1429 195 markeder, 1 kandidater, 0 sikkerhedsopslag, regime kold 24 | forsigtig=$559 momentum=$954 sweetspot=$1…",
-    "[12-05 16:45:21] [RETNING ] Momentum: long giver -4,6% i snit over 8 handler, short giver +6,0%. Holder pause med long i 45 min."
+    "[12-05 16:45:22] [TICK    ] [SALGSVINDUE] #1429 195 markeder, 1 kandidater, 0 sikkerhedsopslag, regime kold 24 | forsigtig=$559 momentum=$954 sweetspot=$1…"
   ],
   "tail": [
-    "[TICK    ] [SALGSVINDUE] #1434 205 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kold 20 | forsigtig=$559 momentum=$954 sweetspot=$1568 vild=$563 trend=$1009 scalper=$947 majors=$114 polymarket=$76 leder=$32 (9s)",
     "[TICK    ] [SALGSVINDUE] #1435 215 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kold 21 | forsigtig=$559 momentum=$954 sweetspot=$1568 vild=$563 trend=$1009 scalper=$947 majors=$114 polymarket=$76 leder=$32 (9s)",
     "[RETNING ] Følg lederen: long giver -46,9% i snit over 8 handler, short giver +5,2%. Holder pause med long i 45 min.",
     "[TICK    ] [SALGSVINDUE] #1436 199 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kold 21 | forsigtig=$559 momentum=$954 sweetspot=$1568 vild=$563 trend=$1009 scalper=$947 majors=$114 polymarket=$76 leder=$32 (9s)",
     "[TICK    ] [SALGSVINDUE] #1437 201 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kold 21 | forsigtig=$559 momentum=$954 sweetspot=$1568 vild=$563 trend=$1009 scalper=$947 majors=$114 polymarket=$76 leder=$32 (9s)",
     "[TICK    ] [SALGSVINDUE] #1438 208 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kold 20 | forsigtig=$559 momentum=$954 sweetspot=$1568 vild=$563 trend=$1009 scalper=$947 majors=$114 polymarket=$76 leder=$32 (8s)",
     "[TICK    ] [SALGSVINDUE] #1439 212 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kold 20 | forsigtig=$559 momentum=$954 sweetspot=$1568 vild=$563 trend=$1009 scalper=$947 majors=$114 polymarket=$76 leder=$32 (9s)",
-    "[TICK    ] [SALGSVINDUE] #1440 209 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kold 19 | forsigtig=$559 momentum=$954 sweetspot=$1568 vild=$563 trend=$1009 scalper=$947 majors=$114 polymarket=$76 leder=$32 (8s)"
+    "[TICK    ] [SALGSVINDUE] #1440 209 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kold 19 | forsigtig=$559 momentum=$954 sweetspot=$1568 vild=$563 trend=$1009 scalper=$947 majors=$114 polymarket=$76 leder=$32 (8s)",
+    "[TICK    ] [SALGSVINDUE] #1441 202 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kold 20 | forsigtig=$559 momentum=$954 sweetspot=$1568 vild=$563 trend=$1009 scalper=$947 majors=$114 polymarket=$76 leder=$32 (9s)"
   ],
   "logRows": [
     {
@@ -8272,35 +8272,35 @@
   "logLine": 1500,
   "headline": {
     "agent": "SCANNER",
-    "text": "209 MARKETS",
+    "text": "202 MARKETS",
     "tone": "ok"
   },
   "active": "SCANNER",
   "flow": {
     "tiles": [
       {
-        "sym": "QI",
-        "metric": "vol 22.9x",
+        "sym": "Jesus",
+        "metric": "vol 66.6x",
         "up": true,
         "chain": "solana"
+      },
+      {
+        "sym": "USDT",
+        "metric": "vol 23.4x",
+        "up": false,
+        "chain": "solana"
+      },
+      {
+        "sym": "EWZSB",
+        "metric": "vol 19.7x",
+        "up": true,
+        "chain": "bsc"
       },
       {
         "sym": "Democat",
-        "metric": "vol 22.2x",
+        "metric": "vol 18.0x",
         "up": true,
         "chain": "solana"
-      },
-      {
-        "sym": "GCC",
-        "metric": "vol 16.7x",
-        "up": true,
-        "chain": "bsc"
-      },
-      {
-        "sym": "Hairy",
-        "metric": "vol 10.4x",
-        "up": true,
-        "chain": "bsc"
       }
     ],
     "checked": 602,
@@ -8312,7 +8312,7 @@
     "lastClose": null,
     "next": null
   },
-  "watching": 209,
+  "watching": 202,
   "round": {
     "n": 1,
     "status": "running",
