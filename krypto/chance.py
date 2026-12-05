@@ -110,6 +110,25 @@ def transfer_bleeders(st, cfg, label_of):
     return text
 
 
+# FRIT SLAG: ejeren 5/12 kl. 15:53: "De næste 30 min er der ikke nogen regler."
+# Til kl. 16:23: alle bots køber (også Store mønter og Polymarket), ingen rug-tjek,
+# ingen markedsfiltre, ingen pauser, ingen holdregler, slippage op til 5 %.
+# Signal, størrelse, stop og exits virker stadig, ellers kan botterne ikke vælge eller sælge.
+FREE_UNTIL = 1796484180.0  # 2026-12-05 16:23 Europe/Copenhagen
+
+
+def free_now():
+    return now() < FREE_UNTIL
+
+
+def free_note(st):
+    if not free_now() or st.get("_free_said"):
+        return
+    st["_free_said"] = True
+    st.setdefault("knowledge", []).append({"ts": now(), "acct": "hold", "text":
+        "FRIT SLAG til kl. 16:23: ingen regler. Alle bots køber, rug-tjek og filtre er slået fra. Kun stop og exits gælder."})
+
+
 def cost_rules(cfg, star_id):
     """Gevinster skal kunne betale for handlen. Gebyr + slippage koster ca. 2-4 % pr. handel,
     så ingen bot tager gevinst under 8 %, og trailing-stoppet får plads til at lade vinderne løbe.
@@ -120,7 +139,7 @@ def cost_rules(cfg, star_id):
         arm.tp1_pct = max(float(arm.tp1_pct), 8.0)
         arm.trail_act_pct = max(float(arm.trail_act_pct), 8.0)
         arm.trail_pct = max(float(arm.trail_pct), 3.0)
-        arm.slip_cap = min(float(arm.slip_cap), 2.0 if name == star_id else 1.5)
+        arm.slip_cap = 5.0 if free_now() else min(float(arm.slip_cap), 2.0 if name == star_id else 1.5)
         arm.max_pos_liq_pct = min(float(arm.max_pos_liq_pct), 1.5 if name == star_id else 1.0)
 
 
