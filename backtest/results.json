@@ -1,0 +1,86 @@
+{
+ "ts": 1796501814,
+ "pools": 82,
+ "candles": "5m, op til 1000 pr. pulje (~3,5 døgn)",
+ "costs": "gebyr 0.5% hver vej + slippage 0.3% + størrelse/likviditet ($100 pr. handel)",
+ "note": "Kun puljer, der findes i dag (overlevelses-skævhed). Likviditet er dagens tal. Køb/salg-flow og rug-tjek kan ikke backtestes. Godkendt = PF >= 1,1 på mindst 20 handler.",
+ "strategies": {
+  "mellem": {
+   "n": 4,
+   "winRate": 75.0,
+   "avgWinR": 0.96,
+   "avgLossR": -0.6,
+   "pf": 4.75,
+   "sumR": 2.27,
+   "avgR": 0.567,
+   "avgPct": 3.4,
+   "pools": 2,
+   "label": "Mellem-pool-trend",
+   "approved": false
+  },
+  "dyk": {
+   "n": 9,
+   "winRate": 55.6,
+   "avgWinR": 1.08,
+   "avgLossR": -1.31,
+   "pf": 1.03,
+   "sumR": 0.13,
+   "avgR": 0.015,
+   "avgPct": 0.07,
+   "pools": 3,
+   "label": "Dyk i optrend",
+   "approved": false
+  },
+  "trend": {
+   "n": 53,
+   "winRate": 32.1,
+   "avgWinR": 0.79,
+   "avgLossR": -0.63,
+   "pf": 0.6,
+   "sumR": -9.08,
+   "avgR": -0.171,
+   "avgPct": -1.2,
+   "pools": 13,
+   "label": "Trend-følger",
+   "approved": false
+  }
+ },
+ "polymarket": {
+  "windows": 456,
+  "brier": 0.0845,
+  "buckets": {
+   "0.5": {
+    "n": 65,
+    "hitRate": 49.2
+   },
+   "0.6": {
+    "n": 56,
+    "hitRate": 80.4
+   },
+   "0.7": {
+    "n": 71,
+    "hitRate": 94.4
+   },
+   "0.8": {
+    "n": 100,
+    "hitRate": 95.0
+   },
+   "0.9": {
+    "n": 164,
+    "hitRate": 100.0
+   }
+  },
+  "assets": {
+   "btc": 114,
+   "eth": 114,
+   "sol": 114,
+   "xrp": 114
+  },
+  "strong": {
+   "n": 264,
+   "avgModel": 92.4,
+   "hitRate": 98.1
+  }
+ },
+ "seconds": 1197
+}
