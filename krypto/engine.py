@@ -15,8 +15,40 @@ def new_account(name, cfg):
             "equity_last": cfg.start_balance, "entries_skipped": 0}
 
 
+def is_short(pos):
+    return pos.get("side") == "short"
+
+
+def pos_value(p, px=None):
+    """Mark-to-market value. A short is collateral plus the move in our favour (never below 0)."""
+    px = p["last_price"] if px is None else px
+    if is_short(p):
+        return max(0.0, p["qty"] * (2 * p["entry_price"] - px))
+    return p["qty"] * px
+
+
+def pos_pnl_pct(p, px=None):
+    px = p["last_price"] if px is None else px
+    e = p["entry_price"]
+    if not e:
+        return 0.0
+    return (1 - px / e) * 100 if is_short(p) else (px / e - 1) * 100
+
+
 def equity(acct):
-    return acct["cash"] + sum(p["qty"] * p["last_price"] for p in acct["positions"])
+    return acct["cash"] + sum(pos_value(p) for p in acct["positions"])
+
+
+def mirror(m):
+    """The market seen upside down: a short signal is a long signal on the mirrored market."""
+    d = dict(m)
+    for k in ("ch_m5", "ch_h1", "ch_h24", "ch_h6"):
+        if d.get(k) is not None:
+            d[k] = -d[k]
+    d["buys_m5"], d["sells_m5"] = m.get("sells_m5", 0), m.get("buys_m5", 0)
+    d["buys_h1"], d["sells_h1"] = m.get("sells_h1", 0), m.get("buys_h1", 0)
+    d["mirrored"] = True
+    return d
 
 
 def slippage(size_usd, liq, cfg, jitter=0.0):
@@ -108,11 +140,13 @@ def _trade_log(acct, rec):
             fh.write(json.dumps({"ts": ts, "time": fmt_ts(ts), "acct": acct["name"], **rec}, default=str) + "\n")
 
 
-def open_pos(acct, m, s, a, cfg, reason, feats):
+def open_pos(acct, m, s, a, cfg, reason, feats, side="long"):
     slip = slippage(s, m["liq"], cfg, random.uniform(0, cfg.slippage_jitter_pct))
     if slip > a.slip_cap + 1e-9:
         return None
-    fill = m["price"] * (1 + slip / 100)
+    short = side == "short"
+    # A short sells first, so slippage pushes the fill DOWN.
+    fill = m["price"] * (1 - slip / 100) if short else m["price"] * (1 + slip / 100)
     fee = s * cfg.fee_pct / 100
     qty = (s - fee) / fill
     pid = acct["next_id"]
@@ -128,17 +162,19 @@ def open_pos(acct, m, s, a, cfg, reason, feats):
     floor = float(a.sl_pct)
     cap = float(getattr(a, "sl_cap", max(floor + 4.0, floor * 1.8)))
     sl_used = min(cap, max(floor, vol * float(getattr(a, "sl_vol_k", 1.15))))
+    sl_px = fill * (1 + sl_used / 100) if short else fill * (1 - sl_used / 100)
     pos = {"id": pid, "key": f"{m['chain']}:{m['token']}", "chain": m["chain"], "token": m["token"],
            "symbol": m["symbol"], "url": m["url"], "dex": m["dex"], "opened": now(), "arm": a.name,
            "entry_price": fill, "signal_price": m["price"], "qty": qty, "cost": s, "cost_open": s, "proceeds": 0.0,
-           "entry_liq": m["liq"], "prev_liq": m["liq"], "sl": fill * (1 - sl_used / 100), "sl_used": round(sl_used, 2),
+           "entry_liq": m["liq"], "prev_liq": m["liq"], "sl": sl_px, "sl_used": round(sl_used, 2), "side": side,
            "tp1_done": False,
            "trailing": False, "last_price": m["price"], "max_price": m["price"], "min_price": m["price"],
            "missing": 0, "entry_reason": reason, "features": feats, "partials": [], "entry_slip": slip}
     acct["positions"].append(pos)
     _trade_log(acct, {"type": "open", "reason": reason, "id": pid, "symbol": m["symbol"], "chain": m["chain"],
                       "token": m["token"], "arm": a.name, "size_usd": s, "entry_price": fill,
-                      "slippage_pct": slip, "fee_usd": fee, "liq": m["liq"], "url": m["url"], "features": feats})
+                      "slippage_pct": slip, "fee_usd": fee, "liq": m["liq"], "url": m["url"], "features": feats,
+                      "side": side})
     return pos
 
 
@@ -146,6 +182,18 @@ def _sell(acct, pos, frac, m, cfg):
     qty = pos["qty"] * frac
     if m is None:
         return qty, 0.0, 100.0, 0.0
+    if is_short(pos):
+        # Buy back: slippage pushes the price UP. Borrow costs accrue per hour held.
+        notional = qty * m["price"]
+        slip = min(slippage(notional, m["liq"], cfg, random.uniform(0, cfg.slippage_jitter_pct)), 99.0)
+        px_fill = m["price"] * (1 + slip / 100)
+        fee = notional * cfg.fee_pct / 100
+        hours = max(0.0, (now() - pos["opened"]) / 3600)
+        borrow = qty * pos["entry_price"] * float(getattr(cfg, "short_borrow_pct_h", 0.05)) / 100 * hours
+        gross = max(0.0, qty * (2 * pos["entry_price"] - px_fill))
+        acct["fees_paid"] += fee + borrow
+        acct["slip_cost"] += qty * (px_fill - m["price"])
+        return qty, max(0.0, gross - fee - borrow), slip, fee + borrow
     gross_mid = qty * m["price"]
     slip = min(slippage(gross_mid, m["liq"], cfg, random.uniform(0, cfg.slippage_jitter_pct)), 99.0)
     gross = gross_mid * (1 - slip / 100)
@@ -182,14 +230,14 @@ def close(acct, pos, m, cfg, reason, cooldown_min):
     del acct["results"][:-200]
     acct["positions"] = [p for p in acct["positions"] if p["id"] != pos["id"]]
     acct["cooldowns"][pos["key"]] = now() + cooldown_min * 60
-    exit_px = m["price"] * (1 - slip / 100) if m else 0.0
+    exit_px = (m["price"] * (1 + slip / 100) if is_short(pos) else m["price"] * (1 - slip / 100)) if m else 0.0
     _trade_log(acct, {"type": "close", "reason": reason, "id": pos["id"], "symbol": pos["symbol"],
                       "chain": pos["chain"], "token": pos["token"], "arm": pos["arm"], "size_usd": pos["cost"],
                       "entry_price": pos["entry_price"], "exit_price": exit_px, "proceeds": pos["proceeds"],
                       "pnl_usd": pnl, "pnl_pct": pct, "pnl_r": pct / 15.0, "slippage_pct": slip, "fee_usd": fee,
                       "held_min": (now() - pos["opened"]) / 60, "max_price": pos["max_price"],
                       "min_price": pos["min_price"], "partials": len(pos["partials"]),
-                      "entry_reason": pos["entry_reason"], "url": pos.get("url")})
+                      "entry_reason": pos["entry_reason"], "url": pos.get("url"), "side": pos.get("side", "long")})
     learner.record(acct["name"], pos, pct, reason)
     return pnl, pct
 
@@ -207,8 +255,9 @@ def manage(acct, pos, m, a, cfg):
     pos["max_price"] = max(pos["max_price"], px)
     pos["min_price"] = min(pos["min_price"], px)
     e = pos["entry_price"]
-    gain = (px / e - 1) * 100
-    peak = (pos["max_price"] / e - 1) * 100
+    short = is_short(pos)
+    gain = pos_pnl_pct(pos, px)
+    peak = pos_pnl_pct(pos, pos["min_price"] if short else pos["max_price"])
     held = (now() - pos["opened"]) / 60
     liq, prev = m["liq"], pos.get("prev_liq") or m["liq"]
     pos["prev_liq"] = liq
@@ -220,24 +269,30 @@ def manage(acct, pos, m, a, cfg):
     if pos["entry_liq"] > 0 and liq < pos["entry_liq"] * (1 - a.liq_drain_pct / 100) and not (major and price_held):
         return f"LIKVIDITETSVAGT: pool {liq/pos['entry_liq']*100-100:.0f}% siden køb → nødexit"
     # 2) stop (gap-realistic: fills at the tick price, which may be far below the stop)
-    if px <= pos["sl"]:
+    if (px >= pos["sl"]) if short else (px <= pos["sl"]):
         if pos["trailing"]:
             return f"trailing-stop -{a.trail_pct:g}% fra top (top +{peak:.0f}%)"
         if pos["tp1_done"]:
             return "breakeven-stop efter delvis gevinst"
-        return f"stop-loss -{a.sl_pct:g}% (fyldt {gain:+.0f}%)"
+        return f"stop-loss -{a.sl_pct:g}% (fyldt {gain:+.0f}%)" + (" [short: kursen steg]" if short else "")
     # 3) partial take-profit, then breakeven
     if not pos["tp1_done"] and gain >= a.tp1_pct:
         partial(acct, pos, a.tp1_frac, m, cfg, f"delvis TP +{a.tp1_pct:g}%: sælger {a.tp1_frac*100:.0f}%")
         pos["tp1_done"] = True
         if a.be_after_tp1:
-            pos["sl"] = max(pos["sl"], e * 1.012)
+            pos["sl"] = min(pos["sl"], e * 0.988) if short else max(pos["sl"], e * 1.012)
     # 4) trailing
     if peak >= a.trail_act_pct:
-        t = pos["max_price"] * (1 - a.trail_pct / 100)
-        if t > pos["sl"]:
-            pos["sl"] = t
-            pos["trailing"] = True
+        if short:
+            t = pos["min_price"] * (1 + a.trail_pct / 100)
+            if t < pos["sl"]:
+                pos["sl"] = t
+                pos["trailing"] = True
+        else:
+            t = pos["max_price"] * (1 - a.trail_pct / 100)
+            if t > pos["sl"]:
+                pos["sl"] = t
+                pos["trailing"] = True
     # 5) theta / stale. Majors must clear the round trip (fee + slip) before a scratch counts.
     need = float(a.stale_gain_pct)
     if major:

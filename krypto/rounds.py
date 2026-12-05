@@ -57,6 +57,8 @@ def label_of(cfg, name):
         return cfg.live_strategy.label
     if name == "polymarket":
         return "Polymarket"
+    if name == "leder":
+        return "Følg lederen"
     arm = cfg.arms.get(name)
     return arm.label if arm else name
 
@@ -78,7 +80,7 @@ def wipe_history():
 
 
 def _account_names(cfg):
-    return ["live", *list(cfg.arms), "polymarket"]
+    return ["live", *list(cfg.arms), "leder", "polymarket"]
 
 
 def begin_round(st, cfg, keep_learning):
@@ -260,7 +262,7 @@ def council(st, cfg):
     if not due and not streaks:
         del notes[:-48]
         return posted
-    names = list(st["accounts"]) if due else streaks
+    names = [n for n in (list(st["accounts"]) if due else streaks) if n not in ("live", "leder")]
     best = _best_name(st, cfg)
     for name in names:
         text, tweak = _advise(st, cfg, name, best)
@@ -311,7 +313,7 @@ def _best_name(st, cfg):
     start = float(cfg.start_balance)
     best, best_eq = None, -1e18
     for name, acct in st.get("accounts", {}).items():
-        if name == "polymarket":
+        if name in ("polymarket", "live", "leder"):
             continue
         eq = equity(acct)
         if eq > best_eq:
@@ -678,6 +680,8 @@ def _nudge(st, cfg, name, rows, notes):
 def leaderboard(st, cfg):
     rows = []
     for name, acct in st.get("accounts", {}).items():
+        if name == "live":
+            continue
         eq = round(equity(acct), 2)
         start = float(st.get("start_balance") or cfg.start_balance)
         rows.append({
@@ -764,7 +768,7 @@ def view(st, cfg, rows):
                      "text": note.get("text") or ""})
     talk.reverse()
     frozen = rnd.get("leaderboard") if rnd.get("status") == "finished" and rnd.get("leaderboard") else None
-    board = list(frozen or leaderboard(st, cfg))
+    board = [r for r in (frozen or leaderboard(st, cfg)) if r.get("id") != "live"]
     # Prefer labels already on the account rows when the board was just built from live equity.
     if not frozen:
         by_id = {r["id"]: r for r in rows}
@@ -780,8 +784,7 @@ def view(st, cfg, rows):
         prev_view = {"n": prev.get("n"), "rows": prev.get("leaderboard")}
     reason = (st.get("control") or {}).get("reason") or ""
     eqs = [float(r.get("equity") or 0) for r in rows]
-    # Nine books, each started at $1,000. Dip-køb is one of them.
-    start_all = float(cfg.start_balance) * 9
+    start_all = float(cfg.start_balance) * max(len(rows), 1)
     org = {
         "equity": round(sum(eqs), 2),
         "start": round(start_all, 2),

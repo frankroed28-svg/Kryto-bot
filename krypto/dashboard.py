@@ -19,6 +19,8 @@ def render(cfg):
                 label = cfg.live_strategy.label
             elif n == "polymarket":
                 label = "Polymarket"
+            elif n == "leder":
+                label = "Følg lederen"
             else:
                 label = cfg.arms[n].label
             ax.plot(range(len(rows)), [r[i] for r in rows], label=label,

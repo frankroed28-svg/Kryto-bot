@@ -209,9 +209,14 @@ def sync(st, cfg):
         "Sen-kontrakt (Polymarket tæt på afgørelse). Små prøver. Tabere sidder over."
     ))
     notes = []
+    # Følg lederen kopierer en anden bots regler og har ingen egne forsøg.
     for name, acct in st.get("accounts", {}).items():
+        if name in ("live", "leder"):
+            continue
         notes += _consider(st, cfg, name, acct)
     for name in list(st.get("accounts") or {}):
+        if name in ("live", "leder"):
+            continue
         _paint(st, cfg, name)
     return notes
 
@@ -333,6 +338,8 @@ def _who(cfg, name):
         return cfg.live_strategy.label
     if name == "polymarket":
         return "Polymarket"
+    if name == "leder":
+        return "Følg lederen"
     arm = cfg.arms.get(name)
     return arm.label if arm else name
 
