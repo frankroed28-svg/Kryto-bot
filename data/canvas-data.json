@@ -1,19 +1,19 @@
 {
   "mode": "samlet",
-  "updated": "5. dec. 2026 kl. 22:43 (Europe/Copenhagen)",
-  "updatedTs": 1796506984.3609414,
-  "lastTick": "5. dec. 2026 kl. 22:43 (Europe/Copenhagen)",
-  "lastTickTs": 1796506983.861762,
-  "lastTickShort": "5/12 22:43",
+  "updated": "5. dec. 2026 kl. 22:44 (Europe/Copenhagen)",
+  "updatedTs": 1796507093.7604392,
+  "lastTick": "5. dec. 2026 kl. 22:44 (Europe/Copenhagen)",
+  "lastTickTs": 1796507044.2571192,
+  "lastTickShort": "5/12 22:44",
   "running": true,
   "paused": false,
   "pauseReason": "runde 3",
   "start": 1000.0,
   "samlet": {
-    "equity": 974.16,
+    "equity": 972.62,
     "start": 1000.0,
-    "pnlPct": -2.58,
-    "pnlUsd": -25.84,
+    "pnlPct": -2.74,
+    "pnlUsd": -27.38,
     "cash": 914.79,
     "pm": {
       "n": 6,
@@ -27,10 +27,10 @@
     "slip": 0.04,
     "wins": 0,
     "losses": 6,
-    "band": "køligt",
-    "capPct": 30.0,
+    "band": "neutralt",
+    "capPct": 45.0,
     "investedPct": 6.3,
-    "score": 49.8,
+    "score": 51.1,
     "strategies": [
       {
         "id": "mellem",
@@ -39,10 +39,10 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.185,
+        "weight": 0.235,
         "active": true,
         "approved": false,
-        "approvedWhy": "backtest PF 4,75 på 4 handler - 25 % størrelse",
+        "approvedWhy": "backtest PF 4,82 på 4 handler - 25 % størrelse",
         "sizeMult": 0.25,
         "open": 0,
         "backtest": {
@@ -50,10 +50,10 @@
           "winRate": 75.0,
           "avgWinR": 0.96,
           "avgLossR": -0.6,
-          "pf": 4.75,
-          "sumR": 2.27,
-          "avgR": 0.567,
-          "avgPct": 3.4,
+          "pf": 4.82,
+          "sumR": 2.29,
+          "avgR": 0.572,
+          "avgPct": 3.43,
           "pools": 2,
           "label": "Mellem-pool-trend",
           "approved": false
@@ -68,21 +68,21 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.127,
+        "weight": 0.216,
         "active": true,
         "approved": false,
-        "approvedWhy": "backtest PF 1,03 på 9 handler - 25 % størrelse",
+        "approvedWhy": "backtest PF 1,38 på 8 handler - 25 % størrelse",
         "sizeMult": 0.25,
         "open": 0,
         "backtest": {
-          "n": 9,
-          "winRate": 55.6,
+          "n": 8,
+          "winRate": 62.5,
           "avgWinR": 1.08,
           "avgLossR": -1.31,
-          "pf": 1.03,
-          "sumR": 0.13,
-          "avgR": 0.015,
-          "avgPct": 0.07,
+          "pf": 1.38,
+          "sumR": 1.48,
+          "avgR": 0.185,
+          "avgPct": 0.93,
           "pools": 3,
           "label": "Dyk i optrend",
           "approved": false
@@ -97,21 +97,21 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.074,
+        "weight": 0.086,
         "active": true,
         "approved": false,
-        "approvedWhy": "backtest PF 0,60 på 53 handler - underkendt, 10 % størrelse",
+        "approvedWhy": "backtest PF 0,55 på 52 handler - underkendt, 10 % størrelse",
         "sizeMult": 0.1,
         "open": 0,
         "backtest": {
-          "n": 53,
-          "winRate": 32.1,
-          "avgWinR": 0.79,
-          "avgLossR": -0.63,
-          "pf": 0.6,
-          "sumR": -9.08,
-          "avgR": -0.171,
-          "avgPct": -1.2,
+          "n": 52,
+          "winRate": 32.7,
+          "avgWinR": 0.75,
+          "avgLossR": -0.66,
+          "pf": 0.55,
+          "sumR": -10.34,
+          "avgR": -0.199,
+          "avgPct": -1.39,
           "pools": 13,
           "label": "Trend-følger",
           "approved": false
@@ -126,13 +126,25 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.123,
+        "weight": 0.078,
         "active": true,
         "approved": false,
-        "approvedWhy": "ingen backtest endnu - 25 % størrelse",
-        "sizeMult": 0.25,
+        "approvedWhy": "backtest PF 0,39 på 71 handler - underkendt, 10 % størrelse",
+        "sizeMult": 0.1,
         "open": 0,
-        "backtest": null,
+        "backtest": {
+          "n": 71,
+          "winRate": 73.2,
+          "avgWinR": 0.09,
+          "avgLossR": -0.6,
+          "pf": 0.39,
+          "sumR": -6.87,
+          "avgR": -0.097,
+          "avgPct": -0.78,
+          "pools": 3,
+          "label": "Grid trading",
+          "approved": false
+        },
         "slPct": 8.0,
         "group": "major"
       },
@@ -143,13 +155,25 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.123,
-        "active": true,
-        "approved": false,
-        "approvedWhy": "ingen backtest endnu - 25 % størrelse",
-        "sizeMult": 0.25,
+        "weight": 0.0,
+        "active": false,
+        "approved": true,
+        "approvedWhy": "backtest PF 1,18 på 23 handler",
+        "sizeMult": 1.0,
         "open": 0,
-        "backtest": null,
+        "backtest": {
+          "n": 23,
+          "winRate": 82.6,
+          "avgWinR": 0.16,
+          "avgLossR": -0.66,
+          "pf": 1.18,
+          "sumR": 0.47,
+          "avgR": 0.02,
+          "avgPct": 0.31,
+          "pools": 3,
+          "label": "Smart DCA",
+          "approved": true
+        },
         "slPct": 15.0,
         "group": "major"
       },
@@ -160,13 +184,25 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.123,
+        "weight": 0.15,
         "active": true,
         "approved": false,
-        "approvedWhy": "ingen backtest endnu - 25 % størrelse",
+        "approvedWhy": "backtest PF 0,96 på 29 handler - 25 % størrelse",
         "sizeMult": 0.25,
         "open": 0,
-        "backtest": null,
+        "backtest": {
+          "n": 29,
+          "winRate": 37.9,
+          "avgWinR": 1.03,
+          "avgLossR": -0.66,
+          "pf": 0.96,
+          "sumR": -0.49,
+          "avgR": -0.017,
+          "avgPct": -0.01,
+          "pools": 3,
+          "label": "EMA/RSI-trend",
+          "approved": false
+        },
         "slPct": 3.0,
         "group": "major"
       },
@@ -177,13 +213,25 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.123,
+        "weight": 0.078,
         "active": true,
         "approved": false,
-        "approvedWhy": "ingen backtest endnu - 25 % størrelse",
+        "approvedWhy": "backtest PF 0,38 på 8 handler - 25 % størrelse",
         "sizeMult": 0.25,
         "open": 1,
-        "backtest": null,
+        "backtest": {
+          "n": 8,
+          "winRate": 37.5,
+          "avgWinR": 0.26,
+          "avgLossR": -0.41,
+          "pf": 0.38,
+          "sumR": -1.27,
+          "avgR": -0.159,
+          "avgPct": -0.79,
+          "pools": 1,
+          "label": "Sentiment",
+          "approved": false
+        },
         "slPct": 5.0,
         "group": "major"
       },
@@ -194,20 +242,25 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.123,
+        "weight": 0.156,
         "active": true,
         "approved": false,
-        "approvedWhy": "ingen backtest endnu - 25 % størrelse",
+        "approvedWhy": "backtest PF 0,00 på 0 handler - 25 % størrelse",
         "sizeMult": 0.25,
         "open": 0,
-        "backtest": null,
+        "backtest": {
+          "n": 0,
+          "pf": 0.0,
+          "label": "Funding-arbitrage",
+          "approved": false
+        },
         "slPct": 2.0,
         "group": "major"
       }
     ],
     "halted": false,
     "peak": 1000.06,
-    "ddPct": 2.59,
+    "ddPct": 2.74,
     "ddStop": 10.0,
     "log": [
       {
@@ -371,31 +424,31 @@
     ],
     "reviews": [],
     "backtest": {
-      "ts": 1796501814,
-      "note": "Kun puljer, der findes i dag (overlevelses-skævhed). Likviditet er dagens tal. Køb/salg-flow og rug-tjek kan ikke backtestes. Godkendt = PF >= 1,1 på mindst 20 handler.",
+      "ts": 1796506976,
+      "note": "Memecoins: kun puljer, der findes i dag (overlevelses-skævhed), likviditet er dagens tal. Store mønter: Coinbase 15 min (~15 døgn), Fear & Greed dagligt, Hyperliquid funding 30 døgn. Køb/salg-flow og rug-tjek kan ikke backtestes. Godkendt = PF >= 1,1 på mindst 20 handler.",
       "pools": 82,
       "polymarket": {
         "windows": 456,
-        "brier": 0.0845,
+        "brier": 0.0819,
         "buckets": {
           "0.5": {
-            "n": 65,
-            "hitRate": 49.2
+            "n": 63,
+            "hitRate": 50.8
           },
           "0.6": {
-            "n": 56,
-            "hitRate": 80.4
+            "n": 60,
+            "hitRate": 81.7
           },
           "0.7": {
-            "n": 71,
-            "hitRate": 94.4
+            "n": 69,
+            "hitRate": 92.8
           },
           "0.8": {
-            "n": 100,
-            "hitRate": 95.0
+            "n": 101,
+            "hitRate": 97.0
           },
           "0.9": {
-            "n": 164,
+            "n": 163,
             "hitRate": 100.0
           }
         },
@@ -408,7 +461,7 @@
         "strong": {
           "n": 264,
           "avgModel": 92.4,
-          "hitRate": 98.1
+          "hitRate": 98.9
         }
       }
     },
@@ -434,13 +487,13 @@
       "symbol": "BTC",
       "chain": "cex",
       "size": 49.03,
-      "pnlPct": 0.0,
-      "r": 0.01,
-      "heldMin": 21,
+      "pnlPct": 0.2,
+      "r": 0.03,
+      "heldMin": 22,
       "tp1": false,
       "trailing": false,
       "entry": 43637.777985,
-      "last": 43658.35,
+      "last": 43709.85,
       "stop": 0,
       "slPct": 5.0,
       "url": "https://www.coinbase.com/advanced-trade/spot/BTC-USD",
@@ -453,13 +506,13 @@
       "symbol": "XRP 15m Down",
       "chain": "polymarket",
       "size": 4.01,
-      "pnlPct": -60.8,
+      "pnlPct": -57.6,
       "r": null,
-      "heldMin": 9,
+      "heldMin": 11,
       "tp1": false,
       "trailing": false,
       "entry": 0.4720808438445083,
-      "last": 0.185,
+      "last": 0.2,
       "stop": 0,
       "slPct": null,
       "url": "https://polymarket.com/event/xrp-updown-15m-1796506200",
@@ -472,13 +525,13 @@
       "symbol": "BTC 15m Up",
       "chain": "polymarket",
       "size": 4.03,
-      "pnlPct": 13.5,
+      "pnlPct": -8.3,
       "r": null,
-      "heldMin": 8,
+      "heldMin": 10,
       "tp1": false,
       "trailing": false,
       "entry": 0.78,
-      "last": 0.885,
+      "last": 0.715,
       "stop": 0,
       "slPct": null,
       "url": "https://polymarket.com/event/btc-updown-15m-1796506200",
@@ -491,13 +544,13 @@
       "symbol": "ETH 15m Up",
       "chain": "polymarket",
       "size": 4.01,
-      "pnlPct": 6.3,
+      "pnlPct": -14.8,
       "r": null,
-      "heldMin": 8,
+      "heldMin": 10,
       "tp1": false,
       "trailing": false,
       "entry": 0.71,
-      "last": 0.755,
+      "last": 0.605,
       "stop": 0,
       "slPct": null,
       "url": "https://polymarket.com/event/eth-updown-15m-1796506200",
@@ -655,7 +708,8 @@
       "22:39",
       "22:41",
       "22:42",
-      "22:43"
+      "22:43",
+      "22:44"
     ],
     "values": [
       1000.0,
@@ -709,15 +763,16 @@
       974.82,
       976.12,
       975.29,
-      974.16
+      974.16,
+      972.62
     ]
   },
   "regime": {
-    "score": 49.8,
+    "score": 51.1,
     "label": "neutral",
     "sol": -6.96,
     "eth": -11.21,
-    "text": "neutral 50/100 · SOL -7.0% ETH -11.2% (24t) · bredde 70% grønne (1t) · 65 aktive"
+    "text": "neutral 51/100 · SOL -7.0% ETH -11.2% (24t) · bredde 72% grønne (1t) · 65 aktive"
   },
   "round": {
     "n": 3,
@@ -737,7 +792,6 @@
     }
   ],
   "tail": [
-    "[12-05 22:32:47] [TICK    ] #37 215 markeder, 0 kandidater, humør neutralt 52 (loft 45.0%, investeret 5.0%) | samlet=$976 (11s)",
     "[12-05 22:33:48] [POLYMARKET] KØB XRP 15m Down $4.01 @ 0.472 slip 0.44% | papir (samlet bot): XRP 15m Down til 0.470. Modellen siger 94 % (kalibreret, rå 76 %; kurs vs. vinduets start, 11 min tilbage), kant 47 point over prisen. Lille beløb: kun en test.",
     "[12-05 22:33:48] [TICK    ] #38 204 markeder, 0 kandidater, humør neutralt 53 (loft 45.0%, investeret 5.0%) | samlet=$976 (12s)",
     "[12-05 22:34:50] [POLYMARKET] KØB BTC 15m Up $4.03 @ 0.780 slip 0.00% | papir (samlet bot): BTC 15m Up til 0.780. Modellen siger 95 % (kalibreret, rå 80 %; kurs vs. vinduets start, 10 min tilbage), kant 17 point over prisen. Lille beløb: kun en test.",
@@ -750,7 +804,8 @@
     "[12-05 22:39:57] [TICK    ] #44 207 markeder, 0 kandidater, humør neutralt 51 (loft 45.0%, investeret 6.3%) | samlet=$975 (11s)",
     "[12-05 22:41:00] [TICK    ] #45 210 markeder, 0 kandidater, humør neutralt 51 (loft 45.0%, investeret 6.3%) | samlet=$976 (10s)",
     "[12-05 22:42:00] [TICK    ] #46 211 markeder, 0 kandidater, humør neutralt 50 (loft 45.0%, investeret 6.3%) | samlet=$975 (10s)",
-    "[12-05 22:43:03] [TICK    ] #47 195 markeder, 0 kandidater, humør køligt 50 (loft 30.0%, investeret 6.3%) | samlet=$974 (10s)"
+    "[12-05 22:43:03] [TICK    ] #47 195 markeder, 0 kandidater, humør køligt 50 (loft 30.0%, investeret 6.3%) | samlet=$974 (10s)",
+    "[12-05 22:44:04] [TICK    ] #48 197 markeder, 0 kandidater, humør neutralt 51 (loft 45.0%, investeret 6.3%) | samlet=$973 (10s)"
   ],
   "prev": {
     "n": 1,
@@ -865,19 +920,19 @@
       }
     ]
   },
-  "markets": 195,
+  "markets": 197,
   "candidates": [],
   "marketFails": [
     [
       "likviditet under $50k",
-      114
-    ],
-    [
-      "ustabil likviditet",
-      1
+      115
     ],
     [
       "for",
+      2
+    ],
+    [
+      "ustabil likviditet",
       1
     ]
   ]
