@@ -23909,8 +23909,8 @@
    ]
   ]
  },
- "ticks": 1676,
- "last_tick": 1796500922.671054,
+ "ticks": 1677,
+ "last_tick": 1796500985.9656103,
  "stats": {
   "SCANNER": {
    "ticks": 1443,
@@ -27014,7 +27014,10 @@
     "id": "trend",
     "label": "Trend",
     "equity": 1009.02,
+    "pnlUsd": 9.02,
     "pnlPct": 0.9,
+    "capital": 0.0,
+    "realized": 9.02,
     "wins": 5,
     "losses": 3
    },
@@ -27022,7 +27025,10 @@
     "id": "momentum",
     "label": "Momentum",
     "equity": 954.34,
+    "pnlUsd": -45.66,
     "pnlPct": -4.57,
+    "capital": 0.0,
+    "realized": -45.66,
     "wins": 15,
     "losses": 17
    },
@@ -27030,7 +27036,10 @@
     "id": "scalper",
     "label": "Scalping",
     "equity": 946.95,
+    "pnlUsd": -53.05,
     "pnlPct": -5.31,
+    "capital": 0.0,
+    "realized": -53.05,
     "wins": 14,
     "losses": 26
    },
@@ -27038,7 +27047,10 @@
     "id": "vild",
     "label": "Tidlig",
     "equity": 562.57,
+    "pnlUsd": -66.59,
     "pnlPct": -6.66,
+    "capital": -370.84,
+    "realized": -66.59,
     "wins": 23,
     "losses": 39
    },
@@ -27046,7 +27058,10 @@
     "id": "forsigtig",
     "label": "Forsigtig",
     "equity": 558.64,
+    "pnlUsd": -67.14,
     "pnlPct": -6.71,
+    "capital": -374.22,
+    "realized": -67.14,
     "wins": 18,
     "losses": 29
    },
@@ -27054,7 +27069,10 @@
     "id": "majors",
     "label": "Store m\u00f8nter",
     "equity": 114.23,
+    "pnlUsd": -213.86,
     "pnlPct": -21.39,
+    "capital": -671.91,
+    "realized": -213.86,
     "wins": 2,
     "losses": 91
    },
@@ -27062,7 +27080,10 @@
     "id": "polymarket",
     "label": "Polymarket",
     "equity": 76.32,
+    "pnlUsd": -378.05,
     "pnlPct": -37.81,
+    "capital": -545.63,
+    "realized": -378.05,
     "wins": 251,
     "losses": 183
    },
@@ -27070,7 +27091,10 @@
     "id": "leder",
     "label": "F\u00f8lg lederen",
     "equity": 31.56,
+    "pnlUsd": -968.44,
     "pnlPct": -96.84,
+    "capital": 0.0,
+    "realized": -968.44,
     "wins": 2,
     "losses": 7
    },
@@ -27078,7 +27102,10 @@
     "id": "sweetspot",
     "label": "Mellem-pool",
     "equity": 1568.31,
-    "pnlPct": -139.43,
+    "pnlUsd": -1394.29,
+    "pnlPct": -47.06,
+    "capital": 1962.6,
+    "realized": -1394.29,
     "wins": 17,
     "losses": 20
    }
@@ -29310,5 +29337,26 @@
    ]
   }
  },
- "_free_said": true
+ "_free_said": true,
+ "fixes": {
+  "round1Own": 1796500985.965483
+ },
+ "lessons": [
+  {
+   "round": 1,
+   "final": true,
+   "lessons": [
+    "Trend var eneste i plus (+$9, 5/3) med kun 8 handler og 0,4 % drawdown. F\u00e5, stramme handler vinder i koldt marked.",
+    "Mellem-pool var bedst i 22 timer (7/1, ca. +5 %), men tabte stort i frit slag 15:54-16:23 og ved n\u00f8dsalg, da likviditeten forsvandt.",
+    "Dip-k\u00f8b: 1/0, +$2,90.",
+    "Momentum -$46, Scalping -$53, Tidlig -$67, Forsigtig -$67: gebyrer (~2 % pr. tur) \u00e5d de sm\u00e5 gevinster.",
+    "Store m\u00f8nter: 2/91. Solgte for hurtigt uden bev\u00e6gelse, s\u00e5 gebyrerne gav tab.",
+    "Polymarket: 57 % gevinster men stort tab. K\u00f8bte omkring 0,60-0,74, s\u00e5 vinderraten slog ikke prisen.",
+    "F\u00f8lg lederen: -$968 p\u00e5 9 handler. Kopierede blindt og k\u00f8bte i tynde pools.",
+    "Bedste handel: Mellem-pool miao +$235. V\u00e6rste: F\u00f8lg lederen EI -$382 (likviditet v\u00e6k p\u00e5 \u00e9t tick)."
+   ],
+   "equity": 5821.94,
+   "pnlPct": -35.31
+  }
+ ]
 }
