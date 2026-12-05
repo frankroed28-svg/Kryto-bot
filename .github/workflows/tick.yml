@@ -46,7 +46,7 @@ jobs:
           PYTHONUNBUFFERED: "1"
           TICK_WINDOW_SEC: "21000"
           TICK_INTERVAL_SEC: "60"
-          COMMIT_EVERY_SEC: "300"
+          COMMIT_EVERY_SEC: "60"
         run: bash scripts/tick_loop.sh
 
       - name: Dispatch the next session

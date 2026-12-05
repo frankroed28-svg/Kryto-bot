@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One paper session: a tick about once a minute for TICK_WINDOW_SEC (default 350 min).
-# Dashboard JSON and data/ are pushed about every 5 minutes, and again at the end.
+# Dashboard JSON and data/ are pushed about every minute (COMMIT_EVERY_SEC), and again at the end.
 # A failed tick is logged and the loop continues. A failed push is retried next minute.
 cd "$(dirname "$0")/.."
 export TZ="${TZ:-Europe/Copenhagen}"
