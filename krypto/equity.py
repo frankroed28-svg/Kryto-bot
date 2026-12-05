@@ -15,15 +15,16 @@ def update(st, label):
         a["peak_equity"] = max(a["peak_equity"], eq)
         a["equity_last"] = eq
         vals[n] = eq
-    live = st["accounts"]["live"]
+    main = "live" if "live" in st["accounts"] else next(iter(st["accounts"]))
+    live = st["accounts"][main]
     p = DATA_DIR / "equity.csv"
     new = not p.exists()
     with open(p, "a", newline="") as f:
         w = csv.writer(f)
         if new:
             w.writerow(["ts", "time", "equity", "cash", "open_value", "open_positions", "realized_pnl", "event"])
-        w.writerow([f"{now():.0f}", fmt_ts(), f"{vals['live']:.2f}", f"{live['cash']:.2f}",
-                    f"{vals['live']-live['cash']:.2f}", len(live["positions"]), f"{live['realized_pnl']:.2f}", label])
+        w.writerow([f"{now():.0f}", fmt_ts(), f"{vals[main]:.2f}", f"{live['cash']:.2f}",
+                    f"{vals[main]-live['cash']:.2f}", len(live["positions"]), f"{live['realized_pnl']:.2f}", label])
     start = st.get("start_balance") or 1000.0
     _append_curves(names, vals, start)
     return vals

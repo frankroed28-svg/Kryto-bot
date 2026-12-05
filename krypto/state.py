@@ -31,6 +31,12 @@ def ensure_accounts(st, cfg):
     """Add arms that appeared after this state file was written. Never resets an existing account."""
     from .engine import new_account
     accts = st.setdefault("accounts", {})
+    if st.get("mode") == "samlet":
+        # Den samlede bot har kun sine egne to konti. Gamle konti må ikke komme tilbage.
+        from .samlet import new_accounts
+        for name, acct in new_accounts(cfg).items():
+            accts.setdefault(name, acct)
+        return st
     if "live" not in accts:
         accts["live"] = new_account("live", cfg)
     for name in cfg.arms:

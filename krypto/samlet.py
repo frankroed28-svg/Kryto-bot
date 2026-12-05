@@ -1,0 +1,502 @@
+"""DEN SAMLEDE BOT (runde 2 og frem). Papirpenge, ingen rigtige penge, nøgler eller wallets.
+
+Én konto ("samlet") med tre krypto-strategier og en lille Polymarket-test ("polymarket").
+Bygget på erfaringerne fra runde 1 (4.-5. dec. 2026):
+- Trend var eneste i plus: få, stramme handler vinder i et koldt marked.
+- Mellem-pool var bedst i 22 timer, men tabte, da likviditeten forsvandt.
+- Gebyrer og slippage (~2 % pr. tur) åd alle små gevinster.
+- Blind kopiering, scalping, helt nye pools og "frit slag" tabte. De er droppet.
+
+Faste regler (kan ikke slås fra af botten selv):
+- Rug-tjekket er det samme som i runde 1.
+- Hver handel: stop -1R, halvt salg ved +2R (stop til breakeven), trailing efter +1R.
+- Målet (+2R) skal være mindst 1,5x de anslåede omkostninger (gebyr + slippage).
+- Størrelse ud fra risiko: rammes stoppet, tabes højst 1 % af kontoen.
+- Pool mindst $50k, stabil likviditet de seneste ticks, og handlen højst 0,5 % af poolen.
+- Markedshumør: i et koldt marked højst 15 % investeret, resten står i kontanter.
+- En strategi handler med 25 % størrelse, indtil backtest (eller egne handler) har vist, at den virker.
+- -10 % fra toppen: botten sælger alt og handler ikke mere i runden.
+- Kapitalen flyttes mod den strategi, der virker bedst (profit factor i R).
+- Logbog med begrundelse for hver handel og en gennemgang hver 6. time og ved rundeslut.
+"""
+import json
+import math
+from collections import Counter
+from types import SimpleNamespace
+
+from . import config as C
+from . import engine as E
+from . import logger, security
+from .config import ROOT, DATA_DIR
+from .state import now
+
+NAME = "samlet"
+PM = "polymarket"
+LABEL = "Samlet bot"
+PM_START = 50.0                 # af startbeløbet går til Polymarket-testen
+RISK_PCT = 1.0                  # % af kontoen, der tabes, hvis stoppet rammes
+MAX_POS_PCT = 20.0              # højst så stor en del af kontoen i én handel
+POOL_PCT = 0.5                  # højst så stor en del af poolens likviditet
+MIN_LIQ = 50000.0
+LIQ_STABLE = 0.85               # laveste/højeste likviditet de seneste ticks
+COST_X = 1.5                    # målet skal være mindst så mange gange omkostningerne
+DD_STOP = 10.0                  # % fald fra toppen, hvor botten stopper runden
+REVIEW_SEC = 6 * 3600
+BT_FILE = ROOT / "backtest" / "results.json"
+BT_PF = 1.1
+BT_MIN_N = 20
+SMALL = 0.25                    # størrelse før en strategi er godkendt
+
+# Markedshumør -> (navn, højst investeret %, tilladte strategier)
+BANDS = [
+    (35, "svagt", 15.0, ("trend", "dyk")),
+    (50, "køligt", 30.0, ("trend", "dyk", "mellem")),
+    (65, "neutralt", 45.0, ("trend", "dyk", "mellem")),
+    (101, "stærkt", 60.0, ("mellem", "dyk", "trend")),
+]
+
+STRATS = {
+    "mellem": {
+        "label": "Mellem-pool-trend", "kind": "midtrend",
+        "desc": "Mellemstore puljer i optrend med god volumen (hovedstrategi)",
+        "min_liq": 50000, "max_liq": 600000, "min_age_min": 120, "max_age_h": 72,
+        "sl_pct": 6.0, "trail_pct": 3.5, "time_stop_min": 150, "stale_min": 60, "stale_gain_pct": 1.5,
+        "max_open": 3, "cooldown_min": 60,
+    },
+    "dyk": {
+        "label": "Dyk i optrend", "kind": "pullback",
+        "desc": "Køb kun et kort fald i en mønt, der allerede stiger",
+        "min_liq": 50000, "max_liq": 3_000_000, "min_age_min": 180, "max_age_h": 24 * 14,
+        "sl_pct": 5.0, "trail_pct": 3.0, "time_stop_min": 120, "stale_min": 50, "stale_gain_pct": 1.5,
+        "max_open": 3, "cooldown_min": 60,
+    },
+    "trend": {
+        "label": "Trend-følger", "kind": "trend",
+        "desc": "Længere hold i klare trends, få handler",
+        "min_liq": 100000, "max_liq": 20_000_000, "min_age_min": 360, "max_age_h": 24 * 60,
+        "sl_pct": 7.0, "trail_pct": 4.5, "time_stop_min": 300, "stale_min": 120, "stale_gain_pct": 2.0,
+        "max_open": 2, "cooldown_min": 120,
+    },
+}
+
+
+# ---------------- opsætning ----------------
+def build_arms():
+    """Strategierne som 'arms', så engine og rug-tjek kan bruge dem uændret."""
+    arms = {}
+    for sid, s in STRATS.items():
+        d = dict(C.ARM_BASE)          # rug-tjek og markedsfiltre fra runde 1
+        sl = float(s["sl_pct"])
+        d.update({
+            "name": sid, "label": s["label"], "desc": s["desc"], "signal": "samlet",
+            "min_liq": s["min_liq"], "max_liq": s["max_liq"],
+            "min_age_min": s["min_age_min"], "max_age_h": s["max_age_h"],
+            # stop -1R, præcist: ingen volatilitets-udvidelse
+            "sl_pct": sl, "sl_cap": sl, "sl_vol_k": 0.0,
+            # halvt salg ved +2R, stop til breakeven, trailing efter +1R
+            "tp1_pct": 2 * sl, "tp1_frac": 0.5, "be_after_tp1": True,
+            "trail_act_pct": sl, "trail_pct": s["trail_pct"],
+            "time_stop_min": s["time_stop_min"], "stale_min": s["stale_min"], "stale_gain_pct": s["stale_gain_pct"],
+            "max_open": s["max_open"], "cooldown_min": s["cooldown_min"],
+            "risk_pct": RISK_PCT, "assumed_stop_loss_pct": sl,
+            "max_pos_pct": MAX_POS_PCT, "max_total_pct": 100.0, "max_pos_liq_pct": POOL_PCT,
+            "slip_cap": 1.5, "min_pos_usd": 10, "regime_min": 0,
+        })
+        arms[sid] = SimpleNamespace(**d)
+    return arms
+
+
+def install(cfg):
+    cfg.arms = build_arms()
+    cfg.samlet = True
+    return cfg.arms
+
+
+def new_accounts(cfg):
+    a = E.new_account(NAME, cfg)
+    a["cash"] = a["start"] = float(cfg.start_balance) - PM_START
+    a["peak_equity"] = a["cash"]
+    p = E.new_account(PM, cfg)
+    p["cash"] = p["start"] = PM_START
+    p["peak_equity"] = PM_START
+    return {NAME: a, PM: p}
+
+
+def box(st):
+    b = st.setdefault("samlet", {})
+    b.setdefault("results", {s: [] for s in STRATS})
+    for s in STRATS:
+        b["results"].setdefault(s, [])
+    b.setdefault("log", [])
+    b.setdefault("reviews", [])
+    b.setdefault("peak", None)
+    b.setdefault("halted", False)
+    return b
+
+
+# ---------------- signaler ----------------
+def signal(f, kind):
+    """f: ch_m5, ch_h1, ch_h24, vol_ratio, vol_m5 og evt. buys_h1/sells_h1. Samme regler i live og backtest."""
+    m5, h1, h24 = f["ch_m5"], f["ch_h1"], f["ch_h24"]
+    vr = f.get("vol_ratio")
+    vol = f.get("vol_m5") or 0
+    b, s = f.get("buys_h1"), f.get("sells_h1")
+    flags = []
+    if kind == "midtrend":
+        ok = (1.0 <= h1 <= 20 and 3 <= h24 <= 80 and 0.3 <= m5 <= 4
+              and ((vr is not None and vr >= 1.3) or vol >= 2500)
+              and (b is None or b >= s))
+        if ok:
+            flags.append(f"optrend 1t {h1:+.1f}% 24t {h24:+.0f}%, 5m {m5:+.1f}%" + (f", vol {vr:.1f}x" if vr else ""))
+    elif kind == "pullback":
+        ok = (1.5 <= h1 <= 25 and 4 <= h24 <= 90 and -6 <= m5 <= -0.8
+              and ((vr is not None and vr >= 1.2) or vol >= 2000)
+              and (b is None or b >= 0.85 * s))
+        if ok:
+            flags.append(f"dyk 5m {m5:+.1f}% i optrend 1t {h1:+.1f}% 24t {h24:+.0f}%")
+    elif kind == "trend":
+        ok = (2 < h1 < 40 and 6 < h24 < 150 and 0 <= m5 <= 3 and vol >= 1000 and (b is None or b > s))
+        if ok:
+            flags.append(f"klar trend 1t {h1:+.1f}% 24t {h24:+.0f}%, 5m {m5:+.1f}%")
+    else:
+        ok = False
+    return ok, flags
+
+
+def band(score):
+    for lim, name, cap, allowed in BANDS:
+        if score < lim:
+            return name, cap, allowed
+    return BANDS[-1][1:]
+
+
+# ---------------- omkostninger, backtest, vægte ----------------
+def est_cost_pct(size, liq, cfg):
+    """Anslået pris for en hel tur i %: gebyr begge veje + slippage begge veje."""
+    return 2 * cfg.fee_pct + 2 * E.slippage(size, liq, cfg)
+
+
+def backtest():
+    try:
+        return json.loads(BT_FILE.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def pf_of(rs):
+    wins = sum(r for r in rs if r > 0)
+    losses = -sum(r for r in rs if r <= 0)
+    if not rs:
+        return None
+    return wins / losses if losses > 0 else (wins if wins > 0 else 0.0) + 9.99
+
+
+def approved(st, sid, bt):
+    """(godkendt, hvorfor). Backtest PF >= 1,1 på mindst 20 handler, eller egne 10 handler med PF >= 1,2."""
+    s = (bt.get("strategies") or {}).get(sid) or {}
+    if s.get("n", 0) >= BT_MIN_N and (s.get("pf") or 0) >= BT_PF:
+        return True, f"backtest PF {s['pf']:.2f} på {s['n']} handler"
+    own = box(st)["results"].get(sid) or []
+    if len(own) >= 10 and (pf_of(own[-30:]) or 0) >= 1.2:
+        return True, f"egne {len(own)} handler, PF {pf_of(own[-30:]):.2f}"
+    if s:
+        return False, f"backtest PF {s.get('pf') or 0:.2f} på {s.get('n', 0)} handler"
+    return False, "ingen backtest endnu"
+
+
+def weights(st, allowed, bt):
+    """Kapital mod det, der virker: glattet profit factor af de seneste 30 R-resultater (+ backtest)."""
+    w = {}
+    for sid in allowed:
+        rs = box(st)["results"].get(sid) or []
+        wins = sum(r for r in rs[-30:] if r > 0) + 2.0
+        losses = -sum(r for r in rs[-30:] if r <= 0) + 2.0
+        live_pf = wins / losses
+        btpf = ((bt.get("strategies") or {}).get(sid) or {}).get("pf")
+        score = live_pf * (min(1.5, max(0.5, btpf)) if btpf else 1.0)
+        w[sid] = max(0.15, min(3.0, score))
+    tot = sum(w.values()) or 1.0
+    return {k: v / tot for k, v in w.items()}
+
+
+def _usd(x):
+    return ("-" if x < 0 else "") + "$" + f"{abs(x):,.0f}".replace(",", ".")
+
+
+def _num(x, d=1, sign=False):
+    return (f"{x:+.{d}f}" if sign else f"{x:.{d}f}").replace(".", ",")
+
+
+# ---------------- logbog og gennemgang ----------------
+def log(st, kind, **kw):
+    b = box(st)
+    row = {"ts": round(now()), "kind": kind}
+    row.update(kw)
+    b["log"].append(row)
+    del b["log"][:-300]
+
+
+def note(st, text):
+    st.setdefault("knowledge", []).append({"ts": now(), "acct": NAME, "text": text})
+
+
+def record_close(st, pos, pct, reason):
+    sid = pos.get("arm")
+    r = pct / max(float(pos.get("sl_used") or STRATS.get(sid, {}).get("sl_pct") or 5.0), 0.1)
+    b = box(st)
+    b["results"].setdefault(sid, []).append(round(r, 2))
+    del b["results"][sid][:-200]
+    log(st, "luk", sym=pos.get("symbol"), strat=sid, pct=round(pct, 1), r=round(r, 2), why=str(reason)[:140])
+    return r
+
+
+def stats(rs):
+    n = len(rs)
+    if not n:
+        return {"n": 0}
+    wins = [r for r in rs if r > 0]
+    losses = [r for r in rs if r <= 0]
+    return {
+        "n": n, "winRate": round(len(wins) / n * 100, 1),
+        "avgWinR": round(sum(wins) / len(wins), 2) if wins else 0.0,
+        "avgLossR": round(sum(losses) / len(losses), 2) if losses else 0.0,
+        "pf": round(pf_of(rs), 2), "sumR": round(sum(rs), 2),
+    }
+
+
+def _lesson(sid, s):
+    label = STRATS[sid]["label"]
+    if s["n"] < 3:
+        return f"{label}: for få handler ({s['n']}) til en konklusion."
+    if s["pf"] >= 1.5:
+        return f"{label}: virker (PF {_num(s['pf'], 2)}, {s['winRate']:.0f} % vundet). Får mere kapital."
+    if s["pf"] >= 1.0:
+        return f"{label}: lige over nul (PF {_num(s['pf'], 2)}). Beholder størrelsen."
+    if s["avgLossR"] < -1.3:
+        return f"{label}: tab større end 1R (gns. {_num(s['avgLossR'], 2)}R) - stop fyldes for dårligt. Mindre kapital."
+    return f"{label}: taber (PF {_num(s['pf'], 2)}). Mindre kapital, indtil den vender."
+
+
+def review(st, cfg, final=False):
+    b = box(st)
+    last = float(b.get("lastReview") or (st.get("round") or {}).get("start") or now())
+    if not final and now() - last < REVIEW_SEC:
+        return None
+    b["lastReview"] = now()
+    per = {sid: stats(b["results"].get(sid) or []) for sid in STRATS}
+    allr = [r for sid in STRATS for r in b["results"].get(sid) or []]
+    tot = stats(allr)
+    lessons = [_lesson(sid, s) for sid, s in per.items()]
+    eq = total_equity(st)
+    start = float(cfg.start_balance)
+    rv = {"ts": round(now()), "final": final, "round": (st.get("round") or {}).get("n"),
+          "equity": round(eq, 2), "pnlPct": round((eq / start - 1) * 100, 2),
+          "total": tot, "strategies": per, "lessons": lessons}
+    b["reviews"].append(rv)
+    del b["reviews"][:-20]
+    st.setdefault("lessons", []).append(rv)        # overlever næste runde
+    del st["lessons"][:-40]
+    head = (f"GENNEMGANG{' (rundeslut)' if final else ''}: {_usd(eq)} ({_num(rv['pnlPct'], 1, True)} %), "
+            f"{tot.get('n', 0)} handler" + (f", {tot['winRate']:.0f} % vundet, PF {_num(tot['pf'], 2)}" if tot.get("n") else ""))
+    note(st, head + ". " + " ".join(lessons))
+    if final:
+        n = (st.get("round") or {}).get("n") or 0
+        folder = DATA_DIR / "rounds"
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / f"round-{n}-review.json").write_text(json.dumps(rv, ensure_ascii=False, indent=1) + "\n")
+    return rv
+
+
+# ---------------- konto ----------------
+def total_equity(st):
+    return sum(E.equity(st["accounts"][n]) for n in (NAME, PM) if n in st["accounts"])
+
+
+def invested(acct, sid=None):
+    return sum(p["cost_open"] for p in acct["positions"] if sid is None or p.get("arm") == sid)
+
+
+def check_drawdown(st, cfg, markets):
+    """-10 % fra toppen: sælg alt og stop runden. Returnerer True, hvis botten er stoppet."""
+    b = box(st)
+    eq = total_equity(st)
+    b["peak"] = max(float(b.get("peak") or 0), eq, float(cfg.start_balance))
+    if b.get("halted"):
+        return True
+    dd = (1 - eq / b["peak"]) * 100
+    if dd < DD_STOP:
+        return False
+    a = st["accounts"][NAME]
+    for pos in list(a["positions"]):
+        m = markets.get(pos["key"]) or {"price": pos.get("last_price") or pos["entry_price"],
+                                         "liq": pos.get("prev_liq") or pos.get("entry_liq") or 1}
+        why = f"-{DD_STOP:.0f} % drawdown: botten stopper runden"
+        pnl, pct = E.close(a, pos, m, cfg, why, 0)
+        record_close(st, pos, pct, why)
+    b["halted"] = True
+    b["haltedAt"] = now()
+    text = f"STOP: -{_num(dd)} % fra toppen ({_usd(b['peak'])} → {_usd(eq)}). Alt solgt, ingen flere køb i denne runde."
+    note(st, text)
+    logger.event("SAMLET", text)
+    return True
+
+
+# ---------------- én tick ----------------
+def tick(st, cfg, markets, rg, lh, winding, paused):
+    """Exits og entries for den samlede bot. Returnerer flow til dashboardet."""
+    b = box(st)
+    a = st["accounts"][NAME]
+    arms = cfg.arms
+    bt = backtest()
+    closes, opens, rug, sizes = [], [], [], []
+    mfail, rejected = Counter(), Counter()
+    # EXITS
+    for pos in list(a["positions"]):
+        arm = arms.get(pos.get("arm"))
+        if arm is None:
+            continue
+        m = markets.get(pos["key"])
+        why = E.manage(a, pos, m, arm, cfg)
+        if not why and winding and m is not None and E.pos_pnl_pct(pos, m["price"]) > 0.5:
+            why = "salgsvindue: sælger med gevinst før runden lukker"
+        if why:
+            pnl, pct = E.close(a, pos, m, cfg, why, arm.cooldown_min)
+            r = record_close(st, pos, pct, why)
+            closes.append({"acct": NAME, "sym": pos["symbol"], "pnl": round(pnl, 2), "pct": round(pct, 1),
+                           "why": why, "side": "long", "r": round(r, 2), "strat": pos.get("arm")})
+            logger.event("SAMLET", f"LUK {pos['symbol']} [{arm.label}] {pct:+.1f}% = {r:+.2f}R (${pnl:+.2f}) | {why}")
+    halted = check_drawdown(st, cfg, markets)
+    score = float(rg.get("score") or 50)
+    bname, cap_pct, allowed = band(score)
+    w = weights(st, allowed, bt)
+    eq = total_equity(st)
+    eq_c = E.equity(a)
+    b["now"] = {"band": bname, "capPct": cap_pct, "allowed": list(allowed), "weights": {k: round(v, 3) for k, v in w.items()},
+                "investedPct": round(invested(a) / max(eq, 1e-9) * 100, 1), "score": score,
+                "approved": {sid: approved(st, sid, bt)[0] for sid in STRATS}}
+    if halted or paused or winding:
+        return {"closes": closes, "opens": [], "rug": rug, "sizes": sizes, "cand": {}, "mfail": mfail,
+                "rejected": rejected, "fetched": 0, "halted": halted}
+    # SIGNALER
+    cand = {}
+    for k, m in markets.items():
+        if m.get("major"):
+            continue
+        if m["liq"] < MIN_LIQ:
+            mfail["likviditet under $50k"] += 1
+            continue
+        hist = lh.get(k, [])
+        if len(hist) >= 3:
+            liqs = [x[1] for x in hist[-10:]]
+            if min(liqs) / max(max(liqs), 1) < LIQ_STABLE:
+                mfail["ustabil likviditet"] += 1
+                continue
+        for sid in allowed:
+            ok, flags = signal(m, STRATS[sid]["kind"])
+            if not ok:
+                continue
+            fails = security.market_rules(m, arms[sid], hist[:-1])
+            if fails:
+                mfail[fails[0].split(" ")[0]] += 1
+                continue
+            cand.setdefault(k, []).append((sid, flags))
+            break           # én strategi pr. mønt: den første tilladte i humørets rækkefølge
+    ranked = sorted(cand, key=lambda k: (markets[k].get("vol_ratio") or 0, markets[k]["vol_m5"]), reverse=True)
+    fetched = 0
+    cap_left = eq * cap_pct / 100 - invested(a)
+    for k in ranked:
+        if cap_left < 10:
+            break
+        m = markets[k]
+        sid, flags = cand[k][0]
+        arm = arms[sid]
+        if any(p["key"] == k for p in a["positions"]) or a["cooldowns"].get(k, 0) > now():
+            continue
+        if sum(1 for p in a["positions"] if p.get("arm") == sid) >= arm.max_open:
+            continue
+        cached = (st.get("seccache", {}).get(k) or {})
+        if fetched >= cfg.max_security_checks_per_tick and not cached:
+            continue
+        f, err, did = security.facts(m, st, cfg)
+        fetched += 1 if did else 0
+        fails, notes = security.security_rules(f, arm, m["chain"]) if not err else ([err], [])
+        if fails:
+            rejected[fails[0].split(" ")[0]] += 1
+            rug.append({"sym": m["symbol"], "ok": False, "note": "; ".join(fails[:2]), "acct": NAME})
+            continue
+        rug.append({"sym": m["symbol"], "ok": True, "note": ", ".join(notes[:3]), "acct": NAME})
+        ok_bt, bt_why = approved(st, sid, bt)
+        mult = 1.0 if ok_bt else SMALL
+        budget = eq * cap_pct / 100 * w.get(sid, 0) - invested(a, sid)
+        risk_size = eq_c * RISK_PCT / 100 / (arm.sl_pct / 100) * mult
+        caps = {"risiko 1%": risk_size, "max 20% pr. handel": eq_c * MAX_POS_PCT / 100,
+                f"humør-loft {cap_pct:.0f}%": cap_left, f"strategi-budget {w.get(sid, 0) * 100:.0f}%": budget,
+                "0,5% af poolen": m["liq"] * POOL_PCT / 100, "kontanter": a["cash"]}
+        bind = min(caps, key=caps.get)
+        size = caps[bind]
+        if size < arm.min_pos_usd:
+            sizes.append({"sym": m["symbol"], "ok": False, "note": f"${size:.0f} ({bind})", "acct": NAME, "pct": 0})
+            continue
+        cost = est_cost_pct(size, m["liq"], cfg)
+        target = 2 * arm.sl_pct
+        if target < COST_X * cost:
+            sizes.append({"sym": m["symbol"], "ok": False, "acct": NAME, "pct": 0,
+                          "note": f"mål +{target:.0f}% dækker ikke {COST_X}x omkostninger {cost:.1f}%"})
+            log(st, "spring", sym=m["symbol"], strat=sid, why=f"mål +{target:.0f}% < {COST_X}x omkostninger {cost:.1f}%")
+            continue
+        reason = (f"[{arm.label}] {', '.join(flags)} | humør {bname} {score:.0f} (loft {cap_pct:.0f}%) | "
+                  f"stop -{arm.sl_pct:g}% = 1R, mål +{target:g}% = 2R, trailing efter +1R | "
+                  f"risiko {RISK_PCT:g}% → ${size:.0f} ({bind}){'' if ok_bt else ' · 25% størrelse: ' + bt_why} | "
+                  f"omkostning ~{cost:.1f}% | rug-tjek OK: {', '.join(notes[:2])}")
+        pos = E.open_pos(a, m, size, arm, cfg, reason, {"strat": sid, "regime": score})
+        if not pos:
+            continue
+        cap_left -= size
+        sizes.append({"sym": m["symbol"], "ok": True, "note": f"${size:.0f} ({bind})", "acct": NAME,
+                      "pct": round(size / max(eq_c, 1e-9) * 100, 1)})
+        opens.append({"acct": NAME, "sym": m["symbol"], "size": size, "slip": pos["entry_slip"], "reason": reason,
+                      "side": "long", "strat": sid})
+        log(st, "køb", sym=m["symbol"], strat=sid, size=round(size, 2), why=reason[:300])
+        logger.event("SAMLET", f"KØB {m['symbol']} ${size:.2f} [{arm.label}] | {reason}")
+    review(st, cfg)
+    return {"closes": closes, "opens": opens, "rug": rug, "sizes": sizes, "cand": cand, "mfail": mfail,
+            "rejected": rejected, "fetched": fetched, "halted": halted}
+
+
+# ---------------- visning ----------------
+def view(st, cfg):
+    b = box(st)
+    bt = backtest()
+    eq = total_equity(st)
+    a = st["accounts"].get(NAME) or {}
+    pm = st["accounts"].get(PM) or {}
+    start = float(cfg.start_balance)
+    now_ = b.get("now") or {}
+    strategies = []
+    for sid, s in STRATS.items():
+        rs = b["results"].get(sid) or []
+        ok, why = approved(st, sid, bt)
+        strategies.append({
+            "id": sid, "label": s["label"], "desc": s["desc"], "stats": stats(rs),
+            "weight": (now_.get("weights") or {}).get(sid, 0.0),
+            "active": sid in (now_.get("allowed") or []), "approved": ok, "approvedWhy": why,
+            "open": sum(1 for p in a.get("positions", []) if p.get("arm") == sid),
+            "backtest": (bt.get("strategies") or {}).get(sid),
+            "slPct": s["sl_pct"],
+        })
+    return {
+        "equity": round(eq, 2), "start": start, "pnlPct": round((eq / start - 1) * 100, 2),
+        "pnlUsd": round(eq - start, 2), "crypto": round(E.equity(a), 2) if a else 0, "pm": round(E.equity(pm), 2) if pm else 0,
+        "realized": round(float(a.get("realized_pnl") or 0) + float(pm.get("realized_pnl") or 0), 2),
+        "fees": round(float(a.get("fees_paid") or 0) + float(pm.get("fees_paid") or 0), 2),
+        "slip": round(float(a.get("slip_cost") or 0), 2),
+        "wins": int(a.get("wins") or 0), "losses": int(a.get("losses") or 0),
+        "band": now_.get("band"), "capPct": now_.get("capPct"), "investedPct": now_.get("investedPct", 0.0),
+        "score": now_.get("score"), "strategies": strategies,
+        "halted": bool(b.get("halted")), "peak": round(float(b.get("peak") or start), 2),
+        "ddPct": round((1 - eq / max(float(b.get("peak") or start), 1e-9)) * 100, 2),
+        "ddStop": DD_STOP,
+        "log": b["log"][-60:][::-1],
+        "reviews": b["reviews"][-4:][::-1],
+        "backtest": {"ts": bt.get("ts"), "note": bt.get("note"), "polymarket": bt.get("polymarket")},
+    }
