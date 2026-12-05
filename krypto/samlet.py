@@ -39,7 +39,7 @@ RISK_PCT = 1.0                  # % af kontoen, der tabes, hvis stoppet rammes
 MAX_OPEN = 10                   # ejeren: højst 10 åbne handler ad gangen (alle strategier + Polymarket)
 MAX_POS_PCT = 20.0              # højst så stor en del af kontoen i én handel
 POOL_PCT = 0.5                  # højst så stor en del af poolens likviditet
-MIN_LIQ = 50000.0
+MIN_LIQ = 25000.0               # laveste pulje for nogen memecoin-strategi (hver strategi har sin egen grænse)
 LIQ_STABLE = 0.85               # laveste/højeste likviditet de seneste ticks
 COST_X = 1.5                    # målet skal være mindst så mange gange omkostningerne
 DD_STOP = 10.0                  # % fald fra toppen, hvor botten stopper runden
@@ -63,7 +63,8 @@ STRATS = {
     "mellem": {
         "label": "Mellem-pool-trend", "kind": "midtrend",
         "desc": "Mellemstore puljer i optrend med god volumen (hovedstrategi)",
-        "min_liq": 50000, "max_liq": 600000, "min_age_min": 120, "max_age_h": 72,
+        # Runde 1: Mellem-pool tjente på puljer på $20-80k. Grænsen er $25k; handlen højst 0,5 % af puljen.
+        "min_liq": 25000, "max_liq": 600000, "min_age_min": 120, "max_age_h": 72,
         "sl_pct": 6.0, "trail_pct": 3.5, "time_stop_min": 150, "stale_min": 60, "stale_gain_pct": 1.5,
         "max_open": 3, "cooldown_min": 60,
     },
@@ -426,7 +427,7 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
         if m.get("major"):
             continue
         if m["liq"] < MIN_LIQ:
-            mfail["likviditet under $50k"] += 1
+            mfail["likviditet under $25k"] += 1
             continue
         hist = lh.get(k, [])
         if len(hist) >= 3:
@@ -569,7 +570,7 @@ RULES_TEXT = [
     "Stop -1R, halvt salg ved +2R (stop til breakeven), trailing efter +1R.",
     "Målet (+2R) skal være mindst 1,5x gebyr + slippage (~2 % pr. tur).",
     "Risiko: højst 1 % af kontoen tabt, hvis stoppet rammes. Højst 20 % i én handel. Højst 10 åbne handler ad gangen.",
-    "Pulje mindst $50k, stabil likviditet de seneste ticks, handlen højst 0,5 % af puljen.",
+    "Pulje mindst $25k (Mellem-pool-trend) / $50k (Dyk) / $100k (Trend-følger), stabil likviditet de seneste ticks, handlen højst 0,5 % af puljen.",
     "Markedshumør: svagt 15 % · køligt 30 % · neutralt 45 % · stærkt 60 % investeret.",
     "25 % størrelse, indtil backtest (PF ≥ 1,1 på 20+ handler) eller egne handler (PF ≥ 1,2 på 10+) godkender strategien. Underkendt i backtest (PF < 0,8 på 20+): 10 % størrelse.",
     "-10 % fra toppen: alt sælges, og botten handler ikke mere i runden.",
