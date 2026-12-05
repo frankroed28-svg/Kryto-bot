@@ -502,7 +502,7 @@ function nextCard(N) {
   </section>`;
 }
 
-let tab = "agenter";
+let tab = "handler";
 const STRAT_NAME = { mellem: "Mellem-pool-trend", dyk: "Dyk i optrend", trend: "Trend-følger", polymarket: "Polymarket",
   grid: "Grid", dca: "Smart DCA", ema: "EMA/RSI", sentiment: "Sentiment", funding: "Funding-arb." };
 function chip(label, value, extra) { return `<span class="c2"><span class="mute">${esc(label)}</span> <b>${value}</b>${extra || ""}</span>`; }
@@ -601,7 +601,7 @@ function renderSamlet(S) {
       <div class="meta"><span>seneste tick ${esc(S.lastTickShort || "—")}</span><span>hentet <span id="fetched">lige nu</span></span></div>
     </section>
     <nav class="tabs" role="tablist">
-      ${[["agenter", "Agenter"], ["handler", "Handler" + (pos.length ? " " + pos.length : "")], ["log", "Logbog"], ["strat", "Strategi"], ["mere", "Mere"]]
+      ${[["handler", "Handler" + (pos.length ? " " + pos.length : "")], ["agenter", "Agenter"], ["log", "Logbog"], ["strat", "Strategi"], ["mere", "Mere"]]
         .map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${tab === k}" class="${tab === k ? "on" : ""}">${esc(l)}</button>`).join("")}
     </nav>`;
 
