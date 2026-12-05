@@ -54,6 +54,42 @@ CATALOG = (
         },
     },
     {
+        "id": "trend-rytter",
+        "label": "Trend-rytter",
+        "kind": "crypto",
+        "signal": "trend",
+        "params": {
+            "min_liq": 30000, "min_age_min": 120, "max_age_h": 96,
+            "m5_min": 0.3, "m5_max": 6, "sl_pct": 7, "tp1_pct": 9, "trail_act_pct": 7, "trail_pct": 4,
+            "time_stop_min": 120, "stale_min": 50, "stale_gain_pct": 2.0,
+            "max_pos_pct": 4, "max_open": 2, "risk_pct": 0.5, "cooldown_min": 40,
+        },
+    },
+    {
+        "id": "volumen-scalp",
+        "label": "Volumen-scalp",
+        "kind": "crypto",
+        "signal": "both",
+        "params": {
+            "min_liq": 50000, "min_age_min": 60, "max_age_h": 72,
+            "m5_min": 0.8, "m5_max": 6, "m5_txns_min": 10, "vol_x_min": 2.0, "vol_m5_min": 2500,
+            "sl_pct": 3.5, "tp1_pct": 3.5, "trail_act_pct": 3.5, "trail_pct": 1.6,
+            "time_stop_min": 18, "stale_min": 10, "stale_gain_pct": 1.4,
+            "max_pos_pct": 3.5, "max_open": 2, "risk_pct": 0.4, "cooldown_min": 20,
+        },
+    },
+    {
+        "id": "major-trend",
+        "label": "Major-trend",
+        "kind": "majors",
+        "signal": "trend",
+        "params": {
+            "sl_pct": 2.8, "tp1_pct": 3.2, "trail_act_pct": 3.0, "trail_pct": 1.5,
+            "time_stop_min": 150, "stale_min": 90, "stale_gain_pct": 2.2,
+            "max_pos_pct": 4, "max_open": 1, "risk_pct": 0.3, "cooldown_min": 45,
+        },
+    },
+    {
         "id": "major-dip",
         "label": "Major-dip",
         "kind": "majors",
@@ -231,6 +267,8 @@ def _consider(st, cfg, name, acct):
         return []
     if exp is None and name not in FIRST:
         return []
+    if assign and assign.get("status") == "dropped":
+        return []  # alle ideer prøvet: kører egen stil
     if exp is not None and exp > 0 and assign and assign.get("status") == "promoted":
         return []
     vid = FIRST.get(name)
@@ -267,12 +305,31 @@ def _consider(st, cfg, name, acct):
         _say(st, f"up:{name}:{vid}:{n}", text)
         return [text]
     run["status"] = "dropped"
-    lab["assign"][name]["status"] = "dropped"
-    lab["out"][name] = True
-    text = (f"{label}: {spec['label']} {run['wins']}/{run['losses']}, snit {mean:+.1f}%. "
-            f"Droppet. Sidder over, kontanterne bliver stående.")
+    lab["out"].pop(name, None)
+    # Fri leg: ingen sidder over. Den næste idé, botten ikke har prøvet, kommer på bordet.
+    nxt = _next_idea(st, name, spec.get("kind"))
+    if nxt:
+        lab["assign"][name] = {"id": nxt["id"], "status": "trial", "since": now()}
+        lab["runs"].setdefault(
+            f"{name}:{nxt['id']}",
+            {"id": nxt["id"], "acct": name, "n": 0, "wins": 0, "losses": 0, "sumPct": 0.0, "status": "trial"},
+        )
+        text = (f"{label}: {spec['label']} {run['wins']}/{run['losses']}, snit {mean:+.1f}%. "
+                f"Droppet. Prøver nu {nxt['label']}.")
+    else:
+        lab["assign"][name] = {"id": vid, "status": "dropped", "since": now()}
+        text = (f"{label}: {spec['label']} {run['wins']}/{run['losses']}, snit {mean:+.1f}%. "
+                f"Alle ideer er prøvet. Tilbage til egen stil i lille størrelse.")
     _say(st, f"drop:{name}:{vid}:{n}", text)
     return [text]
+
+
+def _next_idea(st, name, kind):
+    tried = {run.get("id") for key, run in (_box(st).get("runs") or {}).items() if run.get("acct") == name}
+    for spec in CATALOG:
+        if spec.get("kind") == kind and spec["id"] not in tried:
+            return spec
+    return None
 
 
 def _boost(st, cfg, name):

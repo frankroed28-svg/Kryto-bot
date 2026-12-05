@@ -7,7 +7,7 @@ import json
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from . import engine as E, rounds, sides
+from . import engine as E, rounds, sides, team
 from .config import DATA_DIR, ROOT
 from .equity import read_curves
 from .regime import text as regime_text
@@ -411,6 +411,7 @@ def snapshot(cfg):
         "watching": (st.get("agents") or {}).get("scanner", {}).get("markets") or 0,
         "round": round_view,
         "sides": sides.view(st),
+        "team": team.view(st),
         "leader": ({"id": lead_id, "label": _label(cfg, lead_id), "since": _short(lead_box.get("since")),
                     "switches": len(lead_box.get("switches") or [])} if lead_id else None),
     }

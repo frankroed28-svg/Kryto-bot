@@ -13,7 +13,7 @@ from .state import now
 
 MIN_N = 6
 GAP = 1.0            # procentpoint i snit-resultat før en retning lukkes
-PAUSE_MIN = 120
+PAUSE_MIN = 45
 WINDOW = 30
 SIDES = ("long", "short")
 
@@ -82,7 +82,7 @@ def review(st, label_of):
             box.setdefault("blocked", {})[bad] = now() + PAUSE_MIN * 60
             other = f"{good} giver {gm:+.1f}%".replace(".", ",") if gm is not None else f"prøver {good}"
             text = (f"{label_of(name)}: {bad} giver {bm:+.1f}% i snit over {bn} handler, {other}. "
-                    f"Holder pause med {bad} i {PAUSE_MIN // 60} timer.").replace("+-", "-")
+                    f"Holder pause med {bad} i {PAUSE_MIN} min.").replace("+-", "-")
             text = text.replace(f"{bm:+.1f}%", f"{bm:+.1f}%".replace(".", ","))
             st.setdefault("knowledge", []).append({"ts": now(), "acct": name, "text": text})
             out.append(text)
@@ -92,6 +92,8 @@ def review(st, label_of):
 def view(st):
     res = {}
     for name, box in (st.get("sides") or {}).items():
+        if name == "live":
+            continue
         res[name] = {
             "long": {"n": len(box.get("long") or []), "mean": round(_mean(box.get("long") or []) or 0, 2)},
             "short": {"n": len(box.get("short") or []), "mean": round(_mean(box.get("short") or []) or 0, 2)},
