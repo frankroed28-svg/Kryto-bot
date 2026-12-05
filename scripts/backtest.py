@@ -270,6 +270,33 @@ def bt_ema(sym, rows):
     return out
 
 
+def bt_short(sym, rows):
+    out, pos = [], None
+    for i in range(150, len(rows)):
+        if pos is None:
+            if MJ.short_signal(rows[:i + 1]):
+                stop = max(1.5, 2 * MJ.atr_pct(rows[:i + 1]))
+                pos = {"entry": rows[i][4], "stop": stop, "low": rows[i][4], "i": i}
+            continue
+        hi, lo, cl = rows[i][2], rows[i][1], rows[i][4]
+        stop_px = pos["entry"] * (1 + pos["stop"] / 100)
+        if hi >= stop_px:
+            px = max(rows[i][3], stop_px)
+        else:
+            pos["low"] = min(pos["low"], lo)
+            why = MJ.short_exit(rows[:i + 1], pos["entry"], pos["stop"], pos["low"])
+            if not why and i - pos["i"] >= 96:
+                why = "24 t"
+            if not why:
+                continue
+            px = cl
+        hours = (i - pos["i"]) * 0.25
+        pct = (1 - px / pos["entry"]) * 100 - MJ.COST_RT - MJ.SHORT_BORROW_H * hours
+        out.append(_t(pct, pos["stop"], sym))
+        pos = None
+    return out
+
+
 def bt_sentiment():
     try:
         d = S.get(MJ.FNG, params={"limit": 0}, timeout=20).json()["data"]
@@ -338,7 +365,7 @@ def bt_funding():
 def majors_backtest():
     res = {}
     rows = {sym: cb_rows(prod, 900, 5) for sym, prod in MJ.COINS.items()}   # ~15 døgn x 15 min
-    for sid, fn in (("grid", bt_grid), ("dca", bt_dca), ("ema", bt_ema)):
+    for sid, fn in (("grid", bt_grid), ("dca", bt_dca), ("ema", bt_ema), ("short", bt_short)):
         ts = []
         for sym, rr in rows.items():
             if len(rr) > 300:

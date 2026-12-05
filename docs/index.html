@@ -210,6 +210,7 @@
   .tg-polymarket, .tg-funding { background: var(--blue-bg); color: var(--blue); }
   .tg-grid, .tg-ema { background: #E3ECE8; color: #1F6B5A; }
   .tg-dca, .tg-sentiment { background: #F1E4E9; color: #8A3A5C; }
+  .tg-short { background: var(--red-bg); color: var(--red); }
   .lbl + .lrow2 { border-top: 0; }
 
   .agents { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -504,7 +505,7 @@ function nextCard(N) {
 
 let tab = "handler";
 const STRAT_NAME = { mellem: "Mellem-pool-trend", dyk: "Dyk i optrend", trend: "Trend-følger", polymarket: "Polymarket",
-  grid: "Grid", dca: "Smart DCA", ema: "EMA/RSI", sentiment: "Sentiment", funding: "Funding-arb." };
+  grid: "Grid", dca: "Smart DCA", ema: "EMA/RSI", sentiment: "Sentiment", funding: "Funding-arb.", short: "Short" };
 function chip(label, value, extra) { return `<span class="c2"><span class="mute">${esc(label)}</span> <b>${value}</b>${extra || ""}</span>`; }
 function tagS(id) { return `<span class="tg tg-${esc(id)}">${esc(STRAT_NAME[id] || id || "")}</span>`; }
 
@@ -522,7 +523,8 @@ function renderAgents(S) {
   const coinRows = Object.keys(coins).map((k) => {
     const c = coins[k];
     const tags = [c.grid ? `<span class="tg tg-grid">grid klar</span>` : "", c.dca ? `<span class="tg tg-dca">dyk</span>` : "",
-      c.emaCross ? `<span class="tg tg-ema">EMA-kryds</span>` : c.emaUp ? `<span class="tg">EMA ↑</span>` : `<span class="tg">EMA ↓</span>`].join(" ");
+      c.emaCross ? `<span class="tg tg-ema">EMA-kryds</span>` : c.emaUp ? `<span class="tg">EMA ↑</span>` : `<span class="tg">EMA ↓</span>`,
+      c.short ? `<span class="tg tg-short">short klar</span>` : ""].join(" ");
     return `<div class="cr"><b>${esc(k)}</b><span>$${esc(fmt(num(c.px, 0), num(c.px, 0) > 100 ? 0 : 2))}</span><span class="mute">RSI ${esc(c.rsi ?? "—")}</span>
       <span class="mute">24t ${esc(fmt(num(c.range24, 0), 1))} %</span>${tags}${c.funding != null ? `<span class="mute">funding ${esc(fmt(num(c.funding, 0), 0))} %/år</span>` : ""}</div>`;
   }).join("");

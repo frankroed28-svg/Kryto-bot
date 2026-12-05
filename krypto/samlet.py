@@ -53,9 +53,9 @@ BT_FAIL_PF = 0.8                # PF under dette på mindst BT_MIN_N handler = u
 
 # Markedshumør -> (navn, højst investeret %, tilladte strategier)
 BANDS = [
-    (35, "svagt", 15.0, ("trend", "dyk", "dca", "grid", "funding", "sentiment")),
-    (50, "køligt", 30.0, ("trend", "dyk", "mellem", "dca", "grid", "ema", "funding", "sentiment")),
-    (65, "neutralt", 45.0, ("mellem", "dyk", "trend", "ema", "grid", "funding", "sentiment")),
+    (35, "svagt", 15.0, ("short", "trend", "dyk", "dca", "grid", "funding", "sentiment")),
+    (50, "køligt", 30.0, ("short", "trend", "dyk", "mellem", "dca", "grid", "ema", "funding", "sentiment")),
+    (65, "neutralt", 45.0, ("mellem", "dyk", "trend", "ema", "grid", "funding", "sentiment", "short")),
     (101, "stærkt", 60.0, ("mellem", "dyk", "trend", "ema", "funding", "sentiment")),
 ]
 
@@ -577,7 +577,8 @@ RULES_TEXT = [
     "Kapital flyttes mod den strategi, der virker bedst (profit factor i R).",
     "Polymarket fra samme konto: højst 5 % af kontoen, $4 pr. køb, kun når modellens chance er 10 point over prisen.",
     "Store mønter (BTC, ETH, SOL via Coinbase-kurser): Grid i sidelæns marked, Smart DCA i fald (højst 3 ekstra køb, stop -15 %), "
-    "EMA/RSI-trend, Sentiment (Fear & Greed) og Funding-arbitrage (Hyperliquid). Omkostning 0,1 % + 0,05 % pr. vej.",
+    "EMA/RSI-trend, Sentiment (Fear & Greed), Funding-arbitrage (Hyperliquid) og Short i nedtrend "
+    "(lån 0,01 %/t, ikke i stærkt marked). Omkostning 0,1 % + 0,05 % pr. vej.",
 ]
 
 

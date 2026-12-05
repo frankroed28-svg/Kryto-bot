@@ -6,6 +6,9 @@
 4. Sentiment         - Fear & Greed-indekset: køb BTC, når ekstrem frygt vender, med trailing stop.
                        (Ingen nyheder/X: botten har ingen nøgler til det. Fear & Greed er gratis og offentligt.)
 5. Funding-arbitrage - markedsneutral: spot long + perp short, når fundingrenten er høj. Tjener renten.
+6. Short             - faldende marked: sats på fald, når kursen er i nedtrend (20 EMA under 50 EMA,
+                       kurs under 20 EMA, -3 % på 24 t, RSI 35-55). Stop 2x ATR over indgang = 1R,
+                       trailing efter +1R, lukkes hvis kursen lukker over 20 EMA eller efter 24 t.
 
 Kurser: Coinbase (offentlige 15-minutters lys). Funding: Hyperliquid (offentlig). Frygt/grådighed: alternative.me.
 Omkostninger på store mønter er lavere end på memecoins: 0,1 % gebyr + 0,05 % slippage pr. vej.
@@ -37,7 +40,9 @@ STRATS = {
     "ema": {"label": "EMA/RSI-trend", "desc": "20 EMA over 50 EMA og RSI 50-70 på 15 min", "risk": 3.0},
     "sentiment": {"label": "Sentiment", "desc": "Fear & Greed: køb BTC, når ekstrem frygt vender", "risk": 5.0},
     "funding": {"label": "Funding-arbitrage", "desc": "Spot long + perp short: tjen fundingrenten, prisneutral", "risk": 2.0},
+    "short": {"label": "Short", "desc": "Sats på fald i BTC, ETH og SOL, når kursen er i nedtrend", "risk": 3.0},
 }
+SHORT_BORROW_H = 0.01      # % pr. time (som en perp-short: lån/funding)
 
 GRID_N = 8
 GRID_MAX_RANGE = 8.0       # % (24t). Bredere = ikke sidelæns
@@ -142,6 +147,33 @@ def dca_start(rows):
     return None
 
 
+def short_signal(rows):
+    """Nedtrend: 20 EMA under 50 EMA, kurs under 20 EMA, mindst -3 % på 24 t, RSI 35-55 (ikke oversolgt)."""
+    if len(rows) < 100:
+        return None
+    closes = [r[4] for r in rows]
+    e20, e50, r = ema(closes, 20), ema(closes, 50), rsi(closes)[-1]
+    ch24 = (closes[-1] / closes[-96] - 1) * 100
+    if e20[-1] < e50[-1] and closes[-1] < e20[-1] and ch24 <= -3 and 35 <= r <= 55:
+        return f"nedtrend: 20 EMA under 50 EMA, kurs under 20 EMA, 24t {ch24:+.1f} %, RSI {r:.0f}"
+    return None
+
+
+def short_exit(rows, entry, stop_pct, low_seen):
+    """None eller grunden til at lukke en short."""
+    px = rows[-1][4]
+    gain = (1 - px / entry) * 100
+    if px >= entry * (1 + stop_pct / 100):
+        return f"stop: kursen steg {stop_pct:.1f} % (1R)"
+    best = (1 - low_seen / entry) * 100
+    if best >= stop_pct and px >= low_seen * (1 + stop_pct / 2 / 100):
+        return f"trailing: {stop_pct / 2:.1f} % fra bunden (bedst {best:+.1f} %, nu {gain:+.1f} %)"
+    e20 = ema([r[4] for r in rows], 20)[-1]
+    if px > e20 and gain < stop_pct:
+        return "lukkede over 20 EMA: nedtrenden er brudt"
+    return None
+
+
 def sentiment_signal(fng_now, fng_prev, closes):
     if fng_now is None or fng_prev is None or len(closes) < 25:
         return None
@@ -193,8 +225,9 @@ def fng(st):
 
 
 # ---------------- papir-handler ----------------
-def _open(acct, sym, px, usd, sid, reason, tag="", risk=None):
-    fill = px * (1 + SLIP / 100)
+def _open(acct, sym, px, usd, sid, reason, tag="", risk=None, side="long"):
+    # En short sælger først: slippage trækker salgsprisen ned.
+    fill = px * (1 - SLIP / 100) if side == "short" else px * (1 + SLIP / 100)
     fee = usd * FEE / 100
     qty = (usd - fee) / fill
     acct["cash"] -= usd
@@ -207,13 +240,13 @@ def _open(acct, sym, px, usd, sid, reason, tag="", risk=None):
            "url": f"https://www.coinbase.com/advanced-trade/spot/{COINS.get(sym, sym + '-USD')}", "dex": "coinbase",
            "opened": now(), "arm": sid, "entry_price": fill, "qty": qty, "cost": usd, "cost_open": usd,
            "proceeds": 0.0, "last_price": px, "max_price": px, "min_price": px, "sl": 0, "sl_used": risk or STRATS[sid]["risk"],
-           "side": "long", "tp1_done": False, "trailing": False, "missing": 0, "entry_reason": reason,
+           "side": side, "tp1_done": False, "trailing": False, "missing": 0, "entry_reason": reason,
            "features": {"strat": sid}, "partials": [], "entry_slip": SLIP, "first_px": fill,
            "entry_liq": 1e12, "prev_liq": 1e12}
     acct["positions"].append(pos)
     E._trade_log(acct, {"type": "open", "reason": reason, "id": pid, "symbol": sym, "chain": "cex", "token": sym,
                         "arm": sid, "size_usd": usd, "entry_price": fill, "slippage_pct": SLIP, "fee_usd": fee,
-                        "url": pos["url"], "side": "long"})
+                        "url": pos["url"], "side": side})
     return pos
 
 
@@ -232,8 +265,17 @@ def _add(acct, pos, px, usd, reason):
 
 
 def _close(st, acct, pos, px, reason, samlet_mod):
-    gross = pos["qty"] * px * (1 - SLIP / 100)
-    fee = gross * FEE / 100
+    if pos.get("side") == "short":
+        # Køb tilbage: slippage trækker købsprisen op. Lånet koster SHORT_BORROW_H % pr. time.
+        buy = px * (1 + SLIP / 100)
+        hours = (now() - pos["opened"]) / 3600
+        borrow = pos["cost"] * SHORT_BORROW_H / 100 * hours
+        gross = max(0.0, pos["qty"] * (2 * pos["entry_price"] - buy)) - borrow
+        fee = pos["qty"] * buy * FEE / 100
+        acct["fees_paid"] += borrow
+    else:
+        gross = pos["qty"] * px * (1 - SLIP / 100)
+        fee = gross * FEE / 100
     net = gross - fee
     acct["cash"] += net
     acct["fees_paid"] += fee
@@ -251,7 +293,7 @@ def _close(st, acct, pos, px, reason, samlet_mod):
                         "token": pos["token"], "arm": pos["arm"], "size_usd": pos["cost"], "entry_price": pos["entry_price"],
                         "exit_price": px, "proceeds": pos["proceeds"], "pnl_usd": pnl, "pnl_pct": pct,
                         "held_min": (now() - pos["opened"]) / 60, "entry_reason": pos["entry_reason"],
-                        "url": pos.get("url"), "side": "long"})
+                        "url": pos.get("url"), "side": pos.get("side", "long")})
     r = samlet_mod.record_close(st, pos, pct, reason)
     logger.event("SAMLET", f"LUK {pos['symbol']} [{STRATS[pos['arm']]['label']}] {pct:+.2f}% (${pnl:+.2f}) = {r:+.2f}R | {reason}")
     return pnl, pct
@@ -333,6 +375,12 @@ def tick(st, cfg, acct, allowed, budget_of, size_mult_of, cap_left, samlet_mod, 
             if price <= stop:
                 close(p, price, f"stop -{p['sl_used']:.1f} % (2x ATR)")
             elif why:
+                close(p, price, why)
+        elif sid == "short":
+            why = short_exit(rows[sym], p["entry_price"], p["sl_used"], p["min_price"])
+            if not why and now() - p["opened"] > 24 * 3600:
+                why = "24 timer gået"
+            if why:
                 close(p, price, why)
         elif sid == "sentiment":
             trail = p["max_price"] * 0.97
@@ -418,6 +466,18 @@ def tick(st, cfg, acct, allowed, budget_of, size_mult_of, cap_left, samlet_mod, 
                                                                "sælger ved RSI > 75 eller luk under 20 EMA.", risk=stop)
                     used += usd
                     opens.append({"sym": sym, "strat": "ema", "size": usd, "why": pos["entry_reason"]})
+        # 6 short (faldende marked)
+        if "short" in allowed and not mine(acct, "short", sym) and not mine(acct, "dca", sym) and not mine(acct, "grid", sym):
+            why = short_signal(rr)
+            if why:
+                stop = max(1.5, 2 * atr_pct(rr))
+                usd = min(eq * 0.01 / (stop / 100), eq * 0.2) * size_mult_of("short")
+                if usd >= 10 and room("short") >= usd and 2 * stop >= 1.5 * COST_RT:
+                    pos = _open(acct, sym, price, usd, "short", f"[Short] {sym}: {why}. Stop +{stop:.1f} % (2x ATR) = 1R, "
+                                                                f"trailing efter +1R, lukkes over 20 EMA eller efter 24 t.",
+                                risk=stop, side="short")
+                    used += usd
+                    opens.append({"sym": sym, "strat": "short", "size": usd, "why": pos["entry_reason"]})
     # 4 sentiment (BTC)
     if "sentiment" in allowed and "BTC" in rows and not mine(acct, "sentiment"):
         f = fng(st)
@@ -466,6 +526,7 @@ def _watch(st, rows, px, fund, allowed):
             "px": round(px.get(sym, 0), 4), "rsi": round(r, 0) if r is not None else None,
             "range24": round((hi - lo) / ((hi + lo) / 2) * 100, 1), "drop": round((1 - closes_[-1] / hi) * 100, 1),
             "grid": bool(g), "dca": bool(dca_start(rr)), "emaUp": bool(e20 and e50 and e20 > e50), "emaCross": sig == "køb",
+            "short": bool(short_signal(rr)),
             "funding": round(funding_ann(fund[sym]), 1) if sym in fund else None,
         }
     st.setdefault("mx", {})["watch"] = {"coins": out, "fng": f, "allowed": [a for a in allowed], "ts": round(now())}
