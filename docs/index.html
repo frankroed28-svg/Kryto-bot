@@ -533,7 +533,7 @@ function renderAgents(S) {
     const fav = up >= 0.5 ? "Up" : "Down", pf = up >= 0.5 ? up : 1 - up, ask = up >= 0.5 ? au : ad;
     const buy = ask != null && pf - ask >= 0.10;
     return `<div class="cr"><b>${esc(e.m)}</b><span>${esc(fav)} ${esc(fmt(pf * 100, 0))} %</span><span class="mute">pris ${ask != null ? esc(fmt(num(ask, 0), 2)) : "—"}</span>
-      <span class="mute">${esc(e.min)} min</span>${buy ? `<span class="tg ok">køb</span>` : `<span class="tg">ingen kant</span>`}</div>`;
+      <span class="mute">${esc(e.min)} min</span>${buy ? `<span class="tg warn">skygge-køb</span>` : `<span class="tg">ingen kant</span>`}</div>`;
   }).join("");
   const opens = arr(ex.opens), closes = arr(ex.closes);
   const exNow = opens.length || closes.length
@@ -660,8 +660,9 @@ function renderSamlet(S) {
         ${rows}
         <div class="lbl" style="margin-top:12px">Forudsigelser</div>
         <div class="lrow2">
-          <div class="l1"><b>Polymarket</b><span class="tg">højst 5 %</span><span class="r ${cls(num(pm.usd, 0))}">${esc(moneySigned(pm.usd))}</span></div>
-          <div class="l2 mute">${esc(pm.n || 0)} afgjort · ${esc(pm.wins || 0)} vundet · ${esc(pm.open || 0)} åbne${pmb.strong ? ` · model ≥80 %: ${esc(fmt(num(pmb.strong.hitRate, 0), 0))} % rigtigt i backtest` : ""}</div>
+          <div class="l1"><b>Polymarket</b><span class="tg bad">skygge · ingen penge</span><span class="r ${cls(num(pm.usd, 0))}">${esc(moneySigned(pm.usd))}</span></div>
+          <div class="l2 mute">før skyggen: ${esc(pm.n || 0)} afgjort · ${esc(pm.wins || 0)} vundet · ${esc(pm.open || 0)} åbne</div>
+          <div class="l2 mute">skygge: ${esc((pm.shadow || {}).n || 0)} forudsigelser · ${(pm.shadow || {}).n ? esc(fmt(num(pm.shadow.hits, 0) / num(pm.shadow.n, 1) * 100, 0)) + " % rigtige · som om $4 hver: " + esc(moneySigned(pm.shadow.pnl)) : "venter på de første afgørelser"}</div>
         </div>
       </section>
       <details class="card" style="margin-top:10px" data-d="rules"><summary><span class="lbl">Faste regler</span></summary>
