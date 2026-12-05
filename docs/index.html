@@ -346,7 +346,7 @@ function voteCard(S) {
   const hist = arr(v.history).map((h) => `<div class="mute" style="font-size:12px">${esc(h.label)}: ${esc(h.from)} → <b>${esc(h.to)}</b> (${esc(Math.max(h.up, h.down))} mod ${esc(Math.min(h.up, h.down))})</div>`).join("");
   return `<section class="card">
     <div class="lbl">Fælles regler · holdet stemmer</div>
-    <div class="mute" style="font-size:12px;margin-top:4px">Hver halve time. 5 enige stemmer flytter en regel ét trin. Rug-tjekket kan ikke stemmes væk.</div>
+    <div class="mute" style="font-size:12px;margin-top:4px">Hver 20. min. Flertal (mindst 3 enige) flytter en regel ét trin. Rug-tjekket kan ikke stemmes væk.</div>
     <div style="margin-top:8px">${rows}</div>
     ${hist ? `<div style="margin-top:8px">${hist}</div>` : ""}
   </section>`;

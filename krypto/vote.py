@@ -1,8 +1,8 @@
 """AFSTEMNING: holdet ændrer de fælles regler, når et klart flertal er enige (papirpenge).
 
-Hver halve time stemmer hver krypto-bot om hver fælles regel ud fra sine egne lukkede handler:
+Hver 20. minut stemmer hver krypto-bot om hver fælles regel ud fra sine egne lukkede handler:
 op, ned eller blank. Får én retning mindst MAJORITY stemmer, flyttes reglen ét trin
-inden for sine grænser. Resultatet og stemmetallet skrives i agent-snak.
+inden for sine (vide) grænser. Simpelt flertal af dem, der stemte, og mindst 3 enige. Resultatet og stemmetallet skrives i agent-snak.
 
 Rug-tjekket er IKKE en af reglerne og kan ikke stemmes væk.
 Reglerne ligger i state["rules"] og overlever en ny runde.
@@ -12,18 +12,18 @@ import json
 from .config import DATA_DIR
 from .state import now
 
-EVERY_SEC = 30 * 60
-MAJORITY = 5           # ud af op til 8 stemmer (7 krypto-bots + Følg lederen)
-MIN_CLOSES = 4         # en bot skal have så mange lukkede handler for at stemme
+EVERY_SEC = 20 * 60
+MIN_YES = 3            # simpelt flertal af dem, der stemte, og mindst så mange enige
+MIN_CLOSES = 3         # en bot skal have så mange lukkede handler for at stemme
 VOTERS_SKIP = ("live", "polymarket")
 
 # navn: (start, min, max, trin, dansk tekst, enhed)
 RULES = {
-    "size_mult": (1.0, 0.5, 1.6, 0.1, "positionsstørrelse", "×"),
-    "sl_mult": (1.0, 0.7, 1.5, 0.1, "stop-afstand", "×"),
-    "short_bias": (1.0, 0.6, 1.6, 0.1, "vægt på short", "×"),
-    "short_min_liq": (50000.0, 20000.0, 200000.0, 15000.0, "mindste likviditet for short", "$"),
-    "max_crowd": (3, 2, 5, 1, "højst bots i samme mønt", ""),
+    "size_mult": (1.0, 0.3, 2.0, 0.1, "positionsstørrelse", "×"),
+    "sl_mult": (1.0, 0.5, 2.0, 0.1, "stop-afstand", "×"),
+    "short_bias": (1.0, 0.4, 2.0, 0.1, "vægt på short", "×"),
+    "short_min_liq": (50000.0, 10000.0, 300000.0, 15000.0, "mindste likviditet for short", "$"),
+    "max_crowd": (3, 1, 6, 1, "højst bots i samme mønt", ""),
 }
 
 
@@ -120,8 +120,9 @@ def run(st, cfg, label_of):
         up = [n for n, b in ballots.items() if b.get(key) == 1]
         down = [n for n, b in ballots.items() if b.get(key) == -1]
         tally_view[key] = {"op": len(up), "ned": len(down), "stemmer": len(ballots)}
-        won, d = (up, 1) if len(up) >= MAJORITY and len(up) > len(down) else \
-                 (down, -1) if len(down) >= MAJORITY and len(down) > len(up) else (None, 0)
+        need = max(MIN_YES, len(ballots) // 2 + 1)
+        won, d = (up, 1) if len(up) >= need and len(up) > len(down) else \
+                 (down, -1) if len(down) >= need and len(down) > len(up) else (None, 0)
         if not won:
             continue
         old = float(rules[key])
