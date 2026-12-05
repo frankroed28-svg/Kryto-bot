@@ -222,6 +222,7 @@
   .roundbar .rn { letter-spacing: 0.04em; }
   .roundbar .count { font-variant-numeric: tabular-nums; }
   .roundbar .pause { color: var(--red); }
+  .roundbar .org { margin-left: auto; font-size: 13px; }
   .lb {
     display: flex;
     flex-wrap: wrap;
@@ -317,6 +318,7 @@
     .desk { padding: 4px; }
     .roundbar, .lb, .talk { padding-left: 8px; padding-right: 8px; }
     .roundbar { padding-top: 6px; font-size: 13px; }
+    .roundbar .org { margin-left: 0; font-size: 12px; }
     .acct-rail { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; padding: 6px 8px 2px; }
     .acct-card { padding: 5px 5px 3px; border-radius: 9px; }
     .acct-card .who { font-size: 9px; letter-spacing: 0.01em; }
@@ -610,9 +612,9 @@ function render(S) {
     const col = COLORS[a.id] || "#1A1814";
     return `<article class="acct-card" style="border-top-color:${col}">
       <div class="who">${esc(a.label || a.id)}</div>
+      ${a.strategy ? `<div class="tweak">nu: ${esc(a.strategy)}</div>` : (a.tweak ? `<div class="tweak">${esc(a.tweak)}</div>` : "")}
       <div class="bal ${clsPnl(num(a.pnlPct, 0))}">${esc(money(a.equity))}</div>
       <div class="chg ${clsPnl(num(a.pnlPct, 0))}">${esc(pct(a.pnlPct))}</div>
-      ${a.tweak ? `<div class="tweak">${esc(a.tweak)}</div>` : ""}
       <div class="meta"><span><b class="win">${esc(a.wins)}</b>V/<b class="loss">${esc(a.losses)}</b>L</span><span>${esc(a.open)} åbne</span></div>
       ${spark(series && series.values, col)}
     </article>`;
@@ -632,6 +634,7 @@ function render(S) {
       <span class="rn">Runde ${esc(rnd.n)}</span>
       <span class="count" id="round-left" data-end="${esc(rnd.end || "")}">${esc(fmtLeft(rnd.end))}</span>
       ${ended ? `<span class="pause">Pause — runde slut</span>` : ""}
+      ${rnd.org ? `<span class="org">${esc(money(rnd.org.equity))} <span class="mute">/ ${esc(money(rnd.org.start))}</span> <b class="${clsPnl(num(rnd.org.pnlPct, 0))}">${esc(pct(rnd.org.pnlPct))}</b></span>` : ""}
     </div>${lb}${prev}` : "";
   const talkRows = arr(rnd && rnd.talk);
   const talkHtml = `<section class="talk" aria-label="Agent-snak">

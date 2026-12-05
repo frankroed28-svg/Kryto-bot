@@ -236,6 +236,7 @@ def _settle(acct, pos, won, reason):
         "held": round((now() - pos["opened"]) / 60, 1),
         "x": {}, "ts": now(),
     })
+    acct.setdefault("_lab_rows", []).append({"pct": round(pct, 2), "lab": pos.get("lab")})
     acct["positions"] = [p for p in acct["positions"] if p["id"] != pos["id"]]
     _log_trade(acct, "close", reason, id=pos["id"], symbol=pos["symbol"], size_usd=round(cost, 2),
                entry_price=pos["entry_price"], exit_price=1.0 if won else 0.0,
@@ -304,7 +305,8 @@ def _fill(acct, m, side, quote, usd, reason):
         pos["last_fill_ts"] = now()
         pos["last_fill_px"] = vwap
         pos["entry_slip"] = round(slip, 3)
-    pos["avg_px"] = pos.get("avg_px") or vwap
+        pos["avg_px"] = pos.get("avg_px") or vwap
+    pos["lab"] = acct.get("_lab_id")
     _log_trade(acct, "open", reason, id=pos["id"], symbol=pos["symbol"], chain="polymarket",
                token=side["token"], size_usd=round(total, 2), entry_price=round(vwap, 4),
                slippage_pct=round(slip, 3), fee_usd=round(fee, 4), url=m["url"],
@@ -338,11 +340,20 @@ def _maybe_buy(acct, m, books, cfg, clip_pct=0.02, limits=None):
     spent = sum(p.get("cost_open") or 0 for p in acct["positions"])
     if _exposure(acct, m["condition"]) >= cap - 1:
         return 0
+    if limits.get("sit"):
+        return 0
     left = _end_ts(m) - now()
-    if m["kind"] == "15m" and not (90 < left < 14 * 60):
-        return 0
-    if m["kind"] == "1h" and not (8 * 60 < left < 55 * 60):
-        return 0
+    if limits.get("late"):
+        # Only when the window is almost done and the price is already a strong favourite.
+        if m["kind"] == "15m" and not (45 < left < 6 * 60):
+            return 0
+        if m["kind"] == "1h" and not (3 * 60 < left < 18 * 60):
+            return 0
+    else:
+        if m["kind"] == "15m" and not (90 < left < 14 * 60):
+            return 0
+        if m["kind"] == "1h" and not (8 * 60 < left < 55 * 60):
+            return 0
     # Pair first: if Up avg + Down ask < 0.97, buy the short side toward a match.
     held = {s["name"]: _pos_side(acct, m["condition"], s["name"]) for s in m["sides"]}
     for side in m["sides"]:
@@ -486,9 +497,10 @@ def _tick(st, cfg):
     # entries, at most two clips, and never while the operator has paused buying
     if st.get("control", {}).get("paused"):
         return
-    from . import rounds
+    from . import lab, rounds
     stake = rounds.clip_pct(st)
     limits = rounds.pm_limits(st)
+    limits.update(lab.pm_overlay(st))
     n = 0
     ordered = sorted(markets.values(), key=lambda m: (0 if m["kind"] == "15m" else 1, _end_ts(m)))
     for m in ordered:

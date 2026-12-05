@@ -54,6 +54,10 @@ def signal(m, a):
         ok = bool(m.get("major")) and dip
         if ok:
             flags.append(f"major dip 5m {m['ch_m5']:+.1f}%")
+    elif a.signal == "breakout":
+        ok = spike and mom and m["ch_m5"] >= 2
+        if ok:
+            flags.append(f"breakout vol {r:.1f}x" if r else "breakout")
     elif a.signal == "pullback":
         uptrend = 1.5 <= m["ch_h1"] <= 25 and 4 <= m["ch_h24"] <= 90
         dip = -7.0 <= m["ch_m5"] <= -0.8

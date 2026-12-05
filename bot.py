@@ -21,7 +21,7 @@ import sys
 import time
 from collections import Counter
 
-from krypto import config, data as D, engine as E, equity, learner, logger, polymarket, regime, rounds, scanner, security, state
+from krypto import config, data as D, engine as E, equity, lab, learner, logger, polymarket, regime, rounds, scanner, security, state
 from krypto.state import now
 
 cfg = config.load()
@@ -78,6 +78,7 @@ def liquidate(st, why):
         cool = arm.cooldown_min if arm is not None else 0
         pnl, pct = E.close(a, p, m, cfg, reason, cool)
         rounds.remember(st, n, p, pct)
+        lab.record(st, n, pct, p.get("lab"))
         out.append(f"{acct_label(n)}: {p['symbol']} {pct:+.1f}% (${pnl:+.2f})")
     return out
 
@@ -109,6 +110,7 @@ def tick():
         _idle(st, "idle")
         logger.event("TICK", f"[PAUSE] runde slut #{st['ticks']}")
         return st
+    lab.sync(st, cfg)
     accts = st["accounts"]
     t0 = now()
     ag = {}
@@ -147,6 +149,7 @@ def tick():
             if why:
                 pnl, pct = E.close(a, pos, m, cfg, why, arm.cooldown_min)
                 rounds.remember(st, name, pos, pct)
+                lab.record(st, name, pct, pos.get("lab"))
                 bump(st, "EXECUTOR", "closes")
                 flow_close.append({"acct": name, "sym": pos["symbol"], "pnl": round(pnl, 2), "pct": round(pct, 1), "why": why})
                 if name == "live":
@@ -189,7 +192,7 @@ def tick():
             if any(p["key"] == k for p in a["positions"]) or a["cooldowns"].get(k, 0) > now():
                 skipped += 1
                 continue
-            if rounds.repair_blocks(st, n, m, arm):
+            if lab.sitting_out(st, n) or rounds.repair_blocks(st, n, m, arm):
                 skipped += 1
                 continue
             fails, notes = security.security_rules(f, arm, m["chain"]) if not err else ([err], [])
@@ -238,6 +241,7 @@ def tick():
                       f"regime {rg['label']} {rg['score']:.0f} | størrelse {sz}")
             pos = E.open_pos(a, m, sz_usd, arm, cfg, reason, feats)
             if pos:
+                pos["lab"] = lab.active_id(st, n)
                 opened_n[n] += 1
                 bump(st, "EXECUTOR", "opens")
                 flow_open.append({"acct": n, "sym": m["symbol"], "size": sz_usd, "slip": pos["entry_slip"], "reason": reason})

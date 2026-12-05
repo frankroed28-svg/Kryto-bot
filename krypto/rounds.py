@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 from .config import DATA_DIR
 from .engine import equity, new_account
 from .state import now
+from . import lab
 
 ROUND_SEC = 24 * 3600
 HANDOFF_REASON = "runde klargøres"
@@ -735,6 +736,7 @@ def finish(st, cfg):
         "accounts": accounts,
         "knowledge": list(st.get("knowledge") or []),
         "learned": st.get("learned") or {},
+        "lab": lab.summary(st),
     }
     folder = DATA_DIR / "rounds"
     folder.mkdir(parents=True, exist_ok=True)
@@ -777,6 +779,13 @@ def view(st, cfg, rows):
     if prev.get("leaderboard") and now() < float(prev.get("showUntil") or 0):
         prev_view = {"n": prev.get("n"), "rows": prev.get("leaderboard")}
     reason = (st.get("control") or {}).get("reason") or ""
+    eqs = [float(r.get("equity") or 0) for r in rows]
+    start_all = float(cfg.start_balance) * max(len(rows), 1)
+    org = {
+        "equity": round(sum(eqs), 2),
+        "start": round(start_all, 2),
+        "pnlPct": round((sum(eqs) / start_all - 1) * 100, 2) if start_all else 0,
+    }
     return {
         "n": rnd.get("n") or 1,
         "status": rnd.get("status") or "running",
@@ -789,4 +798,5 @@ def view(st, cfg, rows):
         "leaderboard": board,
         "talk": talk,
         "prev": prev_view,
+        "org": org,
     }

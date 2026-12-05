@@ -260,7 +260,8 @@ def snapshot(cfg):
                 "fees": round(a["fees_paid"], 2), "slip": round(a.get("slip_cost", 0), 2),
                 "ddPct": round((1 - eq / a["peak_equity"]) * 100, 1) if a["peak_equity"] else 0,
                 "post": post.get(n, {}).get("mean"), "followed": n == follow,
-                "tweak": (st.get("tweaks") or {}).get(n) or ""}
+                "tweak": (st.get("tweaks") or {}).get(n) or "",
+                "strategy": (st.get("strategies") or {}).get(n) or ""}
 
     order = ["live", *list(cfg.arms), "polymarket"]
     rows = [acct_row(n, accts[n]) for n in order if n in accts]
