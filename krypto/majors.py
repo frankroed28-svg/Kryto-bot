@@ -438,4 +438,28 @@ def tick(st, cfg, acct, allowed, budget_of, size_mult_of, cap_left, samlet_mod, 
                     pos["last_price"] = 1.0
                     used += usd
                     opens.append({"sym": sym, "strat": "funding", "size": usd, "why": pos["entry_reason"]})
+    _watch(st, rows, px, fund, allowed)
     return opens, closes, used
+
+
+def _watch(st, rows, px, fund, allowed):
+    """Til dashboardets agent-visning: hvad strategierne på store mønter ser lige nu."""
+    out = {}
+    f = (st.get("mx") or {}).get("fng")
+    for sym, rr in rows.items():
+        if not rr:
+            continue
+        closes_ = [x[4] for x in rr]
+        r = rsi(closes_)[-1] if len(closes_) > 15 else None
+        day = rr[-96:]
+        lo, hi = min(x[1] for x in day), max(x[2] for x in day)
+        g = grid_plan(rr)
+        sig, _ = ema_signal(closes_)
+        e20, e50 = (ema(closes_, 20)[-1], ema(closes_, 50)[-1]) if len(closes_) > 50 else (None, None)
+        out[sym] = {
+            "px": round(px.get(sym, 0), 4), "rsi": round(r, 0) if r is not None else None,
+            "range24": round((hi - lo) / ((hi + lo) / 2) * 100, 1), "drop": round((1 - closes_[-1] / hi) * 100, 1),
+            "grid": bool(g), "dca": bool(dca_start(rr)), "emaUp": bool(e20 and e50 and e20 > e50), "emaCross": sig == "køb",
+            "funding": round(funding_ann(fund[sym]), 1) if sym in fund else None,
+        }
+    st.setdefault("mx", {})["watch"] = {"coins": out, "fng": f, "allowed": [a for a in allowed], "ts": round(now())}

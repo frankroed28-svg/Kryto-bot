@@ -356,6 +356,14 @@ def _model_buy(acct, m, books, limits):
         return 0
     from .samlet import backtest
     p_up = pmodel.calibrate(raw, ((backtest().get("polymarket") or {}).get("buckets")))
+    seen = acct.setdefault("_pm_seen", [])
+    asks = {}
+    for sd in m["sides"]:
+        qq = _tradable(books.get(sd["token"]), sd.get("gamma")) or {}
+        asks[sd["name"]] = qq.get("ask")
+    seen.append({"m": f"{LABEL.get(m['asset'], m['asset'])} {m['kind']}", "pUp": round(p_up, 3), "raw": round(raw, 3),
+                 "askUp": asks.get("Up"), "askDown": asks.get("Down"), "min": int(left // 60)})
+    del seen[:-12]
     for side in m["sides"]:
         q = _tradable(books.get(side["token"]), side.get("gamma"))
         if not q or not q.get("ask") or not q.get("asks"):

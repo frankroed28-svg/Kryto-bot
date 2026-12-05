@@ -157,6 +157,41 @@ def snapshot_samlet(cfg, st, preview=False):
     log_path = DATA_DIR / "log.txt"
     if log_path.exists() and not preview:
         tail = [x.replace("[2026-", "[") for x in log_path.read_text().splitlines()[-14:]]
+    # ---- agenterne: hvad hver del af botten gjorde i seneste tick
+    ag = st.get("agents") or {}
+    fl = st.get("flow") or {}
+    sb = st.get("samlet") or {}
+    nw = sb.get("now") or {}
+    watch = (st.get("mx") or {}).get("watch") or {}
+    feed = []
+    if log_path.exists() and not preview:
+        for line in log_path.read_text().splitlines()[-60:]:
+            if len(line) < 32 or not line.startswith("["):
+                continue
+            try:
+                t = line[12:17]
+                tag = line[23:31].strip()
+                text = line[33:].strip()
+            except Exception:  # noqa
+                continue
+            feed.append({"t": t, "agent": tag, "text": _cut(text, 220)})
+        feed = feed[-30:][::-1]
+    agents = {
+        "scanner": ag.get("scanner") or {},
+        "regime": {"band": nw.get("band"), "score": nw.get("score"), "cap": nw.get("capPct"),
+                   "allowed": nw.get("allowed") or [], "label": rg.get("label"), "sol": rg.get("sol"), "eth": rg.get("eth")},
+        "signal": {"candidates": (ag.get("signal") or {}).get("candidates", 0),
+                   "fails": (ag.get("signal") or {}).get("market_fail_top") or [],
+                   "list": fl.get("candidates") or []},
+        "rug": {"fetched": (ag.get("rugcheck") or {}).get("fetched", 0),
+                "rejected": (ag.get("rugcheck") or {}).get("rejected_top") or [], "last": fl.get("rug")},
+        "sizer": fl.get("sizer"),
+        "executor": {"opens": fl.get("opens") or [], "closes": fl.get("closes") or []},
+        "majors": watch,
+        "pm": sb.get("pmSeen") or [],
+        "risk": {"dd": None, "invested": nw.get("investedPct"), "cap": nw.get("capPct")},
+        "tickS": ag.get("tick_s"),
+    }
     prev_n = (st.get("prevRound") or {}).get("n") or (rnd.get("n") or 2) - 1
     return {
         "mode": "samlet",
@@ -174,7 +209,7 @@ def snapshot_samlet(cfg, st, preview=False):
                   "sellUntil": (float(rnd["end"]) + rounds.SELL_WINDOW_SEC) if rnd.get("end") else None,
                   "ended": rnd.get("status") == "finished",
                   "winding": rnd.get("status") == "running" and bool(rnd.get("end")) and now() >= float(rnd["end"])},
-        "talk": talk, "tail": tail,
+        "talk": talk, "tail": tail, "agents": agents, "feed": feed,
         "prev": _prev_summary(prev_n) if prev_n >= 1 else None,
         "markets": (st.get("agents") or {}).get("scanner", {}).get("markets") or 0,
         "candidates": (st.get("flow") or {}).get("candidates") or [],
