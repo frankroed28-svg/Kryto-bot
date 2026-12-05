@@ -1,36 +1,36 @@
 {
   "mode": "samlet",
-  "updated": "5. dec. 2026 kl. 22:45 (Europe/Copenhagen)",
-  "updatedTs": 1796507107.4253588,
-  "lastTick": "5. dec. 2026 kl. 22:45 (Europe/Copenhagen)",
-  "lastTickTs": 1796507106.9470491,
-  "lastTickShort": "5/12 22:45",
+  "updated": "5. dec. 2026 kl. 22:46 (Europe/Copenhagen)",
+  "updatedTs": 1796507218.4098785,
+  "lastTick": "5. dec. 2026 kl. 22:46 (Europe/Copenhagen)",
+  "lastTickTs": 1796507167.8937318,
+  "lastTickShort": "5/12 22:46",
   "running": true,
   "paused": false,
   "pauseReason": "runde 3",
   "start": 1000.0,
   "samlet": {
-    "equity": 972.49,
+    "equity": 974.03,
     "start": 1000.0,
-    "pnlPct": -2.75,
-    "pnlUsd": -27.51,
-    "cash": 866.16,
+    "pnlPct": -2.6,
+    "pnlUsd": -25.97,
+    "cash": 871.29,
     "pm": {
-      "n": 6,
-      "wins": 0,
-      "usd": -24.14,
-      "open": 3,
-      "invested": 12.05
+      "n": 7,
+      "wins": 1,
+      "usd": -23.05,
+      "open": 2,
+      "invested": 8.02
     },
-    "realized": -24.13,
+    "realized": -23.03,
     "fees": 0.28,
     "slip": 0.07,
-    "wins": 0,
+    "wins": 1,
     "losses": 6,
     "band": "neutralt",
     "capPct": 45.0,
-    "investedPct": 6.3,
-    "score": 52.5,
+    "investedPct": 11.3,
+    "score": 52.0,
     "strategies": [
       {
         "id": "mellem",
@@ -260,9 +260,19 @@
     ],
     "halted": false,
     "peak": 1000.06,
-    "ddPct": 2.76,
+    "ddPct": 2.6,
     "ddStop": 10.0,
     "log": [
+      {
+        "ts": 1796507167,
+        "kind": "luk",
+        "sym": "BTC 15m Up",
+        "strat": "polymarket",
+        "size": 4.03,
+        "usd": 1.09,
+        "pct": 27.11,
+        "why": "afgjort Up: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende"
+      },
       {
         "ts": 1796507106,
         "kind": "køb",
@@ -495,13 +505,13 @@
       "symbol": "BTC",
       "chain": "cex",
       "size": 49.03,
-      "pnlPct": 0.0,
-      "r": 0.01,
-      "heldMin": 23,
+      "pnlPct": 0.2,
+      "r": 0.04,
+      "heldMin": 24,
       "tp1": false,
       "trailing": false,
       "entry": 43637.777985,
-      "last": 43652.13,
+      "last": 43723.14,
       "stop": 0,
       "slPct": 5.0,
       "url": "https://www.coinbase.com/advanced-trade/spot/BTC-USD",
@@ -516,7 +526,7 @@
       "size": 4.01,
       "pnlPct": -57.6,
       "r": null,
-      "heldMin": 11,
+      "heldMin": 13,
       "tp1": false,
       "trailing": false,
       "entry": 0.4720808438445083,
@@ -530,31 +540,12 @@
       "acctId": "samlet",
       "strat": "polymarket",
       "stratLabel": "Polymarket",
-      "symbol": "BTC 15m Up",
-      "chain": "polymarket",
-      "size": 4.03,
-      "pnlPct": -8.3,
-      "r": null,
-      "heldMin": 10,
-      "tp1": false,
-      "trailing": false,
-      "entry": 0.78,
-      "last": 0.715,
-      "stop": 0,
-      "slPct": null,
-      "url": "https://polymarket.com/event/btc-updown-15m-1796506200",
-      "reason": "papir (samlet bot): BTC 15m Up til 0.780. Modellen siger 95 % (kalibreret, rå 80 %; kurs vs. vinduets start, 10 min tilbage), kant 17 point over prisen. Lille beløb: kun en test."
-    },
-    {
-      "acctId": "samlet",
-      "strat": "polymarket",
-      "stratLabel": "Polymarket",
       "symbol": "ETH 15m Up",
       "chain": "polymarket",
       "size": 4.01,
       "pnlPct": -14.8,
       "r": null,
-      "heldMin": 10,
+      "heldMin": 12,
       "tp1": false,
       "trailing": false,
       "entry": 0.71,
@@ -573,7 +564,7 @@
       "size": 48.63,
       "pnlPct": -0.0,
       "r": -0.03,
-      "heldMin": 0,
+      "heldMin": 2,
       "tp1": false,
       "trailing": false,
       "entry": 57.238605,
@@ -585,6 +576,22 @@
     }
   ],
   "trades": [
+    {
+      "time": "5/12 22:46",
+      "ts": 1796507167.4526887,
+      "acctId": "samlet",
+      "strat": "polymarket",
+      "stratLabel": "Polymarket",
+      "symbol": "BTC 15m Up",
+      "pnlPct": 27.1,
+      "pnlUsd": 1.09,
+      "r": null,
+      "size": 4.03,
+      "heldMin": 11,
+      "exit": "afgjort Up: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende",
+      "entry": "",
+      "url": "https://polymarket.com/event/btc-updown-15m-1796506200"
+    },
     {
       "time": "5/12 22:31",
       "ts": 1796506302.963561,
@@ -737,7 +744,8 @@
       "22:42",
       "22:43",
       "22:44",
-      "22:45"
+      "22:45",
+      "22:46"
     ],
     "values": [
       1000.0,
@@ -793,15 +801,16 @@
       975.29,
       974.16,
       972.62,
-      972.49
+      972.49,
+      974.03
     ]
   },
   "regime": {
-    "score": 52.5,
+    "score": 52.0,
     "label": "neutral",
     "sol": -6.96,
     "eth": -11.21,
-    "text": "neutral 52/100 · SOL -7.0% ETH -11.2% (24t) · bredde 74% grønne (1t) · 61 aktive"
+    "text": "neutral 52/100 · SOL -7.0% ETH -11.2% (24t) · bredde 73% grønne (1t) · 59 aktive"
   },
   "round": {
     "n": 3,
@@ -821,8 +830,6 @@
     }
   ],
   "tail": [
-    "[12-05 22:33:48] [TICK    ] #38 204 markeder, 0 kandidater, humør neutralt 53 (loft 45.0%, investeret 5.0%) | samlet=$976 (12s)",
-    "[12-05 22:34:50] [POLYMARKET] KØB BTC 15m Up $4.03 @ 0.780 slip 0.00% | papir (samlet bot): BTC 15m Up til 0.780. Modellen siger 95 % (kalibreret, rå 80 %; kurs vs. vinduets start, 10 min tilbage), kant 17 point over prisen. Lille beløb: kun en test.",
     "[12-05 22:34:50] [POLYMARKET] KØB ETH 15m Up $4.01 @ 0.710 slip 0.00% | papir (samlet bot): ETH 15m Up til 0.710. Modellen siger 95 % (kalibreret, rå 78 %; kurs vs. vinduets start, 10 min tilbage), kant 24 point over prisen. Lille beløb: kun en test.",
     "[12-05 22:34:50] [TICK    ] #39 203 markeder, 0 kandidater, humør neutralt 55 (loft 45.0%, investeret 5.4%) | samlet=$976 (10s)",
     "[12-05 22:35:51] [TICK    ] #40 211 markeder, 0 kandidater, humør neutralt 53 (loft 45.0%, investeret 6.3%) | samlet=$977 (11s)",
@@ -834,7 +841,9 @@
     "[12-05 22:42:00] [TICK    ] #46 211 markeder, 0 kandidater, humør neutralt 50 (loft 45.0%, investeret 6.3%) | samlet=$975 (10s)",
     "[12-05 22:43:03] [TICK    ] #47 195 markeder, 0 kandidater, humør køligt 50 (loft 30.0%, investeret 6.3%) | samlet=$974 (10s)",
     "[12-05 22:44:04] [TICK    ] #48 197 markeder, 0 kandidater, humør neutralt 51 (loft 45.0%, investeret 6.3%) | samlet=$973 (10s)",
-    "[12-05 22:45:06] [TICK    ] #49 205 markeder, 0 kandidater, humør neutralt 52 (loft 45.0%, investeret 6.3%) | samlet=$972 (10s)"
+    "[12-05 22:45:06] [TICK    ] #49 205 markeder, 0 kandidater, humør neutralt 52 (loft 45.0%, investeret 6.3%) | samlet=$972 (10s)",
+    "[12-05 22:46:07] [POLYMARKET] LUK BTC 15m Up $+1.09 (+27.1%) | afgjort Up: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende",
+    "[12-05 22:46:07] [TICK    ] #50 206 markeder, 0 kandidater, humør neutralt 52 (loft 45.0%, investeret 11.3%) | samlet=$974 (11s)"
   ],
   "prev": {
     "n": 1,
@@ -949,16 +958,12 @@
       }
     ]
   },
-  "markets": 205,
+  "markets": 206,
   "candidates": [],
   "marketFails": [
     [
       "likviditet under $50k",
-      121
-    ],
-    [
-      "for",
-      2
+      124
     ],
     [
       "ustabil likviditet",
