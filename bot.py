@@ -427,6 +427,7 @@ def samlet_tick(st, winding):
         polymarket.tick(st, cfg)
     except Exception as exc:  # noqa
         logger.event("POLYMARKET", f"tick sprunget over: {exc}")
+    samlet.drain_pm_log(st)
     st.pop("_no_buy", None)
     vals = equity.update(st, "tick")
     st["ticks"] = st.get("ticks", 0) + 1

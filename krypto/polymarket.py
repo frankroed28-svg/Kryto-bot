@@ -207,7 +207,13 @@ def _pos_side(acct, condition, side):
 
 def _log_trade(acct, kind, reason, **data):
     ts = now()
-    rec = {"ts": ts, "time": fmt_ts(ts), "acct": NAME, "type": kind, "reason": reason, **data}
+    rec = {"ts": ts, "time": fmt_ts(ts), "acct": acct.get("name") or NAME, "arm": NAME,
+           "type": kind, "reason": reason, **data}
+    if acct.get("name") == "samlet":
+        # Den samlede bots logbog får også Polymarket-handlerne.
+        acct.setdefault("_samlet_log", []).append({
+            "ts": round(ts), "kind": "køb" if kind == "open" else "luk", "sym": data.get("symbol"), "strat": NAME,
+            "size": data.get("size_usd"), "usd": data.get("pnl_usd"), "pct": data.get("pnl_pct"), "why": str(reason)[:300]})
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     with open(DATA_DIR / "shadow_trades.jsonl", "a") as fh:
         fh.write(json.dumps(rec, default=str) + "\n")
@@ -318,7 +324,8 @@ def _exposure(acct, condition):
     return sum(p["cost_open"] for p in acct["positions"] if p.get("condition") == condition)
 
 
-MODEL_LIMITS = {"model": True, "clip": 4.0, "max_open": 3, "book_cap": 0.30, "ask_min": 0.15, "ask_max": 0.90}
+# Inde i den samlede bot: højst 5 % af kontoen i Polymarket, $4 pr. køb, 3 åbne.
+MODEL_LIMITS = {"model": True, "clip": 4.0, "max_open": 3, "book_cap": 0.05, "ask_min": 0.15, "ask_max": 0.90}
 
 
 def _model_buy(acct, m, books, limits):
@@ -329,9 +336,10 @@ def _model_buy(acct, m, books, limits):
     """
     from . import pmodel
     eq = equity(acct)
-    if len(acct["positions"]) >= limits["max_open"]:
+    mine = [p for p in acct["positions"] if p.get("chain") == "polymarket"]
+    if len(mine) >= limits["max_open"]:
         return 0
-    if sum(p.get("cost_open") or 0 for p in acct["positions"]) >= eq * limits["book_cap"]:
+    if sum(p.get("cost_open") or 0 for p in mine) >= eq * limits["book_cap"]:
         return 0
     end = _end_ts(m)
     span = 900 if m["kind"] == "15m" else 3600
@@ -358,10 +366,10 @@ def _model_buy(acct, m, books, limits):
         p = p_up if str(side["name"]).lower().startswith("up") else 1 - p_up
         if p - ask < pmodel.EDGE:
             continue
-        usd = min(limits["clip"], eq * 0.1, acct["cash"])
+        usd = min(limits["clip"], acct["cash"])
         if usd < 1:
             return 0
-        reason = (f"papir (samlet test): {LABEL.get(m['asset'], m['asset'])} {m['kind']} {side['name']} til {ask:.3f}. "
+        reason = (f"papir (samlet bot): {LABEL.get(m['asset'], m['asset'])} {m['kind']} {side['name']} til {ask:.3f}. "
                   f"Modellen siger {p * 100:.0f} % (kurs vs. vinduets start, {int(left // 60)} min tilbage), "
                   f"kant {(p - ask) * 100:.0f} point over prisen. Lille beløb: kun en test.")
         if _fill(acct, m, side, q, usd, reason):
@@ -465,7 +473,8 @@ def tick(st, cfg):
 
 
 def _tick(st, cfg):
-    acct = st["accounts"].get(NAME)
+    # Den samlede bot handler Polymarket fra sin egen, eneste konto.
+    acct = st["accounts"].get("samlet") if st.get("mode") == "samlet" else st["accounts"].get(NAME)
     if acct is None:
         acct = st["accounts"][NAME] = new_account(NAME, cfg)
     timeout = min(8, int(getattr(cfg, "http_timeout", 12)))
