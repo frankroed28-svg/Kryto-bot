@@ -312,6 +312,11 @@ function fmtLeft(endTs) {
   const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
   return (h > 0 ? h + "t " + pad2(m) + "m " : m + "m ") + pad2(sec) + "s";
 }
+function fmtSince(ts) {
+  const s = Math.max(0, Math.round(Date.now() / 1000 - Number(ts)));
+  const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60);
+  return "kørt " + (d ? d + "d " : "") + h + "t " + pad2(m) + "m";
+}
 function ageMin(ts) { return ts ? (Date.now() / 1000 - Number(ts)) / 60 : null; }
 function seriesFor(S, id) {
   const s = arr(S.curve && S.curve.series).find((x) => x.id === id);
@@ -493,7 +498,8 @@ function renderSamlet(S) {
   const pos = arr(S.positions), trades = arr(S.trades), logs = arr(B.log), reviews = arr(B.reviews);
   const strats = arr(B.strategies);
   const pm = B.pm || {};
-  const clock = ready ? "klar" : ended ? "slut" : esc(fmtLeft(rnd.winding ? rnd.sellUntil : rnd.end));
+  const noEnd = !rnd.end && !ready && !ended;
+  const clock = ready ? "klar" : ended ? "slut" : noEnd ? esc(fmtSince(rnd.start)) : esc(fmtLeft(rnd.winding ? rnd.sellUntil : rnd.end));
 
   const head = `
     <div class="top"><h1>Kryto-bot</h1>${pill}<span class="pill idle">Papir</span></div>
@@ -503,8 +509,8 @@ function renderSamlet(S) {
           <div class="big ${cls(num(B.pnlUsd, 0))}">${esc(money(B.equity))}</div>
           <div class="chg ${cls(num(B.pnlUsd, 0))}">${esc(moneySigned(B.pnlUsd))} · ${esc(pct(B.pnlPct))} <span class="mute" style="font-weight:400">af ${esc(money(B.start))}</span></div>
         </div>
-        <div class="rclock"><div class="lbl">Runde ${esc(rnd.n || "")}</div>
-          <div class="count${rnd.winding ? " loss" : ""}" id="round-left" data-end="${ready || ended ? "" : esc((rnd.winding ? rnd.sellUntil : rnd.end) || "")}">${clock}</div></div>
+        <div class="rclock"><div class="lbl">Runde ${esc(rnd.n || "")}${noEnd ? " · ingen tidsgrænse" : ""}</div>
+          <div class="count${rnd.winding ? " loss" : ""}" id="round-left" data-end="${ready || ended || noEnd ? "" : esc((rnd.winding ? rnd.sellUntil : rnd.end) || "")}" data-since="${noEnd ? esc(rnd.start || "") : ""}">${clock}</div></div>
       </div>
       ${arr(S2.curve.t).length > 1 ? `<div class="chart mini">${lineChart(S2, null, 120)}</div>` : ""}
       <div class="chips">
@@ -829,6 +835,7 @@ function paintSheet() {
 function paintChrome() {
   const left = document.getElementById("round-left");
   if (left && left.dataset.end && !(snap && snap.round && snap.round.ended)) left.textContent = fmtLeft(left.dataset.end);
+  if (left && left.dataset.since) left.textContent = fmtSince(left.dataset.since);
   const f = document.getElementById("fetched");
   if (f && fetchedAt) {
     const s = Math.round((Date.now() - fetchedAt) / 1000);

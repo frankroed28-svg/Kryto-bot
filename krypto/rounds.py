@@ -124,8 +124,9 @@ def begin_round(st, cfg, keep_learning):
         n = 1
     start = now()
     if getattr(cfg, "mode", "") == "samlet":
-        # Runde 2 og frem: ÉN samlet bot (krypto + lille Polymarket-test).
+        # Den samlede bot. Ejeren kalder den runde 3 (runde 2 blev aldrig kørt).
         from . import samlet
+        n = max(n, int(getattr(cfg, "next_round", 0) or 0))
         st["mode"] = "samlet"
         st["accounts"] = samlet.new_accounts(cfg)
         sb = samlet.box(st)
@@ -134,8 +135,8 @@ def begin_round(st, cfg, keep_learning):
         # R-resultaterne fra tidligere runder i samme strategi bevares (erfaring), men kun de seneste 30.
         sb["results"] = {k: list(v)[-30:] for k, v in (sb.get("results") or {}).items()}
         board = [{"ts": start, "acct": "samlet", "text":
-                  f"RUNDE {n} STARTER: ÉN samlet bot med Mellem-pool-trend, Dyk i optrend og Trend-følger "
-                  f"+ en lille Polymarket-test. Bygget på lektierne fra runde {n - 1}: få, stramme handler, "
+                  f"RUNDE {n} STARTER: ÉN samlet bot med Mellem-pool-trend, Dyk i optrend, Trend-følger "
+                  f"og Polymarket fra samme konto, uden tidsgrænse. Bygget på lektierne fra runde {prev.get('n')}: få, stramme handler, "
                   "mål større end omkostningerne, ingen tynde pools og ingen frit slag."}]
     else:
         st["accounts"] = {name: new_account(name, cfg) for name in _account_names(cfg)}
@@ -148,7 +149,9 @@ def begin_round(st, cfg, keep_learning):
     st["created"] = start
     st["liqhist"] = {}
     st["round"] = {
-        "n": n, "status": "running", "start": start, "end": start + ROUND_SEC,
+        "n": n, "status": "running", "start": start,
+        # round_hours = 0: ingen tidsgrænse. Runden kører, til den stoppes (eller -10 % drawdown).
+        "end": (start + float(cfg.round_hours) * 3600) if float(getattr(cfg, "round_hours", 24) or 0) > 0 else None,
         "finishedAt": None, "closes": [], "talkTs": {}, "leaderboard": [],
     }
     st["knowledge"] = board[-40:]
@@ -199,6 +202,12 @@ def prepare(st, cfg):
     apply_structural(cfg)
     if rnd.get("status") == "finished":
         return "idle"
+    if not rnd.get("end"):
+        # Ingen tidsgrænse: ingen salgsvindue og ingen automatisk rundeslut.
+        ctrl = st.get("control") or {}
+        if ctrl.get("paused") and ctrl.get("reason") == HANDOFF_REASON:
+            st["control"] = {"paused": False, "since": now(), "reason": f"runde {rnd.get('n')}"}
+        return None
     end = float(rnd.get("end") or 0)
     if now() >= end + SELL_WINDOW_SEC:
         return "end"
