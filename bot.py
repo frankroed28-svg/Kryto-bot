@@ -128,6 +128,8 @@ def tick():
         _idle(st, "idle")
         logger.event("TICK", f"[PAUSE] runde slut #{st['ticks']}")
         return st
+    winding = phase == "wind"  # runden er slut: ingen nye køb, kun salg i 20 min
+    st["_no_buy"] = winding
     lab.sync(st, cfg)
     vote.apply(st, cfg)  # holdets vedtagne fælles regler
     accts = st["accounts"]
@@ -165,6 +167,8 @@ def tick():
             arm = cfg.arms.get(pos.get("arm"), live_arm)
             m = markets.get(pos["key"])
             why = E.manage(a, pos, m, arm, cfg)
+            if not why and winding and m is not None and E.pos_pnl_pct(pos, m["price"]) > 0.5:
+                why = "salgsvindue: sælger med gevinst før runden lukker"
             if why:
                 pnl, pct = E.close(a, pos, m, cfg, why, arm.cooldown_min)
                 sides.record(st, name, pos.get("side"), pct)
@@ -215,7 +219,7 @@ def tick():
     skipped = 0
     opened_n = Counter()
     paused = st.get("control", {}).get("paused", False)
-    for k in ([] if paused else ranked):
+    for k in ([] if paused or winding else ranked):
         m = markets[k]
         cached = (st.get("seccache", {}).get(k) or {})
         if fetched >= cfg.max_security_checks_per_tick and not cached:
@@ -358,8 +362,9 @@ def tick():
         "active": active, "paused": paused, "tick_s": round(now() - t0, 1),
         "marketFails": mfail.most_common(4),
     }
+    st.pop("_no_buy", None)
     state.save(st)
-    logger.event("TICK", ("[STOPPET] " if paused else "") + f"#{st['ticks']} {len(markets)} markeder, {len(cand)} kandidater, {fetched} sikkerhedsopslag, "
+    logger.event("TICK", ("[STOPPET] " if paused else "[SALGSVINDUE] " if winding else "") + f"#{st['ticks']} {len(markets)} markeder, {len(cand)} kandidater, {fetched} sikkerhedsopslag, "
                          f"regime {rg['label']} {rg['score']:.0f} | " + " ".join(f"{n}=${v:.0f}" for n, v in vals.items() if n != "live")
                  + f" ({now()-t0:.0f}s)")
     return st

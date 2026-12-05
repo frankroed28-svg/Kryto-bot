@@ -365,6 +365,7 @@ function render(S) {
   const orgPnl = org.start ? (org.equity / org.start - 1) * 100 : 0;
   const totalOpen = accounts.reduce((s, a) => s + num(a.open, 0), 0);
   const statusPill = ended ? `<span class="pill bad">Runde slut</span>`
+    : (rnd && rnd.winding) ? `<span class="pill warn"><i></i>Salgsvindue</span>`
     : running ? `<span class="pill run"><i></i>Kører</span>` : `<span class="pill bad"><i></i>Stoppet</span>`;
 
   const cards = accounts.map((a, i) => {
@@ -417,9 +418,9 @@ function render(S) {
           <div style="margin-top:4px"><span class="chg ${cls(orgPnl)}">${esc(pct(orgPnl))}</span> <span class="of mute">af ${esc(money(org.start))}</span></div>
         </div>
         ${rnd ? `<div class="round">
-          <div class="lbl">Runde ${esc(rnd.n)}${ended ? " · slut" : " · tid tilbage"}</div>
-          <div class="count" id="round-left" data-end="${esc(rnd.end || "")}">${ended ? "Pause" : esc(fmtLeft(rnd.end))}</div>
-          <div class="mute" style="font-size:12px;margin-top:2px">slutter ${esc(rnd.endLabel || "")}</div>
+          <div class="lbl">Runde ${esc(rnd.n)}${ended ? " · slut" : rnd.winding ? " · salgsvindue" : " · tid tilbage"}</div>
+          <div class="count${rnd.winding ? " loss" : ""}" id="round-left" data-end="${esc((rnd.winding ? rnd.sellUntil : rnd.end) || "")}">${ended ? "Pause" : esc(fmtLeft(rnd.winding ? rnd.sellUntil : rnd.end))}</div>
+          <div class="mute" style="font-size:12px;margin-top:2px">${rnd.winding ? "ingen nye køb · resten sælges når tiden er gået" : "køb stopper " + esc(rnd.endLabel || "") + " · derefter 20 min salg"}</div>
         </div>` : ""}
       </div>
       ${S.leader ? `<div class="meta" style="color:var(--ink)"><span>Holdets leder: <b>${esc(S.leader.label)}</b> · Følg lederen kopierer dens regler (siden ${esc(S.leader.since)})</span></div>` : ""}

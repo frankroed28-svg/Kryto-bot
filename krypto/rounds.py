@@ -15,6 +15,8 @@ from . import lab
 ROUND_SEC = 24 * 3600
 HANDOFF_REASON = "runde klargøres"
 END_REASON = "runde slut"
+SELL_WINDOW_SEC = 20 * 60   # efter rundens slut: ingen nye køb, 20 min til at sælge
+WIND_REASON = "salgsvindue"
 PREV_SHOW_SEC = 20 * 60
 TALK_EVERY_SEC = 10 * 60
 COUNCIL_SEC = 30 * 60
@@ -154,8 +156,11 @@ def prepare(st, cfg):
     apply_structural(cfg)
     if rnd.get("status") == "finished":
         return "idle"
-    if now() >= float(rnd.get("end") or 0):
+    end = float(rnd.get("end") or 0)
+    if now() >= end + SELL_WINDOW_SEC:
         return "end"
+    if now() >= end:
+        return "wind"
     ctrl = st.get("control") or {}
     if ctrl.get("paused") and ctrl.get("reason") == HANDOFF_REASON:
         st["control"] = {"paused": False, "since": now(), "reason": f"runde {rnd.get('n')}"}
@@ -797,6 +802,8 @@ def view(st, cfg, rows):
         "end": rnd.get("end"),
         "startLabel": cph(rnd["start"]) if rnd.get("start") else "",
         "endLabel": cph(rnd["end"]) if rnd.get("end") else "",
+        "sellUntil": (float(rnd["end"]) + SELL_WINDOW_SEC) if rnd.get("end") else None,
+        "winding": rnd.get("status") == "running" and bool(rnd.get("end")) and now() >= float(rnd["end"]),
         "handoff": reason == HANDOFF_REASON and rnd.get("status") == "running",
         "ended": rnd.get("status") == "finished",
         "leaderboard": board,

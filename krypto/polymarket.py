@@ -495,7 +495,7 @@ def _tick(st, cfg):
                 side = m["sides"][win]["name"]
                 _settle(acct, pos, won, f"afgjort {side}: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende")
     # entries, at most two clips, and never while the operator has paused buying
-    if st.get("control", {}).get("paused"):
+    if st.get("control", {}).get("paused") or st.get("_no_buy"):
         return
     from . import lab, rounds
     stake = rounds.clip_pct(st)
