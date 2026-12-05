@@ -1,36 +1,36 @@
 {
   "mode": "samlet",
-  "updated": "5. dec. 2026 kl. 22:46 (Europe/Copenhagen)",
-  "updatedTs": 1796507218.4098785,
-  "lastTick": "5. dec. 2026 kl. 22:46 (Europe/Copenhagen)",
-  "lastTickTs": 1796507167.8937318,
-  "lastTickShort": "5/12 22:46",
+  "updated": "5. dec. 2026 kl. 22:47 (Europe/Copenhagen)",
+  "updatedTs": 1796507232.5429294,
+  "lastTick": "5. dec. 2026 kl. 22:47 (Europe/Copenhagen)",
+  "lastTickTs": 1796507232.0396855,
+  "lastTickShort": "5/12 22:47",
   "running": true,
   "paused": false,
   "pauseReason": "runde 3",
   "start": 1000.0,
   "samlet": {
-    "equity": 974.03,
+    "equity": 976.25,
     "start": 1000.0,
-    "pnlPct": -2.6,
-    "pnlUsd": -25.97,
-    "cash": 871.29,
+    "pnlPct": -2.37,
+    "pnlUsd": -23.75,
+    "cash": 876.93,
     "pm": {
-      "n": 7,
-      "wins": 1,
-      "usd": -23.05,
-      "open": 2,
-      "invested": 8.02
+      "n": 8,
+      "wins": 2,
+      "usd": -21.42,
+      "open": 1,
+      "invested": 4.01
     },
-    "realized": -23.03,
+    "realized": -21.41,
     "fees": 0.28,
     "slip": 0.07,
-    "wins": 1,
+    "wins": 2,
     "losses": 6,
     "band": "neutralt",
     "capPct": 45.0,
-    "investedPct": 11.3,
-    "score": 52.0,
+    "investedPct": 10.8,
+    "score": 52.2,
     "strategies": [
       {
         "id": "mellem",
@@ -260,9 +260,19 @@
     ],
     "halted": false,
     "peak": 1000.06,
-    "ddPct": 2.6,
+    "ddPct": 2.38,
     "ddStop": 10.0,
     "log": [
+      {
+        "ts": 1796507231,
+        "kind": "luk",
+        "sym": "ETH 15m Up",
+        "strat": "polymarket",
+        "size": 4.01,
+        "usd": 1.63,
+        "pct": 40.56,
+        "why": "afgjort Up: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende"
+      },
       {
         "ts": 1796507167,
         "kind": "luk",
@@ -507,11 +517,11 @@
       "size": 49.03,
       "pnlPct": 0.2,
       "r": 0.04,
-      "heldMin": 24,
+      "heldMin": 25,
       "tp1": false,
       "trailing": false,
       "entry": 43637.777985,
-      "last": 43723.14,
+      "last": 43717.74,
       "stop": 0,
       "slPct": 5.0,
       "url": "https://www.coinbase.com/advanced-trade/spot/BTC-USD",
@@ -538,37 +548,18 @@
     },
     {
       "acctId": "samlet",
-      "strat": "polymarket",
-      "stratLabel": "Polymarket",
-      "symbol": "ETH 15m Up",
-      "chain": "polymarket",
-      "size": 4.01,
-      "pnlPct": -14.8,
-      "r": null,
-      "heldMin": 12,
-      "tp1": false,
-      "trailing": false,
-      "entry": 0.71,
-      "last": 0.605,
-      "stop": 0,
-      "slPct": null,
-      "url": "https://polymarket.com/event/eth-updown-15m-1796506200",
-      "reason": "papir (samlet bot): ETH 15m Up til 0.710. Modellen siger 95 % (kalibreret, rå 78 %; kurs vs. vinduets start, 10 min tilbage), kant 24 point over prisen. Lille beløb: kun en test."
-    },
-    {
-      "acctId": "samlet",
       "strat": "ema",
       "stratLabel": "EMA/RSI-trend",
       "symbol": "SOL",
       "chain": "cex",
       "size": 48.63,
       "pnlPct": -0.0,
-      "r": -0.03,
+      "r": -0.02,
       "heldMin": 2,
       "tp1": false,
       "trailing": false,
       "entry": 57.238605,
-      "last": 57.21,
+      "last": 57.22,
       "stop": 0,
       "slPct": 1.7928933503133855,
       "url": "https://www.coinbase.com/advanced-trade/spot/SOL-USD",
@@ -576,6 +567,22 @@
     }
   ],
   "trades": [
+    {
+      "time": "5/12 22:47",
+      "ts": 1796507231.4678762,
+      "acctId": "samlet",
+      "strat": "polymarket",
+      "stratLabel": "Polymarket",
+      "symbol": "ETH 15m Up",
+      "pnlPct": 40.6,
+      "pnlUsd": 1.63,
+      "r": null,
+      "size": 4.01,
+      "heldMin": 12,
+      "exit": "afgjort Up: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende",
+      "entry": "",
+      "url": "https://polymarket.com/event/eth-updown-15m-1796506200"
+    },
     {
       "time": "5/12 22:46",
       "ts": 1796507167.4526887,
@@ -745,7 +752,8 @@
       "22:43",
       "22:44",
       "22:45",
-      "22:46"
+      "22:46",
+      "22:47"
     ],
     "values": [
       1000.0,
@@ -802,15 +810,16 @@
       974.16,
       972.62,
       972.49,
-      974.03
+      974.03,
+      976.25
     ]
   },
   "regime": {
-    "score": 52.0,
+    "score": 52.2,
     "label": "neutral",
-    "sol": -6.96,
-    "eth": -11.21,
-    "text": "neutral 52/100 · SOL -7.0% ETH -11.2% (24t) · bredde 73% grønne (1t) · 59 aktive"
+    "sol": -6.12,
+    "eth": -10.86,
+    "text": "neutral 52/100 · SOL -6.1% ETH -10.9% (24t) · bredde 72% grønne (1t) · 58 aktive"
   },
   "round": {
     "n": 3,
@@ -830,8 +839,6 @@
     }
   ],
   "tail": [
-    "[12-05 22:34:50] [POLYMARKET] KØB ETH 15m Up $4.01 @ 0.710 slip 0.00% | papir (samlet bot): ETH 15m Up til 0.710. Modellen siger 95 % (kalibreret, rå 78 %; kurs vs. vinduets start, 10 min tilbage), kant 24 point over prisen. Lille beløb: kun en test.",
-    "[12-05 22:34:50] [TICK    ] #39 203 markeder, 0 kandidater, humør neutralt 55 (loft 45.0%, investeret 5.4%) | samlet=$976 (10s)",
     "[12-05 22:35:51] [TICK    ] #40 211 markeder, 0 kandidater, humør neutralt 53 (loft 45.0%, investeret 6.3%) | samlet=$977 (11s)",
     "[12-05 22:36:54] [TICK    ] #41 211 markeder, 0 kandidater, humør neutralt 52 (loft 45.0%, investeret 6.3%) | samlet=$976 (11s)",
     "[12-05 22:37:53] [TICK    ] #42 214 markeder, 0 kandidater, humør neutralt 53 (loft 45.0%, investeret 6.3%) | samlet=$976 (10s)",
@@ -843,7 +850,9 @@
     "[12-05 22:44:04] [TICK    ] #48 197 markeder, 0 kandidater, humør neutralt 51 (loft 45.0%, investeret 6.3%) | samlet=$973 (10s)",
     "[12-05 22:45:06] [TICK    ] #49 205 markeder, 0 kandidater, humør neutralt 52 (loft 45.0%, investeret 6.3%) | samlet=$972 (10s)",
     "[12-05 22:46:07] [POLYMARKET] LUK BTC 15m Up $+1.09 (+27.1%) | afgjort Up: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende",
-    "[12-05 22:46:07] [TICK    ] #50 206 markeder, 0 kandidater, humør neutralt 52 (loft 45.0%, investeret 11.3%) | samlet=$974 (11s)"
+    "[12-05 22:46:07] [TICK    ] #50 206 markeder, 0 kandidater, humør neutralt 52 (loft 45.0%, investeret 11.3%) | samlet=$974 (11s)",
+    "[12-05 22:47:11] [POLYMARKET] LUK ETH 15m Up $+1.63 (+40.6%) | afgjort Up: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende",
+    "[12-05 22:47:12] [TICK    ] #51 207 markeder, 0 kandidater, humør neutralt 52 (loft 45.0%, investeret 10.8%) | samlet=$976 (11s)"
   ],
   "prev": {
     "n": 1,
@@ -958,15 +967,19 @@
       }
     ]
   },
-  "markets": 206,
+  "markets": 207,
   "candidates": [],
   "marketFails": [
     [
       "likviditet under $50k",
-      124
+      127
     ],
     [
       "ustabil likviditet",
+      1
+    ],
+    [
+      "for",
       1
     ]
   ]
