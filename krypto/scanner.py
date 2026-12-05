@@ -70,10 +70,10 @@ def refresh(st, cfg, extra_tokens=()):
     t = now()
     disc = D.dex_discovery(cfg.http_timeout)
     stats["errors"] += disc.pop("_errors", [])
-    # Flere memecoins: DexScreener-søgning hver tick, pump.fun hver 3. tick (de er ikke så hurtige at ændre sig).
+    # Flere memecoins: DexScreener-søgning hver tick.
+    # pump.fun-mønter kommer via DexScreener-søgningen (PumpSwap-puljer). pump.funs egen API svarede 404
+    # fra GitHub Actions (6/12 00:17) og gjorde hver tick dobbelt så langsom, så den kaldes ikke direkte.
     extra = [D.dex_search(cfg.chains, 20000, min(cfg.http_timeout, 10))]
-    if int(st.get("ticks") or 0) % 3 == 0:
-        extra.append(D.pumpfun_discovery(min(cfg.http_timeout, 10)))
     for src in extra:
         errs = src.pop("_errors", [])
         stats["errors"] += errs[:1]
