@@ -57,6 +57,8 @@ def label_of(cfg, name):
         return cfg.live_strategy.label
     if name == "polymarket":
         return "Polymarket"
+    if name == "leder":
+        return "Følg lederen"
     arm = cfg.arms.get(name)
     return arm.label if arm else name
 
@@ -78,7 +80,7 @@ def wipe_history():
 
 
 def _account_names(cfg):
-    return ["live", *list(cfg.arms), "polymarket"]
+    return ["live", *list(cfg.arms), "leder", "polymarket"]
 
 
 def begin_round(st, cfg, keep_learning):
@@ -260,7 +262,7 @@ def council(st, cfg):
     if not due and not streaks:
         del notes[:-48]
         return posted
-    names = list(st["accounts"]) if due else streaks
+    names = [n for n in (list(st["accounts"]) if due else streaks) if n not in ("live", "leder")]
     best = _best_name(st, cfg)
     for name in names:
         text, tweak = _advise(st, cfg, name, best)
@@ -311,7 +313,7 @@ def _best_name(st, cfg):
     start = float(cfg.start_balance)
     best, best_eq = None, -1e18
     for name, acct in st.get("accounts", {}).items():
-        if name == "polymarket":
+        if name in ("polymarket", "live", "leder"):
             continue
         eq = equity(acct)
         if eq > best_eq:

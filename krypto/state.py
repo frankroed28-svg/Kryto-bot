@@ -21,6 +21,7 @@ def new_state(cfg):
     accts = {"live": new_account("live", cfg)}
     for name in cfg.arms:
         accts[name] = new_account(name, cfg)
+    accts["leder"] = new_account("leder", cfg)
     return {"version": 2, "created": now(), "start_balance": cfg.start_balance, "accounts": accts,
             "watchlist": {}, "seccache": {}, "liqhist": {}, "ticks": 0, "last_tick": None,
             "stats": {}, "agents": {}}
@@ -35,6 +36,9 @@ def ensure_accounts(st, cfg):
     for name in cfg.arms:
         if name not in accts:
             accts[name] = new_account(name, cfg)
+    # Bot nr. 9: følger den bot, der står bedst.
+    if "leder" not in accts:
+        accts["leder"] = new_account("leder", cfg)
     # Separate paper book. Not an arm, so the learner cannot hand LIVE over to it.
     if "polymarket" not in accts:
         accts["polymarket"] = new_account("polymarket", cfg)

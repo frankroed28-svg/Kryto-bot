@@ -21,7 +21,7 @@ import sys
 import time
 from collections import Counter
 
-from krypto import config, data as D, engine as E, equity, lab, learner, logger, polymarket, regime, rounds, scanner, security, state
+from krypto import config, data as D, engine as E, equity, lab, leader, learner, logger, polymarket, regime, rounds, scanner, security, state
 from krypto.state import now
 
 cfg = config.load()
@@ -42,6 +42,8 @@ def acct_label(n):
         return cfg.live_strategy.label
     if n == "polymarket":
         return "Polymarket"
+    if n == leader.NAME:
+        return leader.LABEL
     return cfg.arms[n].label
 
 
@@ -155,7 +157,11 @@ def tick():
                 if name == "live":
                     logger.event("EXECUTOR", f"LUK {pos['symbol']} {pct:+.1f}% (${pnl:+.2f}) | {why}")
     # 5 SIGNALS per arm. LIVE (Dip-køb) er slået fra: den køber ikke længere og vises ikke.
-    plans = {n: cfg.arms[n] for n in accts if n not in ("polymarket", "live")}
+    plans = {n: cfg.arms[n] for n in accts if n in cfg.arms}
+    # Bot nr. 9 handler med reglerne fra den bot, der står bedst lige nu.
+    lead = leader.pick(st, cfg)
+    if leader.NAME in accts and lead:
+        plans[leader.NAME] = leader.arm(cfg, lead)
     cand = {}
     mfail = Counter()
     for k, m in markets.items():

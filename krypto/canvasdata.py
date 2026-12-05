@@ -57,6 +57,8 @@ def _label(cfg, n):
         return cfg.live_strategy.label
     if n == "polymarket":
         return "Polymarket"
+    if n == "leder":
+        return "Følg lederen"
     return cfg.arms[n].label
 
 
@@ -247,11 +249,15 @@ def snapshot(cfg):
     live = accts["live"]
     cards, log_n, active = _agent_cards(st, cfg, live, rg, L, flow, stats)
 
+    lead_box = st.get("leader") or {}
+    lead_id = lead_box.get("arm") if lead_box.get("arm") in cfg.arms else None
+
     def acct_row(n, a):
         eq = E.equity(a)
         tc = a["wins"] + a["losses"]
         desc = ("Køb et dip i en optrend" if n == "live"
                 else "Korte krypto Up/Down, papirpenge" if n == "polymarket"
+                else "Handler med reglerne fra den bot, der tjener mest i runden" if n == "leder"
                 else cfg.arms[n].desc)
         return {"id": n, "label": _label(cfg, n), "desc": desc,
                 "equity": round(eq, 2), "pnlPct": round((eq / cfg.start_balance - 1) * 100, 2),
@@ -261,10 +267,12 @@ def snapshot(cfg):
                 "ddPct": round((1 - eq / a["peak_equity"]) * 100, 1) if a["peak_equity"] else 0,
                 "post": post.get(n, {}).get("mean"), "followed": n == follow,
                 "tweak": (st.get("tweaks") or {}).get(n) or "",
-                "strategy": (st.get("strategies") or {}).get(n) or ""}
+                "strategy": (f"følger {_label(cfg, lead_id)}" if n == "leder" and lead_id
+                             else (st.get("strategies") or {}).get(n) or ""),
+                "isLeader": n == lead_id}
 
     # LIVE (Dip-køb) er fjernet fra visningen.
-    order = [*list(cfg.arms), "polymarket"]
+    order = [*list(cfg.arms), "leder", "polymarket"]
     rows = [acct_row(n, accts[n]) for n in order if n in accts]
     head, crow = read_curves()
     if len(crow) > 120:
@@ -400,6 +408,8 @@ def snapshot(cfg):
         },
         "watching": (st.get("agents") or {}).get("scanner", {}).get("markets") or 0,
         "round": round_view,
+        "leader": ({"id": lead_id, "label": _label(cfg, lead_id), "since": _short(lead_box.get("since")),
+                    "switches": len(lead_box.get("switches") or [])} if lead_id else None),
     }
 
 

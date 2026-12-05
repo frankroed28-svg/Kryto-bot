@@ -89,6 +89,7 @@
   .acct:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
   .acct .stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
   .acct .name { font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; gap: 6px; align-items: center; }
+  .acct .follows { font-size: 12px; color: var(--mute); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .acct .rank { color: var(--mute); font-weight: 600; font-size: 12px; }
   .acct .bal { font-size: 22px; font-weight: 700; letter-spacing: -.02em; margin-top: 6px; line-height: 1.1; }
   .acct .chg { font-size: 13px; font-weight: 700; margin-top: 2px; }
@@ -206,7 +207,8 @@ const RAW = "https://raw.githubusercontent.com/frankroed28-svg/Kryto-bot/main/da
 const LOCAL = "data.json";
 const COLORS = {
   forsigtig: "#1F7A48", momentum: "#2B6B8A", sweetspot: "#B07A1E", vild: "#C23A30",
-  trend: "#6B4C9A", scalper: "#1F8A7A", majors: "#3D4C8A", polymarket: "#D0621B"
+  trend: "#6B4C9A", scalper: "#1F8A7A", majors: "#3D4C8A", polymarket: "#D0621B",
+  leder: "#17150F"
 };
 
 let snap = null;
@@ -342,6 +344,8 @@ function render(S) {
     return `<button type="button" class="acct" data-acct="${esc(a.id)}" aria-label="Se handler for ${esc(a.label)}">
       <span class="stripe" style="background:${col(a.id)}"></span>
       <div class="name"><span class="rank">#${i + 1}</span>${esc(a.label || a.id)}</div>
+      ${a.isLeader ? `<div class="follows" style="color:var(--amber);font-weight:700">★ holdets leder</div>` : ""}
+      ${a.id === "leder" && a.strategy ? `<div class="follows">${esc(a.strategy)}</div>` : ""}
       <div class="bal ${cls(p)}">${esc(money(a.equity))}</div>
       <div class="chg ${cls(p)}">${esc(pct(p))}</div>
       ${spark(seriesFor(S, a.id), col(a.id))}
@@ -390,6 +394,7 @@ function render(S) {
           <div class="mute" style="font-size:12px;margin-top:2px">slutter ${esc(rnd.endLabel || "")}</div>
         </div>` : ""}
       </div>
+      ${S.leader ? `<div class="meta" style="color:var(--ink)"><span>Holdets leder: <b>${esc(S.leader.label)}</b> · Følg lederen kopierer dens regler (siden ${esc(S.leader.since)})</span></div>` : ""}
       <div class="meta">
         <span>${esc(totalOpen)} åbne positioner</span>
         <span>seneste tick ${esc(S.lastTickShort || "—")}</span>
