@@ -351,9 +351,11 @@ def _model_buy(acct, m, books, limits):
         return 0
     if _exposure(acct, m["condition"]) > 0:
         return 0
-    p_up = pmodel.live_prob(m["asset"], start, end)
-    if p_up is None:
+    raw = pmodel.live_prob(m["asset"], start, end)
+    if raw is None:
         return 0
+    from .samlet import backtest
+    p_up = pmodel.calibrate(raw, ((backtest().get("polymarket") or {}).get("buckets")))
     for side in m["sides"]:
         q = _tradable(books.get(side["token"]), side.get("gamma"))
         if not q or not q.get("ask") or not q.get("asks"):
@@ -364,13 +366,15 @@ def _model_buy(acct, m, books, limits):
         if not (limits["ask_min"] <= ask <= limits["ask_max"]):
             continue
         p = p_up if str(side["name"]).lower().startswith("up") else 1 - p_up
-        if p - ask < pmodel.EDGE:
+        # Kun den side, modellen selv tror på. Den billige side tabte 4 af 4 i runde 3's første time.
+        if p < 0.5 or p - ask < pmodel.EDGE:
             continue
         usd = min(limits["clip"], acct["cash"])
         if usd < 1:
             return 0
         reason = (f"papir (samlet bot): {LABEL.get(m['asset'], m['asset'])} {m['kind']} {side['name']} til {ask:.3f}. "
-                  f"Modellen siger {p * 100:.0f} % (kurs vs. vinduets start, {int(left // 60)} min tilbage), "
+                  f"Modellen siger {p * 100:.0f} % (kalibreret, rå {(raw if str(side['name']).lower().startswith('up') else 1 - raw) * 100:.0f} %; "
+                  f"kurs vs. vinduets start, {int(left // 60)} min tilbage), "
                   f"kant {(p - ask) * 100:.0f} point over prisen. Lille beløb: kun en test.")
         if _fill(acct, m, side, q, usd, reason):
             return 1
