@@ -400,6 +400,7 @@ function render(S) {
         </div>` : ""}
       </div>
       ${S.leader ? `<div class="meta" style="color:var(--ink)"><span>Holdets leder: <b>${esc(S.leader.label)}</b> · Følg lederen kopierer dens regler (siden ${esc(S.leader.since)})</span></div>` : ""}
+      ${S.team ? `<div class="meta"><span>Holdet har lært af hinanden: sprunget over ${esc(num(S.team.skipped, 0))}× efter andres tab · fulgt en vinder ${esc(num(S.team.followed, 0))}×</span></div>` : ""}
       <div class="meta">
         <span>${esc(totalOpen)} åbne positioner</span>
         <span>seneste tick ${esc(S.lastTickShort || "—")}</span>
@@ -429,7 +430,7 @@ function render(S) {
           <div class="zones"><span>kold</span><span>neutral</span><span>hed</span></div>
           <div class="majors">${maj("SOL", rg.sol)}${maj("ETH", rg.eth)}${maj("BNB", rg.bnb)}</div>
         </section>
-        <details class="card" data-d="talk">
+        <details class="card" data-d="talk" open>
           <summary><span class="lbl">Agent-snak</span></summary>
           <div class="body talk">${talk.length ? talk.map((n) => `<div><span class="mute">${esc(n.t)}</span> ${esc(n.text)}</div>`).join("") : `<div class="mute">ingen noter endnu</div>`}</div>
         </details>

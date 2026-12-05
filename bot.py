@@ -21,7 +21,7 @@ import sys
 import time
 from collections import Counter
 
-from krypto import config, data as D, engine as E, equity, lab, leader, learner, logger, polymarket, regime, rounds, scanner, security, sides, state
+from krypto import config, data as D, engine as E, equity, lab, leader, learner, logger, polymarket, regime, rounds, scanner, security, sides, state, team
 from krypto.state import now
 
 cfg = config.load()
@@ -94,6 +94,7 @@ def liquidate(st, why):
         cool = arm.cooldown_min if arm is not None else 0
         pnl, pct = E.close(a, p, m, cfg, reason, cool)
         sides.record(st, n, p.get("side"), pct)
+        team.record(st, n, p, pct)
         rounds.remember(st, n, p, pct)
         lab.record(st, n, pct, p.get("lab"))
         out.append(f"{acct_label(n)}: {p['symbol']} {pct:+.1f}% (${pnl:+.2f})")
@@ -166,6 +167,7 @@ def tick():
             if why:
                 pnl, pct = E.close(a, pos, m, cfg, why, arm.cooldown_min)
                 sides.record(st, name, pos.get("side"), pct)
+                team.record(st, name, pos, pct)
                 rounds.remember(st, name, pos, pct)
                 lab.record(st, name, pct, pos.get("lab"))
                 bump(st, "EXECUTOR", "closes")
@@ -233,6 +235,11 @@ def tick():
             if lab.sitting_out(st, n) or rounds.repair_blocks(st, n, view, arm):
                 skipped += 1
                 continue
+            # Spørg holdet: har de andre allerede lært noget om denne mønt i denne retning?
+            team_ok, team_mult, team_why = team.check(st, n, k, side, m["symbol"], accts, acct_label)
+            if not team_ok:
+                skipped += 1
+                continue
             fails, notes = security.security_rules(f, arm, m["chain"]) if not err else ([err], [])
             if fails:
                 rejected[cat(fails[0])] += 1
@@ -247,7 +254,7 @@ def tick():
                 skipped += 1
                 logger.event("REGIME", f"{m['symbol']}: springer over, regime {rg['score']:.0f} < {arm.regime_min}")
                 continue
-            mult = sides.size_mult(st, n, side, rg)
+            mult = sides.size_mult(st, n, side, rg) * team_mult
             if n == "live":
                 why = learner.blocked_reason(L, feats)
                 if why:
@@ -275,7 +282,8 @@ def tick():
             bump(st, "SIZER", "sized")
             eq_now = max(E.equity(a), 1e-9)
             flow_size.append({"sym": m["symbol"], "ok": True, "note": sz, "acct": n, "pct": round(sz_usd / eq_now * 100, 1)})
-            reason = (f"[{arm.label}]{' SHORT' if side == 'short' else ''} signal: {', '.join(flags)} | rug-check v2 OK: {', '.join(notes)} | "
+            reason = (f"[{arm.label}]{' SHORT' if side == 'short' else ''} signal: {', '.join(flags)}"
+                      f"{' | holdet: ' + team_why if team_why else ''} | rug-check v2 OK: {', '.join(notes)} | "
                       f"regime {rg['label']} {rg['score']:.0f} | størrelse {sz}")
             pos = E.open_pos(a, m, sz_usd, arm, cfg, reason, feats, side=side)
             if pos:
