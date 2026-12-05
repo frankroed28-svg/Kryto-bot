@@ -56,6 +56,32 @@ def prob_up(p_open, p_now, sig, mins_left):
     return phi(z)
 
 
+def calibrate(p, buckets):
+    """Ret modellens sandsynlighed efter backtestens faktiske træfprocent (pr. 10 %-spand).
+
+    Backtesten viste, at modellen er for forsigtig (siger den 60-70 %, rammer den 80-94 %).
+    Uden kalibrering ser den 'kant' på den billige side, hvor markedet faktisk har ret.
+    """
+    if p is None:
+        return None
+    conf = max(p, 1 - p)
+    pts = sorted((float(k) + 0.05, v["hitRate"] / 100) for k, v in (buckets or {}).items() if v.get("n", 0) >= 20)
+    if len(pts) < 2:
+        return p
+    if conf <= pts[0][0]:
+        cal = pts[0][1] if conf >= 0.5 else conf
+        cal = 0.5 + (conf - 0.5) / max(pts[0][0] - 0.5, 1e-9) * (pts[0][1] - 0.5) if conf < pts[0][0] else cal
+    elif conf >= pts[-1][0]:
+        cal = pts[-1][1]
+    else:
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            if x0 <= conf <= x1:
+                cal = y0 + (conf - x0) / (x1 - x0) * (y1 - y0)
+                break
+    cal = min(0.99, max(0.5, cal))
+    return cal if p >= 0.5 else 1 - cal
+
+
 def live_prob(asset, start_ts, end_ts, now_ts=None):
     """Modellens P(Up) for et vindue lige nu, eller None hvis kurserne ikke kan hentes."""
     now_ts = now_ts or time.time()
