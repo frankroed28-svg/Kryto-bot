@@ -36,6 +36,7 @@ PM = "polymarket"
 LABEL = "Samlet bot"
 PM_START = 0.0                  # Polymarket handles fra samme konto (højst 5 % af den)
 RISK_PCT = 1.0                  # % af kontoen, der tabes, hvis stoppet rammes
+MAX_OPEN = 10                   # ejeren: højst 10 åbne handler ad gangen (alle strategier + Polymarket)
 MAX_POS_PCT = 20.0              # højst så stor en del af kontoen i én handel
 POOL_PCT = 0.5                  # højst så stor en del af poolens likviditet
 MIN_LIQ = 50000.0
@@ -447,7 +448,7 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
     fetched = 0
     cap_left = eq * cap_pct / 100 - invested(a)
     for k in ranked:
-        if cap_left < 10:
+        if cap_left < 10 or len(a["positions"]) >= MAX_OPEN:
             break
         m = markets[k]
         sid, flags = cand[k][0]
@@ -567,7 +568,7 @@ RULES_TEXT = [
     "Rug-tjek som i runde 1 (uændret).",
     "Stop -1R, halvt salg ved +2R (stop til breakeven), trailing efter +1R.",
     "Målet (+2R) skal være mindst 1,5x gebyr + slippage (~2 % pr. tur).",
-    "Risiko: højst 1 % af kontoen tabt, hvis stoppet rammes. Højst 20 % i én handel.",
+    "Risiko: højst 1 % af kontoen tabt, hvis stoppet rammes. Højst 20 % i én handel. Højst 10 åbne handler ad gangen.",
     "Pulje mindst $50k, stabil likviditet de seneste ticks, handlen højst 0,5 % af puljen.",
     "Markedshumør: svagt 15 % · køligt 30 % · neutralt 45 % · stærkt 60 % investeret.",
     "25 % størrelse, indtil backtest (PF ≥ 1,1 på 20+ handler) eller egne handler (PF ≥ 1,2 på 10+) godkender strategien. Underkendt i backtest (PF < 0,8 på 20+): 10 % størrelse.",

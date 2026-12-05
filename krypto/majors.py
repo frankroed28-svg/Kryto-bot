@@ -348,8 +348,14 @@ def tick(st, cfg, acct, allowed, budget_of, size_mult_of, cap_left, samlet_mod, 
     eq = E.equity(acct)
     used = 0.0
 
-    def room(sid):
+    def room_add(sid):
         return min(budget_of(sid) - sum(q["cost_open"] for q in mine(acct, sid)), cap_left - used, acct["cash"] - 5)
+
+    def room(sid):
+        # Ingen ny handel, hvis der allerede er 10 åbne (samlet loft for hele botten).
+        if len(acct["positions"]) >= getattr(samlet_mod, "MAX_OPEN", 10):
+            return 0.0
+        return room_add(sid)
 
     for sym, rr in rows.items():
         if not rr or sym not in px:
@@ -395,7 +401,7 @@ def tick(st, cfg, acct, allowed, budget_of, size_mult_of, cap_left, samlet_mod, 
                     drop, mult = DCA_STEPS[n_adds]
                     if price <= float(p["first_px"]) * (1 - drop / 100):
                         usd = (p["cost"] / (1 + sum(m for _, m in DCA_STEPS[:n_adds]))) * mult
-                        if room("dca") >= usd and usd >= 5:
+                        if room_add("dca") >= usd and usd >= 5:     # et ekstra DCA-køb er ikke en ny handel
                             _add(acct, p, price, usd, f"-{drop:.0f} % under første køb")
                             used += usd
                             opens.append({"sym": sym, "strat": "dca", "size": usd,
