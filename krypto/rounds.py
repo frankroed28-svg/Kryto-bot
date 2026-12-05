@@ -61,8 +61,17 @@ def label_of(cfg, name):
         return "Polymarket"
     if name == "leder":
         return "Følg lederen"
+    if name == "samlet":
+        return "Samlet bot"
     arm = cfg.arms.get(name)
-    return arm.label if arm else name
+    if arm:
+        return arm.label
+    return OLD_LABELS.get(name, name)
+
+
+OLD_LABELS = {"live": "Dip-køb", "forsigtig": "Forsigtig", "momentum": "Momentum", "sweetspot": "Mellem-pool",
+              "vild": "Tidlig", "trend": "Trend", "scalper": "Scalping", "majors": "Store mønter",
+              "leder": "Følg lederen", "polymarket": "Polymarket"}
 
 
 def cph(ts):
@@ -71,6 +80,25 @@ def cph(ts):
 
 def _iso(ts):
     return datetime.fromtimestamp(float(ts), timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def archive_history(n):
+    """Gem rundens lukkede handler og log, før en ny runde tømmer filerne. Historikken bevares."""
+    folder = DATA_DIR / "rounds"
+    folder.mkdir(parents=True, exist_ok=True)
+    out = folder / f"round-{n}-handler.jsonl"
+    if not out.exists():
+        rows = []
+        for name in ("trades.jsonl", "shadow_trades.jsonl"):
+            p = DATA_DIR / name
+            if p.exists():
+                for line in p.read_text().splitlines():
+                    if '"type": "close"' in line:
+                        rows.append(line)
+        out.write_text("\n".join(rows) + ("\n" if rows else ""))
+    log = DATA_DIR / "log.txt"
+    if log.exists() and not (folder / f"round-{n}-log.txt").exists():
+        (folder / f"round-{n}-log.txt").write_text(log.read_text())
 
 
 def wipe_history():
@@ -95,7 +123,18 @@ def begin_round(st, cfg, keep_learning):
     if not keep_learning:
         n = 1
     start = now()
-    st["accounts"] = {name: new_account(name, cfg) for name in _account_names(cfg)}
+    if getattr(cfg, "mode", "") == "samlet":
+        # Runde 2 og frem: ÉN samlet bot (krypto + lille Polymarket-test).
+        from . import samlet
+        st["mode"] = "samlet"
+        st["accounts"] = samlet.new_accounts(cfg)
+        sb = samlet.box(st)
+        sb.update({"log": [], "reviews": [], "peak": float(cfg.start_balance), "halted": False,
+                   "lastReview": start, "now": {}})
+        # R-resultaterne fra tidligere runder i samme strategi bevares (erfaring), men kun de seneste 30.
+        sb["results"] = {k: list(v)[-30:] for k, v in (sb.get("results") or {}).items()}
+    else:
+        st["accounts"] = {name: new_account(name, cfg) for name in _account_names(cfg)}
     st["learner"] = {"arm": cfg.learner_default_arm, "since": start, "changes": [], "blocked": {}, "posterior": {}}
     st["stats"] = {}
     st["agents"] = {}

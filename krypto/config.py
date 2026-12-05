@@ -11,6 +11,7 @@ DATA_DIR = Path(os.environ.get("KRYPTO_DATA_DIR", ROOT / "data"))
 
 DEFAULTS = {
     "version": 2,
+    "mode": "samlet",                    # nye runder: ÉN samlet bot (krypto/samlet.py). "multi" = de gamle 9 konti
     "start_balance": 1000.0,             # per account (LIVE + every shadow arm)
     # --- universe / scanner ---
     "chains": ["solana", "base", "ethereum", "bsc", "arbitrum"],

@@ -21,7 +21,7 @@ import sys
 import time
 from collections import Counter
 
-from krypto import config, data as D, engine as E, equity, lab, leader, learner, logger, polymarket, regime, rounds, scanner, chance, pressure, security, sides, star, state, team, vote
+from krypto import config, data as D, engine as E, equity, lab, leader, learner, logger, polymarket, regime, rounds, scanner, chance, pressure, samlet, security, sides, star, state, team, vote
 from krypto.state import now
 
 cfg = config.load()
@@ -58,7 +58,10 @@ def acct_label(n):
         return "Polymarket"
     if n == leader.NAME:
         return leader.LABEL
-    return cfg.arms[n].label
+    if n == samlet.NAME:
+        return samlet.LABEL
+    arm = cfg.arms.get(n)
+    return arm.label if arm else rounds.label_of(cfg, n)
 
 
 def liquidate(st, why):
@@ -93,6 +96,8 @@ def liquidate(st, why):
         arm = cfg.arms.get(p.get("arm")) or (cfg.live_strategy if n == "live" else None)
         cool = arm.cooldown_min if arm is not None else 0
         pnl, pct = E.close(a, p, m, cfg, reason, cool)
+        if n == samlet.NAME:
+            samlet.record_close(st, p, pct, reason)
         sides.record(st, n, p.get("side"), pct)
         team.record(st, n, p, pct)
         rounds.remember(st, n, p, pct)
@@ -113,7 +118,11 @@ def _idle(st, label):
 def tick():
     st = state.load(cfg)
     phase = rounds.prepare(st, cfg)
+    if st.get("mode") == "samlet":
+        samlet.install(cfg)
     if phase == "end":
+        if st.get("mode") == "samlet":
+            samlet.review(st, cfg, final=True)
         sold = liquidate(st, rounds.END_REASON)
         rounds.share(st, cfg)
         rounds.finish(st, cfg)
@@ -129,6 +138,8 @@ def tick():
         logger.event("TICK", f"[PAUSE] runde slut #{st['ticks']}")
         return st
     winding = phase == "wind"  # runden er slut: ingen nye køb, kun salg i 20 min
+    if st.get("mode") == "samlet":
+        return samlet_tick(st, winding)
     free = chance.free_now() and not winding  # FRIT SLAG: ingen regler til 16:23
     chance.free_note(st)
     st["_no_buy"] = winding or (chance.PM_OFF and not free)  # læses kun af Polymarket
@@ -386,10 +397,70 @@ def tick():
     return st
 
 
+def samlet_tick(st, winding):
+    """Runde 2+: ÉN samlet bot. Scanner, regime og liquidity-historik som før; beslutninger i krypto/samlet.py."""
+    t0 = now()
+    accts = st["accounts"]
+    all_pos = [(n, p) for n, a in accts.items() for p in a["positions"] if p.get("chain") != "polymarket"]
+    st["_pos_keys"] = {p["key"] for _, p in all_pos}
+    extra = [(p["key"], p["chain"], p["token"]) for _, p in all_pos]
+    markets, sstats = scanner.refresh(st, cfg, extra)
+    st.pop("_pos_keys", None)
+    for e in sstats["errors"][:3]:
+        logger.event("SCANNER", f"datakilde-fejl: {e}")
+    lh = st.setdefault("liqhist", {})
+    for k, m in markets.items():
+        h = lh.setdefault(k, [])
+        h.append([round(t0), round(m["liq"]), m["price"]])
+        del h[:-cfg.liqhist_len]
+    for k in list(lh):
+        if k not in markets and k not in st["watchlist"]:
+            del lh[k]
+    rg = regime.update(st, markets, cfg)
+    paused = st.get("control", {}).get("paused", False)
+    fl = samlet.tick(st, cfg, markets, rg, lh, winding, paused)
+    # Polymarket-testen: kun med modellens kant, små beløb, aldrig efter et drawdown-stop.
+    st["_no_buy"] = bool(winding or fl.get("halted"))
+    try:
+        polymarket.tick(st, cfg)
+    except Exception as exc:  # noqa
+        logger.event("POLYMARKET", f"tick sprunget over: {exc}")
+    st.pop("_no_buy", None)
+    vals = equity.update(st, "tick")
+    st["ticks"] = st.get("ticks", 0) + 1
+    st["last_tick"] = now()
+    cand = fl.get("cand") or {}
+    st["agents"] = {
+        "scanner": {"markets": len(markets), "new": sstats["new"], "errors": len(sstats["errors"])},
+        "signal": {"candidates": len(cand), "market_fail_top": fl["mfail"].most_common(4)},
+        "rugcheck": {"fetched": fl.get("fetched", 0), "rejected_top": fl["rejected"].most_common(4)},
+        "regime": {k: rg.get(k) for k in ("score", "label", "sol", "eth", "breadth", "active", "mult")},
+        "executor": {"opened": [o["sym"] for o in fl["opens"]]}, "tick_s": round(now() - t0, 1),
+    }
+    st["flow"] = {
+        "tiles": [], "next": None, "checkedTick": fl.get("fetched", 0), "checked": fl.get("fetched", 0),
+        "filtered": int(sum(fl["mfail"].values())), "skipped": 0,
+        "rug": fl["rug"][-1] if fl["rug"] else None, "sizer": fl["sizes"][-1] if fl["sizes"] else None,
+        "opens": fl["opens"], "closes": fl["closes"],
+        "candidates": [{"sym": markets[k]["symbol"], "strat": v[0][0]} for k, v in list(cand.items())[:6]],
+        "active": "EXECUTOR" if (fl["opens"] or fl["closes"]) else "SCANNER", "paused": paused,
+        "tick_s": round(now() - t0, 1), "marketFails": fl["mfail"].most_common(4),
+    }
+    state.save(st)
+    sv = st.get("samlet", {}).get("now") or {}
+    logger.event("TICK", ("[STOPPET] " if paused else "[SALGSVINDUE] " if winding else "[DRAWDOWN-STOP] " if fl.get("halted") else "")
+                 + f"#{st['ticks']} {len(markets)} markeder, {len(cand)} kandidater, humør {sv.get('band')} {rg['score']:.0f} "
+                 f"(loft {sv.get('capPct')}%, investeret {sv.get('investedPct')}%) | "
+                 + " ".join(f"{n}=${v:.0f}" for n, v in vals.items()) + f" ({now()-t0:.0f}s)")
+    return st
+
+
 def stop_all(why="manuel stop"):
     """Close ALL open paper positions in every account at the current price and pause new entries."""
     with state.lock(wait=True):
         st = state.load(cfg)
+        if st.get("mode") == "samlet":
+            samlet.install(cfg)
         out = liquidate(st, why)
         st["control"] = {"paused": True, "since": now(), "reason": why}
         equity.update(st, "stop")
@@ -404,6 +475,7 @@ def start_trading():
         rnd = st.get("round") or {}
         if rnd.get("status") == "finished":
             n_prev = rnd.get("n")
+            rounds.archive_history(n_prev)
             rounds.begin_round(st, cfg, keep_learning=True)
             rounds.wipe_history()
             n = st["round"]["n"]
