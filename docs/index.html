@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Kryto-bot — papir-trading med 8 konti. Ingen rigtige penge.">
+<meta name="description" content="Kryto-bot — papir-trading med 9 konti. Ingen rigtige penge.">
 <meta name="theme-color" content="#F4F2ED">
 <title>Kryto-bot · papirpenge</title>
 <style>
@@ -350,7 +350,7 @@ function render(S) {
       <span class="stripe" style="background:${col(a.id)}"></span>
       <div class="name"><span class="rank">#${i + 1}</span>${esc(a.label || a.id)}</div>
       ${a.isLeader ? `<div class="follows" style="color:var(--amber);font-weight:700">★ holdets leder</div>` : ""}
-      ${a.id === "leder" && a.strategy ? `<div class="follows">${esc(a.strategy)}</div>` : ""}
+      ${a.strategy ? `<div class="follows">${esc(a.id === "leder" ? a.strategy : "nu: " + a.strategy)}</div>` : ""}
       <div class="bal ${cls(p)}">${esc(money(a.equity))}</div>
       <div class="chg ${cls(p)}">${esc(pct(p))}</div>
       ${spark(seriesFor(S, a.id), col(a.id))}
