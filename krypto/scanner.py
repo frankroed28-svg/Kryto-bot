@@ -71,9 +71,13 @@ def refresh(st, cfg, extra_tokens=()):
     disc = D.dex_discovery(cfg.http_timeout)
     stats["errors"] += disc.pop("_errors", [])
     combos = D.gecko_combos(cfg.chains)
-    cur = st.get("gecko_cursor", 0) % max(len(combos), 1)
-    sel = [combos[(cur + i) % len(combos)] for i in range(min(cfg.gecko_calls_per_tick, len(combos)))]
-    st["gecko_cursor"] = cur + len(sel)
+    # Nye Solana-pools først hver tick (der kommer flest nye memes), resten på skift.
+    first = ("solana", "new_pools")
+    rest = [c for c in combos if c != first]
+    cur = st.get("gecko_cursor", 0) % max(len(rest), 1)
+    n = max(0, min(cfg.gecko_calls_per_tick, len(combos)) - (1 if first in combos else 0))
+    sel = ([first] if first in combos else []) + [rest[(cur + i) % len(rest)] for i in range(n)]
+    st["gecko_cursor"] = cur + n
     gd = D.gecko_discovery(sel, cfg.http_timeout)
     stats["errors"] += gd.pop("_errors", [])
     for k, d in gd.items():

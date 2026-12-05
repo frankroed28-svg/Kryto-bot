@@ -33,7 +33,9 @@ def dex_discovery(timeout=20):
     out = {}
     for name, path in (("profile", "/token-profiles/latest/v1"),
                        ("boost", "/token-boosts/latest/v1"),
-                       ("topboost", "/token-boosts/top/v1")):
+                       ("topboost", "/token-boosts/top/v1"),
+                       ("takeover", "/community-takeovers/latest/v1"),
+                       ("ad", "/ads/latest/v1")):
         try:
             for it in get_json(DEX + path, timeout):
                 if not it.get("tokenAddress") or not it.get("chainId"):

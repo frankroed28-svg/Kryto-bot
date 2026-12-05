@@ -14,8 +14,8 @@ DEFAULTS = {
     "start_balance": 1000.0,             # per account (LIVE + every shadow arm)
     # --- universe / scanner ---
     "chains": ["solana", "base", "ethereum", "bsc", "arbitrum"],
-    "watchlist_max": 150,
-    "gecko_calls_per_tick": 4,
+    "watchlist_max": 250,
+    "gecko_calls_per_tick": 3,           # GeckoTerminal gav 429 ved 4; nu 3 med nye Solana-pools først
     "watchlist_ttl_h": 24,
     "watchlist_min_liq": 5000,
     "quote_symbols": ["SOL", "WSOL", "WETH", "ETH", "USDC", "USDT", "WBNB", "BNB", "DAI", "USD1"],
