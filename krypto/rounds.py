@@ -320,16 +320,18 @@ def _best_name(st, cfg):
     for name, acct in st.get("accounts", {}).items():
         if name in ("polymarket", "live", "leder"):
             continue
-        eq = equity(acct)
+        from .chance import perf
+        eq = perf(acct)
         if eq > best_eq:
             best, best_eq = name, eq
     return best or "sweetspot"
 
 
 def _pnl(st, cfg, name):
+    from .chance import perf
     acct = st["accounts"][name]
     start = float(st.get("start_balance") or cfg.start_balance)
-    eq = equity(acct)
+    eq = perf(acct)
     return (eq / start - 1) * 100 if start else 0.0, eq
 
 
@@ -683,21 +685,23 @@ def _nudge(st, cfg, name, rows, notes):
 
 
 def leaderboard(st, cfg):
+    from .chance import perf
     rows = []
     for name, acct in st.get("accounts", {}).items():
         if name == "live":
             continue
         eq = round(equity(acct), 2)
+        own = perf(acct)
         start = float(st.get("start_balance") or cfg.start_balance)
         rows.append({
             "id": name,
             "label": label_of(cfg, name),
             "equity": eq,
-            "pnlPct": round((eq / start - 1) * 100, 2) if start else 0,
+            "pnlPct": round((own / start - 1) * 100, 2) if start else 0,
             "wins": acct.get("wins", 0),
             "losses": acct.get("losses", 0),
         })
-    rows.sort(key=lambda r: (-r["equity"], r["label"]))
+    rows.sort(key=lambda r: (-r["pnlPct"], r["label"]))
     return rows
 
 

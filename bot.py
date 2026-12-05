@@ -21,7 +21,7 @@ import sys
 import time
 from collections import Counter
 
-from krypto import config, data as D, engine as E, equity, lab, leader, learner, logger, polymarket, regime, rounds, scanner, pressure, security, sides, star, state, team, vote
+from krypto import config, data as D, engine as E, equity, lab, leader, learner, logger, polymarket, regime, rounds, scanner, chance, pressure, security, sides, star, state, team, vote
 from krypto.state import now
 
 cfg = config.load()
@@ -186,6 +186,10 @@ def tick():
     # Bot nr. 9 handler med reglerne fra den bot, der står bedst lige nu.
     lead = leader.pick(st, cfg)
     star_id = star.apply(st, cfg, lead, acct_label)  # den bedste bot handler stort
+    note = chance.transfer_once(st, cfg, star_id, acct_label)  # én gang: kapital til stjernen
+    if note:
+        logger.event("KAPITAL", note)
+    chance.boost(cfg, star_id)  # alle tager større chancer
     if leader.NAME in accts and lead:
         plans[leader.NAME] = leader.arm(cfg, lead)
     cand = {}
