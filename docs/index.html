@@ -373,7 +373,7 @@ function render(S) {
     return `<button type="button" class="acct" data-acct="${esc(a.id)}" aria-label="Se handler for ${esc(a.label)}">
       <span class="stripe" style="background:${col(a.id)}"></span>
       <div class="name"><span class="rank">#${i + 1}</span>${esc(a.label || a.id)}</div>
-      ${a.isLeader ? `<div class="follows" style="color:var(--amber);font-weight:700">★ holdets leder</div>` : ""}
+      ${a.isLeader ? `<div class="follows" style="color:var(--amber);font-weight:700">★ holdets stjerne · handler stort</div>` : ""}
       ${a.strategy ? `<div class="follows">${esc(a.id === "leder" ? a.strategy : "nu: " + a.strategy)}</div>` : ""}
       <div class="bal ${cls(p)}">${esc(money(a.equity))}</div>
       <div class="chg ${cls(p)}">${esc(pct(p))}</div>

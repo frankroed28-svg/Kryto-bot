@@ -21,7 +21,7 @@ import sys
 import time
 from collections import Counter
 
-from krypto import config, data as D, engine as E, equity, lab, leader, learner, logger, polymarket, regime, rounds, scanner, pressure, security, sides, state, team, vote
+from krypto import config, data as D, engine as E, equity, lab, leader, learner, logger, polymarket, regime, rounds, scanner, pressure, security, sides, star, state, team, vote
 from krypto.state import now
 
 cfg = config.load()
@@ -185,6 +185,7 @@ def tick():
     plans = {n: cfg.arms[n] for n in accts if n in cfg.arms}
     # Bot nr. 9 handler med reglerne fra den bot, der står bedst lige nu.
     lead = leader.pick(st, cfg)
+    star_id = star.apply(st, cfg, lead, acct_label)  # den bedste bot handler stort
     if leader.NAME in accts and lead:
         plans[leader.NAME] = leader.arm(cfg, lead)
     cand = {}
@@ -260,7 +261,8 @@ def tick():
                 skipped += 1
                 logger.event("REGIME", f"{m['symbol']}: springer over, regime {rg['score']:.0f} < {arm.regime_min}")
                 continue
-            mult = (sides.size_mult(st, n, side, rg) * team_mult * cfg.team_size_mult
+            size_vote = max(1.0, cfg.team_size_mult) if n in (star_id, leader.NAME) else cfg.team_size_mult
+            mult = (sides.size_mult(st, n, side, rg) * team_mult * size_vote
                     * (cfg.team_short_bias if side == "short" else 1.0))
             if n == "live":
                 why = learner.blocked_reason(L, feats)
