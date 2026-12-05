@@ -1,19 +1,19 @@
 {
   "mode": "samlet",
-  "updated": "5. dec. 2026 kl. 21:57 (Europe/Copenhagen)",
-  "updatedTs": 1796504265.978962,
-  "lastTick": "5. dec. 2026 kl. 21:57 (Europe/Copenhagen)",
-  "lastTickTs": 1796504265.519916,
-  "lastTickShort": "5/12 21:57",
+  "updated": "5. dec. 2026 kl. 21:59 (Europe/Copenhagen)",
+  "updatedTs": 1796504376.4450948,
+  "lastTick": "5. dec. 2026 kl. 21:58 (Europe/Copenhagen)",
+  "lastTickTs": 1796504324.929593,
+  "lastTickShort": "5/12 21:58",
   "running": true,
   "paused": false,
   "pauseReason": "runde 3",
   "start": 1000.0,
   "samlet": {
-    "equity": 997.46,
+    "equity": 1000.06,
     "start": 1000.0,
-    "pnlPct": -0.25,
-    "pnlUsd": -2.54,
+    "pnlPct": 0.01,
+    "pnlUsd": 0.06,
     "cash": 995.99,
     "pm": {
       "n": 0,
@@ -30,7 +30,7 @@
     "band": "køligt",
     "capPct": 30.0,
     "investedPct": 0.4,
-    "score": 44.9,
+    "score": 42.5,
     "strategies": [
       {
         "id": "mellem",
@@ -119,7 +119,7 @@
     ],
     "halted": false,
     "peak": 1000.0,
-    "ddPct": 0.25,
+    "ddPct": -0.01,
     "ddStop": 10.0,
     "log": [
       {
@@ -197,13 +197,13 @@
       "symbol": "ETH 15m Down",
       "chain": "polymarket",
       "size": 4.01,
-      "pnlPct": -63.3,
+      "pnlPct": 1.7,
       "r": null,
-      "heldMin": 2,
+      "heldMin": 4,
       "tp1": false,
       "trailing": false,
       "entry": 0.3,
-      "last": 0.11,
+      "last": 0.305,
       "stop": 0,
       "slPct": null,
       "url": "https://polymarket.com/event/eth-updown-15m-1796503500",
@@ -220,7 +220,8 @@
       "21:54",
       "21:55",
       "21:56",
-      "21:57"
+      "21:57",
+      "21:58"
     ],
     "values": [
       1000.0,
@@ -230,15 +231,16 @@
       1000.0,
       999.86,
       997.86,
-      997.46
+      997.46,
+      1000.06
     ]
   },
   "regime": {
-    "score": 44.9,
+    "score": 42.5,
     "label": "kølig",
     "sol": -8.73,
     "eth": -13.88,
-    "text": "kølig 45/100 · SOL -8.7% ETH -13.9% (24t) · bredde 66% grønne (1t) · 51 aktive"
+    "text": "kølig 42/100 · SOL -8.7% ETH -13.9% (24t) · bredde 62% grønne (1t) · 57 aktive"
   },
   "round": {
     "n": 3,
@@ -268,7 +270,8 @@
     "[12-05 21:55:43] [POLYMARKET] KØB ETH 15m Down $4.01 @ 0.300 slip 0.00% | papir (samlet bot): ETH 15m Down til 0.300. Modellen siger 44 % (kurs vs. vinduets start, 4 min tilbage), kant 14 point over prisen. Lille beløb: kun en test.",
     "[12-05 21:55:43] [TICK    ] #1 207 markeder, 0 kandidater, humør køligt 44 (loft 30.0%, investeret 0.0%) | samlet=$1000 (11s)",
     "[12-05 21:56:42] [TICK    ] #2 181 markeder, 0 kandidater, humør køligt 46 (loft 30.0%, investeret 0.4%) | samlet=$998 (10s)",
-    "[12-05 21:57:45] [TICK    ] #3 186 markeder, 0 kandidater, humør køligt 45 (loft 30.0%, investeret 0.4%) | samlet=$997 (9s)"
+    "[12-05 21:57:45] [TICK    ] #3 186 markeder, 0 kandidater, humør køligt 45 (loft 30.0%, investeret 0.4%) | samlet=$997 (9s)",
+    "[12-05 21:58:44] [TICK    ] #4 203 markeder, 0 kandidater, humør køligt 42 (loft 30.0%, investeret 0.4%) | samlet=$1000 (9s)"
   ],
   "prev": {
     "n": 1,
@@ -383,16 +386,16 @@
       }
     ]
   },
-  "markets": 186,
+  "markets": 203,
   "candidates": [],
   "marketFails": [
     [
       "likviditet under $50k",
-      110
+      125
     ],
     [
       "for",
-      2
+      1
     ],
     [
       "likviditet",
