@@ -380,6 +380,7 @@ function render(S) {
       ${spark(seriesFor(S, a.id), col(a.id))}
       <div class="row"><span><b class="win">${esc(a.wins)}</b> / <b class="loss">${esc(a.losses)}</b></span>${num(a.open, 0) ? `<span class="open-dot">● ${esc(a.open)} åben</span>` : `<span>${a.winRate != null ? esc(a.winRate) + "% vundet" : "ingen handler"}</span>`}</div>
       ${S.pressure && S.pressure.levels && S.pressure.levels[a.id] ? `<div class="follows" style="color:var(--amber);font-weight:700">sulten ${esc(S.pressure.levels[a.id])}/4 · løsner op</div>` : ""}
+      ${num(a.capital, 0) > 0 ? `<div class="follows">fik ${esc(money(a.capital))} fra holdet</div>` : num(a.capital, 0) < 0 ? `<div class="follows">gav ${esc(money(-a.capital))} til stjernen</div>` : ""}
       <div class="go">Se handler ›</div>
     </button>`;
   }).join("");
@@ -526,6 +527,7 @@ function renderSheet(S, id) {
       <button type="button" class="x" data-close aria-label="Luk">✕</button>
     </div>
     <div class="sheet-body">
+      ${num(a.capital, 0) ? `<div class="desc">${num(a.capital, 0) > 0 ? "Har fået " + esc(money(a.capital)) + " fra holdet" : "Har givet " + esc(money(-a.capital)) + " til stjernen"}. Procenten viser kun, hvad botten selv har tjent.</div>` : ""}
       ${a.desc ? `<div class="desc">${esc(a.desc)}${a.strategy ? " · nu: " + esc(a.strategy) : ""}</div>` : ""}
       <div class="stats">
         <div class="stat wide">

@@ -254,13 +254,15 @@ def snapshot(cfg):
 
     def acct_row(n, a):
         eq = E.equity(a)
+        cap = float(a.get("capital_adj") or 0)  # flyttet kapital: ikke gevinst/tab
         tc = a["wins"] + a["losses"]
         desc = ("Køb et dip i en optrend" if n == "live"
                 else "Korte krypto Up/Down, papirpenge" if n == "polymarket"
                 else "Handler med reglerne fra den bot, der tjener mest i runden" if n == "leder"
                 else cfg.arms[n].desc)
         return {"id": n, "label": _label(cfg, n), "desc": desc,
-                "equity": round(eq, 2), "pnlPct": round((eq / cfg.start_balance - 1) * 100, 2),
+                "equity": round(eq, 2), "pnlPct": round(((eq - cap) / cfg.start_balance - 1) * 100, 2),
+                "capital": round(cap, 2),
                 "realized": round(a["realized_pnl"], 2), "wins": a["wins"], "losses": a["losses"], "trades": tc,
                 "winRate": round(a["wins"] / tc * 100) if tc else None, "open": len(a["positions"]),
                 "fees": round(a["fees_paid"], 2), "slip": round(a.get("slip_cost", 0), 2),

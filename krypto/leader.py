@@ -10,7 +10,7 @@ forrige rundes vinder.
 """
 from types import SimpleNamespace
 
-from .engine import equity
+from .chance import perf as equity  # flyttet kapital tæller ikke som præstation
 from .state import now
 from . import logger
 
