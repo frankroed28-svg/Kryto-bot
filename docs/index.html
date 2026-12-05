@@ -2,402 +2,230 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Grok Bot Terminal — krypto-paperbot v2. Papirpenge, ingen rigtige handler.">
-<title>Grok Bot Terminal · papirpenge</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Kryto-bot — papir-trading med 8 konti. Ingen rigtige penge.">
+<meta name="theme-color" content="#F4F2ED">
+<title>Kryto-bot · papirpenge</title>
 <style>
   :root {
-    --window: #F4EFE4;
-    --bar: #EBE6DA;
-    --paper: #FBF8F1;
-    --card: #F7F3EA;
-    --line: #D6D0C4;
-    --ink: #1A1814;
-    --mute: #6E675C;
-    --green: #217A4B;
-    --green-bg: #DCEFE3;
-    --red: #C13B32;
-    --red-bg: #F4DCD9;
-    --blue: #2B6B8A;
-    --blue-bg: #D7E6EE;
+    --bg: #F4F2ED;
+    --card: #FFFFFF;
+    --soft: #F8F7F3;
+    --line: #E4E0D6;
+    --ink: #17150F;
+    --mute: #77705F;
+    --green: #1F7A48;
+    --green-bg: #E1F2E7;
+    --red: #C23A30;
+    --red-bg: #F8E1DE;
     --amber: #8A5A12;
-    --amber-bg: #F5E6C8;
-    --log-bg: #2A2926;
-    --log-fg: #C5D9B8;
-    --log-dim: #8A887F;
-    --desk: #E4DDD0;
-    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --amber-bg: #F6E9CF;
+    --blue: #2B6B8A;
+    --blue-bg: #DCEAF1;
+    --radius: 16px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
-    background: var(--desk);
+    background: var(--bg);
     color: var(--ink);
-    font-family: var(--mono);
-    font-size: 13px;
-    line-height: 1.45;
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
   }
+  body.locked { overflow: hidden; }
   a { color: var(--blue); }
-  .desk { padding: 18px 14px 32px; }
-  .window {
-    max-width: 1120px;
-    margin: 0 auto;
-    background: var(--window);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    overflow: hidden;
-  }
-  .titlebar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 16px;
-    background: var(--bar);
-    border-bottom: 1px solid var(--line);
-  }
-  .lights { display: flex; gap: 6px; align-items: center; }
-  .lights i { width: 11px; height: 11px; border-radius: 99px; display: block; }
-  .titlebar .name { flex: 1 1 220px; font-size: 12px; }
-  .pad { padding: 18px 18px 8px; }
-  .header {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px 22px;
-    align-items: flex-start;
-  }
-  .brand { display: flex; gap: 12px; align-items: flex-start; flex: 1 1 280px; min-width: 0; }
-  .mark {
-    width: 36px; height: 36px; border-radius: 10px; background: var(--ink); color: var(--paper);
-    display: flex; align-items: center; justify-content: center; font-size: 18px; flex: 0 0 36px;
-  }
-  h1 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; margin: 0; }
-  .sub { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .watch { margin-top: 6px; color: var(--mute); font-size: 12px; }
-  .kpis { display: flex; flex-wrap: wrap; gap: 18px 22px; margin-left: auto; align-items: flex-end; }
-  .kpi .lbl { color: var(--mute); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
-  .kpi .num { font-weight: 600; letter-spacing: -0.03em; line-height: 1; margin-top: 4px; }
-  .kpi.equity .num { font-size: 42px; letter-spacing: -0.04em; }
-  .kpi.trades .num { font-size: 36px; }
-  .kpi.wl .num { font-size: 28px; }
-  .kpi.small .num { font-size: 20px; }
+  button { font: inherit; color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 14px 14px 40px; padding-top: max(14px, env(safe-area-inset-top)); }
   .win { color: var(--green); }
   .loss { color: var(--red); }
   .flat { color: var(--ink); }
   .mute { color: var(--mute); }
-  .status { font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
-  .status i { width: 8px; height: 8px; border-radius: 99px; display: inline-block; background: currentColor; }
-  .status.run { color: var(--green); }
-  .status.stop { color: var(--red); }
-  @keyframes pulse { 50% { opacity: 0.35; } }
-  .status.run i { animation: pulse 2.2s ease-in-out infinite; }
-  @media (prefers-reduced-motion: reduce) { .status.run i { animation: none; } }
+  .lbl { color: var(--mute); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
   .pill {
-    display: inline-block;
-    background: var(--green-bg);
-    color: var(--green);
-    font-size: 10px;
-    letter-spacing: 0.06em;
-    font-weight: 600;
-    padding: 2px 8px;
-    border-radius: 99px;
-    text-transform: uppercase;
-    line-height: 16px;
-    white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+    padding: 3px 9px; border-radius: 99px; background: var(--green-bg); color: var(--green); white-space: nowrap;
   }
   .pill.bad { background: var(--red-bg); color: var(--red); }
-  .pill.warn, .pill.warm { background: var(--amber-bg); color: var(--amber); }
+  .pill.warn { background: var(--amber-bg); color: var(--amber); }
   .pill.blue { background: var(--blue-bg); color: var(--blue); }
-  .pill.idle { background: #EBE6DC; color: var(--mute); }
-  .banner, .fetcherr {
-    margin: 8px 18px 0;
-    background: var(--paper);
-    border: 1px solid var(--amber);
-    color: var(--amber);
-    border-radius: 12px;
-    padding: 10px 12px;
-    font-size: 12px;
+  .pill.idle { background: #ECE9E1; color: var(--mute); }
+  .pill i { width: 7px; height: 7px; border-radius: 99px; background: currentColor; display: inline-block; }
+  @keyframes pulse { 50% { opacity: .3; } }
+  .pill.run i { animation: pulse 2s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .pill.run i { animation: none; } }
+
+  /* top */
+  .top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .top h1 { font-size: 18px; margin: 0; font-weight: 700; letter-spacing: -.01em; margin-right: auto; }
+  .hero { margin-top: 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 22px; }
+  .hero .big { font-size: 38px; font-weight: 700; letter-spacing: -.03em; line-height: 1; margin-top: 6px; }
+  .hero .chg { font-size: 17px; font-weight: 700; }
+  .hero .of { font-size: 14px; }
+  .hero .round { margin-left: auto; text-align: right; }
+  .hero .round .count { font-size: 20px; font-weight: 700; margin-top: 4px; }
+  .meta { margin-top: 10px; font-size: 12px; color: var(--mute); display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .banner { margin-top: 10px; border: 1px solid var(--amber); color: var(--amber); background: var(--amber-bg); border-radius: 12px; padding: 10px 12px; font-size: 13px; }
+  .banner.err { border-color: var(--red); color: var(--red); background: var(--red-bg); }
+
+  /* accounts */
+  .sec-h { display: flex; justify-content: space-between; align-items: baseline; margin: 22px 2px 10px; gap: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .acct {
+    position: relative; text-align: left; cursor: pointer;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 12px 12px 10px; overflow: hidden; min-width: 0;
+    transition: transform .12s ease, box-shadow .12s ease;
+    -webkit-tap-highlight-color: transparent;
   }
-  .fetcherr { border-color: var(--red); color: var(--red); }
-  .meta-line { padding: 8px 18px 0; color: var(--mute); font-size: 12px; }
-  .layout { display: flex; flex-wrap: wrap; gap: 20px; padding: 16px 18px 8px; align-items: stretch; }
-  .col-agents { flex: 1 1 320px; min-width: 0; }
-  .col-main { flex: 2 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
-  .section-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
-  .lbl {
-    color: var(--mute);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+  .acct:hover { box-shadow: 0 4px 16px rgba(23,21,15,.08); }
+  .acct:active { transform: scale(.98); }
+  .acct:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .acct .stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
+  .acct .name { font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; gap: 6px; align-items: center; }
+  .acct .rank { color: var(--mute); font-weight: 600; font-size: 12px; }
+  .acct .bal { font-size: 22px; font-weight: 700; letter-spacing: -.02em; margin-top: 6px; line-height: 1.1; }
+  .acct .chg { font-size: 13px; font-weight: 700; margin-top: 2px; }
+  .acct .row { display: flex; justify-content: space-between; gap: 6px; font-size: 12px; color: var(--mute); margin-top: 6px; }
+  .acct .row b.win { color: var(--green); } .acct .row b.loss { color: var(--red); }
+  .acct .open-dot { color: var(--blue); font-weight: 700; }
+  .acct .go { font-size: 12px; font-weight: 600; color: var(--blue); margin-top: 6px; }
+  .spark { width: 100%; height: 26px; display: block; margin-top: 6px; }
+
+  /* cards */
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 10px; }
+  .chart svg { width: 100%; height: auto; display: block; margin-top: 8px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; font-size: 12px; }
+  .legend i { width: 12px; height: 4px; border-radius: 2px; display: inline-block; margin-right: 5px; vertical-align: middle; }
+
+  .tlist { display: flex; flex-direction: column; }
+  .trow { border-top: 1px solid var(--line); }
+  .trow:first-child { border-top: 0; }
+  .trow > button {
+    width: 100%; background: none; border: 0; padding: 10px 2px; cursor: pointer; text-align: left;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: center;
   }
-  .agents { display: flex; flex-direction: column; gap: 8px; }
-  .agent {
-    display: flex; gap: 10px; align-items: flex-start;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 10px 12px;
-  }
-  .agent.on { background: var(--green-bg); border-color: var(--green); }
-  .swatch { width: 28px; height: 28px; border-radius: 6px; flex: 0 0 28px; }
-  .agent .top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .agent .nm { font-weight: 600; font-size: 13px; }
-  .agent .role { color: var(--mute); font-size: 11px; }
+  .trow .sym { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .trow .sub { font-size: 12px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .trow .res { text-align: right; font-weight: 700; }
+  .trow .res small { display: block; font-size: 12px; font-weight: 600; }
+  .trow .more { display: none; padding: 0 2px 12px; font-size: 13px; }
+  .trow.open .more { display: block; }
+  .trow .more p { margin: 6px 0 0; word-break: break-word; }
+  .tag { display: inline-block; width: 8px; height: 8px; border-radius: 99px; margin-right: 6px; vertical-align: middle; }
+  .empty { color: var(--mute); font-size: 14px; padding: 10px 2px; }
+
+  .gauge { position: relative; height: 10px; border-radius: 99px; margin-top: 10px;
+    background: linear-gradient(90deg, #E9BDB7 0%, #F3E2C2 30%, #E9E5DA 50%, #D3E4EC 72%, #D2EBDB 100%); }
+  .gauge b { position: absolute; top: -4px; width: 4px; height: 18px; border-radius: 2px; background: var(--ink); transform: translateX(-2px); }
+  .zones { display: flex; justify-content: space-between; color: var(--mute); font-size: 11px; margin-top: 5px; }
+  .majors { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 13px; }
+
+  details.card { padding: 0; }
+  details.card > summary { list-style: none; cursor: pointer; padding: 14px; display: flex; justify-content: space-between; align-items: center; }
+  details.card > summary::-webkit-details-marker { display: none; }
+  details.card > summary::after { content: "▾"; color: var(--mute); transition: transform .15s; }
+  details.card[open] > summary::after { transform: rotate(180deg); }
+  details.card .body { padding: 0 14px 14px; }
+  .agent { display: flex; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13px; }
+  .agent:first-child { border-top: 0; }
+  .agent .nm { font-weight: 700; }
   .agent .badge { margin-left: auto; }
-  .agent .detail { font-size: 12px; margin-top: 3px; }
-  .agent .stat { color: var(--mute); font-size: 11px; margin-top: 2px; }
-  .flow {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  .logbox { background: #22211D; color: #CFE0C2; border-radius: 12px; padding: 10px 12px; font: 12px/1.55 var(--mono); overflow-x: auto; }
+  .logbox div { white-space: pre-wrap; word-break: break-word; }
+  .talk div { font-size: 13px; padding: 4px 0; border-top: 1px solid var(--line); }
+  .talk div:first-child { border-top: 0; }
+  .foot { margin-top: 22px; font-size: 12px; color: var(--mute); display: flex; flex-wrap: wrap; gap: 6px 14px; }
+
+  /* sheet */
+  .scrim { position: fixed; inset: 0; background: rgba(23,21,15,.38); z-index: 20; opacity: 0; pointer-events: none; transition: opacity .18s; }
+  .scrim.on { opacity: 1; pointer-events: auto; }
+  .sheet {
+    position: fixed; z-index: 21; left: 50%; top: 4vh; transform: translate(-50%, 16px);
+    width: min(680px, 100% - 24px); max-height: 92vh; overflow-y: auto; overscroll-behavior: contain;
+    background: var(--bg); border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,.25);
+    opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s;
   }
-  .step {
-    border: 1px solid var(--line);
-    background: var(--paper);
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    font-weight: 600;
+  .sheet.on { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+  .sheet-head {
+    position: sticky; top: 0; z-index: 2; background: var(--bg);
+    display: flex; align-items: center; gap: 10px; padding: 14px 16px 10px; border-bottom: 1px solid var(--line);
   }
-  .step.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  .arrow { color: var(--mute); font-size: 12px; }
-  .tiles { display: flex; flex-wrap: wrap; gap: 8px; }
-  .card {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 12px;
+  .sheet-head .dot { width: 12px; height: 12px; border-radius: 99px; flex: 0 0 12px; }
+  .sheet-head h2 { margin: 0; font-size: 19px; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .x { border: 0; background: #E7E3D9; width: 34px; height: 34px; border-radius: 99px; font-size: 18px; cursor: pointer; flex: 0 0 34px; }
+  .sheet-body { padding: 12px 16px 24px; display: flex; flex-direction: column; gap: 10px; }
+  .desc { font-size: 13px; color: var(--mute); }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; min-width: 0; }
+  .stat .v { font-size: 18px; font-weight: 700; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stat .s { font-size: 12px; color: var(--mute); }
+  .stat.wide { grid-column: span 3; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+  .stat.wide .v { font-size: 30px; letter-spacing: -.02em; }
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { border: 1px solid var(--line); background: var(--card); border-radius: 99px; padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .pos { border-top: 1px solid var(--line); padding: 10px 0; }
+  .pos:first-child { border-top: 0; }
+  .pos .hd { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; }
+  .pos .facts { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--mute); margin-top: 4px; }
+
+  @media (max-width: 820px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .two { grid-template-columns: 1fr; }
   }
-  .tile { flex: 1 1 120px; min-width: 110px; }
-  .tile .sym { font-weight: 600; }
-  .dot { width: 8px; height: 8px; border-radius: 99px; display: inline-block; }
-  .mini { display: flex; flex-wrap: wrap; gap: 8px; }
-  .mini .card { flex: 1 1 140px; min-width: 140px; }
-  .mini .v { font-size: 14px; font-weight: 600; margin-top: 4px; word-break: break-word; }
-  .gauge-wrap { margin-top: 8px; }
-  .gauge {
-    position: relative;
-    height: 14px;
-    border-radius: 99px;
-    background: linear-gradient(90deg, #E7C3BE 0%, #F5E6C8 28%, #E7E1D4 50%, #D7E6EE 72%, #DCEFE3 100%);
-    border: 1px solid var(--line);
-  }
-  .gauge b {
-    position: absolute; top: -4px; width: 4px; height: 22px; border-radius: 2px;
-    background: var(--ink); transform: translateX(-2px);
-  }
-  .zones { display: flex; justify-content: space-between; color: var(--mute); font-size: 10px; letter-spacing: 0.04em; margin-top: 4px; }
-  .majors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  .majors span { font-size: 12px; }
-  .trade .top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .trade h3 { margin: 6px 0 0; font-size: 18px; font-weight: 600; }
-  .facts { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; color: var(--mute); font-size: 12px; }
-  .reason { margin-top: 8px; font-size: 12px; word-break: break-word; }
-  .tail {
-    background: var(--log-bg);
-    color: var(--log-fg);
-    border-radius: 12px;
-    padding: 10px 14px;
-    font-size: 11px;
-    line-height: 1.55;
-    overflow-x: auto;
-  }
-  .tail .prompt { color: var(--log-dim); margin-bottom: 6px; }
-  .tail div { white-space: pre-wrap; word-break: break-word; }
-  .bar {
-    height: 8px; border-radius: 99px; background: #EBE6DC; margin-top: 10px; overflow: hidden;
-  }
-  .bar span { display: block; height: 100%; border-radius: 99px; }
-  .result-row { display: flex; justify-content: space-between; font-size: 16px; font-weight: 600; margin-top: 8px; }
-  .roundbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 6px 12px;
-    padding: 8px 12px 0;
-    font-weight: 600;
-  }
-  .roundbar .rn { letter-spacing: 0.04em; }
-  .roundbar .count { font-variant-numeric: tabular-nums; }
-  .roundbar .pause { color: var(--red); }
-  .roundbar .org { margin-left: auto; font-size: 13px; }
-  .lb {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 3px 10px;
-    padding: 2px 12px 0;
-    font-size: 11px;
-  }
-  .talk { padding: 4px 12px 0; }
-  .talk .line { font-size: 11px; padding: 1px 0; }
-  .acct-rail {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 8px;
-    padding: 8px 12px 2px;
-    overflow: visible;
-  }
-  .acct-card {
-    min-width: 0;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 8px 8px 5px;
-    border-top: 3px solid var(--line);
-  }
-  .acct-card .who {
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    font-size: 11px;
-    text-transform: uppercase;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .acct-card .bal {
-    font-size: 18px;
-    font-weight: 600;
-    letter-spacing: -0.04em;
-    line-height: 1.05;
-    margin-top: 3px;
-    white-space: nowrap;
-  }
-  .acct-card .chg { font-size: 12px; font-weight: 600; margin-top: 1px; }
-  .acct-card .tweak {
-    margin-top: 1px;
-    font-size: 9px;
-    color: var(--mute);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .acct-card .meta {
-    display: flex;
-    justify-content: space-between;
-    gap: 4px;
-    margin-top: 2px;
-    font-size: 10px;
-    color: var(--mute);
-    white-space: nowrap;
-  }
-  .acct-card .meta b.win { color: var(--green); }
-  .acct-card .meta b.loss { color: var(--red); }
-  .strip { padding: 4px 18px 16px; }
-  .spark { width: 100%; height: 20px; display: block; margin-top: 2px; }
-  .chart-card { margin-top: 8px; }
-  .chart-card svg { width: 100%; height: auto; display: block; }
-  .legend { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 8px; font-size: 11px; }
-  .legend i { width: 14px; height: 3px; display: inline-block; margin-right: 5px; vertical-align: middle; }
-  .logwrap { padding: 0 18px 18px; }
-  .logrow {
-    display: grid;
-    grid-template-columns: 4.6rem 4.6rem minmax(4.5rem, 7rem) minmax(8rem, 1fr) auto;
-    gap: 8px;
-    align-items: baseline;
-    padding: 8px 12px;
-    border-top: 1px solid var(--line);
-    font-size: 12px;
-  }
-  .logrow:first-child { border-top: 0; }
-  .logtable { padding: 0; overflow-x: auto; }
-  .logrow .reason { min-width: 0; }
-  .foot {
-    padding: 0 18px 16px;
-    color: var(--mute);
-    font-size: 11px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 14px;
-  }
-  .empty { color: var(--mute); font-size: 12px; padding: 4px 2px; }
-  @media (max-width: 720px) {
-    .kpi.equity .num { font-size: 32px; }
-    .kpi.trades .num { font-size: 28px; }
-    .desk { padding: 4px; }
-    .roundbar, .lb, .talk { padding-left: 8px; padding-right: 8px; }
-    .roundbar { padding-top: 6px; font-size: 13px; }
-    .roundbar .org { margin-left: 0; font-size: 12px; }
-    .acct-rail { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; padding: 6px 8px 2px; }
-    .acct-card { padding: 5px 5px 3px; border-radius: 9px; }
-    .acct-card .who { font-size: 9px; letter-spacing: 0.01em; }
-    .acct-card .bal { font-size: 13px; margin-top: 1px; }
-    .acct-card .chg { font-size: 10px; }
-    .acct-card .tweak { font-size: 8px; }
-    .acct-card .meta { font-size: 9px; margin-top: 1px; }
-    .spark { height: 14px; margin-top: 1px; }
-    .talk .line { font-size: 10px; }
-    .logrow { grid-template-columns: auto auto 1fr; }
-    .logrow .reason, .logrow .right { grid-column: 1 / -1; }
+  @media (max-width: 560px) {
+    .wrap { padding-left: 10px; padding-right: 10px; }
+    .hero .big { font-size: 32px; }
+    .hero .round { margin-left: 0; text-align: left; }
+    .acct .bal { font-size: 19px; }
+    .sheet { left: 0; top: auto; bottom: 0; width: 100%; max-height: 94vh; border-radius: 20px 20px 0 0; transform: translateY(24px); padding-bottom: env(safe-area-inset-bottom); }
+    .sheet.on { transform: translateY(0); }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stat.wide { grid-column: span 2; }
   }
 </style>
 </head>
 <body>
-<div class="desk">
-  <div class="window">
-    <div class="titlebar">
-      <div class="lights" aria-hidden="true">
-        <i style="background:#FF5F57"></i>
-        <i style="background:#FEBC2E"></i>
-        <i style="background:#28C840"></i>
-      </div>
-      <div class="name">Grok Bot Terminal · papirpenge · v2 · log first</div>
-      <span class="pill">PAPIRPENGE</span>
-    </div>
-    <div id="fetcherr" class="fetcherr" hidden></div>
-    <div id="app">
-      <div class="pad"><p class="mute">Henter papir-data…</p></div>
-    </div>
-  </div>
+<div class="wrap">
+  <div id="err" class="banner err" hidden></div>
+  <div id="app"><p class="mute">Henter data…</p></div>
 </div>
-<noscript><p style="font-family:monospace;padding:16px">Dashboardet kræver JavaScript for at hente papir-data.</p></noscript>
+<div id="scrim" class="scrim"></div>
+<div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"></div>
+<noscript><p style="padding:16px">Dashboardet kræver JavaScript.</p></noscript>
 <script>
 const RAW = "https://raw.githubusercontent.com/frankroed28-svg/Kryto-bot/main/data/canvas-data.json";
 const LOCAL = "data.json";
 const COLORS = {
-  live: "#1A1814", forsigtig: "#217A4B", momentum: "#2B6B8A",
-  sweetspot: "#8A5A12", vild: "#C13B32", trend: "#6B4C9A",
-  scalper: "#1F7A6B", majors: "#3D4C8A", polymarket: "#0E6B5C"
+  forsigtig: "#1F7A48", momentum: "#2B6B8A", sweetspot: "#B07A1E", vild: "#C23A30",
+  trend: "#6B4C9A", scalper: "#1F8A7A", majors: "#3D4C8A", polymarket: "#D0621B"
 };
-const ICON = {
-  scan: "#2B6B8A", rug: "#C13B32", reg: "#B26A16", size: "#1F7A6B",
-  exec: "#217A4B", learn: "#6B4C9A", log: "#5A564E", eq: "#8A6A1F"
-};
-const FLOW = [
-  { id: "SCAN", name: "SCANNER" },
-  { id: "CHECK", name: "RUGCHECK" },
-  { id: "SIZE", name: "SIZER" },
-  { id: "EXEC", name: "EXECUTOR" },
-  { id: "LOG", name: "LOGGER" }
-];
 
 let snap = null;
 let fetchedAt = 0;
+let filter = "alle";
+const openRows = new Set();
 
+/* ---------- helpers ---------- */
 function esc(s) {
-  return String(s ?? "").replace(/[&<>"']/g, (c) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[c]));
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 function arr(x) { return Array.isArray(x) ? x : []; }
 function num(x, d) { const n = Number(x); return Number.isFinite(n) ? n : d; }
-function money(x) {
-  const n = num(x, 0);
-  const body = Math.abs(n).toLocaleString("da-DK", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  return (n < 0 ? "-$" : "$") + body;
-}
-function moneySigned(x) {
-  const n = num(x, 0);
-  const body = Math.abs(n).toLocaleString("da-DK", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  if (n > 0) return "+$" + body;
-  if (n < 0) return "-$" + body;
-  return "$" + body;
-}
-function pct(x) {
-  const n = num(x, 0);
-  return (n > 0 ? "+" : "") + n.toLocaleString("da-DK", { maximumFractionDigits: 1 }) + " %";
-}
+function fmt(n, dec) { return Math.abs(n).toLocaleString("da-DK", { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
+function money(x) { const n = num(x, 0); return (n < 0 ? "-$" : "$") + fmt(n, 2); }
+function moneySigned(x) { const n = num(x, 0); return (n > 0 ? "+$" : n < 0 ? "-$" : "$") + fmt(n, 2); }
+function pct(x) { const n = num(x, 0); return (n > 0 ? "+" : n < 0 ? "-" : "") + fmt(n, 1) + " %"; }
+function cls(n) { return n > 0 ? "win" : n < 0 ? "loss" : "flat"; }
+function col(id) { return COLORS[id] || "#77705F"; }
 function fmtPx(x) {
   const n = Number(x);
   if (!Number.isFinite(n)) return "—";
@@ -405,412 +233,363 @@ function fmtPx(x) {
   if (n >= 0.01) return n.toLocaleString("da-DK", { maximumFractionDigits: 6 });
   return n.toExponential(3).replace(".", ",");
 }
-function toneClass(t) {
-  if (t === "ok") return "";
-  if (t === "bad" || t === "warn" || t === "warm" || t === "blue" || t === "idle") return t;
-  return "idle";
-}
-function pill(label, tone) {
-  const c = toneClass(tone);
-  return `<span class="pill${c ? " " + c : ""}">${esc(label)}</span>`;
-}
-function cphClock(ms) {
-  return new Intl.DateTimeFormat("da-DK", {
-    timeZone: "Europe/Copenhagen", hour: "2-digit", minute: "2-digit", second: "2-digit"
-  }).format(new Date(ms));
+function held(m) {
+  m = num(m, 0);
+  if (m < 60) return m + " min";
+  const h = Math.floor(m / 60);
+  return h + " t " + (m % 60) + " min";
 }
 function pad2(n) { return String(n).padStart(2, "0"); }
-function uptime(createdTs, nowMs) {
-  const s = Math.max(0, Math.floor(nowMs / 1000 - createdTs));
-  const h = Math.floor(s / 3600);
-  return (h > 99 ? String(h) : pad2(h)) + ":" + pad2(Math.floor((s % 3600) / 60)) + ":" + pad2(s % 60);
-}
-function ageMin(ts) {
-  if (!ts) return null;
-  return (Date.now() / 1000 - Number(ts)) / 60;
-}
-function clsPnl(n) { return n > 0 ? "win" : n < 0 ? "loss" : "flat"; }
-
 function fmtLeft(endTs) {
   const s = Math.max(0, Math.round(Number(endTs) - Date.now() / 1000));
-  const h = Math.floor(s / 3600);
-  const m = Math.floor((s % 3600) / 60);
-  const sec = s % 60;
-  if (h > 0) return h + "t " + pad2(m) + "m " + pad2(sec) + "s";
-  return m + "m " + pad2(sec) + "s";
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+  return (h > 0 ? h + "t " + pad2(m) + "m " : m + "m ") + pad2(sec) + "s";
 }
-function spark(values, color) {
-  const v = arr(values).map(Number).filter(Number.isFinite);
-  const w = 140, h = 22, pad = 1;
-  if (v.length < 2) {
-    return `<svg class="spark" viewBox="0 0 ${w} ${h}" aria-hidden="true"><line x1="2" y1="${h / 2}" x2="${w - 2}" y2="${h / 2}" stroke="${color}" stroke-width="1.6" opacity="0.45"/></svg>`;
-  }
-  const min = Math.min(...v), max = Math.max(...v);
-  const span = (max - min) || 1;
-  const pts = v.map((val, i) => {
-    const x = pad + (i / (v.length - 1)) * (w - 2 * pad);
-    const y = pad + (1 - (val - min) / span) * (h - 2 * pad);
-    return x.toFixed(1) + "," + y.toFixed(1);
-  }).join(" ");
-  return `<svg class="spark" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="${color}" stroke-width="1.7" points="${pts}"/></svg>`;
+function ageMin(ts) { return ts ? (Date.now() / 1000 - Number(ts)) / 60 : null; }
+function seriesFor(S, id) {
+  const s = arr(S.curve && S.curve.series).find((x) => x.id === id);
+  return s ? arr(s.values) : [];
+}
+function selectedId() {
+  const m = location.hash.match(/konto=([\w-]+)/);
+  return m ? m[1] : null;
 }
 
-function equityChart(S) {
-  const series = arr(S.curve && S.curve.series);
+/* ---------- charts ---------- */
+function spark(values, color, h) {
+  const v = arr(values).map(Number).filter(Number.isFinite);
+  const w = 160; h = h || 26;
+  if (v.length < 2) return `<svg class="spark" viewBox="0 0 ${w} ${h}" aria-hidden="true"></svg>`;
+  const min = Math.min(...v), max = Math.max(...v), span = (max - min) || 1;
+  const pts = v.map((val, i) => ((i / (v.length - 1)) * w).toFixed(1) + "," + (2 + (1 - (val - min) / span) * (h - 4)).toFixed(1)).join(" ");
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="${color}" stroke-width="2" vector-effect="non-scaling-stroke" points="${pts}"/></svg>`;
+}
+
+function lineChart(S, ids, H) {
   const labels = arr(S.curve && S.curve.t);
-  if (!series.length || labels.length < 2) return "";
+  const series = arr(S.curve && S.curve.series).filter((s) => !ids || ids.includes(s.id));
+  if (!series.length || labels.length < 2) return `<div class="empty">ingen kurve endnu</div>`;
   const all = series.flatMap((s) => arr(s.values).map(Number)).filter(Number.isFinite);
-  if (all.length < 2) return "";
   const start = num(S.start, 1000);
-  let lo = Math.min(start, ...all);
-  let hi = Math.max(start, ...all);
-  if (hi - lo < 1) { lo -= 1; hi += 1; }
-  const padY = (hi - lo) * 0.08;
-  lo -= padY; hi += padY;
-  const W = 640, H = 210, L = 52, R = 8, T = 12, B = 22;
+  let lo = Math.min(start, ...all), hi = Math.max(start, ...all);
+  if (hi - lo < 2) { lo -= 2; hi += 2; }
+  const pad = (hi - lo) * 0.08; lo -= pad; hi += pad;
+  const narrow = window.innerWidth < 560;
+  const W = narrow ? 380 : 640; H = (H || 220) * (narrow ? 0.8 : 1);
+  const L = 44, R = 18, T = 8, B = 20;
   const n = Math.max(...series.map((s) => arr(s.values).length));
   const X = (i) => L + (n <= 1 ? 0 : i / (n - 1)) * (W - L - R);
   const Y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
-  const yTicks = 4;
-  let grid = "";
-  for (let i = 0; i <= yTicks; i++) {
-    const v = lo + (hi - lo) * (i / yTicks);
-    const y = Y(v);
-    grid += `<line x1="${L}" y1="${y.toFixed(1)}" x2="${W - R}" y2="${y.toFixed(1)}" stroke="#D6D0C4" stroke-width="1"/>`;
-    grid += `<text x="${L - 6}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="#6E675C" font-size="10" font-family="IBM Plex Mono, ui-monospace, monospace">$${Math.round(v)}</text>`;
+  let g = "";
+  for (let i = 0; i <= 4; i++) {
+    const v = lo + (hi - lo) * (i / 4), y = Y(v).toFixed(1);
+    g += `<line x1="${L}" y1="${y}" x2="${W - R}" y2="${y}" stroke="#ECE8DF"/>`;
+    g += `<text x="${L - 6}" y="${(+y + 4).toFixed(1)}" text-anchor="end" fill="#77705F" font-size="11">$${Math.round(v)}</text>`;
   }
-  const y0 = Y(start);
-  grid += `<line x1="${L}" y1="${y0.toFixed(1)}" x2="${W - R}" y2="${y0.toFixed(1)}" stroke="#8A5A12" stroke-dasharray="3 3" stroke-width="1"/>`;
-  let paths = "";
+  g += `<line x1="${L}" y1="${Y(start).toFixed(1)}" x2="${W - R}" y2="${Y(start).toFixed(1)}" stroke="#B9B2A2" stroke-dasharray="4 4"/>`;
+  const thick = series.length === 1 ? 2.6 : 1.8;
   series.forEach((s) => {
-    const vals = arr(s.values).map(Number);
-    const pts = vals.map((v, i) => Number.isFinite(v) ? X(i).toFixed(1) + "," + Y(v).toFixed(1) : null).filter(Boolean);
-    if (pts.length < 2) return;
-    const col = COLORS[s.id] || "#6E675C";
-    const width = s.id === "live" ? 2.6 : 1.35;
-    paths += `<polyline fill="none" stroke="${col}" stroke-width="${width}" points="${pts.join(" ")}"/>`;
+    const pts = arr(s.values).map((v, i) => Number.isFinite(Number(v)) ? X(i).toFixed(1) + "," + Y(Number(v)).toFixed(1) : null).filter(Boolean);
+    if (pts.length > 1) g += `<polyline fill="none" stroke="${col(s.id)}" stroke-width="${thick}" stroke-linejoin="round" points="${pts.join(" ")}"/>`;
   });
-  const step = Math.max(1, Math.floor((labels.length - 1) / 5));
-  let xlab = "";
+  const step = Math.max(1, Math.floor((labels.length - 1) / 4));
   for (let i = 0; i < labels.length; i += step) {
-    xlab += `<text x="${X(i).toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="#6E675C" font-size="10" font-family="IBM Plex Mono, ui-monospace, monospace">${esc(labels[i])}</text>`;
+    if (i > 0 && labels.length - 1 - i < step / 2) continue;
+    g += `<text x="${X(i).toFixed(1)}" y="${H - 4}" text-anchor="middle" fill="#77705F" font-size="11">${esc(labels[i])}</text>`;
   }
-  const legend = series.map((s) => {
-    const col = COLORS[s.id] || "#6E675C";
-    return `<span><i style="background:${col}"></i>${esc(s.label || s.id)}</span>`;
-  }).join("");
-  return `<div class="card chart-card">
-    <div class="lbl">Egenkapital · LIVE og skygge · $ pr. konto · Europe/Copenhagen</div>
-    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Egenkapitalkurver for LIVE og skygge-strategier">
-      ${grid}${paths}${xlab}
-    </svg>
-    <div class="legend">${legend}<span><i style="background:#8A5A12"></i>start ${esc(money(start))}</span></div>
+  g += `<text x="${(W - R).toFixed(1)}" y="${H - 4}" text-anchor="end" fill="#77705F" font-size="11">${esc(labels[labels.length - 1])}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Saldo over tid">${g}</svg>`;
+}
+
+/* ---------- trade rows ---------- */
+function tradeRow(t, key, showAcct, S) {
+  const open = openRows.has(key);
+  const acctLabel = showAcct ? (arr(S.accounts).find((a) => a.id === t.acctId) || {}).label || t.acct || "" : "";
+  return `<div class="trow${open ? " open" : ""}" data-key="${esc(key)}">
+    <button type="button" data-toggle="${esc(key)}" aria-expanded="${open}">
+      <span style="min-width:0">
+        <div class="sym">${showAcct ? `<i class="tag" style="background:${col(t.acctId)}"></i>` : ""}${esc(t.symbol)}</div>
+        <div class="sub">${esc(t.time)}${showAcct ? " · " + esc(acctLabel) : ""}${t.heldMin != null ? " · " + esc(held(t.heldMin)) : ""}</div>
+      </span>
+      <span class="res ${cls(num(t.pnlUsd, 0))}">${esc(moneySigned(t.pnlUsd))}<small>${esc(pct(t.pnlPct))}</small></span>
+    </button>
+    <div class="more">
+      ${t.size ? `<p><span class="mute">Indsats:</span> ${esc(money(t.size))}</p>` : ""}
+      <p><span class="mute">Solgt fordi:</span> ${esc(t.exit || "—")}</p>
+      ${t.entry ? `<p><span class="mute">Købt fordi:</span> ${esc(t.entry)}</p>` : ""}
+      ${t.url ? `<p><a href="${esc(t.url)}" target="_blank" rel="noopener">Se på DexScreener ↗</a></p>` : ""}
+    </div>
   </div>`;
 }
 
+/* ---------- main page ---------- */
 function render(S) {
-  const live = S.live || {};
-  const accounts = arr(S.accounts);
-  const liveAcct = accounts.find((a) => a.id === "live") || {};
+  const accounts = arr(S.accounts).slice().sort((a, b) => num(b.equity, 0) - num(a.equity, 0));
   const rnd = S.round || null;
   const ended = !!(rnd && rnd.ended);
-  const starting = !!(rnd && rnd.handoff);
   const running = S.running !== false && !ended;
-  const eq = num(live.equity, 0);
-  const start = num(S.start, 1000);
-  const wins = num(live.wins, 0);
-  const losses = num(live.losses, 0);
-  const trades = num(live.trades, wins + losses);
-  const pnl = num(live.pnlPct, 0);
-  const realized = num(liveAcct.realized, 0);
-  const winRate = trades ? Math.round(wins / trades * 100) : null;
-  const head = S.headline || {};
-  const headTone = head.tone === "bad" ? "bad" : head.tone === "warn" ? "warn" : "ok";
-  const active = S.active || "";
+  const org = (rnd && rnd.org) || {
+    equity: accounts.reduce((s, a) => s + num(a.equity, 0), 0),
+    start: num(S.start, 1000) * accounts.length
+  };
+  const orgPnl = org.start ? (org.equity / org.start - 1) * 100 : 0;
+  const totalOpen = accounts.reduce((s, a) => s + num(a.open, 0), 0);
+  const statusPill = ended ? `<span class="pill bad">Runde slut</span>`
+    : running ? `<span class="pill run"><i></i>Kører</span>` : `<span class="pill bad"><i></i>Stoppet</span>`;
+
+  const cards = accounts.map((a, i) => {
+    const p = num(a.pnlPct, 0);
+    return `<button type="button" class="acct" data-acct="${esc(a.id)}" aria-label="Se handler for ${esc(a.label)}">
+      <span class="stripe" style="background:${col(a.id)}"></span>
+      <div class="name"><span class="rank">#${i + 1}</span>${esc(a.label || a.id)}</div>
+      <div class="bal ${cls(p)}">${esc(money(a.equity))}</div>
+      <div class="chg ${cls(p)}">${esc(pct(p))}</div>
+      ${spark(seriesFor(S, a.id), col(a.id))}
+      <div class="row"><span><b class="win">${esc(a.wins)}</b> / <b class="loss">${esc(a.losses)}</b></span>${num(a.open, 0) ? `<span class="open-dot">● ${esc(a.open)} åben</span>` : `<span>${a.winRate != null ? esc(a.winRate) + "% vundet" : "ingen handler"}</span>`}</div>
+      <div class="go">Se handler ›</div>
+    </button>`;
+  }).join("");
+
+  const legend = arr(S.curve && S.curve.series).map((s) => {
+    const a = accounts.find((x) => x.id === s.id);
+    return `<span><i style="background:${col(s.id)}"></i>${esc((a && a.label) || s.label || s.id)}</span>`;
+  }).join("");
+
+  const recent = arr(S.trades);
+  const recentHtml = recent.length
+    ? `<div class="tlist">${recent.map((t, i) => tradeRow(t, "r:" + t.time + ":" + t.symbol + ":" + i, true, S)).join("")}</div>`
+    : `<div class="empty">ingen lukkede handler endnu</div>`;
+
+  const rg = S.regime || {};
+  const score = num(rg.score, 0);
+  const maj = (name, v) => v == null ? "" : `<span>${name} <b class="${cls(Number(v))}">${esc(pct(v))}</b></span>`;
+
+  const talk = arr(rnd && rnd.talk);
   const agents = arr(S.agents);
-  const flow = S.flow || {};
-  const regime = S.regime || {};
-  const score = num(regime.score, 0);
-  const positions = arr(S.positions);
-  const decided = wins + losses;
-  const winBar = decided ? (wins / decided) * 100 : Math.max(4, Math.min(100, (eq / Math.max(start, eq, 1)) * 100));
-  const barColor = decided ? (wins >= losses ? "#217A4B" : "#C13B32") : (eq >= start ? "#217A4B" : "#C13B32");
-  const resultColor = eq >= start ? "#1A1814" : "#C13B32";
-
-  const agentHtml = agents.map((a) => {
-    const tc = toneClass(a.tone);
-    const detailColor = tc === "bad" ? "#C13B32" : tc === "warn" || tc === "warm" ? "#8A5A12" : tc === "blue" ? "#2B6B8A" : tc === "" ? "#217A4B" : "#6E675C";
-    return `<article class="agent${a.active || a.name === active ? " on" : ""}">
-      <div class="swatch" style="background:${ICON[a.icon] || "#6E675C"}"></div>
-      <div style="flex:1;min-width:0">
-        <div class="top">
-          <span class="nm">${esc(a.name)}</span>
-          <span class="role">${esc(a.role)}</span>
-          <span class="badge">${pill(a.badge || "IDLE", a.tone || "idle")}</span>
-        </div>
-        <div class="detail" style="color:${detailColor}">${esc(a.detail || "")}</div>
-        <div class="stat">${esc(a.stat || "")}</div>
-      </div>
-    </article>`;
-  }).join("");
-
-  const flowHtml = FLOW.map((s, i) => {
-    const on = active === s.name || (s.id === "LOG" && (active === "LEARNER" || active === "EQUITY"));
-    return `${i ? '<span class="arrow">→</span>' : ""}<span class="step${on ? " on" : ""}">${s.id}</span>`;
-  }).join("");
-
-  const tiles = arr(flow.tiles).map((t) => `<div class="card tile">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <span class="sym">$${esc(t.sym)}</span>
-        <i class="dot" style="background:${t.up ? "#217A4B" : "#C13B32"}"></i>
-      </div>
-      <div style="color:${t.up ? "#217A4B" : "#C13B32"};margin-top:4px">${esc(t.metric)}</div>
-      <div class="mute" style="margin-top:4px;font-size:11px">${esc(t.chain)}</div>
-    </div>`).join("");
-
-  const posHtml = positions.length ? positions.map((p) => `<article class="card trade">
-      <div class="top">
-        <span class="lbl">Handel · entry / exit</span>
-        ${pill("OPEN", "ok")}
-        ${pill(p.acct || "", "blue")}
-        ${p.trailing ? pill("TRAIL", "ok") : ""}
-        ${p.tp1 ? pill("TP1", "warm") : ""}
-      </div>
-      <h3>$${esc(p.symbol)} LONG <span class="${clsPnl(num(p.pnlPct, 0))}">${esc(pct(p.pnlPct))} live</span></h3>
-      <div class="facts">
-        <span>entry ${esc(fmtPx(p.entry))}</span>
-        <span>exit åben</span>
-        <span>senest ${esc(fmtPx(p.last))}</span>
-        <span>slip ${esc(num(p.slip, 0).toLocaleString("da-DK", { maximumFractionDigits: 1 }))}%</span>
-        <span>${esc(p.heldMin)} min</span>
-        <span>${esc(money(p.size))}</span>
-      </div>
-      <div class="reason">reason: ${esc(p.reason || "")}</div>
-    </article>`).join("") : `<div class="empty">(ingen åbne positioner)</div>`;
-
   const tail = arr(S.tail);
-  const tailHtml = `<div class="tail">
-      <div class="prompt">$ tail -f krypto.log</div>
-      ${tail.length ? tail.map((l) => `<div>${esc(l)}</div>`).join("") : `<div class="prompt">loggen er tom i denne eksport</div>`}
-    </div>`;
-
-  const logRows = arr(S.logRows);
-  const logHtml = logRows.length ? `<div class="card logtable">${logRows.map((r) => {
-    const neg = r.pill === "EXIT" && String(r.right || "").trim().startsWith("-");
-    const tone = r.pill === "ENTER" ? "ok" : r.pill === "EXIT" ? "bad" : "warm";
-    return `<div class="logrow">
-      <span class="mute">${esc(r.time)}</span>
-      ${pill(r.pill || "", tone)}
-      <span><b>$${esc(r.symbol)}</b> <span class="mute">${esc(r.acct || "")}</span></span>
-      <span class="reason">reason: ${esc(r.reason || "")}</span>
-      <span class="right" style="font-weight:600;color:${neg ? "#C13B32" : "#1A1814"}">${esc(r.right || "")}</span>
-    </div>`;
-  }).join("")}</div>` : `<div class="empty">ingen handler i loggen endnu</div>`;
-
-  const acctCards = arr(S.accounts).map((a) => {
-    const series = arr(S.curve && S.curve.series).find((s) => s.id === a.id);
-    const col = COLORS[a.id] || "#1A1814";
-    return `<article class="acct-card" style="border-top-color:${col}">
-      <div class="who">${esc(a.label || a.id)}</div>
-      ${a.strategy ? `<div class="tweak">nu: ${esc(a.strategy)}</div>` : (a.tweak ? `<div class="tweak">${esc(a.tweak)}</div>` : "")}
-      <div class="bal ${clsPnl(num(a.pnlPct, 0))}">${esc(money(a.equity))}</div>
-      <div class="chg ${clsPnl(num(a.pnlPct, 0))}">${esc(pct(a.pnlPct))}</div>
-      <div class="meta"><span><b class="win">${esc(a.wins)}</b>V/<b class="loss">${esc(a.losses)}</b>L</span><span>${esc(a.open)} åbne</span></div>
-      ${spark(series && series.values, col)}
-    </article>`;
-  }).join("");
-
-  const sol = regime.sol, eth = regime.eth, bnb = regime.bnb;
-  function maj(name, v) {
-    if (v === null || v === undefined || v === "") return "";
-    const n = Number(v);
-    const cls = n > 0 ? "win" : n < 0 ? "loss" : "mute";
-    return `<span>${name} <b class="${cls}">${n > 0 ? "+" : ""}${n.toLocaleString("da-DK", { maximumFractionDigits: 1 })}%</b></span>`;
-  }
-
-  const lb = ended ? `<div class="lb"><span class="lbl">Slutstilling</span>${arr(rnd.leaderboard).map((r) => `<span><b>${esc(r.label)}</b> ${esc(money(r.equity))}</span>`).join("")}</div>` : "";
-  const prev = rnd && rnd.prev ? `<div class="lb mute">Forrige runde ${esc(rnd.prev.n)}: ${arr(rnd.prev.rows).map((r) => `${esc(r.label)} ${esc(money(r.equity))}`).join(" · ")}</div>` : "";
-  const roundHtml = rnd ? `<div class="roundbar">
-      <span class="rn">Runde ${esc(rnd.n)}</span>
-      <span class="count" id="round-left" data-end="${esc(rnd.end || "")}">${esc(fmtLeft(rnd.end))}</span>
-      ${ended ? `<span class="pause">Pause — runde slut</span>` : ""}
-      ${rnd.org ? `<span class="org">${esc(money(rnd.org.equity))} <span class="mute">/ ${esc(money(rnd.org.start))}</span> <b class="${clsPnl(num(rnd.org.pnlPct, 0))}">${esc(pct(rnd.org.pnlPct))}</b></span>` : ""}
-    </div>${lb}${prev}` : "";
-  const talkRows = arr(rnd && rnd.talk);
-  const talkHtml = `<section class="talk" aria-label="Agent-snak">
-      <div class="lbl">Agent-snak</div>
-      ${talkRows.length ? talkRows.map((n) => `<div class="line"><span class="mute">${esc(n.t || "")}</span> ${esc(n.text || "")}</div>`).join("") : `<div class="line mute">agenterne skriver her, når de har lukket handler</div>`}
-    </section>`;
-  const statusWord = ended ? "Pause — runde slut" : (starting ? "STARTER" : (running ? "KØRER" : "STOPPET"));
+  const lb = ended ? `<div class="meta">Slutstilling: ${arr(rnd.leaderboard).map((r) => `${esc(r.label)} ${esc(money(r.equity))}`).join(" · ")}</div>` : "";
+  const prev = rnd && rnd.prev ? `<div class="meta">Forrige runde ${esc(rnd.prev.n)}: ${arr(rnd.prev.rows).map((r) => `${esc(r.label)} ${esc(money(r.equity))}`).join(" · ")}</div>` : "";
 
   return `
-    ${roundHtml}
-    <section class="acct-rail" aria-label="Alle papirkonti">${acctCards}</section>
-    ${talkHtml}
-    <div class="pad">
-      <div class="header">
-        <div class="brand">
-          <div class="mark" aria-hidden="true">&gt;</div>
-          <div>
-            <h1>Grok Bot Terminal</h1>
-            <div class="sub">
-              <span class="status ${(running || starting) && !ended ? "run" : "stop"}"><i></i>${statusWord}</span>
-              <span class="mute" id="uptime">${S.createdTs ? esc(uptime(S.createdTs, Date.now())) : "—"}</span>
-              ${head.text ? pill((head.agent ? head.agent + " · " : "") + head.text, headTone) : ""}
-            </div>
-            <div class="watch">watching ${esc(S.watching ?? 0)} markets · every trade gets a reason</div>
-            <div class="watch">seneste tick ${esc(S.lastTick || "—")}</div>
-          </div>
+    <div class="top">
+      <h1>Kryto-bot</h1>
+      ${statusPill}
+      <span class="pill idle">Papirpenge</span>
+    </div>
+
+    <section class="hero">
+      <div class="hero-row">
+        <div>
+          <div class="lbl">Alle ${accounts.length} konti</div>
+          <div class="big ${cls(orgPnl)}">${esc(money(org.equity))}</div>
+          <div style="margin-top:4px"><span class="chg ${cls(orgPnl)}">${esc(pct(orgPnl))}</span> <span class="of mute">af ${esc(money(org.start))}</span></div>
         </div>
-        <div class="kpis">
-          <div class="kpi equity">
-            <div class="lbl">LIVE saldo</div>
-            <div class="num ${eq >= start ? "flat" : "loss"}">${esc(money(eq))}</div>
-          </div>
-          <div class="kpi small">
-            <div class="lbl">P/L</div>
-            <div class="num ${clsPnl(pnl)}">${esc(pct(pnl))}</div>
-          </div>
-          <div class="kpi trades">
-            <div class="lbl">Handler</div>
-            <div class="num">${esc(trades)}</div>
-          </div>
-          <div class="kpi wl">
-            <div class="lbl">Vundet / tabt</div>
-            <div class="num"><span class="win">${esc(wins)}</span><span class="mute"> / </span><span class="loss">${esc(losses)}</span></div>
-            <div class="mute" style="font-size:11px;margin-top:4px">${winRate === null ? "ingen win-rate endnu" : "win-rate " + winRate + "%"}</div>
-          </div>
-          <div class="kpi small">
-            <div class="lbl">Realiseret</div>
-            <div class="num ${clsPnl(realized)}">${esc(moneySigned(realized))}</div>
-          </div>
-        </div>
+        ${rnd ? `<div class="round">
+          <div class="lbl">Runde ${esc(rnd.n)}${ended ? " · slut" : " · tid tilbage"}</div>
+          <div class="count" id="round-left" data-end="${esc(rnd.end || "")}">${ended ? "Pause" : esc(fmtLeft(rnd.end))}</div>
+          <div class="mute" style="font-size:12px;margin-top:2px">slutter ${esc(rnd.endLabel || "")}</div>
+        </div>` : ""}
+      </div>
+      <div class="meta">
+        <span>${esc(totalOpen)} åbne positioner</span>
+        <span>seneste tick ${esc(S.lastTickShort || "—")}</span>
+        <span>hentet <span id="fetched">lige nu</span></span>
+      </div>
+      ${lb}${prev}
+      <div id="stale" class="banner" hidden></div>
+    </section>
+
+    <div class="sec-h"><div class="lbl">Konti · tryk for handler</div><div class="mute" style="font-size:12px">sorteret efter saldo</div></div>
+    <section class="grid">${cards}</section>
+
+    <div class="sec-h"><div class="lbl">Saldo over tid</div></div>
+    <section class="card chart">
+      ${lineChart(S)}
+      <div class="legend">${legend}</div>
+    </section>
+
+    <div class="sec-h"><div class="lbl">Seneste handler · alle konti</div></div>
+    <div class="two">
+      <section class="card">${recentHtml}</section>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <section class="card">
+          <div class="lbl">Marked</div>
+          <div style="margin-top:6px;font-weight:700;font-size:17px">${esc(rg.label || "—")} · ${esc(Math.round(score))}/100</div>
+          <div class="gauge" role="img" aria-label="Markedsstemning ${Math.round(score)} af 100"><b style="left:${Math.max(0, Math.min(100, score))}%"></b></div>
+          <div class="zones"><span>kold</span><span>neutral</span><span>hed</span></div>
+          <div class="majors">${maj("SOL", rg.sol)}${maj("ETH", rg.eth)}${maj("BNB", rg.bnb)}</div>
+        </section>
+        <details class="card" data-d="talk">
+          <summary><span class="lbl">Agent-snak</span></summary>
+          <div class="body talk">${talk.length ? talk.map((n) => `<div><span class="mute">${esc(n.t)}</span> ${esc(n.text)}</div>`).join("") : `<div class="mute">ingen noter endnu</div>`}</div>
+        </details>
+        <details class="card" data-d="agents">
+          <summary><span class="lbl">Agenter (${agents.length})</span></summary>
+          <div class="body">${agents.map((a) => `<div class="agent">
+              <div style="min-width:0"><div class="nm">${esc(a.name)} <span class="mute" style="font-weight:400">${esc(a.role)}</span></div>
+              <div class="mute" style="font-size:12px">${esc(a.detail || "")}</div></div>
+              <span class="badge"><span class="pill ${a.tone === "ok" ? "" : esc(a.tone || "idle")}">${esc(a.badge || "IDLE")}</span></span>
+            </div>`).join("")}</div>
+        </details>
+        <details class="card" data-d="log">
+          <summary><span class="lbl">Log</span></summary>
+          <div class="body"><div class="logbox">${tail.length ? tail.map((l) => `<div>${esc(l)}</div>`).join("") : "loggen er tom"}</div></div>
+        </details>
       </div>
     </div>
-    <div id="stale" class="banner" hidden></div>
-    <div class="meta-line">sidst opdateret <span id="updated">${esc(S.updated || "—")}</span> · hentet <span id="fetched">lige nu</span> · ur <span id="clock">${esc(cphClock(Date.now()))}</span> (Europe/Copenhagen)</div>
-    <div class="layout">
-      <section class="col-agents">
-        <div class="section-h"><div class="lbl">Agenter</div><div class="mute" style="font-size:11px">${agents.length} online</div></div>
-        <div class="agents">${agentHtml || '<div class="empty">ingen agent-status i denne eksport</div>'}</div>
-      </section>
-      <section class="col-main">
-        <div class="section-h">
-          <div class="lbl">Live flow</div>
-          <div class="mute" style="font-size:12px">checked ${esc(flow.checked ?? 0)}</div>
-        </div>
-        <div class="flow" aria-label="SCAN til CHECK til SIZE til EXEC til LOG">${flowHtml}</div>
-        ${tiles ? `<div class="tiles">${tiles}</div>` : ""}
-        <div class="card">
-          <div class="lbl">Regime</div>
-          <div style="margin-top:6px;font-weight:600">${esc(regime.label || "—")} ${esc(Math.round(score))}/100 · størrelse ×${esc(num(regime.mult, 1).toLocaleString("da-DK", { maximumFractionDigits: 2 }))}</div>
-          <div class="gauge-wrap">
-            <div class="gauge" role="img" aria-label="Regime-score ${Math.round(score)} af 100"><b style="left:${Math.max(0, Math.min(100, score))}%"></b></div>
-            <div class="zones"><span>kold</span><span>kølig</span><span>neutral</span><span>varm</span><span>hed</span></div>
-          </div>
-          <div class="majors">${maj("SOL", sol)}${maj("ETH", eth)}${maj("BNB", bnb)}${regime.breadth != null ? `<span>breadth ${(Number(regime.breadth) * 100).toLocaleString("da-DK", { maximumFractionDigits: 0 })}%</span>` : ""}</div>
-        </div>
-        <div class="mini">
-          <div class="card"><div class="lbl">Filtered</div><div class="v">${esc(flow.filtered ?? 0)}</div><div class="mute" style="font-size:11px">${esc(flow.skipped ? flow.skipped + " skipped" : "denne tick")}</div></div>
-          <div class="card"><div class="lbl">Sizer</div><div class="v">${esc(flow.sizer || "—")}</div><div class="mute" style="font-size:11px">rug-sikker størrelse</div></div>
-          <div class="card"><div class="lbl">Logger</div><div class="v">line #${esc(S.logLine ?? 0)}</div><div class="mute" style="font-size:11px">each with a reason</div></div>
-          <div class="card"><div class="lbl">Equity</div><div class="v">${esc(flow.lastClose || money(eq))}</div><div class="mute" style="font-size:11px">LIVE-konto</div></div>
-        </div>
-        <div>
-          <div class="lbl" style="margin-bottom:8px">Åbne handler</div>
-          <div style="display:flex;flex-direction:column;gap:8px">${posHtml}</div>
-        </div>
-        ${tailHtml}
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
-            <div class="lbl">Result · start vs now</div>
-            <div><span class="win">${esc(wins)}W</span><span class="mute">/</span><span class="loss">${esc(losses)}L</span></div>
-          </div>
-          <div class="result-row">
-            <span>${esc(money(start))}</span>
-            <span class="mute">→</span>
-            <span style="color:${resultColor}">${esc(money(eq))}</span>
-          </div>
-          <div class="bar" aria-hidden="true"><span style="width:${winBar}%;background:${barColor}"></span></div>
-          <div class="mute" style="font-size:11px;margin-top:6px">${rnd ? "Runde " + esc(rnd.n) : "Dip-køb"}${S.controlReason ? " · " + esc(S.controlReason) : ""}</div>
-        </div>
-      </section>
-    </div>
-    <section class="strip">
-      <div class="lbl" style="margin-bottom:8px">Egenkapital · alle konti</div>
-      ${equityChart(S)}
-    </section>
-    <section class="logwrap">
-      <div class="lbl" style="margin-bottom:8px">Log</div>
-      ${logHtml}
-    </section>
+
     <div class="foot">
-      <span>papirpenge · ingen rigtige penge, nøgler eller wallets</span>
+      <span>Papirpenge · ingen rigtige penge, nøgler eller wallets</span>
       <a href="https://github.com/frankroed28-svg/Kryto-bot/actions/workflows/control.yml">Start / stop</a>
-      <a href="https://github.com/frankroed28-svg/Kryto-bot/actions/workflows/tick.yml">Tick-kørsler</a>
-      <span>tick ca. 1/min i hver 5-minutters kørsel</span>
+      <a href="https://github.com/frankroed28-svg/Kryto-bot/actions/workflows/tick.yml">Kørsler</a>
     </div>`;
+}
+
+/* ---------- account sheet ---------- */
+function renderSheet(S, id) {
+  const a = arr(S.accounts).find((x) => x.id === id);
+  if (!a) return "";
+  const all = arr(S.acctTrades && S.acctTrades[id]);
+  const shown = all.filter((t) => filter === "alle" || (filter === "vundne" ? num(t.pnlUsd, 0) > 0 : num(t.pnlUsd, 0) <= 0));
+  const pos = arr(S.positions).filter((p) => p.acctId === id);
+  const p = num(a.pnlPct, 0);
+  const wins = all.filter((t) => num(t.pnlUsd, 0) > 0);
+  const best = all.length ? all.reduce((m, t) => num(t.pnlUsd, 0) > num(m.pnlUsd, 0) ? t : m) : null;
+  const worst = all.length ? all.reduce((m, t) => num(t.pnlUsd, 0) < num(m.pnlUsd, 0) ? t : m) : null;
+  const avgWin = wins.length ? wins.reduce((s, t) => s + num(t.pnlUsd, 0), 0) / wins.length : 0;
+  const losses = all.filter((t) => num(t.pnlUsd, 0) <= 0);
+  const avgLoss = losses.length ? losses.reduce((s, t) => s + num(t.pnlUsd, 0), 0) / losses.length : 0;
+  const costs = num(a.fees, 0) + num(a.slip, 0);
+
+  const posHtml = pos.length ? pos.map((x) => `<div class="pos">
+      <div class="hd"><span>${esc(x.symbol)} <span class="mute" style="font-weight:400;font-size:12px">${esc(x.chain)}</span></span><span class="${cls(num(x.pnlPct, 0))}">${esc(pct(x.pnlPct))}</span></div>
+      <div class="facts">
+        <span>${esc(money(x.size))}</span><span>${esc(held(x.heldMin))}</span>
+        <span>købt ${esc(fmtPx(x.entry))}</span><span>nu ${esc(fmtPx(x.last))}</span>
+        ${x.tp1 ? "<span>delvis solgt</span>" : ""}${x.trailing ? "<span>trailing stop</span>" : ""}
+        ${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">DexScreener ↗</a>` : ""}
+      </div>
+    </div>`).join("") : `<div class="empty">ingen åbne lige nu</div>`;
+
+  const chips = [["alle", "Alle " + all.length], ["vundne", "Vundne " + wins.length], ["tabte", "Tabte " + losses.length]]
+    .map(([k, l]) => `<button type="button" class="chip${filter === k ? " on" : ""}" data-filter="${k}">${esc(l)}</button>`).join("");
+
+  return `
+    <div class="sheet-head">
+      <span class="dot" style="background:${col(id)}"></span>
+      <h2 id="sheet-title">${esc(a.label)}</h2>
+      <button type="button" class="x" data-close aria-label="Luk">✕</button>
+    </div>
+    <div class="sheet-body">
+      ${a.desc ? `<div class="desc">${esc(a.desc)}${a.strategy ? " · nu: " + esc(a.strategy) : ""}</div>` : ""}
+      <div class="stats">
+        <div class="stat wide">
+          <div><div class="lbl">Saldo</div><div class="v ${cls(p)}">${esc(money(a.equity))}</div></div>
+          <div style="text-align:right"><div class="v ${cls(p)}" style="font-size:18px">${esc(pct(p))}</div><div class="s">start ${esc(money(S.start))}</div></div>
+        </div>
+        <div class="stat"><div class="lbl">Handler</div><div class="v"><span class="win">${esc(a.wins)}</span> / <span class="loss">${esc(a.losses)}</span></div><div class="s">${a.winRate != null ? esc(a.winRate) + "% vundet" : "—"}</div></div>
+        <div class="stat"><div class="lbl">Realiseret</div><div class="v ${cls(num(a.realized, 0))}">${esc(moneySigned(a.realized))}</div><div class="s">lukkede handler</div></div>
+        <div class="stat"><div class="lbl">Omkostning</div><div class="v loss">${esc(money(costs))}</div><div class="s">gebyr ${esc(money(a.fees))} · slip ${esc(money(a.slip))}</div></div>
+        <div class="stat"><div class="lbl">Gns. gevinst</div><div class="v win">${esc(moneySigned(avgWin))}</div><div class="s">bedste ${best ? esc(best.symbol) + " " + esc(moneySigned(best.pnlUsd)) : "—"}</div></div>
+        <div class="stat"><div class="lbl">Gns. tab</div><div class="v loss">${esc(moneySigned(avgLoss))}</div><div class="s">værste ${worst ? esc(worst.symbol) + " " + esc(moneySigned(worst.pnlUsd)) : "—"}</div></div>
+        <div class="stat"><div class="lbl">Fald fra top</div><div class="v">${esc(fmt(num(a.ddPct, 0), 1))} %</div><div class="s">drawdown</div></div>
+      </div>
+      <section class="card chart"><div class="lbl">Saldo over tid</div>${lineChart(S, [id], 170)}</section>
+      <section class="card"><div class="lbl">Åbne positioner (${pos.length})</div>${posHtml}</section>
+      <section class="card">
+        <div class="sec-h" style="margin:0 0 8px"><div class="lbl">Handler denne runde</div></div>
+        <div class="filters">${chips}</div>
+        ${shown.length ? `<div class="tlist" style="margin-top:6px">${shown.map((t) => tradeRow(t, id + ":" + t.time + ":" + t.symbol + ":" + t.pnlUsd, false, S)).join("")}</div>`
+          : `<div class="empty">${all.length ? "ingen i dette filter" : "ingen lukkede handler i denne runde endnu"}</div>`}
+        ${all.length >= 150 ? `<div class="mute" style="font-size:12px;margin-top:8px">Viser de seneste 150.</div>` : ""}
+      </section>
+    </div>`;
+}
+
+/* ---------- paint ---------- */
+function paint() {
+  if (!snap) return;
+  const openD = new Set([...document.querySelectorAll("details[data-d][open]")].map((d) => d.dataset.d));
+  document.getElementById("app").innerHTML = render(snap);
+  openD.forEach((k) => { const d = document.querySelector(`details[data-d="${k}"]`); if (d) d.open = true; });
+  paintSheet();
+  paintChrome();
+}
+
+function paintSheet() {
+  const id = selectedId();
+  const sheet = document.getElementById("sheet");
+  const scrim = document.getElementById("scrim");
+  const html = snap && id ? renderSheet(snap, id) : "";
+  if (!html) {
+    sheet.classList.remove("on"); scrim.classList.remove("on"); document.body.classList.remove("locked");
+    return;
+  }
+  const y = sheet.scrollTop;
+  const wasOn = sheet.classList.contains("on");
+  sheet.innerHTML = html;
+  sheet.scrollTop = wasOn ? y : 0;
+  sheet.classList.add("on"); scrim.classList.add("on"); document.body.classList.add("locked");
+  if (!wasOn) { const x = sheet.querySelector("[data-close]"); if (x) x.focus({ preventScroll: true }); }
 }
 
 function paintChrome() {
   const left = document.getElementById("round-left");
-  if (left && left.dataset.end) left.textContent = fmtLeft(left.dataset.end);
-  const clock = document.getElementById("clock");
-  if (clock) clock.textContent = cphClock(Date.now());
-  const up = document.getElementById("uptime");
-  if (up && snap && snap.createdTs) up.textContent = uptime(snap.createdTs, Date.now());
-  const fetched = document.getElementById("fetched");
-  if (fetched && fetchedAt) {
-    const sec = Math.max(0, Math.round((Date.now() - fetchedAt) / 1000));
-    fetched.textContent = sec < 5 ? "lige nu" : "for " + sec + " s siden";
+  if (left && left.dataset.end && !(snap && snap.round && snap.round.ended)) left.textContent = fmtLeft(left.dataset.end);
+  const f = document.getElementById("fetched");
+  if (f && fetchedAt) {
+    const s = Math.round((Date.now() - fetchedAt) / 1000);
+    f.textContent = s < 5 ? "lige nu" : "for " + s + " s siden";
   }
   const stale = document.getElementById("stale");
   if (!stale || !snap) return;
-  const dataAge = ageMin(snap.updatedTs);
-  const tickAge = ageMin(snap.lastTickTs);
   const bits = [];
-  if (dataAge !== null && dataAge > 15) bits.push("datafilen er " + Math.round(dataAge) + " min gammel");
-  if (tickAge !== null && tickAge > 15) bits.push("seneste tick er " + Math.round(tickAge) + " min gammel (" + (snap.lastTick || "") + ")");
-  if (bits.length) {
-    stale.hidden = false;
-    stale.textContent = "Data kan være forældet — " + bits.join(" · ") + ". GitHub starter cron cirka hvert 5. minut og kan forsinke den.";
-  } else {
-    stale.hidden = true;
-    stale.textContent = "";
+  const da = ageMin(snap.updatedTs), ta = ageMin(snap.lastTickTs);
+  if (da !== null && da > 15) bits.push("data er " + Math.round(da) + " min gammel");
+  if (ta !== null && ta > 15) bits.push("seneste tick for " + Math.round(ta) + " min siden");
+  stale.hidden = !bits.length;
+  stale.textContent = bits.length ? "Data kan være forældet: " + bits.join(" · ") + "." : "";
+}
+
+/* ---------- events ---------- */
+function closeSheet() {
+  if (history.state && history.state.fromList) { history.back(); return; }
+  history.replaceState(null, "", location.pathname + location.search);
+  paintSheet();
+}
+document.addEventListener("click", (e) => {
+  const acct = e.target.closest("[data-acct]");
+  if (acct) { filter = "alle"; history.pushState({ fromList: true }, "", "#konto=" + acct.dataset.acct); paintSheet(); return; }
+  if (e.target.closest("[data-close]") || e.target.id === "scrim") { closeSheet(); return; }
+  const f = e.target.closest("[data-filter]");
+  if (f) { filter = f.dataset.filter; paintSheet(); return; }
+  const t = e.target.closest("[data-toggle]");
+  if (t) {
+    const k = t.dataset.toggle;
+    const row = t.closest(".trow");
+    if (openRows.has(k)) openRows.delete(k); else openRows.add(k);
+    row.classList.toggle("open", openRows.has(k));
+    t.setAttribute("aria-expanded", openRows.has(k));
   }
-}
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && selectedId()) closeSheet(); });
+window.addEventListener("popstate", paintSheet);
+window.addEventListener("hashchange", paintSheet);
 
-function paint() {
-  if (!snap) return;
-  document.getElementById("app").innerHTML = render(snap);
-  paintChrome();
-}
-
+/* ---------- data ---------- */
 async function loadOne(url) {
-  const sep = url.includes("?") ? "&" : "?";
-  const r = await fetch(url + sep + "t=" + Date.now(), { cache: "no-store" });
+  const r = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
   if (!r.ok) throw new Error(r.status + " " + url);
   return r.json();
 }
-
 async function loadFresh() {
-  const results = await Promise.allSettled([loadOne(LOCAL), loadOne(RAW)]);
-  const goods = results.filter((x) => x.status === "fulfilled").map((x) => x.value);
-  if (!goods.length) {
-    const why = results.map((x) => x.status === "rejected" ? String(x.reason && x.reason.message || x.reason) : "ok").join(" | ");
-    throw new Error(why);
-  }
-  goods.sort((a, b) => num(b.updatedTs, 0) - num(a.updatedTs, 0));
-  return goods[0];
+  const res = await Promise.allSettled([loadOne(LOCAL), loadOne(RAW)]);
+  const ok = res.filter((x) => x.status === "fulfilled").map((x) => x.value);
+  if (!ok.length) throw new Error(res.map((x) => x.reason && x.reason.message).join(" | "));
+  ok.sort((a, b) => num(b.updatedTs, 0) - num(a.updatedTs, 0));
+  return ok[0];
 }
-
-function setErr(msg) {
-  const el = document.getElementById("fetcherr");
-  if (!msg) { el.hidden = true; el.textContent = ""; return; }
-  el.hidden = false;
-  el.textContent = msg;
-}
-
+function setErr(msg) { const el = document.getElementById("err"); el.hidden = !msg; el.textContent = msg || ""; }
 async function refresh() {
   try {
     snap = await loadFresh();
@@ -818,12 +597,9 @@ async function refresh() {
     setErr("");
     paint();
   } catch (e) {
-    setErr(snap
-      ? "Kunne ikke hente ny data — viser sidste kopi. " + e.message
-      : "Kunne ikke hente papir-data. " + e.message);
+    setErr(snap ? "Kunne ikke hente ny data — viser sidste kopi." : "Kunne ikke hente data. " + e.message);
   }
 }
-
 refresh();
 setInterval(refresh, 45000);
 setInterval(paintChrome, 1000);

@@ -678,6 +678,8 @@ def _nudge(st, cfg, name, rows, notes):
 def leaderboard(st, cfg):
     rows = []
     for name, acct in st.get("accounts", {}).items():
+        if name == "live":
+            continue
         eq = round(equity(acct), 2)
         start = float(st.get("start_balance") or cfg.start_balance)
         rows.append({
@@ -764,7 +766,7 @@ def view(st, cfg, rows):
                      "text": note.get("text") or ""})
     talk.reverse()
     frozen = rnd.get("leaderboard") if rnd.get("status") == "finished" and rnd.get("leaderboard") else None
-    board = frozen or leaderboard(st, cfg)
+    board = [r for r in (frozen or leaderboard(st, cfg)) if r.get("id") != "live"]
     # Prefer labels already on the account rows when the board was just built from live equity.
     if not frozen:
         by_id = {r["id"]: r for r in rows}
