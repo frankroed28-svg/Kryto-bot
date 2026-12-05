@@ -1,13 +1,13 @@
 {
   "mode": "samlet",
-  "updated": "5. dec. 2026 kl. 21:48 (Europe/Copenhagen)",
-  "updatedTs": 1796503706.1822276,
-  "lastTick": "5. dec. 2026 kl. 21:48 (Europe/Copenhagen)",
-  "lastTickTs": 1796503705.6925793,
-  "lastTickShort": "5/12 21:48",
-  "running": false,
-  "paused": true,
-  "pauseReason": "klar til runde 2 · tryk start",
+  "updated": "5. dec. 2026 kl. 21:50 (Europe/Copenhagen)",
+  "updatedTs": 1796503805.0597548,
+  "lastTick": "5. dec. 2026 kl. 21:50 (Europe/Copenhagen)",
+  "lastTickTs": 1796503804.7544732,
+  "lastTickShort": "5/12 21:50",
+  "running": true,
+  "paused": false,
+  "pauseReason": "runde 3",
   "start": 1000.0,
   "samlet": {
     "equity": 1000.0,
@@ -27,10 +27,10 @@
     "slip": 0.0,
     "wins": 0,
     "losses": 0,
-    "band": "svagt",
-    "capPct": 15.0,
+    "band": null,
+    "capPct": null,
     "investedPct": 0.0,
-    "score": 20.2,
+    "score": null,
     "strategies": [
       {
         "id": "mellem",
@@ -67,8 +67,8 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.632,
-        "active": true,
+        "weight": 0.0,
+        "active": false,
         "approved": false,
         "approvedWhy": "backtest PF 1,03 på 9 handler - 25 % størrelse",
         "sizeMult": 0.25,
@@ -95,8 +95,8 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.368,
-        "active": true,
+        "weight": 0.0,
+        "active": false,
         "approved": false,
         "approvedWhy": "backtest PF 0,60 på 53 handler - underkendt, 10 % størrelse",
         "sizeMult": 0.1,
@@ -192,11 +192,11 @@
     "text": "kold 20/100 · SOL -15.7% ETH -17.2% (24t) · bredde 27% grønne (1t) · 67 aktive"
   },
   "round": {
-    "n": 2,
-    "status": "klar",
-    "start": 1796503706.1819775,
+    "n": 3,
+    "status": "running",
+    "start": 1796503804.7544732,
     "end": null,
-    "startLabel": "2026-12-05 21:48",
+    "startLabel": "2026-12-05 21:50",
     "endLabel": "",
     "sellUntil": null,
     "ended": false,
@@ -204,11 +204,13 @@
   },
   "talk": [
     {
-      "t": "21:48",
-      "text": "Runde 1 er slut. Den samlede bot er klar til runde 2 og venter på, at du trykker start."
+      "t": "21:50",
+      "text": "RUNDE 3 STARTER: ÉN samlet bot med Mellem-pool-trend, Dyk i optrend, Trend-følger og Polymarket fra samme konto, uden tidsgrænse. Bygget på lektierne fra runde 1: få, stramme handler, mål større end omkostningerne, ingen tynde pools og ingen frit slag."
     }
   ],
-  "tail": [],
+  "tail": [
+    "[12-05 21:50:04] [CONTROL ] START: runde 3 (efter runde 1), saldo nulstillet, læring beholdt"
+  ],
   "prev": {
     "n": 1,
     "startCph": "2026-12-04 16:40",
@@ -322,8 +324,7 @@
       }
     ]
   },
-  "markets": 205,
+  "markets": 0,
   "candidates": [],
-  "marketFails": [],
-  "ready": true
+  "marketFails": []
 }
