@@ -123,6 +123,9 @@
   .tag { display: inline-block; width: 8px; height: 8px; border-radius: 99px; margin-right: 6px; vertical-align: middle; }
   .side { font-size: 10px; font-weight: 700; letter-spacing: .05em; padding: 1px 6px; border-radius: 6px; background: var(--green-bg); color: var(--green); vertical-align: 2px; margin-left: 4px; }
   .side.short { background: var(--red-bg); color: var(--red); }
+  .rule { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 10px; align-items: baseline; font-size: 13px; padding: 5px 0; border-top: 1px solid var(--line); }
+  .rule:first-child { border-top: 0; }
+  .rule span:last-child { font-size: 11px; min-width: 70px; text-align: right; }
   .empty { color: var(--mute); font-size: 14px; padding: 10px 2px; }
 
   .gauge { position: relative; height: 10px; border-radius: 99px; margin-top: 10px;
@@ -309,13 +312,14 @@ function lineChart(S, ids, H) {
 function sideTag(side) {
   return side === "short" ? ` <span class="side short">SHORT</span>` : ` <span class="side">LONG</span>`;
 }
-function tradeRow(t, key, showAcct, S) {
+function tradeRow(t, key, showAcct, S, acctId) {
+  const isPm = (acctId || t.acctId) === "polymarket";
   const open = openRows.has(key);
   const acctLabel = showAcct ? (arr(S.accounts).find((a) => a.id === t.acctId) || {}).label || t.acct || "" : "";
   return `<div class="trow${open ? " open" : ""}" data-key="${esc(key)}">
     <button type="button" data-toggle="${esc(key)}" aria-expanded="${open}">
       <span style="min-width:0">
-        <div class="sym">${showAcct ? `<i class="tag" style="background:${col(t.acctId)}"></i>` : ""}${esc(t.symbol)}${sideTag(t.side)}</div>
+        <div class="sym">${showAcct ? `<i class="tag" style="background:${col(t.acctId)}"></i>` : ""}${esc(t.symbol)}${isPm ? "" : sideTag(t.side)}</div>
         <div class="sub">${esc(t.time)}${showAcct ? " · " + esc(acctLabel) : ""}${t.heldMin != null ? " · " + esc(held(t.heldMin)) : ""}</div>
       </span>
       <span class="res ${cls(num(t.pnlUsd, 0))}">${esc(moneySigned(t.pnlUsd))}<small>${esc(pct(t.pnlPct))}</small></span>
@@ -327,6 +331,25 @@ function tradeRow(t, key, showAcct, S) {
       ${t.url ? `<p><a href="${esc(t.url)}" target="_blank" rel="noopener">Se på DexScreener ↗</a></p>` : ""}
     </div>
   </div>`;
+}
+
+/* ---------- holdets afstemning ---------- */
+function voteCard(S) {
+  const v = S.vote;
+  if (!v) return "";
+  const last = v.last || {};
+  const rows = arr(v.rules).map((r) => {
+    const t = last[r.key];
+    const tally = t && t.stemmer ? `<span class="mute">${esc(t.op)} op · ${esc(t.ned)} ned</span>` : `<span class="mute">—</span>`;
+    return `<div class="rule"><span>${esc(r.label)}</span><b${r.changed ? ' class="win"' : ""}>${esc(r.value)}</b>${tally}</div>`;
+  }).join("");
+  const hist = arr(v.history).map((h) => `<div class="mute" style="font-size:12px">${esc(h.label)}: ${esc(h.from)} → <b>${esc(h.to)}</b> (${esc(Math.max(h.up, h.down))} mod ${esc(Math.min(h.up, h.down))})</div>`).join("");
+  return `<section class="card">
+    <div class="lbl">Fælles regler · holdet stemmer</div>
+    <div class="mute" style="font-size:12px;margin-top:4px">Hver halve time. 5 enige stemmer flytter en regel ét trin. Rug-tjekket kan ikke stemmes væk.</div>
+    <div style="margin-top:8px">${rows}</div>
+    ${hist ? `<div style="margin-top:8px">${hist}</div>` : ""}
+  </section>`;
 }
 
 /* ---------- main page ---------- */
@@ -430,6 +453,7 @@ function render(S) {
           <div class="zones"><span>kold</span><span>neutral</span><span>hed</span></div>
           <div class="majors">${maj("SOL", rg.sol)}${maj("ETH", rg.eth)}${maj("BNB", rg.bnb)}</div>
         </section>
+        ${voteCard(S)}
         <details class="card" data-d="talk" open>
           <summary><span class="lbl">Agent-snak</span></summary>
           <div class="body talk">${talk.length ? talk.map((n) => `<div><span class="mute">${esc(n.t)}</span> ${esc(n.text)}</div>`).join("") : `<div class="mute">ingen noter endnu</div>`}</div>
@@ -480,7 +504,7 @@ function renderSheet(S, id) {
   };
 
   const posHtml = pos.length ? pos.map((x) => `<div class="pos">
-      <div class="hd"><span>${esc(x.symbol)}${sideTag(x.side)} <span class="mute" style="font-weight:400;font-size:12px">${esc(x.chain)}</span></span><span class="${cls(num(x.pnlPct, 0))}">${esc(pct(x.pnlPct))}</span></div>
+      <div class="hd"><span>${esc(x.symbol)}${id === "polymarket" ? "" : sideTag(x.side)} <span class="mute" style="font-weight:400;font-size:12px">${esc(x.chain)}</span></span><span class="${cls(num(x.pnlPct, 0))}">${esc(pct(x.pnlPct))}</span></div>
       <div class="facts">
         <span>${esc(money(x.size))}</span><span>${esc(held(x.heldMin))}</span>
         <span>købt ${esc(fmtPx(x.entry))}</span><span>nu ${esc(fmtPx(x.last))}</span>
@@ -521,7 +545,7 @@ function renderSheet(S, id) {
       <section class="card">
         <div class="sec-h" style="margin:0 0 8px"><div class="lbl">Handler denne runde</div></div>
         <div class="filters">${chips}</div>
-        ${shown.length ? `<div class="tlist" style="margin-top:6px">${shown.map((t) => tradeRow(t, id + ":" + t.time + ":" + t.symbol + ":" + t.pnlUsd, false, S)).join("")}</div>`
+        ${shown.length ? `<div class="tlist" style="margin-top:6px">${shown.map((t) => tradeRow(t, id + ":" + t.time + ":" + t.symbol + ":" + t.pnlUsd, false, S, id)).join("")}</div>`
           : `<div class="empty">${all.length ? "ingen i dette filter" : "ingen lukkede handler i denne runde endnu"}</div>`}
         ${all.length >= 150 ? `<div class="mute" style="font-size:12px;margin-top:8px">Viser de seneste 150.</div>` : ""}
       </section>
