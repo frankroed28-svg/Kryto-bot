@@ -1,36 +1,36 @@
 {
   "mode": "samlet",
-  "updated": "5. dec. 2026 kl. 22:08 (Europe/Copenhagen)",
-  "updatedTs": 1796504882.355749,
-  "lastTick": "5. dec. 2026 kl. 22:08 (Europe/Copenhagen)",
-  "lastTickTs": 1796504881.86516,
-  "lastTickShort": "5/12 22:08",
+  "updated": "5. dec. 2026 kl. 22:09 (Europe/Copenhagen)",
+  "updatedTs": 1796504993.8564975,
+  "lastTick": "5. dec. 2026 kl. 22:09 (Europe/Copenhagen)",
+  "lastTickTs": 1796504943.3166707,
+  "lastTickShort": "5/12 22:09",
   "running": true,
   "paused": false,
   "pauseReason": "runde 3",
   "start": 1000.0,
   "samlet": {
-    "equity": 995.99,
+    "equity": 995.59,
     "start": 1000.0,
-    "pnlPct": -0.4,
-    "pnlUsd": -4.01,
-    "cash": 995.99,
+    "pnlPct": -0.44,
+    "pnlUsd": -4.41,
+    "cash": 987.94,
     "pm": {
       "n": 1,
       "wins": 0,
       "usd": -4.01,
-      "open": 0,
-      "invested": 0
+      "open": 2,
+      "invested": 8.05
     },
     "realized": -4.01,
-    "fees": 0.01,
+    "fees": 0.06,
     "slip": 0.0,
     "wins": 0,
     "losses": 1,
     "band": "køligt",
     "capPct": 30.0,
     "investedPct": 0.0,
-    "score": 40.3,
+    "score": 38.4,
     "strategies": [
       {
         "id": "mellem",
@@ -119,9 +119,29 @@
     ],
     "halted": false,
     "peak": 1000.06,
-    "ddPct": 0.41,
+    "ddPct": 0.45,
     "ddStop": 10.0,
     "log": [
+      {
+        "ts": 1796504943,
+        "kind": "køb",
+        "sym": "XRP 15m Down",
+        "strat": "polymarket",
+        "size": 4.01,
+        "usd": null,
+        "pct": null,
+        "why": "papir (samlet bot): XRP 15m Down til 0.170. Modellen siger 28 % (kurs vs. vinduets start, 5 min tilbage), kant 11 point over prisen. Lille beløb: kun en test."
+      },
+      {
+        "ts": 1796504943,
+        "kind": "køb",
+        "sym": "BTC 15m Down",
+        "strat": "polymarket",
+        "size": 4.05,
+        "usd": null,
+        "pct": null,
+        "why": "papir (samlet bot): BTC 15m Down til 0.360. Modellen siger 60 % (kurs vs. vinduets start, 5 min tilbage), kant 24 point over prisen. Lille beløb: kun en test."
+      },
       {
         "ts": 1796504759,
         "kind": "luk",
@@ -199,7 +219,46 @@
       "Polymarket fra samme konto: højst 5 % af kontoen, $4 pr. køb, kun når modellens chance er 10 point over prisen."
     ]
   },
-  "positions": [],
+  "positions": [
+    {
+      "acctId": "samlet",
+      "strat": "polymarket",
+      "stratLabel": "Polymarket",
+      "symbol": "BTC 15m Down",
+      "chain": "polymarket",
+      "size": 4.05,
+      "pnlPct": -2.8,
+      "r": null,
+      "heldMin": 1,
+      "tp1": false,
+      "trailing": false,
+      "entry": 0.36,
+      "last": 0.35,
+      "stop": 0,
+      "slPct": null,
+      "url": "https://polymarket.com/event/btc-updown-15m-1796504400",
+      "reason": "papir (samlet bot): BTC 15m Down til 0.360. Modellen siger 60 % (kurs vs. vinduets start, 5 min tilbage), kant 24 point over prisen. Lille beløb: kun en test."
+    },
+    {
+      "acctId": "samlet",
+      "strat": "polymarket",
+      "stratLabel": "Polymarket",
+      "symbol": "XRP 15m Down",
+      "chain": "polymarket",
+      "size": 4.01,
+      "pnlPct": -5.9,
+      "r": null,
+      "heldMin": 1,
+      "tp1": false,
+      "trailing": false,
+      "entry": 0.17,
+      "last": 0.16,
+      "stop": 0,
+      "slPct": null,
+      "url": "https://polymarket.com/event/xrp-updown-15m-1796504400",
+      "reason": "papir (samlet bot): XRP 15m Down til 0.170. Modellen siger 28 % (kurs vs. vinduets start, 5 min tilbage), kant 11 point over prisen. Lille beløb: kun en test."
+    }
+  ],
   "trades": [
     {
       "time": "5/12 22:05",
@@ -237,7 +296,8 @@
       "22:04",
       "22:06",
       "22:06",
-      "22:08"
+      "22:08",
+      "22:09"
     ],
     "values": [
       1000.0,
@@ -257,15 +317,16 @@
       996.06,
       995.99,
       995.99,
-      995.99
+      995.99,
+      995.59
     ]
   },
   "regime": {
-    "score": 40.3,
+    "score": 38.4,
     "label": "kølig",
     "sol": -8.69,
     "eth": -13.34,
-    "text": "kølig 40/100 · SOL -8.7% ETH -13.3% (24t) · bredde 58% grønne (1t) · 63 aktive"
+    "text": "kølig 38/100 · SOL -8.7% ETH -13.3% (24t) · bredde 56% grønne (1t) · 60 aktive"
   },
   "round": {
     "n": 3,
@@ -285,9 +346,6 @@
     }
   ],
   "tail": [
-    "[12-05 21:55:43] [TICK    ] #1 207 markeder, 0 kandidater, humør køligt 44 (loft 30.0%, investeret 0.0%) | samlet=$1000 (11s)",
-    "[12-05 21:56:42] [TICK    ] #2 181 markeder, 0 kandidater, humør køligt 46 (loft 30.0%, investeret 0.4%) | samlet=$998 (10s)",
-    "[12-05 21:57:45] [TICK    ] #3 186 markeder, 0 kandidater, humør køligt 45 (loft 30.0%, investeret 0.4%) | samlet=$997 (9s)",
     "[12-05 21:58:44] [TICK    ] #4 203 markeder, 0 kandidater, humør køligt 42 (loft 30.0%, investeret 0.4%) | samlet=$1000 (9s)",
     "[12-05 21:59:47] [TICK    ] #5 211 markeder, 0 kandidater, humør køligt 45 (loft 30.0%, investeret 0.4%) | samlet=$1000 (8s)",
     "[12-05 22:00:48] [TICK    ] #6 211 markeder, 0 kandidater, humør køligt 44 (loft 30.0%, investeret 0.4%) | samlet=$996 (9s)",
@@ -298,7 +356,10 @@
     "[12-05 22:05:58] [POLYMARKET] LUK ETH 15m Down $-4.01 (-100.0%) | afgjort Up: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende",
     "[12-05 22:05:59] [TICK    ] #11 198 markeder, 0 kandidater, humør køligt 46 (loft 30.0%, investeret 0.4%) | samlet=$996 (10s)",
     "[12-05 22:06:59] [TICK    ] #12 197 markeder, 0 kandidater, humør køligt 42 (loft 30.0%, investeret 0.0%) | samlet=$996 (10s)",
-    "[12-05 22:08:01] [TICK    ] #13 199 markeder, 0 kandidater, humør køligt 40 (loft 30.0%, investeret 0.0%) | samlet=$996 (9s)"
+    "[12-05 22:08:01] [TICK    ] #13 199 markeder, 0 kandidater, humør køligt 40 (loft 30.0%, investeret 0.0%) | samlet=$996 (9s)",
+    "[12-05 22:09:02] [POLYMARKET] KØB BTC 15m Down $4.05 @ 0.360 slip 0.00% | papir (samlet bot): BTC 15m Down til 0.360. Modellen siger 60 % (kurs vs. vinduets start, 5 min tilbage), kant 24 point over prisen. Lille beløb: kun en test.",
+    "[12-05 22:09:03] [POLYMARKET] KØB XRP 15m Down $4.01 @ 0.170 slip 0.00% | papir (samlet bot): XRP 15m Down til 0.170. Modellen siger 28 % (kurs vs. vinduets start, 5 min tilbage), kant 11 point over prisen. Lille beløb: kun en test.",
+    "[12-05 22:09:03] [TICK    ] #14 192 markeder, 0 kandidater, humør køligt 38 (loft 30.0%, investeret 0.0%) | samlet=$996 (10s)"
   ],
   "prev": {
     "n": 1,
@@ -413,12 +474,12 @@
       }
     ]
   },
-  "markets": 199,
+  "markets": 192,
   "candidates": [],
   "marketFails": [
     [
       "likviditet under $50k",
-      121
+      112
     ],
     [
       "ustabil likviditet",
