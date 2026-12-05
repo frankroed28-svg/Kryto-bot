@@ -478,9 +478,14 @@ def start_trading():
         rnd = st.get("round") or {}
         if rnd.get("status") == "finished":
             n_prev = rnd.get("n")
-            rounds.archive_history(n_prev)
+            short = (not rnd.get("closes")
+                     and float(rnd.get("finishedAt") or 0) - float(rnd.get("start") or 0) < 15 * 60)
+            if not short:
+                rounds.archive_history(n_prev)
             rounds.begin_round(st, cfg, keep_learning=True)
-            rounds.wipe_history()
+            if not short:
+                rounds.wipe_history()
+            st.pop("_restart", None)
             n = st["round"]["n"]
             st["control"] = {"paused": False, "since": now(), "reason": f"runde {n}"}
             st["resetGen"] = st["control"]["since"]

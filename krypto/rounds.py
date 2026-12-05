@@ -123,10 +123,17 @@ def begin_round(st, cfg, keep_learning):
     if not keep_learning:
         n = 1
     start = now()
+    # En runde, der sluttede inden for 15 min uden handler, er en fejlstart: genstart samme nummer.
+    restart = (prev.get("status") == "finished" and not prev.get("closes")
+               and float(prev.get("finishedAt") or 0) - float(prev.get("start") or 0) < 15 * 60)
+    if restart:
+        n = int(prev.get("n") or n)
+        prev_lb = []
+    st["_restart"] = restart
     if getattr(cfg, "mode", "") == "samlet":
         # Den samlede bot. Ejeren kalder den runde 3 (runde 2 blev aldrig kørt).
         from . import samlet
-        n = max(n, int(getattr(cfg, "next_round", 0) or 0))
+        n = n if restart else max(n, int(getattr(cfg, "next_round", 0) or 0))
         st["mode"] = "samlet"
         st["accounts"] = samlet.new_accounts(cfg)
         sb = samlet.box(st)
@@ -158,7 +165,7 @@ def begin_round(st, cfg, keep_learning):
     st["learned"] = learned
     if prev_lb:
         st["prevRound"] = {"n": prev.get("n"), "leaderboard": prev_lb, "showUntil": start + PREV_SHOW_SEC}
-    else:
+    elif not restart:
         st.pop("prevRound", None)
     return st
 
