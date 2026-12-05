@@ -16,6 +16,7 @@ HANDOFF_REASON = "runde klargøres"
 END_REASON = "runde slut"
 PREV_SHOW_SEC = 20 * 60
 TALK_EVERY_SEC = 10 * 60
+COUNCIL_SEC = 30 * 60
 ZONE = ZoneInfo("Europe/Copenhagen")
 
 # Technique knobs only. Hard rug fields (mint, LP lock, honeypot, top10, $8k floor) are absent.
@@ -23,21 +24,26 @@ BOUNDS = {
     "live": {"sl_pct": (4.0, 8.0), "tp1_pct": (4.5, 9.0), "trail_pct": (2.0, 5.0),
              "time_stop_min": (25, 80), "max_pos_pct": (5.0, 12.0)},
     "forsigtig": {"min_age_min": (30, 240), "sl_pct": (5.0, 10.0), "time_stop_min": (20, 90),
-                  "max_pos_pct": (5.0, 10.0), "vol_x_min": (1.5, 4.0)},
+                  "max_pos_pct": (4.0, 10.0), "vol_x_min": (1.5, 4.0), "m5_min": (1.0, 3.0)},
     "momentum": {"m5_min": (0.6, 3.0), "sl_pct": (6.0, 12.0), "tp1_pct": (6.0, 14.0),
-                 "time_stop_min": (20, 70), "max_pos_pct": (5.0, 12.0)},
+                 "time_stop_min": (20, 70), "max_pos_pct": (4.0, 12.0)},
     "sweetspot": {"min_liq": (15000, 40000), "max_liq": (50000, 120000), "sl_pct": (8.0, 16.0),
-                  "time_stop_min": (20, 80), "max_pos_pct": (5.0, 10.0)},
+                  "time_stop_min": (20, 90), "max_pos_pct": (5.0, 10.0), "m5_min": (1.5, 4.0)},
     "vild": {"min_age_min": (20, 90), "sl_pct": (8.0, 14.0), "tp1_pct": (8.0, 18.0),
-             "time_stop_min": (20, 70), "max_pos_pct": (5.0, 12.0)},
+             "time_stop_min": (20, 70), "max_pos_pct": (4.0, 12.0), "m5_min": (1.0, 3.5)},
     "trend": {"sl_pct": (6.0, 12.0), "time_stop_min": (40, 180), "trail_pct": (2.5, 6.0),
-              "max_pos_pct": (5.0, 12.0)},
+              "max_pos_pct": (4.0, 12.0), "m5_min": (0.3, 2.0)},
     "scalper": {"m5_min": (0.2, 1.5), "sl_pct": (3.5, 6.5), "time_stop_min": (12, 40),
-                "max_pos_pct": (5.0, 10.0)},
-    "majors": {"sl_pct": (1.8, 4.0), "tp1_pct": (2.5, 6.0), "time_stop_min": (15, 70),
-               "max_pos_pct": (6.0, 14.0)},
-    "polymarket": {"clip_pct": (0.015, 0.03)},
+                "max_pos_pct": (4.0, 10.0)},
+    "majors": {"sl_pct": (2.0, 4.5), "tp1_pct": (2.6, 6.0), "time_stop_min": (60, 180),
+               "max_pos_pct": (4.0, 8.0), "stale_min": (60, 120)},
+    "polymarket": {"clip_pct": (0.006, 0.012)},
 }
+
+# Pulled toward a winner, never across technique bounds. Rug gates are not here.
+BLEND_KEYS = ("sl_pct", "tp1_pct", "trail_pct", "time_stop_min", "max_pos_pct",
+              "min_age_min", "m5_min", "vol_x_min", "min_liq", "stale_min")
+STRICT_HIGH = ("min_age_min", "m5_min", "vol_x_min", "min_liq", "stale_min")
 
 HISTORY_FILES = (
     "trades.jsonl", "shadow_trades.jsonl", "features.jsonl",
@@ -142,6 +148,7 @@ def prepare(st, cfg):
     if not rnd:
         return None
     apply_learned(cfg, st)
+    apply_structural(cfg)
     if rnd.get("status") == "finished":
         return "idle"
     if now() >= float(rnd.get("end") or 0):
@@ -186,32 +193,315 @@ def _collect_pending(st):
 
 
 def share(st, cfg):
-    """Each book with enough closes posts one short note, then nudges its own knobs."""
+    """Council: every account speaks, losers move toward whoever is actually ahead."""
+    return council(st, cfg)
+
+
+def apply_structural(cfg):
+    """Store mønter cannot be talked back into a 20-minute scratch."""
+    arm = cfg.arms.get("majors")
+    if arm is None:
+        return
+    arm.time_stop_min = max(float(arm.time_stop_min), 75)
+    arm.stale_min = max(float(arm.stale_min), 70)
+    arm.stale_gain_pct = max(float(arm.stale_gain_pct), 2.4)
+    arm.tp1_pct = max(float(arm.tp1_pct), 2.6)
+    arm.max_pos_pct = min(float(arm.max_pos_pct), 8)
+    arm.max_open = min(int(arm.max_open), 2)
+    arm.cooldown_min = max(float(arm.cooldown_min), 40)
+
+
+def pm_limits(st):
+    """Entry band and size. Repair mode is the narrower book used under -15%."""
+    repair = bool((st.get("repair") or {}).get("polymarket"))
+    if repair:
+        return {"ask_min": 0.68, "ask_max": 0.72, "max_open": 2, "book_cap": 0.06, "clip_cap": 0.008}
+    return {"ask_min": 0.66, "ask_max": 0.74, "max_open": 4, "book_cap": 0.12, "clip_cap": 0.012}
+
+
+def repair_blocks(st, name, market, arm):
+    """True when this setup is too loose for an account in repair."""
+    if not (st.get("repair") or {}).get(name):
+        return False
+    return not _quality(market, arm)
+
+
+def _quality(market, arm):
+    m5 = market.get("ch_m5") or 0
+    if getattr(arm, "majors_only", False):
+        return m5 <= -1.6
+    if arm.signal == "pullback":
+        return m5 <= -2.0 and (market.get("vol_m5") or 0) >= 4000
+    if arm.signal == "momentum":
+        return m5 >= max(float(arm.m5_min) + 0.8, 2.0) and (market.get("vol_ratio") or 0) >= 2
+    if arm.signal == "trend":
+        return (market.get("ch_h1") or 0) >= 4 and (market.get("ch_h24") or 0) >= 8
+    return (market.get("vol_ratio") or 0) >= 2.2 and m5 >= 2
+
+
+def council(st, cfg):
+    """Speak every half hour, and at once after three losses in a row."""
     rnd = st.get("round") or {}
     if rnd.get("status") != "running":
         return []
     _collect_pending(st)
+    _sync_repair(st)
     notes = st.setdefault("knowledge", [])
-    by = {}
-    for row in rnd.get("closes") or []:
-        by.setdefault(row.get("acct"), []).append(row)
-    talk_ts = rnd.setdefault("talkTs", {})
     posted = []
-    for name, rows in by.items():
-        if len(rows) < 2 or now() - float(talk_ts.get(name) or 0) < TALK_EVERY_SEC:
+    if "diagnosed" not in rnd:
+        for text, acct in _diagnoses(st, cfg):
+            if text and not _duplicate(notes, acct, text):
+                _post(st, acct, text)
+                posted.append(text)
+        rnd["diagnosed"] = True
+    due = now() - float(rnd.get("councilTs") or 0) >= COUNCIL_SEC or not rnd.get("councilTs")
+    streaks = _new_streaks(st)
+    if not due and not streaks:
+        del notes[:-48]
+        return posted
+    names = list(st["accounts"]) if due else streaks
+    best = _best_name(st, cfg)
+    for name in names:
+        text, tweak = _advise(st, cfg, name, best)
+        if not text or _duplicate(notes, name, text):
             continue
-        text = _note(cfg, name, rows, notes)
-        if not text:
-            continue
-        changed = _nudge(st, cfg, name, rows, notes)
-        if changed:
-            text = text[:-1] + ". " + changed
-        item = {"ts": now(), "acct": name, "text": text}
-        notes.append(item)
-        talk_ts[name] = now()
+        _post(st, name, text)
+        if tweak:
+            st.setdefault("tweaks", {})[name] = tweak
+        if name in streaks:
+            res = (st["accounts"].get(name) or {}).get("results") or []
+            rnd.setdefault("streakFp", {})[name] = [round(x, 2) for x in res[-3:]]
         posted.append(text)
-    del notes[:-24]
+    if due:
+        rnd["councilTs"] = now()
+    del notes[:-48]
     return posted
+
+
+def _post(st, acct, text):
+    st.setdefault("knowledge", []).append({"ts": now(), "acct": acct, "text": text})
+    rnd = st.setdefault("round", {})
+    rnd.setdefault("talkTs", {})[acct] = now()
+
+
+def _duplicate(notes, acct, text):
+    for note in reversed(notes):
+        if note.get("acct") == acct:
+            return (note.get("text") or "") == text
+    return False
+
+
+def _new_streaks(st):
+    rnd = st.get("round") or {}
+    seen = rnd.get("streakFp") or {}
+    out = []
+    for name, acct in st.get("accounts", {}).items():
+        res = acct.get("results") or []
+        if len(res) < 3 or any(x > 0 for x in res[-3:]):
+            continue
+        fp = [round(x, 2) for x in res[-3:]]
+        if seen.get(name) == fp:
+            continue
+        out.append(name)
+    return out
+
+
+def _best_name(st, cfg):
+    start = float(cfg.start_balance)
+    best, best_eq = None, -1e18
+    for name, acct in st.get("accounts", {}).items():
+        if name == "polymarket":
+            continue
+        eq = equity(acct)
+        if eq > best_eq:
+            best, best_eq = name, eq
+    return best or "sweetspot"
+
+
+def _pnl(st, cfg, name):
+    acct = st["accounts"][name]
+    start = float(st.get("start_balance") or cfg.start_balance)
+    eq = equity(acct)
+    return (eq / start - 1) * 100 if start else 0.0, eq
+
+
+def _da(n, digits=1, sign=True):
+    body = f"{n:+.{digits}f}" if sign else f"{n:.{digits}f}"
+    return body.replace(".", ",")
+
+
+def _advise(st, cfg, name, best):
+    acct = st["accounts"][name]
+    pnl, _eq = _pnl(st, cfg, name)
+    wins_n = int(acct.get("wins") or 0)
+    losses_n = int(acct.get("losses") or 0)
+    res = acct.get("results") or []
+    win_pcts = [x for x in res if x > 0]
+    loss_pcts = [x for x in res if x <= 0]
+    avg_w = sum(win_pcts) / len(win_pcts) if win_pcts else 0.0
+    avg_l = sum(loss_pcts) / len(loss_pcts) if loss_pcts else 0.0
+    changes = []
+    if name != "polymarket" and best and name != best and pnl < 0:
+        changes += _blend_toward(st, cfg, name, best, 0.45)
+    if pnl <= -5:
+        changes += _cut_down(st, cfg, name, deep=pnl <= -15)
+    if pnl <= -15:
+        _enter_repair(st, name)
+        if "reparation" not in " ".join(changes):
+            changes.insert(0, "reparation, lille størrelse")
+    elif (st.get("repair") or {}).get(name) and pnl > -10:
+        pass
+    tweak = _tweak_line(changes)
+    label = label_of(cfg, name)
+    if pnl >= 0 and name == best:
+        action = "Fører. Holder grebene."
+    elif changes:
+        action = " ".join(changes[:3])
+    else:
+        action = "Ingen ændring denne gang."
+    text = (f"{label}: {_da(pnl)}% · {wins_n}/{losses_n} · "
+            f"gevinst {_da(avg_w)}% mod tab {_da(avg_l)}%. {action}")
+    return text, tweak
+
+
+def _blend_toward(st, cfg, name, best, frac):
+    bits = []
+    for key in BLEND_KEYS:
+        if key not in (BOUNDS.get(name) or {}):
+            continue
+        cur = _get(cfg, st, name, key, None)
+        src = _get(cfg, st, best, key, None)
+        if cur is None or src is None:
+            continue
+        nxt = float(cur) + (float(src) - float(cur)) * frac
+        before = cur
+        if _set(cfg, st, name, key, nxt):
+            after = st["learned"][name][key]
+            bits.append(f"{_KNOB_DA.get(key, key)} {_fmt_num(key, before)}→{_fmt_num(key, after)}")
+    if not bits:
+        return []
+    return [f"mod {label_of(cfg, best)}: " + ", ".join(bits[:2])]
+
+
+def _cut_down(st, cfg, name, deep):
+    bits = []
+    bounds = BOUNDS.get(name) or {}
+    if "max_pos_pct" in bounds:
+        lo, _hi = bounds["max_pos_pct"]
+        cur = float(_get(cfg, st, name, "max_pos_pct", lo))
+        nxt = lo if deep else max(lo, cur * 0.6)
+        if _set(cfg, st, name, "max_pos_pct", nxt):
+            bits.append("størrelse ned" if not deep else "størrelse i bund")
+    if name == "polymarket" and "clip_pct" in bounds:
+        lo, _hi = bounds["clip_pct"]
+        cur = float(_get(cfg, st, name, "clip_pct", 0.012))
+        nxt = lo if deep else max(lo, cur * 0.6)
+        if _set(cfg, st, name, "clip_pct", nxt):
+            bits.append("klip ned")
+    for key in STRICT_HIGH:
+        if key not in bounds:
+            continue
+        _lo, hi = bounds[key]
+        cur = float(_get(cfg, st, name, key, _lo))
+        nxt = hi if deep else min(hi, cur + (20 if key == "min_age_min" else 0.4))
+        if _set(cfg, st, name, key, nxt):
+            bits.append(f"strammere {_KNOB_DA.get(key, key)}")
+    return bits[:3]
+
+
+def _enter_repair(st, name):
+    box = st.setdefault("repair", {})
+    if name in box:
+        return
+    n = len((st["accounts"].get(name) or {}).get("results") or [])
+    box[name] = {"since": now(), "n": n}
+
+
+def _sync_repair(st):
+    repair = st.get("repair") or {}
+    for name in list(repair):
+        res = (st["accounts"].get(name) or {}).get("results") or []
+        n0 = int(repair[name].get("n") or 0)
+        if sum(1 for x in res[n0:] if x > 0) >= 2:
+            repair.pop(name, None)
+
+
+def _tweak_line(changes):
+    bits = []
+    for change in changes:
+        bits.append(change.split(": ", 1)[1] if ": " in change else change)
+    return " · ".join(bits)[:70]
+
+
+def _diagnoses(st, cfg):
+    """One-time notes from the closed book. Settlement math is checked, not assumed."""
+    out = []
+    majors = _file_closes("majors")
+    if majors:
+        wins = [r for r in majors if (r.get("pnl_pct") or 0) > 0]
+        theta = [r for r in majors if str(r.get("reason") or "").startswith("theta")]
+        out.append((
+            f"Store mønter diagnose: {len(wins)} gevinst/{len(majors) - len(wins)} tab. "
+            f"{len(theta)} salg var scratch, men gebyr og slip koster omkring 2% pr. handel, "
+            f"så et fladt salg er et tab. Likviditetshop lukkede sunde handler. "
+            f"Nu længere hold, stop efter udsving, kun rigtige dip, færre handler.",
+            "majors",
+        ))
+    pm = _file_closes("polymarket")
+    if pm:
+        wins = [r for r in pm if (r.get("pnl_usd") or 0) > 0]
+        cheap = [r for r in pm if (r.get("entry_price") or 1) <= 0.65]
+        cheap_pnl = sum(r.get("pnl_usd") or 0 for r in cheap)
+        # A resolved win pays $1/share and a loss pays $0. Recompute one win and one loss.
+        ok = _settlement_ok(pm)
+        wr = 100 * len(wins) / len(pm)
+        word = "rigtig" if ok else "ikke i orden"
+        out.append((
+            f"Polymarket diagnose: afregning er {word} ($1 eller $0). "
+            f"{wr:.0f}% gevinster, men et tab koster hele indsatsen og en gevinst ved 0,60 kun ca. 60%. "
+            f"Køb til 0,65 eller derunder gav {cheap_pnl:+.0f}$. "
+            f"Nu kun pris 0,66-0,74, mindre klip, højst 4 åbne.",
+            "polymarket",
+        ))
+    return out
+
+
+def _file_closes(acct):
+    rows = []
+    path = DATA_DIR / ("trades.jsonl" if acct == "live" else "shadow_trades.jsonl")
+    if not path.exists():
+        return rows
+    for line in path.read_text().splitlines():
+        try:
+            rec = json.loads(line)
+        except ValueError:
+            continue
+        if rec.get("type") != "close":
+            continue
+        who = rec.get("acct") or "live"
+        if who == acct:
+            rows.append(rec)
+    return rows
+
+
+def _settlement_ok(rows):
+    """Win pays $1 per share, loss pays $0. Cost is the stake."""
+    checked = 0
+    for rec in rows:
+        price = rec.get("entry_price") or 0
+        size = rec.get("size_usd") or 0
+        pnl = rec.get("pnl_usd")
+        exit_px = rec.get("exit_price")
+        if not price or not size or pnl is None or exit_px is None:
+            continue
+        shares = size / price
+        expect = shares * float(exit_px) - size
+        if abs(expect - float(pnl)) > 1.5:
+            return False
+        checked += 1
+        if checked >= 30:
+            break
+    return checked > 0
 
 
 def _note(cfg, name, rows, notes):
@@ -313,6 +603,9 @@ def _get(cfg, st, name, key, default=None):
 def _set(cfg, st, name, key, raw):
     if key not in (BOUNDS.get(name) or {}):
         return False
+    floor = {"majors": {"time_stop_min": 75, "stale_min": 70, "tp1_pct": 2.6}}.get(name, {}).get(key)
+    if floor is not None:
+        raw = max(float(raw), floor)
     value = _clamp(name, key, raw)
     current = _get(cfg, st, name, key, value)
     if abs(float(current) - float(value)) < 1e-9:
@@ -339,7 +632,7 @@ def _fmt_num(key, value):
 _KNOB_DA = {
     "sl_pct": "stop", "tp1_pct": "delvis gevinst", "trail_pct": "trailing",
     "time_stop_min": "tidsstop", "max_pos_pct": "størrelse", "min_age_min": "min. alder",
-    "vol_x_min": "volumen-krav", "m5_min": "5m-krav", "min_liq": "min. pool",
+    "vol_x_min": "volumen-krav", "m5_min": "5m-krav", "min_liq": "min. pool", "stale_min": "scratch",
     "max_liq": "maks. pool", "clip_pct": "klip",
 }
 
@@ -464,7 +757,7 @@ def view(st, cfg, rows):
     if not rnd:
         return None
     talk = []
-    for note in (st.get("knowledge") or [])[-6:]:
+    for note in (st.get("knowledge") or [])[-12:]:
         talk.append({"t": datetime.fromtimestamp(float(note.get("ts") or now()), ZONE).strftime("%H:%M"),
                      "text": note.get("text") or ""})
     talk.reverse()

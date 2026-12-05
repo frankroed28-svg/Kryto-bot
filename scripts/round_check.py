@@ -42,20 +42,55 @@ def main():
     assert "lp_locked_min" not in st["learned"]["forsigtig"]
     assert st["learned"]["forsigtig"]["sl_pct"] == 5
 
-    # two losing young trades -> a Danish note and a tighter stop, still inside the technique
-    sl_before = cfg.arms["momentum"].sl_pct
-    st["round"]["closes"] = [
-        {"acct": "momentum", "symbol": "AAA", "pct": -12, "held": 8,
-         "x": {"age_h": 0.4, "liq_k": 30, "chain": "solana"}, "ts": 1},
-        {"acct": "momentum", "symbol": "BBB", "pct": -9, "held": 11,
-         "x": {"age_h": 0.5, "liq_k": 28, "chain": "solana"}, "ts": 2},
-    ]
+    # a loser speaks, moves toward the leader, and cannot loosen the rug gates
+    st["accounts"]["sweetspot"]["cash"] = 1120
+    st["accounts"]["momentum"]["cash"] = 900
+    st["accounts"]["momentum"]["results"] = [-8, -6, -9]
+    st["accounts"]["momentum"]["wins"] = 0
+    st["accounts"]["momentum"]["losses"] = 3
+    st["learned"]["majors"] = {"time_stop_min": 20, "max_pos_pct": 14}
+    rounds.apply_learned(cfg, st)
+    rounds.apply_structural(cfg)
+    assert cfg.arms["majors"].time_stop_min >= 75
+    assert cfg.arms["majors"].max_open <= 2
+    assert cfg.arms["majors"].lp_locked_min == 0 or cfg.arms["majors"].rug_mode == "major"
     notes = rounds.share(st, cfg)
-    assert notes, "expected a shared note"
-    assert notes[0].startswith("Momentum:")
-    assert "tab ved" in notes[0]
-    assert cfg.arms["momentum"].sl_pct < sl_before
+    mom = [n for n in notes if n.startswith("Momentum:")]
+    assert mom and ("størrelse" in mom[0] or "reparation" in mom[0]), notes
     assert cfg.arms["momentum"].lp_locked_min == 80
+    assert cfg.arms["momentum"].max_pos_pct <= 8
+    again = rounds.share(st, cfg)
+    assert again == [] or all("Momentum:" not in n for n in again)
+    # three fresh losses call the council before the half hour is up
+    st["accounts"]["scalper"]["cash"] = 940
+    st["accounts"]["scalper"]["results"] = [-2, -2, -3]
+    st["accounts"]["scalper"]["wins"] = 0
+    st["accounts"]["scalper"]["losses"] = 3
+    streak = rounds.council(st, cfg)
+    assert any(n.startswith("Scalping:") for n in streak), streak
+    # deep loser is in repair and only takes a clean setup
+    st["accounts"]["majors"]["cash"] = 780
+    st["round"]["councilTs"] = 0
+    rounds.council(st, cfg)
+    assert "majors" in st.get("repair", {})
+    assert rounds.repair_blocks(st, "majors", {"ch_m5": -0.4}, cfg.arms["majors"])
+    assert not rounds.repair_blocks(st, "majors", {"ch_m5": -2.0}, cfg.arms["majors"])
+    limits = rounds.pm_limits({"repair": {"polymarket": {"n": 0}}})
+    assert limits["ask_min"] >= 0.66 and limits["max_open"] <= 2
+    from krypto.polymarket import _settle
+    from krypto.state import now as ts
+    book = {"name": "polymarket", "cash": 100.0, "positions": [], "wins": 0, "losses": 0,
+            "realized_pnl": 0.0, "results": [], "trades_closed": 0, "fees_paid": 0.0, "next_id": 2}
+    pos = {"id": 1, "qty": 10, "cost": 6.6, "entry_price": 0.66, "opened": ts(), "symbol": "BTC 15m Up",
+           "entry_slip": 0, "url": ""}
+    book["positions"] = [pos]
+    won = _settle(book, pos, True, "test")
+    assert abs(won - 3.4) < 0.05, won
+    pos2 = {"id": 2, "qty": 10, "cost": 6.6, "entry_price": 0.66, "opened": ts(), "symbol": "BTC 15m Down",
+            "entry_slip": 0, "url": ""}
+    book["positions"] = [pos2]
+    lost = _settle(book, pos2, False, "test")
+    assert abs(lost + 6.6) < 0.05, lost
 
     # clock done -> pause, summary on disk, books NOT wiped (that is the score)
     st["round"]["end"] = 1
@@ -76,7 +111,8 @@ def main():
     assert st["round"]["n"] == 2
     assert st["round"]["status"] == "running"
     assert st["accounts"]["vild"]["cash"] == 1000
-    assert st["learned"]["momentum"]["sl_pct"] == learned["sl_pct"]
+    assert st["learned"]["momentum"] == learned
+    assert learned, "council should have stored a momentum tweak"
     assert st["prevRound"]["n"] == 1
     assert st["prevRound"]["leaderboard"]
     print("round check passed")

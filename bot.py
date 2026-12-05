@@ -189,6 +189,9 @@ def tick():
             if any(p["key"] == k for p in a["positions"]) or a["cooldowns"].get(k, 0) > now():
                 skipped += 1
                 continue
+            if rounds.repair_blocks(st, n, m, arm):
+                skipped += 1
+                continue
             fails, notes = security.security_rules(f, arm, m["chain"]) if not err else ([err], [])
             if fails:
                 rejected[cat(fails[0])] += 1

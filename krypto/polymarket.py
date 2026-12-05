@@ -316,13 +316,26 @@ def _exposure(acct, condition):
     return sum(p["cost_open"] for p in acct["positions"] if p.get("condition") == condition)
 
 
-def _maybe_buy(acct, m, books, cfg, clip_pct=0.02):
-    """One modest clip: either the moderate favourite, or the other side to lock a pair."""
+def _maybe_buy(acct, m, books, cfg, clip_pct=0.02, limits=None):
+    """One modest clip: either the moderate favourite, or the other side to lock a pair.
+
+    A win pays $1 and a loss pays $0, so the win rate has to beat the price paid.
+    Cheap contracts lost money even with a winning record, because each loss
+    costs the whole stake and each win only pays the leftover to $1.
+    """
     eq = equity(acct)
     if eq <= 0 or acct["cash"] < 5:
         return 0
-    clip = max(5.0, min(eq * clip_pct, eq * 0.03))
-    cap = eq * 0.08
+    limits = limits or {}
+    ask_min = float(limits.get("ask_min", 0.66))
+    ask_max = float(limits.get("ask_max", 0.74))
+    max_open = int(limits.get("max_open", 4))
+    book_cap = float(limits.get("book_cap", 0.12))
+    clip_cap = float(limits.get("clip_cap", 0.012))
+    clip = max(5.0, min(eq * clip_pct, eq * clip_cap, 15.0))
+    cap = eq * min(0.06, book_cap)
+    held_n = len(acct["positions"])
+    spent = sum(p.get("cost_open") or 0 for p in acct["positions"])
     if _exposure(acct, m["condition"]) >= cap - 1:
         return 0
     left = _end_ts(m) - now()
@@ -343,35 +356,37 @@ def _maybe_buy(acct, m, books, cfg, clip_pct=0.02):
         theirs = held.get(other["name"])
         avg = mine.get("avg_px") or mine["entry_price"]
         gap = mine["qty"] - (theirs["qty"] if theirs else 0)
-        if avg + oq["ask"] < 0.97 and gap > 1:
+        if avg + oq["ask"] < 0.97 and gap > 1 and oq["ask"] <= 0.80:
             want = min(clip, gap * oq["ask"], cap - _exposure(acct, m["condition"]))
             if want >= 5 and _fill(acct, m, other, oq, want,
                                    (f"papir: køb {other['name']} mod {side['name']} — gns. {avg:.3f} + ask {oq['ask']:.3f} "
                                     f"= {avg + oq['ask']:.3f} < 1, så de matchede andele låser en gevinst når markedet afgøres")):
                 return 1
-    # Fresh or scaled favourite. Only the 0.55–0.80 band: not a longshot, not a near-certainty.
+    # New directional bets only inside the band where the payout can beat a ~60% hit rate.
+    # No second clip on a side we already hold — that is how losers got bigger than winners.
+    if held_n >= max_open or spent >= eq * book_cap - 1:
+        return 0
     for side in m["sides"]:
         q = _tradable(books.get(side["token"]), side.get("gamma"))
         if not q or not q.get("ask") or not q.get("asks"):
             continue
         ask, bid = q["ask"], q.get("bid")
-        if bid is not None and ask - bid > 0.08:
+        if bid is not None and ask - bid > 0.06:
             continue
-        if not (0.55 <= ask <= 0.80):
+        if not (ask_min <= ask <= ask_max):
             continue
-        have = held.get(side["name"])
-        if have:
-            if now() - have.get("last_fill_ts", 0) < 90 and abs(ask - have.get("last_fill_px", ask)) < 0.04:
-                continue
-            if have["cost_open"] >= eq * 0.03:
-                continue
+        edge = 1.0 - ask
+        if edge < 0.26:
+            continue
+        if held.get(side["name"]):
+            continue
         mins = max(0, int(left // 60))
         gap = ""
         g = side.get("gamma")
         if g is not None and abs(g - ask) >= 0.08:
             gap = f" Gamma viste {g:.2f}, ordrebogen {ask:.2f}."
-        reason = (f"papir: {LABEL[m['asset']]} {m['kind']} {side['name']} er moderat favorit "
-                  f"(bedste ask {ask:.3f}, {mins} min igen). Lille klip, ikke en sikker satsning.{gap}")
+        reason = (f"papir: {LABEL[m['asset']]} {m['kind']} {side['name']} til {ask:.3f} "
+                  f"(opside {edge * 100:.0f}%, {mins} min). Kun dette bånd — et tab koster hele indsatsen.{gap}")
         if _fill(acct, m, side, q, min(clip, cap - _exposure(acct, m["condition"])), reason):
             return 1
     return 0
@@ -473,12 +488,13 @@ def _tick(st, cfg):
         return
     from . import rounds
     stake = rounds.clip_pct(st)
+    limits = rounds.pm_limits(st)
     n = 0
     ordered = sorted(markets.values(), key=lambda m: (0 if m["kind"] == "15m" else 1, _end_ts(m)))
     for m in ordered:
         if n >= 2 or m["closed"] or _winner(m) is not None:
             continue
-        got = _maybe_buy(acct, m, books, cfg, stake)
+        got = _maybe_buy(acct, m, books, cfg, stake, limits)
         n += got
     st.setdefault("polymarket_note", {})
     st["polymarket_note"] = {

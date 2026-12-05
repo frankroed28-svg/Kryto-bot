@@ -264,6 +264,14 @@
     white-space: nowrap;
   }
   .acct-card .chg { font-size: 12px; font-weight: 600; margin-top: 1px; }
+  .acct-card .tweak {
+    margin-top: 1px;
+    font-size: 9px;
+    color: var(--mute);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .acct-card .meta {
     display: flex;
     justify-content: space-between;
@@ -314,6 +322,7 @@
     .acct-card .who { font-size: 9px; letter-spacing: 0.01em; }
     .acct-card .bal { font-size: 13px; margin-top: 1px; }
     .acct-card .chg { font-size: 10px; }
+    .acct-card .tweak { font-size: 8px; }
     .acct-card .meta { font-size: 9px; margin-top: 1px; }
     .spark { height: 14px; margin-top: 1px; }
     .talk .line { font-size: 10px; }
@@ -603,6 +612,7 @@ function render(S) {
       <div class="who">${esc(a.label || a.id)}</div>
       <div class="bal ${clsPnl(num(a.pnlPct, 0))}">${esc(money(a.equity))}</div>
       <div class="chg ${clsPnl(num(a.pnlPct, 0))}">${esc(pct(a.pnlPct))}</div>
+      ${a.tweak ? `<div class="tweak">${esc(a.tweak)}</div>` : ""}
       <div class="meta"><span><b class="win">${esc(a.wins)}</b>V/<b class="loss">${esc(a.losses)}</b>L</span><span>${esc(a.open)} åbne</span></div>
       ${spark(series && series.values, col)}
     </article>`;

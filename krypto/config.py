@@ -139,11 +139,11 @@ ARMS = {
                "lp_locked_min": 0, "require_no_authority": False, "insiders_max": 10_000,
                "vol24_liq_min": 0, "vol24_liq_max": 500, "h24_max": 5000, "h1_min": -20,
                "m5_min": -4, "m5_max": 3, "m5_txns_min": 4, "m5_bs_min": 0.5, "vol_x_min": 0, "vol_m5_min": 0,
-               "risk_pct": 0.5, "assumed_stop_loss_pct": 4, "max_pos_pct": 12, "max_open": 4,
+               "risk_pct": 0.35, "assumed_stop_loss_pct": 3.2, "max_pos_pct": 6, "max_open": 2,
                "max_pos_liq_pct": 0.3, "slip_cap": 1.2,
-               "sl_pct": 2.6, "sl_cap": 4.5, "sl_vol_k": 1.3,
-               "tp1_pct": 4.0, "tp1_frac": 0.5, "trail_act_pct": 4.0, "trail_pct": 1.6,
-               "stale_min": 20, "stale_gain_pct": 0.8, "time_stop_min": 40, "cooldown_min": 15,
+               "sl_pct": 2.2, "sl_cap": 4.5, "sl_vol_k": 1.35,
+               "tp1_pct": 2.8, "tp1_frac": 0.5, "trail_act_pct": 2.8, "trail_pct": 1.4,
+               "stale_min": 75, "stale_gain_pct": 2.4, "time_stop_min": 90, "cooldown_min": 45,
                "regime_min": 0},
 }
 

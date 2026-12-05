@@ -49,11 +49,11 @@ def signal(m, a):
         if ok:
             flags.append(f"trend 1t {m['ch_h1']:+.0f}% 24t {m['ch_h24']:+.0f}%")
     elif a.signal == "reversion":
-        dip = -4.0 <= m["ch_m5"] <= -0.35 and m["ch_h1"] > -8
-        pop = 0.35 <= m["ch_m5"] <= 2.8 and m["ch_h1"] > -4
-        ok = bool(m.get("major")) and (dip or pop)
+        # A 0.3% pop does not pay the round trip. Only a real dip.
+        dip = -4.0 <= m["ch_m5"] <= -1.0 and m["ch_h1"] > -6
+        ok = bool(m.get("major")) and dip
         if ok:
-            flags.append("major dip" if dip else f"major 5m {m['ch_m5']:+.1f}%")
+            flags.append(f"major dip 5m {m['ch_m5']:+.1f}%")
     elif a.signal == "pullback":
         uptrend = 1.5 <= m["ch_h1"] <= 25 and 4 <= m["ch_h24"] <= 90
         dip = -7.0 <= m["ch_m5"] <= -0.8
@@ -118,6 +118,9 @@ def open_pos(acct, m, s, a, cfg, reason, feats):
     acct["slip_cost"] += s * slip / 100
     acct["last_entry_ts"] = now()
     vol = abs(m.get("ch_m5") or 0.0)
+    if getattr(a, "rug_mode", "") == "major":
+        # 5m noise is too small. Use half the last hour so the stop sits outside the usual swing.
+        vol = max(vol, abs(m.get("ch_h1") or 0.0) * 0.5, 1.5)
     floor = float(a.sl_pct)
     cap = float(getattr(a, "sl_cap", max(floor + 4.0, floor * 1.8)))
     sl_used = min(cap, max(floor, vol * float(getattr(a, "sl_vol_k", 1.15))))
@@ -205,10 +208,12 @@ def manage(acct, pos, m, a, cfg):
     held = (now() - pos["opened"]) / 60
     liq, prev = m["liq"], pos.get("prev_liq") or m["liq"]
     pos["prev_liq"] = liq
-    # 1) liquidity guard (liquidity leads price in real rugs)
-    if prev > 0 and liq < prev * (1 - a.liq_tick_drop_pct / 100):
+    # 1) liquidity guard. On majors a one-tick "empty pool" with a stable price is a bad print, not a rug.
+    major = getattr(a, "rug_mode", "") == "major"
+    price_held = gain > -1.2
+    if prev > 0 and liq < prev * (1 - a.liq_tick_drop_pct / 100) and not (major and price_held):
         return f"LIKVIDITETSVAGT: pool faldt {liq/prev*100-100:.0f}% på én tick → nødexit"
-    if pos["entry_liq"] > 0 and liq < pos["entry_liq"] * (1 - a.liq_drain_pct / 100):
+    if pos["entry_liq"] > 0 and liq < pos["entry_liq"] * (1 - a.liq_drain_pct / 100) and not (major and price_held):
         return f"LIKVIDITETSVAGT: pool {liq/pos['entry_liq']*100-100:.0f}% siden køb → nødexit"
     # 2) stop (gap-realistic: fills at the tick price, which may be far below the stop)
     if px <= pos["sl"]:
@@ -229,9 +234,12 @@ def manage(acct, pos, m, a, cfg):
         if t > pos["sl"]:
             pos["sl"] = t
             pos["trailing"] = True
-    # 5) theta / stale
-    if not pos["tp1_done"] and held >= a.stale_min and peak < a.stale_gain_pct:
-        return f"theta-exit: ikke +{a.stale_gain_pct:g}% inden {a.stale_min} min (top {peak:+.1f}%)"
+    # 5) theta / stale. Majors must clear the round trip (fee + slip) before a scratch counts.
+    need = float(a.stale_gain_pct)
+    if major:
+        need = max(need, cfg.fee_pct * 2 + cfg.base_slippage_pct + 0.6)
+    if not pos["tp1_done"] and held >= a.stale_min and peak < need:
+        return f"theta-exit: ikke +{need:g}% inden {a.stale_min:g} min (top {peak:+.1f}%)"
     if held >= a.time_stop_min:
         return f"tids-stop {a.time_stop_min} min"
     return None
