@@ -1,36 +1,36 @@
 {
   "mode": "samlet",
-  "updated": "6. dec. 2026 kl. 00:19 (Europe/Copenhagen)",
-  "updatedTs": 1796512786.2541924,
-  "lastTick": "6. dec. 2026 kl. 00:19 (Europe/Copenhagen)",
-  "lastTickTs": 1796512785.7748127,
-  "lastTickShort": "6/12 00:19",
+  "updated": "6. dec. 2026 kl. 00:20 (Europe/Copenhagen)",
+  "updatedTs": 1796512848.4886425,
+  "lastTick": "6. dec. 2026 kl. 00:20 (Europe/Copenhagen)",
+  "lastTickTs": 1796512847.9816315,
+  "lastTickShort": "6/12 00:20",
   "running": true,
   "paused": false,
   "pauseReason": "runde 3",
   "start": 1000.0,
   "samlet": {
-    "equity": 954.68,
+    "equity": 955.12,
     "start": 1000.0,
-    "pnlPct": -4.53,
-    "pnlUsd": -45.32,
+    "pnlPct": -4.49,
+    "pnlUsd": -44.88,
     "cash": 902.73,
     "pm": {
-      "n": 21,
+      "n": 22,
       "wins": 7,
-      "usd": -39.39,
-      "open": 2,
-      "invested": 8.02
+      "usd": -43.4,
+      "open": 1,
+      "invested": 4.01
     },
-    "realized": -40.23,
+    "realized": -44.24,
     "fees": 0.55,
     "slip": 0.09,
     "wins": 7,
-    "losses": 15,
+    "losses": 16,
     "band": "køligt",
     "capPct": 30.0,
-    "investedPct": 5.6,
-    "score": 39.9,
+    "investedPct": 6.0,
+    "score": 38.2,
     "strategies": [
       {
         "id": "mellem",
@@ -265,9 +265,19 @@
     ],
     "halted": false,
     "peak": 1000.06,
-    "ddPct": 4.54,
+    "ddPct": 4.49,
     "ddStop": 10.0,
     "log": [
+      {
+        "ts": 1796512847,
+        "kind": "luk",
+        "sym": "SOL 15m Down",
+        "strat": "polymarket",
+        "size": 4.01,
+        "usd": -4.01,
+        "pct": -100.0,
+        "why": "afgjort Up: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende"
+      },
       {
         "ts": 1796512785,
         "kind": "køb",
@@ -799,13 +809,13 @@
       "symbol": "BTC",
       "chain": "cex",
       "size": 49.03,
-      "pnlPct": -2.0,
-      "r": -0.4,
-      "heldMin": 117,
+      "pnlPct": -2.1,
+      "r": -0.42,
+      "heldMin": 118,
       "tp1": false,
       "trailing": false,
       "entry": 43637.777985,
-      "last": 42775.06,
+      "last": 42731.72,
       "stop": 0,
       "slPct": 5.0,
       "url": "https://www.coinbase.com/advanced-trade/spot/BTC-USD",
@@ -818,32 +828,13 @@
       "symbol": "SOL 15m Down",
       "chain": "polymarket",
       "size": 4.01,
-      "pnlPct": -99.9,
+      "pnlPct": 10.7,
       "r": null,
-      "heldMin": 15,
-      "tp1": false,
-      "trailing": false,
-      "entry": 0.57,
-      "last": 0.0005,
-      "stop": 0,
-      "slPct": null,
-      "url": "https://polymarket.com/event/sol-updown-15m-1796511600",
-      "reason": "papir (samlet bot): SOL 15m Down til 0.570. Modellen siger 96 % (kalibreret, rå 82 %; kurs vs. vinduets start, 10 min tilbage), kant 39 point over prisen. Lille beløb: kun en test."
-    },
-    {
-      "acctId": "samlet",
-      "strat": "polymarket",
-      "stratLabel": "Polymarket",
-      "symbol": "SOL 15m Down",
-      "chain": "polymarket",
-      "size": 4.01,
-      "pnlPct": -1.4,
-      "r": null,
-      "heldMin": 0,
+      "heldMin": 1,
       "tp1": false,
       "trailing": false,
       "entry": 0.7,
-      "last": 0.69,
+      "last": 0.775,
       "stop": 0,
       "slPct": null,
       "url": "https://polymarket.com/event/sol-updown-15m-1796512500",
@@ -851,6 +842,22 @@
     }
   ],
   "trades": [
+    {
+      "time": "6/12 00:20",
+      "ts": 1796512846.6653683,
+      "acctId": "samlet",
+      "strat": "polymarket",
+      "stratLabel": "Polymarket",
+      "symbol": "SOL 15m Down",
+      "pnlPct": -100.0,
+      "pnlUsd": -4.01,
+      "r": null,
+      "size": 4.01,
+      "heldMin": 16,
+      "exit": "afgjort Up: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende",
+      "entry": "",
+      "url": "https://polymarket.com/event/sol-updown-15m-1796511600"
+    },
     {
       "time": "6/12 00:16",
       "ts": 1796512600.9351835,
@@ -1351,7 +1358,8 @@
       "00:16",
       "00:17",
       "00:18",
-      "00:19"
+      "00:19",
+      "00:20"
     ],
     "values": [
       1000.0,
@@ -1499,15 +1507,16 @@
       954.83,
       954.85,
       954.76,
-      954.68
+      954.68,
+      955.12
     ]
   },
   "regime": {
-    "score": 39.9,
+    "score": 38.2,
     "label": "kølig",
-    "sol": 1.04,
-    "eth": -4.74,
-    "text": "kølig 40/100 · SOL +1.0% ETH -4.7% (24t) · bredde 32% grønne (1t) · 68 aktive"
+    "sol": -0.31,
+    "eth": -5.11,
+    "text": "kølig 38/100 · SOL -0.3% ETH -5.1% (24t) · bredde 32% grønne (1t) · 66 aktive"
   },
   "round": {
     "n": 3,
@@ -1527,8 +1536,6 @@
     }
   ],
   "tail": [
-    "[12-06 00:11:31] [TICK    ] #133 190 markeder, 0 kandidater, humør køligt 48 (loft 30.0%, investeret 6.4%) | samlet=$956 (10s)",
-    "[12-06 00:12:35] [TICK    ] #134 196 markeder, 1 kandidater, humør køligt 48 (loft 30.0%, investeret 6.4%) | samlet=$956 (11s)",
     "[12-06 00:13:34] [TICK    ] #135 198 markeder, 1 kandidater, humør køligt 47 (loft 30.0%, investeret 6.4%) | samlet=$957 (10s)",
     "[12-06 00:14:48] [SCANNER ] datakilde-fejl: pump.fun last_trade_timestamp: 404 Client Error: Not Found for url: https://frontend-api-v3.pump.fun/coins?offset=0&limit=50&sort=last_trade_timestamp&order=DESC&includeNsfw=false&complete=true",
     "[12-06 00:14:50] [TICK    ] #136 264 markeder, 1 kandidater, humør køligt 40 (loft 30.0%, investeret 6.4%) | samlet=$957 (23s)",
@@ -1540,15 +1547,17 @@
     "[12-06 00:17:54] [TICK    ] #139 248 markeder, 0 kandidater, humør køligt 42 (loft 30.0%, investeret 5.6%) | samlet=$955 (24s)",
     "[12-06 00:18:42] [TICK    ] #140 256 markeder, 0 kandidater, humør køligt 41 (loft 30.0%, investeret 5.6%) | samlet=$955 (11s)",
     "[12-06 00:19:44] [POLYMARKET] KØB SOL 15m Down $4.01 @ 0.700 slip 0.00% | papir (samlet bot): SOL 15m Down til 0.700. Modellen siger 84 % (kalibreret, rå 67 %; kurs vs. vinduets start, 10 min tilbage), kant 14 point over prisen. Lille beløb: kun en test.",
-    "[12-06 00:19:45] [TICK    ] #141 263 markeder, 1 kandidater, humør køligt 40 (loft 30.0%, investeret 5.6%) | samlet=$955 (11s)"
+    "[12-06 00:19:45] [TICK    ] #141 263 markeder, 1 kandidater, humør køligt 40 (loft 30.0%, investeret 5.6%) | samlet=$955 (11s)",
+    "[12-06 00:20:46] [POLYMARKET] LUK SOL 15m Down $-4.01 (-100.0%) | afgjort Up: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende",
+    "[12-06 00:20:47] [TICK    ] #142 255 markeder, 1 kandidater, humør køligt 38 (loft 30.0%, investeret 6.0%) | samlet=$955 (13s)"
   ],
   "agents": {
     "scanner": {
-      "markets": 263,
-      "new": 69,
+      "markets": 255,
+      "new": 49,
       "errors": 0,
       "sources": {
-        "newpool": 99,
+        "newpool": 95,
         "trending": 82,
         "search": 49,
         "pumpfun": 40,
@@ -1561,7 +1570,7 @@
     },
     "regime": {
       "band": "køligt",
-      "score": 39.9,
+      "score": 38.2,
       "cap": 30.0,
       "allowed": [
         "trend",
@@ -1574,15 +1583,15 @@
         "sentiment"
       ],
       "label": "kølig",
-      "sol": 1.04,
-      "eth": -4.74
+      "sol": -0.31,
+      "eth": -5.11
     },
     "signal": {
       "candidates": 1,
       "fails": [
         [
           "likviditet under $25k",
-          115
+          108
         ],
         [
           "ustabil likviditet",
@@ -1619,10 +1628,10 @@
     "majors": {
       "coins": {
         "BTC": {
-          "px": 42775.06,
+          "px": 42731.72,
           "rsi": 41.0,
           "range24": 12.2,
-          "drop": 7.2,
+          "drop": 7.3,
           "grid": false,
           "dca": false,
           "emaUp": false,
@@ -1630,21 +1639,21 @@
           "funding": 11.0
         },
         "ETH": {
-          "px": 1321.19,
-          "rsi": 47.0,
+          "px": 1320.4,
+          "rsi": 46.0,
           "range24": 14.3,
           "drop": 7.8,
           "grid": false,
           "dca": false,
           "emaUp": false,
           "emaCross": false,
-          "funding": 0.6
+          "funding": 0.9
         },
         "SOL": {
-          "px": 56.1,
+          "px": 56.08,
           "rsi": 47.0,
           "range24": 9.4,
-          "drop": 3.6,
+          "drop": 3.7,
           "grid": false,
           "dca": false,
           "emaUp": true,
@@ -1663,66 +1672,76 @@
         "funding",
         "sentiment"
       ],
-      "ts": 1796512784
+      "ts": 1796512846
     },
     "pm": [
       {
-        "m": "SOL 15m",
-        "pUp": 0.165,
-        "raw": 0.333,
+        "m": "ETH 15m",
+        "pUp": 0.046,
+        "raw": 0.188,
         "askUp": null,
-        "askDown": 0.7,
-        "min": 10
+        "askDown": 0.88,
+        "min": 9
       },
       {
         "m": "XRP 15m",
-        "pUp": 0.167,
-        "raw": 0.336,
-        "askUp": 0.26,
-        "askDown": 0.76,
-        "min": 10
+        "pUp": 0.052,
+        "raw": 0.203,
+        "askUp": null,
+        "askDown": 0.88,
+        "min": 9
       },
       {
         "m": "BTC 1h",
-        "pUp": 0.506,
-        "raw": 0.537,
+        "pUp": 0.461,
+        "raw": 0.44,
         "askUp": null,
         "askDown": null,
-        "min": 40
+        "min": 39
       },
       {
         "m": "ETH 1h",
-        "pUp": 0.764,
-        "raw": 0.633,
+        "pUp": 0.532,
+        "raw": 0.558,
         "askUp": null,
         "askDown": null,
-        "min": 40
+        "min": 39
       },
       {
         "m": "SOL 1h",
-        "pUp": 0.499,
-        "raw": 0.491,
+        "pUp": 0.481,
+        "raw": 0.447,
         "askUp": null,
         "askDown": null,
-        "min": 40
+        "min": 39
       },
       {
         "m": "XRP 1h",
-        "pUp": 0.504,
-        "raw": 0.526,
+        "pUp": 0.493,
+        "raw": 0.453,
         "askUp": null,
         "askDown": null,
-        "min": 40
+        "min": 39
       }
     ],
     "risk": {
       "dd": null,
-      "invested": 5.6,
+      "invested": 6.0,
       "cap": 30.0
     },
-    "tickS": 11.1
+    "tickS": 13.0
   },
   "feed": [
+    {
+      "t": "00:20",
+      "agent": "TICK",
+      "text": "#142 255 markeder, 1 kandidater, humør køligt 38 (loft 30.0%, investeret 6.0%) | samlet=$955 (13s)"
+    },
+    {
+      "t": "00:20",
+      "agent": "POLYMARK",
+      "text": "] LUK SOL 15m Down $-4.01 (-100.0%) | afgjort Up: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende"
+    },
     {
       "t": "00:19",
       "agent": "TICK",
@@ -1862,16 +1881,6 @@
       "t": "00:01",
       "agent": "TICK",
       "text": "#123 199 markeder, 1 kandidater, humør køligt 48 (loft 30.0%, investeret 6.3%) | samlet=$967 (11s)"
-    },
-    {
-      "t": "00:01",
-      "agent": "POLYMARK",
-      "text": "] LUK ETH 1h Down $+2.77 (+69.1%) | afgjort Down: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende"
-    },
-    {
-      "t": "00:01",
-      "agent": "POLYMARK",
-      "text": "] LUK BTC 1h Down $+1.47 (+36.7%) | afgjort Down: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende"
     }
   ],
   "prev": {
@@ -1987,7 +1996,7 @@
       }
     ]
   },
-  "markets": 263,
+  "markets": 255,
   "candidates": [
     {
       "sym": "JOB",
@@ -1997,7 +2006,7 @@
   "marketFails": [
     [
       "likviditet under $25k",
-      115
+      108
     ],
     [
       "ustabil likviditet",
