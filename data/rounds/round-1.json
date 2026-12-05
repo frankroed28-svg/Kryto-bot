@@ -1,0 +1,690 @@
+{
+ "n": 1,
+ "start": "2026-12-04T15:40:53Z",
+ "end": "2026-12-05T15:40:53Z",
+ "startCph": "2026-12-04 16:40",
+ "endCph": "2026-12-05 16:40",
+ "finishedAt": "2026-12-05T16:00:58Z",
+ "leaderboard": [
+  {
+   "id": "trend",
+   "label": "Trend",
+   "equity": 1009.02,
+   "pnlPct": 0.9,
+   "wins": 5,
+   "losses": 3
+  },
+  {
+   "id": "momentum",
+   "label": "Momentum",
+   "equity": 954.34,
+   "pnlPct": -4.57,
+   "wins": 15,
+   "losses": 17
+  },
+  {
+   "id": "scalper",
+   "label": "Scalping",
+   "equity": 946.95,
+   "pnlPct": -5.31,
+   "wins": 14,
+   "losses": 26
+  },
+  {
+   "id": "vild",
+   "label": "Tidlig",
+   "equity": 562.57,
+   "pnlPct": -6.66,
+   "wins": 23,
+   "losses": 39
+  },
+  {
+   "id": "forsigtig",
+   "label": "Forsigtig",
+   "equity": 558.64,
+   "pnlPct": -6.71,
+   "wins": 18,
+   "losses": 29
+  },
+  {
+   "id": "majors",
+   "label": "Store mønter",
+   "equity": 114.23,
+   "pnlPct": -21.39,
+   "wins": 2,
+   "losses": 91
+  },
+  {
+   "id": "polymarket",
+   "label": "Polymarket",
+   "equity": 76.32,
+   "pnlPct": -37.81,
+   "wins": 251,
+   "losses": 183
+  },
+  {
+   "id": "leder",
+   "label": "Følg lederen",
+   "equity": 31.56,
+   "pnlPct": -96.84,
+   "wins": 2,
+   "losses": 7
+  },
+  {
+   "id": "sweetspot",
+   "label": "Mellem-pool",
+   "equity": 1568.31,
+   "pnlPct": -139.43,
+   "wins": 17,
+   "losses": 20
+  }
+ ],
+ "accounts": {
+  "live": {
+   "label": "Dip-køb",
+   "equity": 1002.9,
+   "wins": 1,
+   "losses": 0,
+   "best": null,
+   "worst": null,
+   "learned": {}
+  },
+  "forsigtig": {
+   "label": "Forsigtig",
+   "equity": 558.64,
+   "wins": 18,
+   "losses": 29,
+   "best": {
+    "symbol": "EVAA",
+    "pnlPct": 6.75
+   },
+   "worst": {
+    "symbol": "988",
+    "pnlPct": -39.51
+   },
+   "learned": {
+    "time_stop_min": 39,
+    "sl_pct": 10.0,
+    "max_pos_pct": 4.0,
+    "min_age_min": 100,
+    "m5_min": 2.37,
+    "vol_x_min": 2.77
+   }
+  },
+  "momentum": {
+   "label": "Momentum",
+   "equity": 954.34,
+   "wins": 15,
+   "losses": 17,
+   "best": {
+    "symbol": "羊太子",
+    "pnlPct": 13.87
+   },
+   "worst": {
+    "symbol": "羊太子",
+    "pnlPct": -23.36
+   },
+   "learned": {
+    "sl_pct": 12.0,
+    "max_pos_pct": 5.4,
+    "time_stop_min": 39,
+    "tp1_pct": 7.99,
+    "m5_min": 1.74
+   }
+  },
+  "sweetspot": {
+   "label": "Mellem-pool",
+   "equity": 1568.31,
+   "wins": 17,
+   "losses": 20,
+   "best": {
+    "symbol": "miao",
+    "pnlPct": 87.59
+   },
+   "worst": {
+    "symbol": "$SUSDUCK",
+    "pnlPct": -99.03
+   },
+   "learned": {
+    "sl_pct": 12.01,
+    "max_pos_pct": 5.0,
+    "time_stop_min": 39,
+    "m5_min": 4.0,
+    "min_liq": 40000
+   }
+  },
+  "vild": {
+   "label": "Tidlig",
+   "equity": 562.57,
+   "wins": 23,
+   "losses": 39,
+   "best": {
+    "symbol": "EVAA",
+    "pnlPct": 6.62
+   },
+   "worst": {
+    "symbol": "VOLTAGEMS",
+    "pnlPct": -18.49
+   },
+   "learned": {
+    "sl_pct": 12.03,
+    "max_pos_pct": 4.0,
+    "time_stop_min": 39,
+    "min_age_min": 90,
+    "tp1_pct": 8.0,
+    "m5_min": 2.37
+   }
+  },
+  "trend": {
+   "label": "Trend",
+   "equity": 1009.02,
+   "wins": 5,
+   "losses": 3,
+   "best": {
+    "symbol": "EVAA",
+    "pnlPct": 6.73
+   },
+   "worst": {
+    "symbol": "QI",
+    "pnlPct": -0.15
+   },
+   "learned": {
+    "sl_pct": 12.0,
+    "trail_pct": 4.99,
+    "time_stop_min": 40,
+    "max_pos_pct": 6.01,
+    "m5_min": 1.48
+   }
+  },
+  "scalper": {
+   "label": "Scalping",
+   "equity": 946.95,
+   "wins": 14,
+   "losses": 26,
+   "best": {
+    "symbol": "miao",
+    "pnlPct": 80.04
+   },
+   "worst": {
+    "symbol": "miao",
+    "pnlPct": -34.05
+   },
+   "learned": {
+    "time_stop_min": 39,
+    "sl_pct": 6.5,
+    "max_pos_pct": 4.0,
+    "m5_min": 1.5
+   }
+  },
+  "majors": {
+   "label": "Store mønter",
+   "equity": 114.23,
+   "wins": 2,
+   "losses": 91,
+   "best": {
+    "symbol": "JUP",
+    "pnlPct": 2.15
+   },
+   "worst": {
+    "symbol": "WETH",
+    "pnlPct": -8.29
+   },
+   "learned": {
+    "time_stop_min": 75,
+    "sl_pct": 4.5,
+    "tp1_pct": 6.0,
+    "stale_min": 120,
+    "max_pos_pct": 4.0
+   }
+  },
+  "polymarket": {
+   "label": "Polymarket",
+   "equity": 76.32,
+   "wins": 251,
+   "losses": 183,
+   "best": {
+    "symbol": "BTC 15m Down",
+    "pnlPct": 45.48
+   },
+   "worst": {
+    "symbol": "BTC 15m Down",
+    "pnlPct": -100.0
+   },
+   "learned": {}
+  },
+  "leder": {
+   "label": "Følg lederen",
+   "equity": 31.56,
+   "wins": 2,
+   "losses": 7,
+   "best": {
+    "symbol": "EVAA",
+    "pnlPct": 5.25
+   },
+   "worst": {
+    "symbol": "EI",
+    "pnlPct": -99.02
+   },
+   "learned": {}
+  }
+ },
+ "knowledge": [
+  {
+   "ts": 1796482808.0315692,
+   "acct": "momentum",
+   "text": "Momentum: long giver -4,6% i snit over 8 handler, prøver short. Holder pause med long i 45 min."
+  },
+  {
+   "ts": 1796482934.5376499,
+   "acct": "leder",
+   "text": "Følg lederen: skifter fra Trend til Mellem-pool ($1.305 mod $994)"
+  },
+  {
+   "ts": 1796483059.5203857,
+   "acct": "sweetspot",
+   "text": "Mellem-pool: +50,5% · 10/8 · gevinst +10,8% mod tab -25,0%. Fører. Holder grebene."
+  },
+  {
+   "ts": 1796483248.8317285,
+   "acct": "leder",
+   "text": "Følg lederen: skifter fra Mellem-pool til Trend ($1.002 mod $633)"
+  },
+  {
+   "ts": 1796483250.0543532,
+   "acct": "leder",
+   "text": "Følg lederen: long giver -47,0% i snit over 7 handler, prøver short. Holder pause med long i 45 min."
+  },
+  {
+   "ts": 1796483314.227623,
+   "acct": "sweetspot",
+   "text": "Mellem-pool: -55,9% · 12/11 · gevinst +20,0% mod tab -39,5%. reparation, lille størrelse mod Trend: stop 12,1→12,0, størrelse 5,0→5,5 størrelse i bund"
+  },
+  {
+   "ts": 1796483492.7853608,
+   "acct": "hold",
+   "text": "PROFIT-MÅL: Holdet står $6.869 af $9.000 (-23,7%). Vi tjener ikke nok. For at nå over start inden slut skal vi tjene $4.355 i timen, og vi tjente -$1.171 den seneste time. Find handler, lær af vinderne, og drop det, der taber."
+  },
+  {
+   "ts": 1796483566.6403508,
+   "acct": "sweetspot",
+   "text": "Mellem-pool: -72,4% · 12/12 · gevinst +20,0% mod tab -39,5%. reparation, lille størrelse mod Trend: stop 12,0→12,0, størrelse 5,0→5,5 størrelse i bund"
+  },
+  {
+   "ts": 1796483631.5282114,
+   "acct": "sweetspot",
+   "text": "Mellem-pool: -69,2% · 12/13 · gevinst +20,0% mod tab -37,0%. reparation, lille størrelse mod Trend: stop 12,0→12,0, størrelse 5,0→5,5 størrelse i bund"
+  },
+  {
+   "ts": 1796483681.397078,
+   "acct": "lab",
+   "text": "Forsigtig: Dip-mellem 2/1, snit +1.0%. Prøven bliver. Størrelsen op."
+  },
+  {
+   "ts": 1796483681.3970983,
+   "acct": "lab",
+   "text": "Tidlig: Dip-mellem 3/1, snit +1.4%. Prøven bliver. Størrelsen op."
+  },
+  {
+   "ts": 1796483681.3971062,
+   "acct": "lab",
+   "text": "Trend: Dip-mellem 2/1, snit +4.0%. Prøven bliver. Størrelsen op."
+  },
+  {
+   "ts": 1796483691.9204774,
+   "acct": "sweetspot",
+   "text": "Mellem-pool: -92,1% · 12/14 · gevinst +20,0% mod tab -41,4%. reparation, lille størrelse mod Trend: størrelse 5,0→5,5, 5m-krav 4 min→2 min størrelse i bund"
+  },
+  {
+   "ts": 1796484197.7921393,
+   "acct": "forsigtig",
+   "text": "Forsigtig: -6,5% · 16/29 · gevinst +3,6% mod tab -5,8%. mod Trend: størrelse 4,0→4,9, min. alder 81 min→85 min størrelse ned strammere min. alder"
+  },
+  {
+   "ts": 1796484197.792201,
+   "acct": "momentum",
+   "text": "Momentum: -4,3% · 13/17 · gevinst +6,3% mod tab -10,1%. mod Trend: delvis gevinst 8,0→8,0, størrelse 4,0→4,9"
+  },
+  {
+   "ts": 1796484197.792277,
+   "acct": "sweetspot",
+   "text": "Mellem-pool: -120,4% · 14/17 · gevinst +22,3% mod tab -43,7%. reparation, lille størrelse mod Trend: størrelse 5,0→5,5, 5m-krav 4 min→2 min størrelse i bund"
+  },
+  {
+   "ts": 1796484197.7923687,
+   "acct": "vild",
+   "text": "Tidlig: -6,5% · 21/39 · gevinst +8,0% mod tab -7,7%. mod Trend: stop 12,1→12,1, størrelse 4,0→4,9 størrelse ned strammere min. alder"
+  },
+  {
+   "ts": 1796484197.7923906,
+   "acct": "trend",
+   "text": "Trend: +1,3% · 3/3 · gevinst +5,8% mod tab -3,9%. Fører. Holder grebene."
+  },
+  {
+   "ts": 1796484197.7924552,
+   "acct": "scalper",
+   "text": "Scalping: -5,4% · 12/26 · gevinst +12,1% mod tab -9,1%. mod Trend: størrelse 4,0→4,9, 5m-krav 1 min→1 min størrelse ned strammere 5m-krav"
+  },
+  {
+   "ts": 1796484197.7925842,
+   "acct": "polymarket",
+   "text": "Polymarket: -37,8% · 251/183 · gevinst +56,4% mod tab -100,0%. reparation, lille størrelse"
+  },
+  {
+   "ts": 1796484629.2433815,
+   "acct": "forsigtig",
+   "text": "Forsigtig: har ikke købt i 15 min. Sult 2/4: løsner mine indgangskrav 30 %."
+  },
+  {
+   "ts": 1796484629.2433891,
+   "acct": "momentum",
+   "text": "Momentum: har ikke købt i 15 min. Sult 2/4: løsner mine indgangskrav 30 %."
+  },
+  {
+   "ts": 1796484629.2433965,
+   "acct": "vild",
+   "text": "Tidlig: har ikke købt i 15 min. Sult 2/4: løsner mine indgangskrav 30 %."
+  },
+  {
+   "ts": 1796484629.2433999,
+   "acct": "trend",
+   "text": "Trend: har ikke købt i 15 min. Sult 2/4: løsner mine indgangskrav 30 %."
+  },
+  {
+   "ts": 1796485008.4918382,
+   "acct": "lab",
+   "text": "Momentum: Dip-mellem 4/0, snit +6.0%. Prøven bliver. Størrelsen op."
+  },
+  {
+   "ts": 1796485008.492025,
+   "acct": "scalper",
+   "text": "Scalping: har ikke købt i 15 min. Sult 2/4: løsner mine indgangskrav 30 %."
+  },
+  {
+   "ts": 1796485071.9414208,
+   "acct": "sweetspot",
+   "text": "Mellem-pool: har ikke købt i 15 min. Sult 2/4: løsner mine indgangskrav 30 %."
+  },
+  {
+   "ts": 1796485080.7430804,
+   "acct": "hold",
+   "text": "Afstemning: 5 mod 0 for stop-afstand ned. ×0,9 → ×0,8."
+  },
+  {
+   "ts": 1796485322.23969,
+   "acct": "hold",
+   "text": "PROFIT-MÅL: Holdet står $5.808 af $9.000 (-35,5%). Vi tjener ikke nok. For at nå over start inden slut skal vi tjene $31.917 i timen, og vi tjente -$2.192 den seneste time. Find handler, lær af vinderne, og drop det, der taber."
+  },
+  {
+   "ts": 1796485513.3924375,
+   "acct": "forsigtig",
+   "text": "Forsigtig: har ikke købt i 30 min. Sult 3/4: løsner mine indgangskrav 45 %."
+  },
+  {
+   "ts": 1796485513.3924448,
+   "acct": "momentum",
+   "text": "Momentum: har ikke købt i 30 min. Sult 3/4: løsner mine indgangskrav 45 %."
+  },
+  {
+   "ts": 1796485513.3924499,
+   "acct": "vild",
+   "text": "Tidlig: har ikke købt i 30 min. Sult 3/4: løsner mine indgangskrav 45 %."
+  },
+  {
+   "ts": 1796485513.392453,
+   "acct": "trend",
+   "text": "Trend: har ikke købt i 30 min. Sult 3/4: løsner mine indgangskrav 45 %."
+  },
+  {
+   "ts": 1796485521.5261686,
+   "acct": "momentum",
+   "text": "Momentum: long giver -4,6% i snit over 8 handler, short giver +6,0%. Holder pause med long i 45 min."
+  },
+  {
+   "ts": 1796485888.1390028,
+   "acct": "scalper",
+   "text": "Scalping: har ikke købt i 30 min. Sult 3/4: løsner mine indgangskrav 45 %."
+  },
+  {
+   "ts": 1796485960.9451385,
+   "acct": "leder",
+   "text": "Følg lederen: long giver -46,9% i snit over 8 handler, short giver +5,2%. Holder pause med long i 45 min."
+  },
+  {
+   "ts": 1796486024.8692222,
+   "acct": "forsigtig",
+   "text": "Forsigtig: -6,7% · 18/29 · gevinst +3,9% mod tab -5,8%. mod Trend: størrelse 4,0→4,9, min. alder 105 min→80 min størrelse ned strammere min. alder"
+  },
+  {
+   "ts": 1796486024.8692803,
+   "acct": "momentum",
+   "text": "Momentum: -4,6% · 15/17 · gevinst +6,3% mod tab -10,1%. mod Trend: delvis gevinst 8,0→8,0, størrelse 4,9→5,4"
+  },
+  {
+   "ts": 1796486024.8693533,
+   "acct": "sweetspot",
+   "text": "Mellem-pool: -139,4% · 17/20 · gevinst +23,5% mod tab -41,6%. reparation, lille størrelse mod Trend: størrelse 5,0→5,5, 5m-krav 4 min→2 min størrelse i bund"
+  },
+  {
+   "ts": 1796486024.869439,
+   "acct": "vild",
+   "text": "Tidlig: -6,7% · 23/39 · gevinst +7,8% mod tab -7,7%. mod Trend: stop 12,1→12,0, størrelse 4,0→4,9 størrelse ned strammere min. alder"
+  },
+  {
+   "ts": 1796486024.869457,
+   "acct": "trend",
+   "text": "Trend: +0,9% · 5/3 · gevinst +5,8% mod tab -3,9%. Fører. Holder grebene."
+  },
+  {
+   "ts": 1796486024.8695166,
+   "acct": "scalper",
+   "text": "Scalping: -5,3% · 14/26 · gevinst +12,2% mod tab -9,1%. mod Trend: størrelse 4,0→4,9, 5m-krav 1 min→1 min størrelse ned strammere 5m-krav"
+  },
+  {
+   "ts": 1796486080.6974897,
+   "acct": "sweetspot",
+   "text": "Mellem-pool: har ikke købt i 15 min. Sult 2/4: løsner mine indgangskrav 30 %."
+  },
+  {
+   "ts": 1796486339.912182,
+   "acct": "hold",
+   "text": "Afstemning: 5 mod 3 for positionsstørrelse op. ×1,9 → ×2,0."
+  },
+  {
+   "ts": 1796486395.0630977,
+   "acct": "forsigtig",
+   "text": "Forsigtig: har ikke købt i 45 min. Sult 4/4: løsner mine indgangskrav 60 %."
+  },
+  {
+   "ts": 1796486395.063105,
+   "acct": "momentum",
+   "text": "Momentum: har ikke købt i 45 min. Sult 4/4: løsner mine indgangskrav 60 %."
+  },
+  {
+   "ts": 1796486395.0631099,
+   "acct": "vild",
+   "text": "Tidlig: har ikke købt i 45 min. Sult 4/4: løsner mine indgangskrav 60 %."
+  },
+  {
+   "ts": 1796486395.0631132,
+   "acct": "trend",
+   "text": "Trend: har ikke købt i 45 min. Sult 4/4: løsner mine indgangskrav 60 %."
+  }
+ ],
+ "learned": {
+  "majors": {
+   "time_stop_min": 75,
+   "sl_pct": 4.5,
+   "tp1_pct": 6.0,
+   "stale_min": 120,
+   "max_pos_pct": 4.0
+  },
+  "forsigtig": {
+   "time_stop_min": 39,
+   "sl_pct": 10.0,
+   "max_pos_pct": 4.0,
+   "min_age_min": 100,
+   "m5_min": 2.37,
+   "vol_x_min": 2.77
+  },
+  "vild": {
+   "sl_pct": 12.03,
+   "max_pos_pct": 4.0,
+   "time_stop_min": 39,
+   "min_age_min": 90,
+   "tp1_pct": 8.0,
+   "m5_min": 2.37
+  },
+  "sweetspot": {
+   "sl_pct": 12.01,
+   "max_pos_pct": 5.0,
+   "time_stop_min": 39,
+   "m5_min": 4.0,
+   "min_liq": 40000
+  },
+  "momentum": {
+   "sl_pct": 12.0,
+   "max_pos_pct": 5.4,
+   "time_stop_min": 39,
+   "tp1_pct": 7.99,
+   "m5_min": 1.74
+  },
+  "scalper": {
+   "time_stop_min": 39,
+   "sl_pct": 6.5,
+   "max_pos_pct": 4.0,
+   "m5_min": 1.5
+  },
+  "trend": {
+   "sl_pct": 12.0,
+   "trail_pct": 4.99,
+   "time_stop_min": 40,
+   "max_pos_pct": 6.01,
+   "m5_min": 1.48
+  }
+ },
+ "lab": {
+  "tried": [
+   {
+    "acct": "forsigtig",
+    "id": "mellem-exit",
+    "label": "Mellem-exit",
+    "status": "dropped",
+    "n": 4,
+    "wins": 3,
+    "losses": 1,
+    "sumPct": -27.1
+   },
+   {
+    "acct": "momentum",
+    "id": "breakout",
+    "label": "Breakout",
+    "status": "dropped",
+    "n": 3,
+    "wins": 1,
+    "losses": 2,
+    "sumPct": -16.36
+   },
+   {
+    "acct": "vild",
+    "id": "dip-mellem",
+    "label": "Dip-mellem",
+    "status": "promoted",
+    "n": 6,
+    "wins": 5,
+    "losses": 1,
+    "sumPct": 17.4
+   },
+   {
+    "acct": "trend",
+    "id": "dip-mellem",
+    "label": "Dip-mellem",
+    "status": "promoted",
+    "n": 5,
+    "wins": 4,
+    "losses": 1,
+    "sumPct": 23.62
+   },
+   {
+    "acct": "scalper",
+    "id": "breakout",
+    "label": "Breakout",
+    "status": "dropped",
+    "n": 3,
+    "wins": 1,
+    "losses": 2,
+    "sumPct": -7.63
+   },
+   {
+    "acct": "majors",
+    "id": "major-dip",
+    "label": "Major-dip",
+    "status": "dropped",
+    "n": 4,
+    "wins": 1,
+    "losses": 3,
+    "sumPct": -13.4
+   },
+   {
+    "acct": "polymarket",
+    "id": "sen-kontrakt",
+    "label": "Sen-kontrakt",
+    "status": "promoted",
+    "n": 19,
+    "wins": 13,
+    "losses": 6,
+    "sumPct": -95.28
+   },
+   {
+    "acct": "majors",
+    "id": "major-trend",
+    "label": "Major-trend",
+    "status": "trial",
+    "n": 0,
+    "wins": 0,
+    "losses": 0,
+    "sumPct": 0.0
+   },
+   {
+    "acct": "forsigtig",
+    "id": "dip-mellem",
+    "label": "Dip-mellem",
+    "status": "promoted",
+    "n": 5,
+    "wins": 4,
+    "losses": 1,
+    "sumPct": 14.6
+   },
+   {
+    "acct": "scalper",
+    "id": "mellem-exit",
+    "label": "Mellem-exit",
+    "status": "promoted",
+    "n": 18,
+    "wins": 9,
+    "losses": 9,
+    "sumPct": -23.37
+   },
+   {
+    "acct": "momentum",
+    "id": "mellem-exit",
+    "label": "Mellem-exit",
+    "status": "dropped",
+    "n": 5,
+    "wins": 3,
+    "losses": 2,
+    "sumPct": -20.76
+   },
+   {
+    "acct": "momentum",
+    "id": "dip-mellem",
+    "label": "Dip-mellem",
+    "status": "promoted",
+    "n": 4,
+    "wins": 4,
+    "losses": 0,
+    "sumPct": 23.83
+   }
+  ],
+  "sittingOut": []
+ }
+}
