@@ -27,7 +27,9 @@
     --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; }
+  .wrap, .card, .acct, .stat, .trow, .pos { min-width: 0; }
+  .wrap * { overflow-wrap: anywhere; }
   body {
     background: var(--bg);
     color: var(--ink);
@@ -144,11 +146,40 @@
   .agent:first-child { border-top: 0; }
   .agent .nm { font-weight: 700; }
   .agent .badge { margin-left: auto; }
-  .logbox { background: #22211D; color: #CFE0C2; border-radius: 12px; padding: 10px 12px; font: 12px/1.55 var(--mono); overflow-x: auto; }
+  .logbox { background: #22211D; color: #CFE0C2; border-radius: 12px; padding: 10px 12px; font: 12px/1.55 var(--mono); }
   .logbox div { white-space: pre-wrap; word-break: break-word; }
   .talk div { font-size: 13px; padding: 4px 0; border-top: 1px solid var(--line); }
   .talk div:first-child { border-top: 0; }
   .foot { margin-top: 22px; font-size: 12px; color: var(--mute); display: flex; flex-wrap: wrap; gap: 6px 14px; }
+
+  /* samlet bot */
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; min-width: 0; }
+  .kpi .v { font-size: 18px; font-weight: 700; margin-top: 3px; }
+  .kpi .s { font-size: 12px; color: var(--mute); margin-top: 2px; }
+  .bar { position: relative; height: 10px; border-radius: 99px; background: #ECE9E1; margin-top: 8px; overflow: hidden; }
+  .bar b { position: absolute; left: 0; top: 0; bottom: 0; background: var(--blue); border-radius: 99px; }
+  .bar i { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--ink); }
+  .strats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .strat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; min-width: 0; }
+  .strat h3 { margin: 0; font-size: 15px; }
+  .strat .row2 { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--mute); margin-top: 6px; }
+  .strat .row2 b { color: var(--ink); }
+  .rules { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
+  .rules li { margin: 3px 0; }
+  .lrow { border-top: 1px solid var(--line); }
+  .lrow:first-child { border-top: 0; }
+  .lrow > button { width: 100%; background: none; border: 0; padding: 9px 2px; cursor: pointer; text-align: left;
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+  .lrow .k { font-size: 10px; font-weight: 700; letter-spacing: .05em; padding: 2px 6px; border-radius: 6px; background: #ECE9E1; color: var(--mute); }
+  .lrow .k.buy { background: var(--blue-bg); color: var(--blue); }
+  .lrow .k.win { background: var(--green-bg); color: var(--green); }
+  .lrow .k.loss { background: var(--red-bg); color: var(--red); }
+  .lrow .t { min-width: 0; }
+  .lrow .t div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lrow .more { display: none; padding: 0 2px 10px; font-size: 13px; }
+  .lrow.open .more { display: block; }
+  @media (max-width: 820px) { .strats { grid-template-columns: 1fr; } .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
   /* sheet */
   .scrim { position: fixed; inset: 0; background: rgba(23,21,15,.38); z-index: 20; opacity: 0; pointer-events: none; transition: opacity .18s; }
@@ -213,7 +244,7 @@ const LOCAL = "data.json";
 const COLORS = {
   forsigtig: "#1F7A48", momentum: "#2B6B8A", sweetspot: "#B07A1E", vild: "#C23A30",
   trend: "#6B4C9A", scalper: "#1F8A7A", majors: "#3D4C8A", polymarket: "#D0621B",
-  leder: "#17150F"
+  leder: "#17150F", samlet: "#2B6B8A"
 };
 
 let snap = null;
@@ -352,9 +383,172 @@ function voteCard(S) {
   </section>`;
 }
 
+/* ---------- samlet bot ---------- */
+function rTxt(x) { const n = num(x, 0); return (n > 0 ? "+" : n < 0 ? "-" : "") + fmt(n, 2) + "R"; }
+function btLine(b) {
+  if (!b || !b.n) return `<span class="mute">ingen backtest-handler</span>`;
+  return `backtest <b>${esc(b.n)}</b> handler · PF <b class="${num(b.pf, 0) >= 1.1 ? "win" : "loss"}">${esc(fmt(num(b.pf, 0), 2))}</b> · ${esc(fmt(num(b.winRate, 0), 0))} % vundet · ${esc(rTxt(b.avgR))} pr. handel`;
+}
+function stratCard(x, live) {
+  const st = x.stats || {};
+  const w = num(x.weight, 0) * 100;
+  const status = live
+    ? (x.active ? `<span class="pill">aktiv · ${esc(fmt(w, 0))} % af loftet</span>` : `<span class="pill idle">hviler i dette humør</span>`)
+    : "";
+  const size = x.approved ? `<span class="pill blue">fuld størrelse</span>` : `<span class="pill warn">25 % størrelse</span>`;
+  return `<div class="strat">
+    <h3>${esc(x.label)}</h3>
+    <div class="mute" style="font-size:12px;margin-top:2px">${esc(x.desc)} · stop -${esc(fmt(num(x.slPct, 0), 0))} % = 1R</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${status}${size}${live && x.open ? `<span class="pill blue">${esc(x.open)} åben</span>` : ""}</div>
+    ${live ? `<div class="row2"><span>egne handler</span><span><b>${esc(st.n || 0)}</b>${st.n ? ` · PF <b>${esc(fmt(num(st.pf, 0), 2))}</b> · ${esc(fmt(num(st.winRate, 0), 0))} % · ${esc(rTxt(st.sumR))}` : ""}</span></div>` : ""}
+    <div class="row2" style="display:block">${btLine(x.backtest)}</div>
+    <div class="mute" style="font-size:11px;margin-top:4px">${esc(x.approvedWhy || "")}</div>
+  </div>`;
+}
+function logRow(r, i) {
+  const key = "log:" + r.ts + ":" + (r.sym || "") + ":" + i;
+  const open = openRows.has(key);
+  const k = r.kind === "køb" ? `<span class="k buy">KØB</span>` : r.kind === "luk" ? `<span class="k ${num(r.r, 0) > 0 ? "win" : "loss"}">LUK</span>` : `<span class="k">SPRING</span>`;
+  const right = r.kind === "luk" ? `<b class="${cls(num(r.r, 0))}">${esc(rTxt(r.r))}</b>` : r.kind === "køb" ? `<b>${esc(money(r.size))}</b>` : "";
+  const t = new Date(num(r.ts, 0) * 1000).toLocaleTimeString("da-DK", { hour: "2-digit", minute: "2-digit" });
+  const strat = { mellem: "Mellem-pool-trend", dyk: "Dyk i optrend", trend: "Trend-følger" }[r.strat] || r.strat || "";
+  return `<div class="lrow${open ? " open" : ""}"><button type="button" data-toggle="${esc(key)}" aria-expanded="${open}">
+      ${k}<span class="t"><div><b>${esc(r.sym || "")}</b> <span class="mute">${esc(strat)}</span></div><div class="mute" style="font-size:12px">${esc(t)} · ${esc(r.why || "")}</div></span>${right}
+    </button><div class="more"><p style="margin:4px 0 0">${esc(r.why || "")}</p></div></div>`;
+}
+function prevCard(P, title) {
+  if (!P) return "";
+  const t = P.total || {};
+  const rows = arr(P.leaderboard).map((r) => `<div class="rule" style="grid-template-columns:minmax(0,1fr) auto auto">
+      <span>${esc(r.label)}</span><b class="${cls(num(r.pnlUsd, 0))}">${esc(moneySigned(r.pnlUsd))}</b><span class="mute">${esc(r.wins)}/${esc(r.losses)}</span></div>`).join("");
+  return `<details class="card" data-d="prev${esc(P.n)}">
+    <summary><span class="lbl">${esc(title || ("Runde " + P.n))} · ${t.equity != null ? esc(money(t.equity)) + " (" + esc(pct(t.pnlPct)) + ")" : ""}</span></summary>
+    <div class="body">
+      <div class="mute" style="font-size:12px">${esc(P.startCph || "")} – ${esc(P.endCph || "")} · egen gevinst/tab pr. konto (flyttet kapital tæller ikke)</div>
+      <div style="margin-top:6px">${rows}</div>
+      ${arr(P.lessons).length ? `<div class="lbl" style="margin-top:10px">Lektier</div><ul class="rules">${arr(P.lessons).map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}
+    </div></details>`;
+}
+function nextCard(N) {
+  if (!N) return "";
+  const pmb = (N.backtest || {}).polymarket || {};
+  return `<section class="card" style="margin-top:14px">
+    <div class="lbl">Næste runde: ÉN samlet bot</div>
+    <div style="margin-top:6px;font-size:14px">Starter med ${esc(money(N.start))}: ${esc(money(N.start - N.pmStart))} til krypto og ${esc(money(N.pmStart))} til en lille Polymarket-test. Botten står på pause, indtil du trykker <b>start</b>.</div>
+    <div class="strats" style="margin-top:10px">${arr(N.strategies).map((x) => stratCard(x, false)).join("")}</div>
+    ${pmb.windows ? `<div class="mute" style="font-size:12px;margin-top:8px">Polymarket-model, backtest: ${esc(pmb.windows)} vinduer, Brier ${esc(fmt(num(pmb.brier, 0), 3))}${pmb.strong ? ` · når modellen er ≥80 % sikker, rammer den ${esc(fmt(num(pmb.strong.hitRate, 0), 1))} % (${esc(pmb.strong.n)} gange)` : ""}.</div>` : ""}
+    <details style="margin-top:8px"><summary class="mute" style="cursor:pointer;font-size:13px">Faste regler</summary><ul class="rules">${arr(N.rules).map((r) => `<li>${esc(r)}</li>`).join("")}</ul></details>
+    ${(N.backtest || {}).note ? `<div class="mute" style="font-size:11px;margin-top:6px">${esc(N.backtest.note)}</div>` : ""}
+  </section>`;
+}
+
+function renderSamlet(S) {
+  const B = S.samlet || {};
+  const rnd = S.round || {};
+  const ended = !!rnd.ended;
+  const pill = ended ? `<span class="pill bad">Runde slut</span>`
+    : B.halted ? `<span class="pill bad"><i></i>Drawdown-stop</span>`
+    : rnd.winding ? `<span class="pill warn"><i></i>Salgsvindue</span>`
+    : S.running ? `<span class="pill run"><i></i>Kører</span>` : `<span class="pill bad"><i></i>Pause</span>`;
+  const cap = num(B.capPct, 0), inv = num(B.investedPct, 0);
+  const S2 = { curve: { t: arr(S.curve && S.curve.t), series: [{ id: "samlet", label: "Samlet", values: arr(S.curve && S.curve.values) }] }, start: num(S.start, 1000) };
+  const pos = arr(S.positions);
+  const posHtml = pos.length ? pos.map((x) => `<div class="pos">
+      <div class="hd"><span>${esc(x.symbol)} <span class="mute" style="font-weight:400;font-size:12px">${esc(x.stratLabel)}</span></span>
+        <span class="${cls(num(x.pnlPct, 0))}">${esc(pct(x.pnlPct))}${x.r != null ? " · " + esc(rTxt(x.r)) : ""}</span></div>
+      <div class="facts"><span>${esc(money(x.size))}</span><span>${esc(held(x.heldMin))}</span>${x.slPct ? `<span>stop -${esc(fmt(num(x.slPct, 0), 1))} %</span>` : ""}
+        ${x.tp1 ? "<span>halvt solgt ved +2R</span>" : ""}${x.trailing ? "<span>trailing</span>" : ""}
+        ${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">DexScreener ↗</a>` : ""}</div>
+    </div>`).join("") : `<div class="empty">ingen åbne positioner${cap ? " · " + esc(fmt(100 - inv, 0)) + " % står i kontanter" : ""}</div>`;
+  const trades = arr(S.trades);
+  const tradeHtml = trades.length ? `<div class="tlist">${trades.slice(0, 60).map((t, i) => {
+      const key = "st:" + t.ts + ":" + i;
+      const open = openRows.has(key);
+      return `<div class="trow${open ? " open" : ""}"><button type="button" data-toggle="${esc(key)}" aria-expanded="${open}">
+        <span style="min-width:0"><div class="sym">${esc(t.symbol)} <span class="mute" style="font-weight:400;font-size:12px">${esc(t.stratLabel)}</span></div>
+        <div class="sub">${esc(t.time)} · ${esc(held(t.heldMin))}</div></span>
+        <span class="res ${cls(num(t.pnlUsd, 0))}">${esc(moneySigned(t.pnlUsd))}<small>${t.r != null ? esc(rTxt(t.r)) : esc(pct(t.pnlPct))}</small></span>
+      </button><div class="more">
+        <p><span class="mute">Solgt fordi:</span> ${esc(t.exit || "—")}</p><p><span class="mute">Købt fordi:</span> ${esc(t.entry || "—")}</p>
+        ${t.url ? `<p><a href="${esc(t.url)}" target="_blank" rel="noopener">Se på DexScreener ↗</a></p>` : ""}</div></div>`;
+    }).join("")}</div>` : `<div class="empty">ingen lukkede handler i runden endnu</div>`;
+  const logs = arr(B.log);
+  const reviews = arr(B.reviews);
+  const talk = arr(S.talk);
+  const tail = arr(S.tail);
+  const rg = S.regime || {};
+  return `
+    <div class="top"><h1>Kryto-bot · Samlet bot</h1>${pill}<span class="pill idle">Papirpenge</span></div>
+
+    <section class="hero">
+      <div class="hero-row">
+        <div>
+          <div class="lbl">Saldo</div>
+          <div class="big ${cls(num(B.pnlUsd, 0))}">${esc(money(B.equity))}</div>
+          <div style="margin-top:4px"><span class="chg ${cls(num(B.pnlUsd, 0))}">${esc(moneySigned(B.pnlUsd))} (${esc(pct(B.pnlPct))})</span> <span class="of mute">af ${esc(money(B.start))}</span></div>
+        </div>
+        ${rnd.n ? `<div class="round">
+          <div class="lbl">Runde ${esc(rnd.n)}${ended ? " · slut" : rnd.winding ? " · salgsvindue" : " · tid tilbage"}</div>
+          <div class="count${rnd.winding ? " loss" : ""}" id="round-left" data-end="${esc((rnd.winding ? rnd.sellUntil : rnd.end) || "")}">${ended ? "Slut" : esc(fmtLeft(rnd.winding ? rnd.sellUntil : rnd.end))}</div>
+          <div class="mute" style="font-size:12px;margin-top:2px">${esc(rnd.startLabel || "")} – ${esc(rnd.endLabel || "")}</div>
+        </div>` : ""}
+      </div>
+      <div class="meta"><span>krypto ${esc(money(B.crypto))}</span><span>Polymarket-test ${esc(money(B.pm))}</span>
+        <span>realiseret ${esc(moneySigned(B.realized))}</span><span>gebyr ${esc(money(B.fees))} · slip ${esc(money(B.slip))}</span>
+        <span>${esc(B.wins || 0)}/${esc(B.losses || 0)} handler</span><span>seneste tick ${esc(S.lastTickShort || "—")}</span><span>hentet <span id="fetched">lige nu</span></span></div>
+      ${S.paused && !ended ? `<div class="banner">Botten står på pause (${esc(S.pauseReason || "pause")}). Ingen nye køb.</div>` : ""}
+      <div id="stale" class="banner" hidden></div>
+    </section>
+
+    <section class="kpis">
+      <div class="kpi"><div class="lbl">Markedshumør</div><div class="v">${esc(B.band || rg.label || "—")}</div><div class="s">score ${esc(fmt(num(B.score, num(rg.score, 0)), 0))}/100</div></div>
+      <div class="kpi"><div class="lbl">Investeret</div><div class="v">${esc(fmt(inv, 1))} %</div><div class="s">loft ${esc(fmt(cap, 0))} % · resten kontanter</div>
+        <div class="bar"><b style="width:${Math.min(100, inv)}%"></b><i style="left:${Math.min(100, cap)}%"></i></div></div>
+      <div class="kpi"><div class="lbl">Aktiv strategi</div><div class="v" style="font-size:15px">${esc(arr(B.strategies).filter((x) => x.active).sort((a, b) => num(b.weight, 0) - num(a.weight, 0)).map((x) => x.label)[0] || "—")}</div><div class="s">${esc(arr(B.strategies).filter((x) => x.active).length)} af 3 aktive</div></div>
+      <div class="kpi"><div class="lbl">Fald fra top</div><div class="v ${num(B.ddPct, 0) >= 7 ? "loss" : ""}">${esc(fmt(num(B.ddPct, 0), 1))} %</div><div class="s">stop ved ${esc(fmt(num(B.ddStop, 10), 0))} % · top ${esc(money(B.peak))}</div></div>
+    </section>
+
+    <div class="sec-h"><div class="lbl">Strategier · kapitalen går mod det, der virker</div></div>
+    <section class="strats">${arr(B.strategies).map((x) => stratCard(x, true)).join("")}</section>
+
+    <div class="sec-h"><div class="lbl">Saldo over tid</div></div>
+    <section class="card chart">${lineChart(S2, null, 190)}</section>
+
+    <div class="sec-h"><div class="lbl">Åbne positioner (${esc(pos.length)})</div></div>
+    <section class="card">${posHtml}</section>
+
+    <div class="sec-h"><div class="lbl">Logbog · begrundelse for hver handel</div></div>
+    <section class="card">${logs.length ? logs.map(logRow).join("") : `<div class="empty">logbogen er tom endnu</div>`}</section>
+
+    <div class="sec-h"><div class="lbl">Lukkede handler i runden</div></div>
+    <section class="card">${tradeHtml}</section>
+
+    <div class="sec-h"><div class="lbl">Gennemgang · hver 6. time og ved rundeslut</div></div>
+    <section class="card">${reviews.length ? reviews.map((r) => `<div class="pos"><div class="hd"><span>${esc(new Date(num(r.ts, 0) * 1000).toLocaleString("da-DK", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }))}${r.final ? " · rundeslut" : ""}</span>
+        <span class="${cls(num(r.pnlPct, 0))}">${esc(pct(r.pnlPct))}</span></div>
+        <div class="facts"><span>${esc((r.total || {}).n || 0)} handler</span>${(r.total || {}).n ? `<span>${esc(fmt(num(r.total.winRate, 0), 0))} % vundet</span><span>PF ${esc(fmt(num(r.total.pf, 0), 2))}</span><span>gns. gevinst ${esc(rTxt(r.total.avgWinR))} / tab ${esc(rTxt(r.total.avgLossR))}</span>` : ""}</div>
+        <ul class="rules">${arr(r.lessons).map((l) => `<li>${esc(l)}</li>`).join("")}</ul></div>`).join("") : `<div class="empty">første gennemgang kommer efter 6 timer</div>`}</section>
+
+    <div class="sec-h"><div class="lbl">Agent-snak</div></div>
+    <section class="card talk">${talk.length ? talk.map((n) => `<div><span class="mute">${esc(n.t)}</span> ${esc(n.text)}</div>`).join("") : `<div class="mute">ingen noter endnu</div>`}</section>
+
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:22px">
+      <details class="card" data-d="rules"><summary><span class="lbl">Faste regler</span></summary><div class="body"><ul class="rules">${arr(B.rules).map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
+        ${(B.backtest || {}).note ? `<div class="mute" style="font-size:12px">${esc(B.backtest.note)}</div>` : ""}</div></details>
+      ${prevCard(S.prev, S.prev ? "Forrige runde " + S.prev.n : "")}
+      <details class="card" data-d="log"><summary><span class="lbl">Log</span></summary><div class="body"><div class="logbox">${tail.length ? tail.map((l) => `<div>${esc(l)}</div>`).join("") : "loggen er tom"}</div></div></details>
+    </div>
+
+    <div class="foot">
+      <span>Papirpenge · ingen rigtige penge, nøgler eller wallets</span>
+      <a href="https://github.com/frankroed28-svg/Kryto-bot/actions/workflows/control.yml">Start / stop</a>
+      <a href="https://github.com/frankroed28-svg/Kryto-bot/actions/workflows/backtest.yml">Backtest</a>
+    </div>`;
+}
+
 /* ---------- main page ---------- */
 function render(S) {
-  const accounts = arr(S.accounts).slice().sort((a, b) => num(b.equity, 0) - num(a.equity, 0));
+  const accounts = arr(S.accounts).slice().sort((a, b) => num(b.pnlUsd, num(b.equity, 0)) - num(a.pnlUsd, num(a.equity, 0)));
   const rnd = S.round || null;
   const ended = !!(rnd && rnd.ended);
   const running = S.running !== false && !ended;
@@ -373,13 +567,13 @@ function render(S) {
     return `<button type="button" class="acct" data-acct="${esc(a.id)}" aria-label="Se handler for ${esc(a.label)}">
       <span class="stripe" style="background:${col(a.id)}"></span>
       <div class="name"><span class="rank">#${i + 1}</span>${esc(a.label || a.id)}</div>
-      ${a.isLeader ? `<div class="follows" style="color:var(--amber);font-weight:700">★ holdets stjerne · handler stort</div>` : ""}
+      ${!ended && a.isLeader ? `<div class="follows" style="color:var(--amber);font-weight:700">★ holdets stjerne · handler stort</div>` : ""}
       ${a.strategy ? `<div class="follows">${esc(a.id === "leder" ? a.strategy : "nu: " + a.strategy)}</div>` : ""}
-      <div class="bal ${cls(p)}">${esc(money(a.equity))}</div>
-      <div class="chg ${cls(p)}">${esc(pct(p))}</div>
+      <div class="bal ${cls(num(a.pnlUsd, 0))}">${esc(moneySigned(a.pnlUsd))}</div>
+      <div class="chg ${cls(p)}">${esc(pct(p))} · saldo ${esc(money(a.equity))}</div>
       ${spark(seriesFor(S, a.id), col(a.id))}
       <div class="row"><span><b class="win">${esc(a.wins)}</b> / <b class="loss">${esc(a.losses)}</b></span>${num(a.open, 0) ? `<span class="open-dot">● ${esc(a.open)} åben</span>` : `<span>${a.winRate != null ? esc(a.winRate) + "% vundet" : "ingen handler"}</span>`}</div>
-      ${S.pressure && S.pressure.levels && S.pressure.levels[a.id] ? `<div class="follows" style="color:var(--amber);font-weight:700">sulten ${esc(S.pressure.levels[a.id])}/4 · løsner op</div>` : ""}
+      ${!ended && S.pressure && S.pressure.levels && S.pressure.levels[a.id] ? `<div class="follows" style="color:var(--amber);font-weight:700">sulten ${esc(S.pressure.levels[a.id])}/4 · løsner op</div>` : ""}
       ${num(a.capital, 0) > 0 ? `<div class="follows">fik ${esc(money(a.capital))} fra holdet</div>` : num(a.capital, 0) < 0 ? `<div class="follows">gav ${esc(money(-a.capital))} til stjernen</div>` : ""}
       <div class="go">Se handler ›</div>
     </button>`;
@@ -426,7 +620,7 @@ function render(S) {
         </div>` : ""}
       </div>
       ${S.leader ? `<div class="meta" style="color:var(--ink)"><span>Holdets leder: <b>${esc(S.leader.label)}</b> · Følg lederen kopierer dens regler (siden ${esc(S.leader.since)})</span></div>` : ""}
-      ${S.pressure && S.pressure.goal && S.pressure.goal.needPerHour > 0 ? `<div class="meta" style="color:var(--red);font-weight:600"><span>Profit-mål: holdet skal tjene ${esc(money(S.pressure.goal.needPerHour))} i timen for at nå over start${S.pressure.goal.lastHour != null ? " · seneste time " + esc(moneySigned(S.pressure.goal.lastHour)) : ""}</span></div>` : ""}
+      ${!ended && S.pressure && S.pressure.goal && S.pressure.goal.needPerHour > 0 ? `<div class="meta" style="color:var(--red);font-weight:600"><span>Profit-mål: holdet skal tjene ${esc(money(S.pressure.goal.needPerHour))} i timen for at nå over start${S.pressure.goal.lastHour != null ? " · seneste time " + esc(moneySigned(S.pressure.goal.lastHour)) : ""}</span></div>` : ""}
       ${S.team ? `<div class="meta"><span>Holdet har lært af hinanden: sprunget over ${esc(num(S.team.skipped, 0))}× efter andres tab · fulgt en vinder ${esc(num(S.team.followed, 0))}×</span></div>` : ""}
       <div class="meta">
         <span>${esc(totalOpen)} åbne positioner</span>
@@ -437,7 +631,10 @@ function render(S) {
       <div id="stale" class="banner" hidden></div>
     </section>
 
-    <div class="sec-h"><div class="lbl">Konti · tryk for handler</div><div class="mute" style="font-size:12px">sorteret efter saldo</div></div>
+    ${nextCard(S.next)}
+    ${S.prev1 && S.prev1.lessons && S.prev1.lessons.length ? `<details class="card" data-d="lessons1" style="margin-top:10px"><summary><span class="lbl">Runde 1 · lektier</span></summary><div class="body"><ul class="rules">${arr(S.prev1.lessons).map((l) => `<li>${esc(l)}</li>`).join("")}</ul></div></details>` : ""}
+
+    <div class="sec-h"><div class="lbl">Konti · tryk for handler</div><div class="mute" style="font-size:12px">egen gevinst/tab (uden flyttet kapital)</div></div>
     <section class="grid">${cards}</section>
 
     <div class="sec-h"><div class="lbl">Saldo over tid</div></div>
@@ -561,7 +758,7 @@ function renderSheet(S, id) {
 function paint() {
   if (!snap) return;
   const openD = new Set([...document.querySelectorAll("details[data-d][open]")].map((d) => d.dataset.d));
-  document.getElementById("app").innerHTML = render(snap);
+  document.getElementById("app").innerHTML = snap.mode === "samlet" ? renderSamlet(snap) : render(snap);
   openD.forEach((k) => { const d = document.querySelector(`details[data-d="${k}"]`); if (d) d.open = true; });
   paintSheet();
   paintChrome();
@@ -571,7 +768,7 @@ function paintSheet() {
   const id = selectedId();
   const sheet = document.getElementById("sheet");
   const scrim = document.getElementById("scrim");
-  const html = snap && id ? renderSheet(snap, id) : "";
+  const html = snap && id && snap.mode !== "samlet" ? renderSheet(snap, id) : "";
   if (!html) {
     sheet.classList.remove("on"); scrim.classList.remove("on"); document.body.classList.remove("locked");
     return;
@@ -617,7 +814,7 @@ document.addEventListener("click", (e) => {
   const t = e.target.closest("[data-toggle]");
   if (t) {
     const k = t.dataset.toggle;
-    const row = t.closest(".trow");
+    const row = t.closest(".trow, .lrow");
     if (openRows.has(k)) openRows.delete(k); else openRows.add(k);
     row.classList.toggle("open", openRows.has(k));
     t.setAttribute("aria-expanded", openRows.has(k));

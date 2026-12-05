@@ -7,7 +7,7 @@ import json
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from . import engine as E, pressure, rounds, sides, team, vote
+from . import engine as E, pressure, rounds, samlet, sides, team, vote
 from .config import DATA_DIR, ROOT
 from .equity import read_curves
 from .regime import text as regime_text
@@ -59,7 +59,105 @@ def _label(cfg, n):
         return "Polymarket"
     if n == "leder":
         return "Følg lederen"
-    return cfg.arms[n].label
+    if n == samlet.NAME:
+        return samlet.LABEL
+    arm = cfg.arms.get(n)
+    return arm.label if arm else rounds.label_of(cfg, n)
+
+
+def _round_file(n):
+    try:
+        return json.loads((DATA_DIR / "rounds" / f"round-{n}.json").read_text())
+    except (OSError, ValueError):
+        return None
+
+
+def _prev_summary(n):
+    """Kort udgave af en afsluttet runde til dashboardet."""
+    r = _round_file(n)
+    if not r:
+        return None
+    return {"n": r.get("n"), "startCph": r.get("startCph"), "endCph": r.get("endCph"),
+            "total": r.get("total"), "lessons": r.get("lessons") or [],
+            "leaderboard": [{k: x.get(k) for k in ("id", "label", "equity", "pnlUsd", "pnlPct", "capital", "wins", "losses")}
+                            for x in r.get("leaderboard") or []]}
+
+
+def snapshot_samlet(cfg, st):
+    """Runde 2+: dashboard-data for ÉN samlet bot."""
+    samlet.install(cfg)
+    accts = st["accounts"]
+    rg = st.get("regime", {})
+    lt = st.get("last_tick")
+    ctrl = st.get("control") or {}
+    rnd = st.get("round") or {}
+    view = samlet.view(st, cfg)
+    names = {s: samlet.STRATS[s]["label"] for s in samlet.STRATS}
+    positions = []
+    for n in (samlet.NAME, samlet.PM):
+        for p in (accts.get(n) or {}).get("positions", []):
+            sl = float(p.get("sl_used") or 0)
+            pnl = E.pos_pnl_pct(p)
+            positions.append({
+                "acctId": n, "strat": p.get("arm"), "stratLabel": names.get(p.get("arm"), "Polymarket-test"),
+                "symbol": p["symbol"], "chain": p.get("chain"), "size": round(p.get("cost_open") or p["cost"], 2),
+                "pnlPct": round(pnl, 1), "r": round(pnl / sl, 2) if sl else None,
+                "heldMin": round((now() - p["opened"]) / 60), "tp1": bool(p.get("tp1_done")),
+                "trailing": bool(p.get("trailing")), "entry": p["entry_price"], "last": p["last_price"],
+                "stop": p.get("sl"), "slPct": sl or None, "url": p.get("url"),
+                "reason": _cut(p.get("entry_reason"), 400),
+            })
+    start_r = float(rnd.get("start") or 0)
+    trades = []
+    for r in _jsonl(DATA_DIR / "shadow_trades.jsonl"):
+        if r.get("type") != "close" or r.get("acct") not in (samlet.NAME, samlet.PM) or (r.get("ts") or 0) < start_r:
+            continue
+        sl = None
+        if r.get("acct") == samlet.NAME:
+            sl = float(samlet.STRATS.get(r.get("arm"), {}).get("sl_pct") or 0) or None
+        pct = float(r.get("pnl_pct") or 0)
+        trades.append({"time": _short(r.get("ts")), "ts": r.get("ts"), "acctId": r.get("acct"),
+                       "strat": r.get("arm"), "stratLabel": names.get(r.get("arm"), "Polymarket-test"),
+                       "symbol": r.get("symbol", "?"), "pnlPct": round(pct, 1), "pnlUsd": round(r.get("pnl_usd") or 0, 2),
+                       "r": round(pct / sl, 2) if sl else None, "size": round(r.get("size_usd") or 0, 2),
+                       "heldMin": round(r.get("held_min") or 0), "exit": _cut(r.get("reason"), 160),
+                       "entry": _cut(r.get("entry_reason", ""), 400), "url": r.get("url")})
+    trades = trades[-200:][::-1]
+    head, crow = read_curves()
+    idx = [i for i, n in enumerate(head) if n in (samlet.NAME, samlet.PM)]
+    if len(crow) > 160:
+        step = len(crow) / 160.0
+        crow = [crow[int(i * step)] for i in range(160)] + [crow[-1]]
+    curve = {"t": [_hm(r[0])[:5] for r in crow], "values": [round(sum(r[i] for i in idx), 2) for r in crow]}
+    talk = [{"t": _dt(float(k.get("ts") or now())).strftime("%H:%M"), "text": k.get("text") or ""}
+            for k in (st.get("knowledge") or [])[-20:]][::-1]
+    tail = []
+    log_path = DATA_DIR / "log.txt"
+    if log_path.exists():
+        tail = [x.replace("[2026-", "[") for x in log_path.read_text().splitlines()[-14:]]
+    prev_n = (rnd.get("n") or 2) - 1
+    return {
+        "mode": "samlet",
+        "updated": _full(now()), "updatedTs": now(),
+        "lastTick": _full(lt), "lastTickTs": lt, "lastTickShort": _short(lt),
+        "running": not ctrl.get("paused") and rnd.get("status") == "running",
+        "paused": bool(ctrl.get("paused")), "pauseReason": ctrl.get("reason") or "",
+        "start": float(cfg.start_balance),
+        "samlet": view, "positions": positions, "trades": trades, "curve": curve,
+        "regime": {"score": rg.get("score"), "label": rg.get("label"), "sol": rg.get("sol"), "eth": rg.get("eth"),
+                   "text": regime_text(rg) if rg else ""},
+        "round": {"n": rnd.get("n"), "status": rnd.get("status"), "start": rnd.get("start"), "end": rnd.get("end"),
+                  "startLabel": rounds.cph(rnd["start"]) if rnd.get("start") else "",
+                  "endLabel": rounds.cph(rnd["end"]) if rnd.get("end") else "",
+                  "sellUntil": (float(rnd["end"]) + rounds.SELL_WINDOW_SEC) if rnd.get("end") else None,
+                  "ended": rnd.get("status") == "finished",
+                  "winding": rnd.get("status") == "running" and bool(rnd.get("end")) and now() >= float(rnd["end"])},
+        "talk": talk, "tail": tail,
+        "prev": _prev_summary(prev_n) if prev_n >= 1 else None,
+        "markets": (st.get("agents") or {}).get("scanner", {}).get("markets") or 0,
+        "candidates": (st.get("flow") or {}).get("candidates") or [],
+        "marketFails": (st.get("flow") or {}).get("marketFails") or [],
+    }
 
 
 def _cut(s, n=160):
@@ -238,6 +336,8 @@ def _pad_tiles(tiles, positions):
 
 def snapshot(cfg):
     st = load(cfg)
+    if st.get("mode") == "samlet":
+        return snapshot_samlet(cfg, st)
     accts = st["accounts"]
     L = st.get("learner", {})
     rg = st.get("regime", {})
@@ -260,8 +360,12 @@ def snapshot(cfg):
                 else "Korte krypto Up/Down, papirpenge" if n == "polymarket"
                 else "Handler med reglerne fra den bot, der tjener mest i runden" if n == "leder"
                 else cfg.arms[n].desc)
+        start = float(a.get("start") or cfg.start_balance)
+        own_usd = eq - cap - start
+        base = start + max(0.0, cap)
         return {"id": n, "label": _label(cfg, n), "desc": desc,
-                "equity": round(eq, 2), "pnlPct": round(((eq - cap) / cfg.start_balance - 1) * 100, 2),
+                "equity": round(eq, 2), "pnlPct": round(own_usd / base * 100, 2) if base else 0,
+                "pnlUsd": round(own_usd, 2),
                 "capital": round(cap, 2),
                 "realized": round(a["realized_pnl"], 2), "wins": a["wins"], "losses": a["losses"], "trades": tc,
                 "winRate": round(a["wins"] / tc * 100) if tc else None, "open": len(a["positions"]),
@@ -412,6 +516,9 @@ def snapshot(cfg):
         },
         "watching": (st.get("agents") or {}).get("scanner", {}).get("markets") or 0,
         "round": round_view,
+        "mode": "multi",
+        "next": samlet.preview(st, cfg) if getattr(cfg, "mode", "") == "samlet" else None,
+        "prev1": _prev_summary(1) if (st.get("round") or {}).get("status") == "finished" else None,
         "sides": sides.view(st),
         "team": team.view(st),
         "vote": vote.view(st),

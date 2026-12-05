@@ -134,6 +134,8 @@ def tick():
                      + (" | " + "; ".join(sold) if sold else ""))
         return st
     if phase == "idle":
+        if rounds.fix_round1(st, cfg):
+            logger.event("CONTROL", "Runde 1's stilling rettet: hver konto viser nu sin egen gevinst/tab, lektier gemt")
         _idle(st, "idle")
         logger.event("TICK", f"[PAUSE] runde slut #{st['ticks']}")
         return st

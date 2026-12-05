@@ -133,6 +133,10 @@ def begin_round(st, cfg, keep_learning):
                    "lastReview": start, "now": {}})
         # R-resultaterne fra tidligere runder i samme strategi bevares (erfaring), men kun de seneste 30.
         sb["results"] = {k: list(v)[-30:] for k, v in (sb.get("results") or {}).items()}
+        board = [{"ts": start, "acct": "samlet", "text":
+                  f"RUNDE {n} STARTER: ÉN samlet bot med Mellem-pool-trend, Dyk i optrend og Trend-følger "
+                  f"+ en lille Polymarket-test. Bygget på lektierne fra runde {n - 1}: få, stramme handler, "
+                  "mål større end omkostningerne, ingen tynde pools og ingen frit slag."}]
     else:
         st["accounts"] = {name: new_account(name, cfg) for name in _account_names(cfg)}
     st["learner"] = {"arm": cfg.learner_default_arm, "since": start, "changes": [], "blocked": {}, "posterior": {}}
@@ -731,17 +735,74 @@ def leaderboard(st, cfg):
             continue
         eq = round(equity(acct), 2)
         own = perf(acct)
-        start = float(st.get("start_balance") or cfg.start_balance)
+        start = float(acct.get("start") or st.get("start_balance") or cfg.start_balance)
+        cap = float(acct.get("capital_adj") or 0)
+        own_usd = own - start                     # egen gevinst/tab: saldo minus start minus flyttet kapital
+        base = start + max(0.0, cap)              # den kapital, botten faktisk havde at handle med
         rows.append({
             "id": name,
             "label": label_of(cfg, name),
             "equity": eq,
-            "pnlPct": round((own / start - 1) * 100, 2) if start else 0,
+            "pnlUsd": round(own_usd, 2),
+            "pnlPct": round(own_usd / base * 100, 2) if base else 0,
+            "capital": round(cap, 2),
+            "realized": round(float(acct.get("realized_pnl") or 0), 2),
             "wins": acct.get("wins", 0),
             "losses": acct.get("losses", 0),
         })
-    rows.sort(key=lambda r: (-r["pnlPct"], r["label"]))
+    rows.sort(key=lambda r: (-r["pnlUsd"], r["label"]))
     return rows
+
+
+ROUND1_LESSONS = [
+    "Trend var eneste i plus (+$9, 5/3) med kun 8 handler og 0,4 % drawdown. Få, stramme handler vinder i koldt marked.",
+    "Mellem-pool var bedst i 22 timer (7/1, ca. +5 %), men tabte stort i frit slag 15:54-16:23 og ved nødsalg, da likviditeten forsvandt.",
+    "Dip-køb: 1/0, +$2,90.",
+    "Momentum -$46, Scalping -$53, Tidlig -$67, Forsigtig -$67: gebyrer (~2 % pr. tur) åd de små gevinster.",
+    "Store mønter: 2/91. Solgte for hurtigt uden bevægelse, så gebyrerne gav tab.",
+    "Polymarket: 57 % gevinster men stort tab. Købte omkring 0,60-0,74, så vinderraten slog ikke prisen.",
+    "Følg lederen: -$968 på 9 handler. Kopierede blindt og købte i tynde pools.",
+    "Bedste handel: Mellem-pool miao +$235. Værste: Følg lederen EI -$382 (likviditet væk på ét tick).",
+]
+
+
+def fix_round1(st, cfg):
+    """Én gang: ret runde 1's stilling, så hver konto viser sin egen gevinst/tab
+    (saldo minus start minus flyttet kapital), og gem lektierne i round-1.json."""
+    fixes = st.setdefault("fixes", {})
+    rnd = st.get("round") or {}
+    if fixes.get("round1Own") or rnd.get("n") != 1 or rnd.get("status") != "finished" or st.get("mode") == "samlet":
+        return False
+    board = leaderboard(st, cfg)
+    rnd["leaderboard"] = board
+    path = DATA_DIR / "rounds" / "round-1.json"
+    try:
+        summary = json.loads(path.read_text())
+    except (OSError, ValueError):
+        summary = {"n": 1}
+    summary["leaderboard"] = board
+    accs = summary.setdefault("accounts", {})
+    for r in board:
+        a = accs.setdefault(r["id"], {"label": r["label"]})
+        a.update({"equity": r["equity"], "pnlUsd": r["pnlUsd"], "pnlPct": r["pnlPct"],
+                  "capital": r["capital"], "realized": r["realized"]})
+    live = (st.get("accounts") or {}).get("live")
+    if live:
+        a = accs.setdefault("live", {"label": "Dip-køb"})
+        a.update({"equity": round(equity(live), 2), "pnlUsd": round(equity(live) - cfg.start_balance, 2),
+                  "realized": round(float(live.get("realized_pnl") or 0), 2), "capital": 0.0})
+    total = sum(r["equity"] for r in board)
+    start = float(cfg.start_balance) * len(board)
+    summary["total"] = {"equity": round(total, 2), "start": round(start, 2),
+                        "pnlPct": round((total / start - 1) * 100, 2),
+                        "note": "9 konti à $1.000 (Dip-køb ikke medregnet). Kapitalflytninger mellem konti ændrer ikke totalen."}
+    summary["lessons"] = ROUND1_LESSONS
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n")
+    st.setdefault("lessons", []).insert(0, {"round": 1, "final": True, "lessons": ROUND1_LESSONS,
+                                            "equity": round(total, 2), "pnlPct": summary["total"]["pnlPct"]})
+    fixes["round1Own"] = now()
+    return True
 
 
 def _best_worst(closes, name):
