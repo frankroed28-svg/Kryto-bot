@@ -260,6 +260,9 @@ def manage(acct, pos, m, a, cfg):
     gain = pos_pnl_pct(pos, px)
     peak = pos_pnl_pct(pos, pos["min_price"] if short else pos["max_price"])
     held = (now() - pos["opened"]) / 60
+    # Ejerens regel: står en position +100 % eller mere, sælges hele positionen med det samme.
+    if gain >= 100:
+        return f"+100 %-reglen: sælger alt ved {gain:+.0f}%"
     liq, prev = m["liq"], pos.get("prev_liq") or m["liq"]
     pos["prev_liq"] = liq
     # 1) liquidity guard. On majors a one-tick "empty pool" with a stable price is a bad print, not a rug.
