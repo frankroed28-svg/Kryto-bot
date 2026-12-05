@@ -32,6 +32,37 @@ def _run(args):
     return subprocess.run(args, cwd=ROOT, capture_output=True, text=True)
 
 
+FAST_STAMP = Path("/tmp/krypto_fast_commit")
+
+
+def fast_commit():
+    """Gem og push data hvert minut (ejerens ønske), også i en kørende session.
+
+    tick_loop.sh kalder dette script før hver tick. Scriptet læses forfra hver gang,
+    så ændringen virker uden genstart. commit_state.sh kalder også scriptet; den
+    vej springes over via KRYPTO_FAST_COMMIT, så der ikke opstår en løkke.
+    """
+    import os
+    import time
+    if os.environ.get("KRYPTO_FAST_COMMIT") or not os.environ.get("GITHUB_ACTIONS"):
+        return
+    every = float(os.environ.get("FAST_COMMIT_SEC", "60"))
+    try:
+        last = float(FAST_STAMP.read_text())
+    except (OSError, ValueError):
+        last = 0.0
+    if time.time() - last < every - 5:
+        return
+    if _run(["git", "diff", "--quiet", "--", "data"]).returncode == 0:
+        return
+    FAST_STAMP.write_text(str(time.time()))
+    env = dict(os.environ, KRYPTO_FAST_COMMIT="1")
+    r = subprocess.run(["bash", "scripts/commit_state.sh"], cwd=ROOT, env=env, capture_output=True, text=True)
+    print(f"fast-commit: exit {r.returncode}")
+    if r.returncode != 0:
+        print((r.stdout + r.stderr)[-600:])
+
+
 def main():
     fetched = _run(["git", "fetch", "--depth=1", "origin", "+refs/heads/main:refs/remotes/origin/main"])
     if fetched.returncode != 0:
@@ -69,4 +100,8 @@ def main():
 
 
 if __name__ == "__main__":
+    try:
+        fast_commit()
+    except Exception as exc:  # noqa - gemning må aldrig stoppe en tick
+        print(f"fast-commit: fejl {exc}")
     sys.exit(main())
