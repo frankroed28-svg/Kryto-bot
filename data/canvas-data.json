@@ -1,36 +1,36 @@
 {
   "mode": "samlet",
-  "updated": "5. dec. 2026 kl. 22:47 (Europe/Copenhagen)",
-  "updatedTs": 1796507232.5429294,
-  "lastTick": "5. dec. 2026 kl. 22:47 (Europe/Copenhagen)",
-  "lastTickTs": 1796507232.0396855,
-  "lastTickShort": "5/12 22:47",
+  "updated": "5. dec. 2026 kl. 22:49 (Europe/Copenhagen)",
+  "updatedTs": 1796507343.480719,
+  "lastTick": "5. dec. 2026 kl. 22:48 (Europe/Copenhagen)",
+  "lastTickTs": 1796507292.9329886,
+  "lastTickShort": "5/12 22:48",
   "running": true,
   "paused": false,
   "pauseReason": "runde 3",
   "start": 1000.0,
   "samlet": {
-    "equity": 976.25,
+    "equity": 974.44,
     "start": 1000.0,
-    "pnlPct": -2.37,
-    "pnlUsd": -23.75,
+    "pnlPct": -2.56,
+    "pnlUsd": -25.56,
     "cash": 876.93,
     "pm": {
-      "n": 8,
+      "n": 9,
       "wins": 2,
-      "usd": -21.42,
-      "open": 1,
-      "invested": 4.01
+      "usd": -25.43,
+      "open": 0,
+      "invested": 0
     },
-    "realized": -21.41,
+    "realized": -25.42,
     "fees": 0.28,
     "slip": 0.07,
     "wins": 2,
-    "losses": 6,
+    "losses": 7,
     "band": "neutralt",
     "capPct": 45.0,
-    "investedPct": 10.8,
-    "score": 52.2,
+    "investedPct": 10.4,
+    "score": 52.4,
     "strategies": [
       {
         "id": "mellem",
@@ -260,9 +260,19 @@
     ],
     "halted": false,
     "peak": 1000.06,
-    "ddPct": 2.38,
+    "ddPct": 2.56,
     "ddStop": 10.0,
     "log": [
+      {
+        "ts": 1796507292,
+        "kind": "luk",
+        "sym": "XRP 15m Down",
+        "strat": "polymarket",
+        "size": 4.01,
+        "usd": -4.01,
+        "pct": -100.0,
+        "why": "afgjort Up: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende"
+      },
       {
         "ts": 1796507231,
         "kind": "luk",
@@ -515,36 +525,17 @@
       "symbol": "BTC",
       "chain": "cex",
       "size": 49.03,
-      "pnlPct": 0.2,
-      "r": 0.04,
-      "heldMin": 25,
+      "pnlPct": 0.0,
+      "r": 0.0,
+      "heldMin": 27,
       "tp1": false,
       "trailing": false,
       "entry": 43637.777985,
-      "last": 43717.74,
+      "last": 43639.44,
       "stop": 0,
       "slPct": 5.0,
       "url": "https://www.coinbase.com/advanced-trade/spot/BTC-USD",
       "reason": "[Sentiment] Fear & Greed 6 → 9 (ekstrem frygt vender), kurs over 20 EMA. Stop -5 %, trailing -3 %, højst 48 t."
-    },
-    {
-      "acctId": "samlet",
-      "strat": "polymarket",
-      "stratLabel": "Polymarket",
-      "symbol": "XRP 15m Down",
-      "chain": "polymarket",
-      "size": 4.01,
-      "pnlPct": -57.6,
-      "r": null,
-      "heldMin": 13,
-      "tp1": false,
-      "trailing": false,
-      "entry": 0.4720808438445083,
-      "last": 0.2,
-      "stop": 0,
-      "slPct": null,
-      "url": "https://polymarket.com/event/xrp-updown-15m-1796506200",
-      "reason": "papir (samlet bot): XRP 15m Down til 0.470. Modellen siger 94 % (kalibreret, rå 76 %; kurs vs. vinduets start, 11 min tilbage), kant 47 point over prisen. Lille beløb: kun en test."
     },
     {
       "acctId": "samlet",
@@ -553,13 +544,13 @@
       "symbol": "SOL",
       "chain": "cex",
       "size": 48.63,
-      "pnlPct": -0.0,
-      "r": -0.02,
-      "heldMin": 2,
+      "pnlPct": -0.1,
+      "r": -0.06,
+      "heldMin": 4,
       "tp1": false,
       "trailing": false,
       "entry": 57.238605,
-      "last": 57.22,
+      "last": 57.18,
       "stop": 0,
       "slPct": 1.7928933503133855,
       "url": "https://www.coinbase.com/advanced-trade/spot/SOL-USD",
@@ -567,6 +558,22 @@
     }
   ],
   "trades": [
+    {
+      "time": "5/12 22:48",
+      "ts": 1796507291.964632,
+      "acctId": "samlet",
+      "strat": "polymarket",
+      "stratLabel": "Polymarket",
+      "symbol": "XRP 15m Down",
+      "pnlPct": -100.0,
+      "pnlUsd": -4.01,
+      "r": null,
+      "size": 4.01,
+      "heldMin": 14,
+      "exit": "afgjort Up: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende",
+      "entry": "",
+      "url": "https://polymarket.com/event/xrp-updown-15m-1796506200"
+    },
     {
       "time": "5/12 22:47",
       "ts": 1796507231.4678762,
@@ -753,7 +760,8 @@
       "22:44",
       "22:45",
       "22:46",
-      "22:47"
+      "22:47",
+      "22:48"
     ],
     "values": [
       1000.0,
@@ -811,15 +819,16 @@
       972.62,
       972.49,
       974.03,
-      976.25
+      976.25,
+      974.44
     ]
   },
   "regime": {
-    "score": 52.2,
+    "score": 52.4,
     "label": "neutral",
     "sol": -6.12,
     "eth": -10.86,
-    "text": "neutral 52/100 · SOL -6.1% ETH -10.9% (24t) · bredde 72% grønne (1t) · 58 aktive"
+    "text": "neutral 52/100 · SOL -6.1% ETH -10.9% (24t) · bredde 72% grønne (1t) · 59 aktive"
   },
   "round": {
     "n": 3,
@@ -839,8 +848,6 @@
     }
   ],
   "tail": [
-    "[12-05 22:35:51] [TICK    ] #40 211 markeder, 0 kandidater, humør neutralt 53 (loft 45.0%, investeret 6.3%) | samlet=$977 (11s)",
-    "[12-05 22:36:54] [TICK    ] #41 211 markeder, 0 kandidater, humør neutralt 52 (loft 45.0%, investeret 6.3%) | samlet=$976 (11s)",
     "[12-05 22:37:53] [TICK    ] #42 214 markeder, 0 kandidater, humør neutralt 53 (loft 45.0%, investeret 6.3%) | samlet=$976 (10s)",
     "[12-05 22:38:56] [TICK    ] #43 200 markeder, 0 kandidater, humør neutralt 51 (loft 45.0%, investeret 6.3%) | samlet=$975 (9s)",
     "[12-05 22:39:57] [TICK    ] #44 207 markeder, 0 kandidater, humør neutralt 51 (loft 45.0%, investeret 6.3%) | samlet=$975 (11s)",
@@ -852,7 +859,9 @@
     "[12-05 22:46:07] [POLYMARKET] LUK BTC 15m Up $+1.09 (+27.1%) | afgjort Up: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende",
     "[12-05 22:46:07] [TICK    ] #50 206 markeder, 0 kandidater, humør neutralt 52 (loft 45.0%, investeret 11.3%) | samlet=$974 (11s)",
     "[12-05 22:47:11] [POLYMARKET] LUK ETH 15m Up $+1.63 (+40.6%) | afgjort Up: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende",
-    "[12-05 22:47:12] [TICK    ] #51 207 markeder, 0 kandidater, humør neutralt 52 (loft 45.0%, investeret 10.8%) | samlet=$976 (11s)"
+    "[12-05 22:47:12] [TICK    ] #51 207 markeder, 0 kandidater, humør neutralt 52 (loft 45.0%, investeret 10.8%) | samlet=$976 (11s)",
+    "[12-05 22:48:11] [POLYMARKET] LUK XRP 15m Down $-4.01 (-100.0%) | afgjort Up: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende",
+    "[12-05 22:48:12] [TICK    ] #52 197 markeder, 0 kandidater, humør neutralt 52 (loft 45.0%, investeret 10.4%) | samlet=$974 (11s)"
   ],
   "prev": {
     "n": 1,
@@ -967,15 +976,19 @@
       }
     ]
   },
-  "markets": 207,
+  "markets": 197,
   "candidates": [],
   "marketFails": [
     [
       "likviditet under $50k",
-      127
+      117
     ],
     [
       "ustabil likviditet",
+      1
+    ],
+    [
+      "likviditet",
       1
     ],
     [
