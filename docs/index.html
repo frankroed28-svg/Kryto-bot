@@ -183,7 +183,7 @@
 
   .h2 { padding: 14px; }
   .hrow { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-  .h2 .big { font-size: 34px; margin-top: 0; }
+  .h2 .big { font-size: clamp(26px, 8.5vw, 34px); margin-top: 0; white-space: nowrap; }
   .h2 .chg { font-size: 14px; font-weight: 700; margin-top: 4px; }
   .rclock { text-align: right; flex: 0 0 auto; }
   .rclock .count { font-size: 17px; font-weight: 700; margin-top: 2px; }
@@ -207,7 +207,9 @@
   .tg.warn, .tg-dyk { background: var(--amber-bg); color: var(--amber); }
   .tg.bad { background: var(--red-bg); color: var(--red); }
   .tg-trend { background: #E8E1F1; color: #6B4C9A; }
-  .tg-polymarket { background: var(--blue-bg); color: var(--blue); }
+  .tg-polymarket, .tg-funding { background: var(--blue-bg); color: var(--blue); }
+  .tg-grid, .tg-ema { background: #E3ECE8; color: #1F6B5A; }
+  .tg-dca, .tg-sentiment { background: #F1E4E9; color: #8A3A5C; }
   .lbl + .lrow2 { border-top: 0; }
 
   /* sheet */
@@ -479,7 +481,8 @@ function nextCard(N) {
 }
 
 let tab = "handler";
-const STRAT_NAME = { mellem: "Mellem-pool-trend", dyk: "Dyk i optrend", trend: "Trend-følger", polymarket: "Polymarket" };
+const STRAT_NAME = { mellem: "Mellem-pool-trend", dyk: "Dyk i optrend", trend: "Trend-følger", polymarket: "Polymarket",
+  grid: "Grid", dca: "Smart DCA", ema: "EMA/RSI", sentiment: "Sentiment", funding: "Funding-arb." };
 function chip(label, value, extra) { return `<span class="c2"><span class="mute">${esc(label)}</span> <b>${value}</b>${extra || ""}</span>`; }
 function tagS(id) { return `<span class="tg tg-${esc(id)}">${esc(STRAT_NAME[id] || id || "")}</span>`; }
 
@@ -561,19 +564,24 @@ function renderSamlet(S) {
         ${logs.length ? logs.map(logRow).join("") : `<div class="empty">tom endnu${ready ? " · starter med runde " + esc(rnd.n) : ""}</div>`}
       </section>`;
   } else if (tab === "strat") {
-    const rows = strats.map((x) => {
+    const rowOf = (x) => {
       const st = x.stats || {}, bt = x.backtest || {};
       const sm = num(x.sizeMult, x.approved ? 1 : 0.25);
       const size = sm >= 1 ? `<span class="tg ok">fuld</span>` : sm <= 0.1 ? `<span class="tg bad">10 %</span>` : `<span class="tg warn">25 %</span>`;
       return `<div class="lrow2">
         <div class="l1"><b>${esc(x.label)}</b>${size}${x.active ? `<span class="tg ok">aktiv</span>` : `<span class="tg">hviler</span>`}<span class="r">${esc(fmt(num(x.weight, 0) * 100, 0))} %</span></div>
-        <div class="l2 mute">egne ${esc(st.n || 0)}${st.n ? ` · PF ${esc(fmt(num(st.pf, 0), 2))} · ${esc(rTxt(st.sumR))}` : ""} · backtest ${esc(bt.n || 0)}${bt.n ? ` · PF ${esc(fmt(num(bt.pf, 0), 2))}` : ""} · stop ${esc(fmt(num(x.slPct, 0), 0))} %</div>
+        <div class="l2 mute">${esc(x.desc || "")}</div>
+        <div class="l2 mute">egne ${esc(st.n || 0)}${st.n ? ` · PF ${esc(fmt(num(st.pf, 0), 2))} · ${esc(rTxt(st.sumR))}` : ""} · backtest ${esc(bt.n || 0)}${bt.n ? ` · PF ${esc(fmt(num(bt.pf, 0), 2))}` : ""}</div>
       </div>`;
-    }).join("");
+    };
+    const meme = strats.filter((x) => x.group !== "major"), major = strats.filter((x) => x.group === "major");
+    const rows = `<div class="lbl" style="margin-top:4px">Memecoins</div>${meme.map(rowOf).join("")}
+      <div class="lbl" style="margin-top:12px">Store mønter · BTC, ETH, SOL</div>${major.map(rowOf).join("")}`;
     const pmb = (B.backtest || {}).polymarket || {};
     body = `<section class="card">
-        <div class="lbl">Strategier · vægt = andel af loftet</div>
+        <div class="mute" style="font-size:12px">% = strategiens vægt. Kapitalen går mod det, der virker, inden for humør-loftet.</div>
         ${rows}
+        <div class="lbl" style="margin-top:12px">Forudsigelser</div>
         <div class="lrow2">
           <div class="l1"><b>Polymarket</b><span class="tg">højst 5 %</span><span class="r ${cls(num(pm.usd, 0))}">${esc(moneySigned(pm.usd))}</span></div>
           <div class="l2 mute">${esc(pm.n || 0)} afgjort · ${esc(pm.wins || 0)} vundet · ${esc(pm.open || 0)} åbne${pmb.strong ? ` · model ≥80 %: ${esc(fmt(num(pmb.strong.hitRate, 0), 0))} % rigtigt i backtest` : ""}</div>

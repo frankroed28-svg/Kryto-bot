@@ -21,12 +21,13 @@ Faste regler (kan ikke slås fra af botten selv):
 """
 import json
 import math
+import sys
 from collections import Counter
 from types import SimpleNamespace
 
 from . import config as C
 from . import engine as E
-from . import logger, security
+from . import logger, majors, security
 from .config import ROOT, DATA_DIR
 from .state import now
 
@@ -51,10 +52,10 @@ BT_FAIL_PF = 0.8                # PF under dette på mindst BT_MIN_N handler = u
 
 # Markedshumør -> (navn, højst investeret %, tilladte strategier)
 BANDS = [
-    (35, "svagt", 15.0, ("trend", "dyk")),
-    (50, "køligt", 30.0, ("trend", "dyk", "mellem")),
-    (65, "neutralt", 45.0, ("trend", "dyk", "mellem")),
-    (101, "stærkt", 60.0, ("mellem", "dyk", "trend")),
+    (35, "svagt", 15.0, ("trend", "dyk", "dca", "grid", "funding", "sentiment")),
+    (50, "køligt", 30.0, ("trend", "dyk", "mellem", "dca", "grid", "ema", "funding", "sentiment")),
+    (65, "neutralt", 45.0, ("mellem", "dyk", "trend", "ema", "grid", "funding", "sentiment")),
+    (101, "stærkt", 60.0, ("mellem", "dyk", "trend", "ema", "funding", "sentiment")),
 ]
 
 STRATS = {
@@ -80,6 +81,11 @@ STRATS = {
         "max_open": 2, "cooldown_min": 120,
     },
 }
+
+
+# Alle strategier: tre memecoin-strategier her + fem på store mønter i majors.py
+ALL = {**{k: {"label": v["label"], "desc": v["desc"], "sl_pct": v["sl_pct"]} for k, v in STRATS.items()},
+       **{k: {"label": v["label"], "desc": v["desc"], "sl_pct": v["risk"]} for k, v in majors.STRATS.items()}}
 
 
 # ---------------- opsætning ----------------
@@ -138,8 +144,8 @@ def drain_pm_log(st):
 
 def box(st):
     b = st.setdefault("samlet", {})
-    b.setdefault("results", {s: [] for s in STRATS})
-    for s in STRATS:
+    b.setdefault("results", {s: [] for s in ALL})
+    for s in ALL:
         b["results"].setdefault(s, [])
     b.setdefault("log", [])
     b.setdefault("reviews", [])
@@ -270,7 +276,7 @@ def record_close(st, pos, pct, reason):
     if pos.get("chain") == "polymarket":
         log(st, "luk", sym=pos.get("symbol"), strat=PM, pct=round(pct, 1), why=str(reason)[:140])
         return 0.0
-    r = pct / max(float(pos.get("sl_used") or STRATS.get(sid, {}).get("sl_pct") or 5.0), 0.1)
+    r = pct / max(float(pos.get("sl_used") or ALL.get(sid, {}).get("sl_pct") or 5.0), 0.1)
     b = box(st)
     b["results"].setdefault(sid, []).append(round(r, 2))
     del b["results"][sid][:-200]
@@ -293,7 +299,7 @@ def stats(rs):
 
 
 def _lesson(sid, s):
-    label = STRATS[sid]["label"]
+    label = ALL[sid]["label"]
     if s["n"] < 3:
         return f"{label}: for få handler ({s['n']}) til en konklusion."
     if s["pf"] >= 1.5:
@@ -311,10 +317,10 @@ def review(st, cfg, final=False):
     if not final and now() - last < REVIEW_SEC:
         return None
     b["lastReview"] = now()
-    per = {sid: stats(b["results"].get(sid) or []) for sid in STRATS}
-    allr = [r for sid in STRATS for r in b["results"].get(sid) or []]
+    per = {sid: stats(b["results"].get(sid) or []) for sid in ALL}
+    allr = [r for sid in ALL for r in b["results"].get(sid) or []]
     tot = stats(allr)
-    lessons = [_lesson(sid, s) for sid, s in per.items()]
+    lessons = [_lesson(sid, s) for sid, s in per.items() if s.get("n")] or ["Ingen lukkede handler endnu."]
     eq = total_equity(st)
     start = float(cfg.start_balance)
     rv = {"ts": round(now()), "final": final, "round": (st.get("round") or {}).get("n"),
@@ -403,6 +409,11 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
                 "investedPct": round(invested(a) / max(eq, 1e-9) * 100, 1), "score": score,
                 "approved": {sid: approved(st, sid, bt)[0] for sid in STRATS}}
     if halted or paused or winding:
+        if not halted:
+            _o, mc, _u = majors.tick(st, cfg, a, [], budget_of=lambda sid: 0.0, size_mult_of=lambda sid: 0.0,
+                                     cap_left=0.0, samlet_mod=sys.modules[__name__], entries_ok=False)
+            closes += [{"acct": NAME, "sym": c["sym"], "pnl": c["pnl"], "pct": c["pct"], "why": c["why"],
+                        "strat": c["strat"]} for c in mc]
         return {"closes": closes, "opens": [], "rug": rug, "sizes": sizes, "cand": {}, "mfail": mfail,
                 "rejected": rejected, "fetched": 0, "halted": halted}
     # SIGNALER
@@ -419,7 +430,7 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
             if min(liqs) / max(max(liqs), 1) < LIQ_STABLE:
                 mfail["ustabil likviditet"] += 1
                 continue
-        for sid in allowed:
+        for sid in [x for x in allowed if x in STRATS]:
             ok, flags = signal(m, STRATS[sid]["kind"])
             if not ok:
                 continue
@@ -486,6 +497,19 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
                       "side": "long", "strat": sid})
         log(st, "køb", sym=m["symbol"], strat=sid, size=round(size, 2), why=reason[:300])
         logger.event("SAMLET", f"KØB {m['symbol']} ${size:.2f} [{arm.label}] | {reason}")
+    # De fem strategier på store mønter (grid, DCA, EMA/RSI, sentiment, funding)
+    me = sys.modules[__name__]
+    mo, mc, _used = majors.tick(
+        st, cfg, a, [x for x in allowed if x in majors.STRATS],
+        # En gennemsnitlig strategi må bruge halvdelen af loftet; den bedste hele loftet. Loftet gælder samlet.
+        budget_of=lambda sid: eq * cap_pct / 100 * max(0.25, min(1.0, w.get(sid, 0.0) * len(w) / 2)),
+        size_mult_of=lambda sid: size_mult(st, sid, bt)[0],
+        cap_left=max(0.0, cap_left), samlet_mod=me, entries_ok=True)
+    for o in mo:
+        opens.append({"acct": NAME, "sym": o["sym"], "size": o["size"], "side": "long", "strat": o["strat"]})
+        log(st, "køb", sym=o["sym"], strat=o["strat"], size=round(o["size"], 2), why=str(o.get("why") or "")[:300])
+    for c in mc:
+        closes.append({"acct": NAME, "sym": c["sym"], "pnl": c["pnl"], "pct": c["pct"], "why": c["why"], "strat": c["strat"]})
     review(st, cfg)
     return {"closes": closes, "opens": opens, "rug": rug, "sizes": sizes, "cand": cand, "mfail": mfail,
             "rejected": rejected, "fetched": fetched, "halted": halted}
@@ -501,7 +525,7 @@ def view(st, cfg):
     start = float(cfg.start_balance)
     now_ = b.get("now") or {}
     strategies = []
-    for sid, s in STRATS.items():
+    for sid, s in ALL.items():
         rs = b["results"].get(sid) or []
         ok, why = approved(st, sid, bt)
         strategies.append({
@@ -511,7 +535,7 @@ def view(st, cfg):
             "sizeMult": size_mult(st, sid, bt)[0],
             "open": sum(1 for p in a.get("positions", []) if p.get("arm") == sid),
             "backtest": (bt.get("strategies") or {}).get(sid),
-            "slPct": s["sl_pct"],
+            "slPct": s["sl_pct"], "group": "meme" if sid in STRATS else "major",
         })
     return {
         "equity": round(eq, 2), "start": start, "pnlPct": round((eq / start - 1) * 100, 2),
@@ -547,6 +571,8 @@ RULES_TEXT = [
     "-10 % fra toppen: alt sælges, og botten handler ikke mere i runden.",
     "Kapital flyttes mod den strategi, der virker bedst (profit factor i R).",
     "Polymarket fra samme konto: højst 5 % af kontoen, $4 pr. køb, kun når modellens chance er 10 point over prisen.",
+    "Store mønter (BTC, ETH, SOL via Coinbase-kurser): Grid i sidelæns marked, Smart DCA i fald (højst 3 ekstra køb, stop -15 %), "
+    "EMA/RSI-trend, Sentiment (Fear & Greed) og Funding-arbitrage (Hyperliquid). Omkostning 0,1 % + 0,05 % pr. vej.",
 ]
 
 
@@ -554,7 +580,7 @@ def preview(st, cfg):
     """Til dashboardet, før runde 2 er startet: hvad den samlede bot vil gøre."""
     bt = backtest()
     strategies = []
-    for sid, s in STRATS.items():
+    for sid, s in ALL.items():
         ok, why = approved(st, sid, bt)
         strategies.append({"id": sid, "label": s["label"], "desc": s["desc"], "slPct": s["sl_pct"],
                            "approved": ok, "approvedWhy": size_mult(st, sid, bt)[1], "sizeMult": size_mult(st, sid, bt)[0],

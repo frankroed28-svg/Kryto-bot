@@ -25,7 +25,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from krypto import samlet, pmodel  # noqa: E402
+from krypto import samlet, pmodel, majors as MJ  # noqa: E402
 
 GT = "https://api.geckoterminal.com/api/v2"
 NETS = ["solana", "base"]
@@ -181,6 +181,174 @@ def summarize(trades):
             "pools": len({t["pool"] for t in trades})}
 
 
+def cb_rows(product, gran, calls):
+    end = int(time.time() // gran * gran)
+    rows = {}
+    for k in range(calls):
+        e = end - k * 300 * gran
+        try:
+            r = S.get(MJ.CB.format(product), params={"granularity": gran,
+                      "start": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(e - 300 * gran)),
+                      "end": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(e))}, timeout=20)
+            r.raise_for_status()
+            for x in r.json():
+                rows[x[0]] = x
+        except Exception as exc:  # noqa
+            print(f"  coinbase {product}: {exc}")
+        time.sleep(0.4)
+    return [rows[t] for t in sorted(rows)]        # [ts, low, high, open, close, vol]
+
+
+def _t(pct, risk, sym):
+    return {"r": round(pct / risk, 3), "pct": round(pct, 3), "pool": sym}
+
+
+def bt_grid(sym, rows):
+    out, lots, plan, last_plan, pause = [], {}, None, -10**9, -1
+    for i in range(150, len(rows)):
+        lo, hi, cl = rows[i][1], rows[i][2], rows[i][4]
+        if plan and cl < plan["lo"] * 0.97:
+            for lv in list(lots):
+                out.append(_t((cl / lv - 1) * 100 - MJ.COST_RT, 8.0, sym))
+            lots, plan, pause = {}, None, i + 24
+            continue
+        if not lots and i >= pause and i - last_plan >= 96:
+            plan, last_plan = MJ.grid_plan(rows[:i + 1]), i
+        if not plan:
+            continue
+        for lv in list(lots):
+            tgt = lv + plan["step"]
+            if hi >= tgt:
+                out.append(_t((tgt / lv - 1) * 100 - MJ.COST_RT, 8.0, sym))
+                del lots[lv]
+        for lv in plan["levels"][:-1]:
+            if lo <= lv and lv not in lots and rows[i][3] > lv:
+                lots[lv] = i
+    return out
+
+
+def bt_dca(sym, rows):
+    out, pos = [], None
+    for i in range(150, len(rows)):
+        cl = rows[i][4]
+        if pos is None:
+            if MJ.dca_start(rows[:i + 1]):
+                pos = {"first": cl, "cost": 1.0, "qty": 1.0 / cl, "adds": 0}
+            continue
+        avg = pos["cost"] / pos["qty"]
+        if cl >= avg * (1 + (MJ.DCA_TP + MJ.COST_RT) / 100) or cl <= pos["first"] * (1 - MJ.DCA_STOP / 100):
+            out.append(_t((pos["qty"] * cl / pos["cost"] - 1) * 100 - MJ.COST_RT, MJ.DCA_STOP, sym))
+            pos = None
+            continue
+        if pos["adds"] < len(MJ.DCA_STEPS):
+            drop, mult = MJ.DCA_STEPS[pos["adds"]]
+            if cl <= pos["first"] * (1 - drop / 100):
+                pos["cost"] += mult
+                pos["qty"] += mult / cl
+                pos["adds"] += 1
+    return out
+
+
+def bt_ema(sym, rows):
+    out, pos = [], None
+    closes = [r[4] for r in rows]
+    for i in range(150, len(rows)):
+        if pos is None:
+            sig, _ = MJ.ema_signal(closes[:i + 1])
+            if sig == "køb":
+                stop = max(1.0, 2 * MJ.atr_pct(rows[:i + 1]))
+                pos = {"entry": closes[i], "stop": stop}
+            continue
+        if rows[i][1] <= pos["entry"] * (1 - pos["stop"] / 100):
+            px = min(rows[i][3], pos["entry"] * (1 - pos["stop"] / 100))
+        elif MJ.ema_exit(closes[:i + 1]):
+            px = closes[i]
+        else:
+            continue
+        out.append(_t((px / pos["entry"] - 1) * 100 - MJ.COST_RT, pos["stop"], sym))
+        pos = None
+    return out
+
+
+def bt_sentiment():
+    try:
+        d = S.get(MJ.FNG, params={"limit": 0}, timeout=20).json()["data"]
+        fng = {int(x["timestamp"]) // 86400: int(x["value"]) for x in d}
+    except Exception as exc:  # noqa
+        print("  fear&greed:", exc)
+        return []
+    rows = cb_rows("BTC-USD", 86400, 2)
+    out, pos = [], None
+    for i in range(25, len(rows)):
+        day = rows[i][0] // 86400
+        now_, prev = fng.get(day), fng.get(day - 1)
+        cl = rows[i][4]
+        if pos is None:
+            if MJ.sentiment_signal(now_, prev, [r[4] for r in rows[:i + 1]]):
+                pos = {"entry": cl, "top": cl, "i": i}
+            continue
+        pos["top"] = max(pos["top"], rows[i][2])
+        px = None
+        if rows[i][1] <= pos["entry"] * 0.95:
+            px = pos["entry"] * 0.95
+        elif pos["top"] > pos["entry"] * 1.01 and rows[i][1] <= pos["top"] * 0.97:
+            px = pos["top"] * 0.97
+        elif i - pos["i"] >= 2:
+            px = cl
+        if px:
+            out.append(_t((px / pos["entry"] - 1) * 100 - MJ.COST_RT, 5.0, "BTC"))
+            pos = None
+    return out
+
+
+def bt_funding():
+    out = []
+    for coin in MJ.COINS:
+        hist = []
+        start = int((time.time() - 30 * 86400) * 1000)
+        for _ in range(3):
+            try:
+                r = S.post(MJ.HL, json={"type": "fundingHistory", "coin": coin, "startTime": start}, timeout=20)
+                r.raise_for_status()
+                chunk = r.json()
+            except Exception as exc:  # noqa
+                print("  hyperliquid:", exc)
+                break
+            if not chunk:
+                break
+            hist += chunk
+            start = int(chunk[-1]["time"]) + 1
+            time.sleep(0.5)
+            if len(chunk) < 400:
+                break
+        pos = None
+        for h in hist:
+            ann = MJ.funding_ann(float(h["fundingRate"]))
+            if pos is None:
+                if ann >= MJ.FUND_IN:
+                    pos = {"earned": 0.0}
+                continue
+            pos["earned"] += float(h["fundingRate"]) * 100
+            if ann < MJ.FUND_OUT:
+                out.append(_t(pos["earned"] - (MJ.COST_RT + 0.09), 2.0, coin))
+                pos = None
+    return out
+
+
+def majors_backtest():
+    res = {}
+    rows = {sym: cb_rows(prod, 900, 5) for sym, prod in MJ.COINS.items()}   # ~15 døgn x 15 min
+    for sid, fn in (("grid", bt_grid), ("dca", bt_dca), ("ema", bt_ema)):
+        ts = []
+        for sym, rr in rows.items():
+            if len(rr) > 300:
+                ts += fn(sym, rr)
+        res[sid] = ts
+    res["sentiment"] = bt_sentiment()
+    res["funding"] = bt_funding()
+    return res
+
+
 def polymarket_backtest():
     res = {"windows": 0, "brier": None, "buckets": {}, "assets": {}}
     preds = []
@@ -261,12 +429,19 @@ def main():
         s["approved"] = s["n"] >= samlet.BT_MIN_N and s["pf"] >= samlet.BT_PF
         strategies[sid] = s
         print(f"{s['label']}: {json.dumps(s, ensure_ascii=False)}")
+    for sid, ts in majors_backtest().items():
+        sm = summarize(ts)
+        sm["label"] = MJ.STRATS[sid]["label"]
+        sm["approved"] = sm["n"] >= samlet.BT_MIN_N and sm["pf"] >= samlet.BT_PF
+        strategies[sid] = sm
+        print(f"{sm['label']}: {json.dumps(sm, ensure_ascii=False)}")
     pm = polymarket_backtest()
     print("Polymarket-model:", json.dumps(pm, ensure_ascii=False))
     res = {
         "ts": int(time.time()), "pools": used, "candles": "5m, op til 1000 pr. pulje (~3,5 døgn)",
         "costs": f"gebyr {FEE}% hver vej + slippage {BASE_SLIP}% + størrelse/likviditet (${SIZE:.0f} pr. handel)",
-        "note": ("Kun puljer, der findes i dag (overlevelses-skævhed). Likviditet er dagens tal. "
+        "note": ("Memecoins: kun puljer, der findes i dag (overlevelses-skævhed), likviditet er dagens tal. "
+                 "Store mønter: Coinbase 15 min (~15 døgn), Fear & Greed dagligt, Hyperliquid funding 30 døgn. "
                  "Køb/salg-flow og rug-tjek kan ikke backtestes. Godkendt = PF >= 1,1 på mindst 20 handler."),
         "strategies": strategies, "polymarket": pm, "seconds": round(time.time() - t0),
     }

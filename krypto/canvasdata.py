@@ -114,7 +114,7 @@ def snapshot_samlet(cfg, st, preview=False):
     ctrl = st.get("control") or {}
     rnd = st.get("round") or {}
     view = samlet.view(st, cfg)
-    names = {s: samlet.STRATS[s]["label"] for s in samlet.STRATS}
+    names = {s: samlet.ALL[s]["label"] for s in samlet.ALL}
     positions = []
     for n in (samlet.NAME, samlet.PM):
         for p in (accts.get(n) or {}).get("positions", []):
@@ -136,7 +136,7 @@ def snapshot_samlet(cfg, st, preview=False):
             continue
         sl = None
         if r.get("acct") == samlet.NAME:
-            sl = float(samlet.STRATS.get(r.get("arm"), {}).get("sl_pct") or 0) or None
+            sl = float(samlet.ALL.get(r.get("arm"), {}).get("sl_pct") or 0) or None
         pct = float(r.get("pnl_pct") or 0)
         trades.append({"time": _short(r.get("ts")), "ts": r.get("ts"), "acctId": r.get("acct"),
                        "strat": r.get("arm"), "stratLabel": names.get(r.get("arm"), "Polymarket"),
