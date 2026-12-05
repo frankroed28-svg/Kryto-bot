@@ -46,6 +46,8 @@ BT_FILE = ROOT / "backtest" / "results.json"
 BT_PF = 1.1
 BT_MIN_N = 20
 SMALL = 0.25                    # størrelse før en strategi er godkendt
+TINY = 0.10                     # størrelse når backtesten har underkendt strategien
+BT_FAIL_PF = 0.8                # PF under dette på mindst BT_MIN_N handler = underkendt
 
 # Markedshumør -> (navn, højst investeret %, tilladte strategier)
 BANDS = [
@@ -195,13 +197,24 @@ def approved(st, sid, bt):
     """(godkendt, hvorfor). Backtest PF >= 1,1 på mindst 20 handler, eller egne 10 handler med PF >= 1,2."""
     s = (bt.get("strategies") or {}).get(sid) or {}
     if s.get("n", 0) >= BT_MIN_N and (s.get("pf") or 0) >= BT_PF:
-        return True, f"backtest PF {s['pf']:.2f} på {s['n']} handler"
+        return True, f"backtest PF {_num(s['pf'], 2)} på {s['n']} handler"
     own = box(st)["results"].get(sid) or []
     if len(own) >= 10 and (pf_of(own[-30:]) or 0) >= 1.2:
-        return True, f"egne {len(own)} handler, PF {pf_of(own[-30:]):.2f}"
+        return True, f"egne {len(own)} handler, PF {_num(pf_of(own[-30:]), 2)}"
     if s:
-        return False, f"backtest PF {s.get('pf') or 0:.2f} på {s.get('n', 0)} handler"
+        return False, f"backtest PF {_num(s.get('pf') or 0, 2)} på {s.get('n', 0)} handler"
     return False, "ingen backtest endnu"
+
+
+def size_mult(st, sid, bt):
+    """1,0 når godkendt, 0,10 når backtesten har underkendt strategien, ellers 0,25."""
+    ok, why = approved(st, sid, bt)
+    if ok:
+        return 1.0, why
+    s = (bt.get("strategies") or {}).get(sid) or {}
+    if s.get("n", 0) >= BT_MIN_N and (s.get("pf") or 0) < BT_FAIL_PF:
+        return TINY, why + " - underkendt, 10 % størrelse"
+    return SMALL, why + " - 25 % størrelse"
 
 
 def weights(st, allowed, bt):
@@ -425,8 +438,8 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
             rug.append({"sym": m["symbol"], "ok": False, "note": "; ".join(fails[:2]), "acct": NAME})
             continue
         rug.append({"sym": m["symbol"], "ok": True, "note": ", ".join(notes[:3]), "acct": NAME})
-        ok_bt, bt_why = approved(st, sid, bt)
-        mult = 1.0 if ok_bt else SMALL
+        mult, bt_why = size_mult(st, sid, bt)
+        ok_bt = mult >= 1.0
         budget = eq * cap_pct / 100 * w.get(sid, 0) - invested(a, sid)
         risk_size = eq_c * RISK_PCT / 100 / (arm.sl_pct / 100) * mult
         caps = {"risiko 1%": risk_size, "max 20% pr. handel": eq_c * MAX_POS_PCT / 100,
@@ -446,7 +459,7 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
             continue
         reason = (f"[{arm.label}] {', '.join(flags)} | humør {bname} {score:.0f} (loft {cap_pct:.0f}%) | "
                   f"stop -{arm.sl_pct:g}% = 1R, mål +{target:g}% = 2R, trailing efter +1R | "
-                  f"risiko {RISK_PCT:g}% → ${size:.0f} ({bind}){'' if ok_bt else ' · 25% størrelse: ' + bt_why} | "
+                  f"risiko {RISK_PCT:g}% → ${size:.0f} ({bind}){'' if ok_bt else ' · ' + bt_why} | "
                   f"omkostning ~{cost:.1f}% | rug-tjek OK: {', '.join(notes[:2])}")
         pos = E.open_pos(a, m, size, arm, cfg, reason, {"strat": sid, "regime": score})
         if not pos:
@@ -479,7 +492,8 @@ def view(st, cfg):
         strategies.append({
             "id": sid, "label": s["label"], "desc": s["desc"], "stats": stats(rs),
             "weight": (now_.get("weights") or {}).get(sid, 0.0),
-            "active": sid in (now_.get("allowed") or []), "approved": ok, "approvedWhy": why,
+            "active": sid in (now_.get("allowed") or []), "approved": ok, "approvedWhy": size_mult(st, sid, bt)[1],
+            "sizeMult": size_mult(st, sid, bt)[0],
             "open": sum(1 for p in a.get("positions", []) if p.get("arm") == sid),
             "backtest": (bt.get("strategies") or {}).get(sid),
             "slPct": s["sl_pct"],
@@ -511,7 +525,7 @@ RULES_TEXT = [
     "Risiko: højst 1 % af kontoen tabt, hvis stoppet rammes. Højst 20 % i én handel.",
     "Pulje mindst $50k, stabil likviditet de seneste ticks, handlen højst 0,5 % af puljen.",
     "Markedshumør: svagt 15 % · køligt 30 % · neutralt 45 % · stærkt 60 % investeret.",
-    "25 % størrelse, indtil backtest (PF ≥ 1,1 på 20+ handler) eller egne handler godkender strategien.",
+    "25 % størrelse, indtil backtest (PF ≥ 1,1 på 20+ handler) eller egne handler (PF ≥ 1,2 på 10+) godkender strategien. Underkendt i backtest (PF < 0,8 på 20+): 10 % størrelse.",
     "-10 % fra toppen: alt sælges, og botten handler ikke mere i runden.",
     "Kapital flyttes mod den strategi, der virker bedst (profit factor i R).",
     "Polymarket kun som test ($50): køb kun, når modellens chance er 10 point over prisen.",
@@ -525,7 +539,8 @@ def preview(st, cfg):
     for sid, s in STRATS.items():
         ok, why = approved(st, sid, bt)
         strategies.append({"id": sid, "label": s["label"], "desc": s["desc"], "slPct": s["sl_pct"],
-                           "approved": ok, "approvedWhy": why, "backtest": (bt.get("strategies") or {}).get(sid)})
+                           "approved": ok, "approvedWhy": size_mult(st, sid, bt)[1], "sizeMult": size_mult(st, sid, bt)[0],
+                           "backtest": (bt.get("strategies") or {}).get(sid)})
     return {"strategies": strategies, "rules": RULES_TEXT, "start": float(cfg.start_balance), "pmStart": PM_START,
             "backtest": {"ts": bt.get("ts"), "note": bt.get("note"), "pools": bt.get("pools"),
                          "polymarket": bt.get("polymarket")}}
