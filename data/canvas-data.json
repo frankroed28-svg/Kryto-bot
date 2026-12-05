@@ -1,11 +1,11 @@
 {
   "v": 2,
-  "updated": "5. dec. 2026 kl. 14:51 (Europe/Copenhagen)",
-  "updatedTs": 1796478696,
-  "lastTick": "5. dec. 2026 kl. 14:50 (Europe/Copenhagen)",
-  "lastTickTs": 1796478643,
-  "lastTickShort": "5/12 14:50",
-  "ticks": 1320,
+  "updated": "5. dec. 2026 kl. 14:52 (Europe/Copenhagen)",
+  "updatedTs": 1796478760,
+  "lastTick": "5. dec. 2026 kl. 14:51 (Europe/Copenhagen)",
+  "lastTickTs": 1796478708,
+  "lastTickShort": "5/12 14:51",
+  "ticks": 1321,
   "start": 1000.0,
   "createdTs": 1796398854,
   "running": true,
@@ -32,7 +32,7 @@
       "ddPct": 11.3,
       "post": 0.442,
       "followed": true,
-      "tweak": "tidsstop 29 min→34 min, størrelse 4,0→4,9 · størrelse ned · strammere ",
+      "tweak": "tidsstop 34 min→37 min, størrelse 4,0→4,9 · størrelse ned · strammere ",
       "strategy": "Dip-mellem",
       "isLeader": false
     },
@@ -40,8 +40,8 @@
       "id": "momentum",
       "label": "Momentum",
       "desc": "5m-købspres, delvis TP, trailing",
-      "equity": 946.47,
-      "pnlPct": -5.35,
+      "equity": 946.81,
+      "pnlPct": -5.32,
       "capital": 0.0,
       "realized": -47.01,
       "wins": 8,
@@ -54,7 +54,7 @@
       "ddPct": 10.5,
       "post": 0.429,
       "followed": false,
-      "tweak": "delvis gevinst 8,2→7,2, tidsstop 29 min→34 min",
+      "tweak": "delvis gevinst 7,2→7,6, tidsstop 34 min→37 min · størrelse ned · stram",
       "strategy": "Mellem-exit",
       "isLeader": false
     },
@@ -76,7 +76,7 @@
       "ddPct": 3.6,
       "post": 0.528,
       "followed": false,
-      "tweak": "stop 12,6→12,3, tidsstop 34 min→37 min",
+      "tweak": "stop 12,3→12,2, tidsstop 37 min→38 min",
       "strategy": "",
       "isLeader": false
     },
@@ -98,7 +98,7 @@
       "ddPct": 11.9,
       "post": 0.418,
       "followed": false,
-      "tweak": "stop 13,1→12,6, delvis gevinst 8,2→8,0 · størrelse ned · strammere min",
+      "tweak": "stop 12,6→12,3, tidsstop 34 min→37 min · størrelse ned · strammere min",
       "strategy": "Dip-mellem",
       "isLeader": false
     },
@@ -142,7 +142,7 @@
       "ddPct": 3.4,
       "post": 0.473,
       "followed": false,
-      "tweak": "tidsstop 28 min→33 min",
+      "tweak": "tidsstop 33 min→36 min",
       "strategy": "Mellem-exit",
       "isLeader": false
     },
@@ -150,7 +150,7 @@
       "id": "majors",
       "label": "Store mønter",
       "desc": "SOL, ETH, BTC på dybe DEX-par — små 5m-sving, stramt stop",
-      "equity": 113.98,
+      "equity": 113.97,
       "pnlPct": -21.41,
       "capital": -671.91,
       "realized": -214.39,
@@ -335,7 +335,7 @@
       "14:17",
       "14:28",
       "14:40",
-      "14:50"
+      "14:51"
     ],
     "series": [
       {
@@ -589,7 +589,7 @@
           957.76,
           958.54,
           952.99,
-          946.47
+          946.81
         ]
       },
       {
@@ -1224,7 +1224,7 @@
           469.24,
           469.69,
           113.74,
-          113.98
+          113.97
         ]
       },
       {
@@ -1484,21 +1484,17 @@
     ]
   },
   "regime": {
-    "score": 44.1,
-    "label": "kølig",
+    "score": 45.7,
+    "label": "neutral",
     "sol": -16.84,
     "eth": -18.01,
     "bnb": -17.72,
-    "breadth": 0.641,
-    "active": 71,
-    "mult": 0.85,
-    "median_h1": 0.92
+    "breadth": 0.667,
+    "active": 70,
+    "mult": 0.87,
+    "median_h1": 0.9
   },
   "regimeHist": [
-    [
-      "13:48",
-      23.8
-    ],
     [
       "13:49",
       24.7
@@ -1734,6 +1730,10 @@
     [
       "14:50",
       44.1
+    ],
+    [
+      "14:51",
+      45.7
     ]
   ],
   "agents": [
@@ -1742,8 +1742,8 @@
       "role": "Finder markeder",
       "badge": "SCAN",
       "tone": "blue",
-      "detail": "193 markeder overvåget · 46 nye",
-      "stat": "93217 tokens fundet",
+      "detail": "201 markeder overvåget · 52 nye",
+      "stat": "93269 tokens fundet",
       "icon": "scan",
       "active": true
     },
@@ -1752,7 +1752,7 @@
       "role": "Holdere, insidere, LP",
       "badge": "IDLE",
       "tone": "idle",
-      "detail": "likviditet (35), for ny (19)",
+      "detail": "likviditet (44), for ny (19)",
       "stat": "317 pass / 581 fail",
       "icon": "rug",
       "active": false
@@ -1760,10 +1760,10 @@
     {
       "name": "REGIME",
       "role": "Markedshumør",
-      "badge": "WAIT",
-      "tone": "warn",
-      "detail": "kølig 44/100 · SOL -16.8% ETH -18.0%",
-      "stat": "størrelse x0.85",
+      "badge": "UPDATE",
+      "tone": "warm",
+      "detail": "neutral 46/100 · SOL -16.8% ETH -18.0%",
+      "stat": "størrelse x0.87",
       "icon": "reg",
       "active": false
     },
@@ -1772,7 +1772,7 @@
       "role": "Rug-sikker størrelse",
       "badge": "IDLE",
       "tone": "idle",
-      "detail": "¼-Kelly 1.00x · regime x0.85",
+      "detail": "¼-Kelly 1.00x · regime x0.87",
       "stat": "268 sized",
       "icon": "size",
       "active": false
@@ -1782,7 +1782,7 @@
       "role": "Simulerede fills",
       "badge": "LIVE",
       "tone": "ok",
-      "detail": "LONG $羊太子 -12.6% live · slip 0.7%",
+      "detail": "LONG $羊太子 -11.9% live · slip 0.7%",
       "stat": "268 køb / 266 salg",
       "icon": "exec",
       "active": false
@@ -1813,7 +1813,7 @@
       "badge": "UPDATE",
       "tone": "ok",
       "detail": "$1 002.90 · 1 closes",
-      "stat": "1320 ticks",
+      "stat": "1321 ticks",
       "icon": "eq",
       "active": false
     }
@@ -1827,12 +1827,12 @@
       "chain": "bsc",
       "size": 50.03,
       "cost": 50.03,
-      "pnlPct": -12.6,
-      "heldMin": 4,
+      "pnlPct": -11.9,
+      "heldMin": 5,
       "tp1": false,
       "trailing": false,
       "entry": 0.00024268742671809803,
-      "last": 0.0002121,
+      "last": 0.0002138,
       "slip": 0.66,
       "url": "https://dexscreener.com/bsc/0xffafb431e62d6c1e064833c7f36daba6ddad69a1",
       "reason": "[Momentum] signal: volumen 1.3x | holdet: Scalping vandt lige på den | rug-check v2 OK: top10 0%, 0 holdere, LP låst 100% | regime kølig 35 | størrelse 5.2% af egenkapital (loft: max/rug-loft; rug -1…"
@@ -1846,11 +1846,11 @@
       "size": 24.67,
       "cost": 24.67,
       "pnlPct": 1.6,
-      "heldMin": 55,
+      "heldMin": 56,
       "tp1": false,
       "trailing": false,
       "entry": 0.17375859760257348,
-      "last": 0.1766,
+      "last": 0.1765,
       "slip": 0.38,
       "url": "https://dexscreener.com/solana/c1mglojnlwbkadvu9bhdtgzz1ozx4dz5zgdgcgvvw8wz",
       "reason": "[Store mønter] signal: volumen 1.9x, 5m -1.8% køb/salg 1.2, major dip 5m -1.8% | rug-check v2 OK: major solana | regime kold 22 | størrelse 5.2% af egenkapital (loft: max/rug-loft; rug -100% koster 5…"
@@ -7333,6 +7333,7 @@
     ]
   },
   "log": [
+    "[12-05 14:51:47] [TICK    ] #1321 201 markeder, 0 kandidater, 0 sikkerhedsopslag, regime neutral 46 | forsigtig=$550 momentum=$947 sweetspot=$2921 vild=$5…",
     "[12-05 14:50:43] [TICK    ] #1320 193 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kølig 44 | forsigtig=$550 momentum=$946 sweetspot=$2921 vild=$555…",
     "[12-05 14:49:43] [TICK    ] #1319 196 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kølig 44 | forsigtig=$550 momentum=$948 sweetspot=$2921 vild=$555…",
     "[12-05 14:48:39] [TICK    ] #1318 206 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kølig 37 | forsigtig=$550 momentum=$951 sweetspot=$2921 vild=$555…",
@@ -7345,18 +7346,17 @@
     "[12-05 14:41:15] [TICK    ] #1311 201 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kølig 31 | forsigtig=$551 momentum=$953 sweetspot=$2921 vild=$556…",
     "[12-05 14:40:12] [TICK    ] #1310 204 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kold 29 | forsigtig=$552 momentum=$953 sweetspot=$2921 vild=$556 …",
     "[12-05 14:39:12] [TICK    ] #1309 214 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kold 29 | forsigtig=$552 momentum=$953 sweetspot=$2921 vild=$556 …",
-    "[12-05 14:38:09] [TICK    ] #1308 208 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kølig 31 | forsigtig=$552 momentum=$953 sweetspot=$2921 vild=$556…",
-    "[12-05 14:37:06] [TICK    ] #1307 207 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kold 28 | forsigtig=$552 momentum=$953 sweetspot=$2921 vild=$556 …"
+    "[12-05 14:38:09] [TICK    ] #1308 208 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kølig 31 | forsigtig=$552 momentum=$953 sweetspot=$2921 vild=$556…"
   ],
   "tail": [
-    "[TICK    ] #1313 207 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kølig 30 | forsigtig=$552 momentum=$953 sweetspot=$2921 vild=$556 trend=$994 scalper=$982 majors=$114 polymarket=$75 leder=$992 (9s)",
     "[TICK    ] #1314 208 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kold 30 | forsigtig=$552 momentum=$953 sweetspot=$2921 vild=$556 trend=$994 scalper=$982 majors=$114 polymarket=$75 leder=$991 (8s)",
     "[TICK    ] #1315 202 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kølig 33 | forsigtig=$551 momentum=$953 sweetspot=$2921 vild=$556 trend=$994 scalper=$982 majors=$114 polymarket=$75 leder=$990 (10s)",
     "[TICK    ] #1316 203 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kølig 34 | forsigtig=$551 momentum=$953 sweetspot=$2921 vild=$555 trend=$994 scalper=$982 majors=$114 polymarket=$75 leder=$990 (9s)",
     "[TICK    ] #1317 201 markeder, 2 kandidater, 0 sikkerhedsopslag, regime kølig 35 | forsigtig=$551 momentum=$952 sweetspot=$2921 vild=$555 trend=$994 scalper=$981 majors=$114 polymarket=$75 leder=$990 (8s)",
     "[TICK    ] #1318 206 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kølig 37 | forsigtig=$550 momentum=$951 sweetspot=$2921 vild=$555 trend=$994 scalper=$977 majors=$114 polymarket=$75 leder=$989 (8s)",
     "[TICK    ] #1319 196 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kølig 44 | forsigtig=$550 momentum=$948 sweetspot=$2921 vild=$555 trend=$994 scalper=$971 majors=$114 polymarket=$75 leder=$989 (9s)",
-    "[TICK    ] #1320 193 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kølig 44 | forsigtig=$550 momentum=$946 sweetspot=$2921 vild=$555 trend=$994 scalper=$971 majors=$114 polymarket=$75 leder=$989 (8s)"
+    "[TICK    ] #1320 193 markeder, 0 kandidater, 0 sikkerhedsopslag, regime kølig 44 | forsigtig=$550 momentum=$946 sweetspot=$2921 vild=$555 trend=$994 scalper=$971 majors=$114 polymarket=$75 leder=$989 (8s)",
+    "[TICK    ] #1321 201 markeder, 0 kandidater, 0 sikkerhedsopslag, regime neutral 46 | forsigtig=$550 momentum=$947 sweetspot=$2921 vild=$555 trend=$994 scalper=$971 majors=$114 polymarket=$75 leder=$989 (8s)"
   ],
   "logRows": [
     {
@@ -7491,29 +7491,29 @@
   "logLine": 1500,
   "headline": {
     "agent": "SCANNER",
-    "text": "193 MARKETS",
+    "text": "201 MARKETS",
     "tone": "ok"
   },
   "active": "SCANNER",
   "flow": {
     "tiles": [
       {
-        "sym": "⚡FRO",
-        "metric": "vol 44.9x",
-        "up": true,
-        "chain": "bsc"
-      },
-      {
-        "sym": "QRL",
-        "metric": "vol 38.5x",
+        "sym": "BUNTC",
+        "metric": "vol 179.1x",
         "up": true,
         "chain": "solana"
       },
       {
         "sym": "我踏马来了",
-        "metric": "vol 32.8x",
-        "up": true,
+        "metric": "vol 43.3x",
+        "up": false,
         "chain": "bsc"
+      },
+      {
+        "sym": "CATE",
+        "metric": "vol 28.4x",
+        "up": true,
+        "chain": "solana"
       },
       {
         "sym": "KURO",
@@ -7524,14 +7524,14 @@
     ],
     "checked": 355,
     "checkedTick": 0,
-    "filtered": 81,
+    "filtered": 86,
     "skipped": 0,
     "rug": null,
     "sizer": "for få handler (<8) → 1.0x",
     "lastClose": null,
     "next": null
   },
-  "watching": 193,
+  "watching": 201,
   "round": {
     "n": 1,
     "status": "running",
@@ -7579,8 +7579,8 @@
       {
         "id": "momentum",
         "label": "Momentum",
-        "equity": 946.47,
-        "pnlPct": -5.35,
+        "equity": 946.81,
+        "pnlPct": -5.32,
         "wins": 8,
         "losses": 15
       },
@@ -7603,7 +7603,7 @@
       {
         "id": "majors",
         "label": "Store mønter",
-        "equity": 113.98,
+        "equity": 113.97,
         "pnlPct": -21.41,
         "wins": 1,
         "losses": 91
@@ -7618,6 +7618,34 @@
       }
     ],
     "talk": [
+      {
+        "t": "14:51",
+        "text": "Polymarket: -38,0% · 250/183 · gevinst +56,3% mod tab -100,0%. reparation, lille størrelse"
+      },
+      {
+        "t": "14:51",
+        "text": "Store mønter: -21,4% · 1/91 · gevinst +0,3% mod tab -2,3%. reparation, lille størrelse mod Trend: størrelse 4,0→4,9, scratch 120 min→77 min størrelse i bund"
+      },
+      {
+        "t": "14:51",
+        "text": "Scalping: -2,9% · 8/19 · gevinst +5,3% mod tab -4,5%. mod Trend: tidsstop 33 min→36 min"
+      },
+      {
+        "t": "14:51",
+        "text": "Tidlig: -7,4% · 19/39 · gevinst +8,2% mod tab -7,7%. mod Trend: stop 12,6→12,3, tidsstop 34 min→37 min størrelse ned strammere min. alder"
+      },
+      {
+        "t": "14:51",
+        "text": "Mellem-pool: -4,2% · 10/5 · gevinst +10,8% mod tab -19,0%. mod Trend: stop 12,3→12,2, tidsstop 37 min→38 min"
+      },
+      {
+        "t": "14:51",
+        "text": "Momentum: -5,3% · 8/15 · gevinst +6,1% mod tab -8,7%. mod Trend: delvis gevinst 7,2→7,6, tidsstop 34 min→37 min størrelse ned strammere 5m-krav"
+      },
+      {
+        "t": "14:51",
+        "text": "Forsigtig: -7,6% · 14/29 · gevinst +3,3% mod tab -5,8%. mod Trend: tidsstop 34 min→37 min, størrelse 4,0→4,9 størrelse ned strammere min. alder"
+      },
       {
         "t": "14:48",
         "text": "Tidlig: har ikke købt i 15 min. Sult 2/4: løsner mine indgangskrav 30 %."
@@ -7637,41 +7665,13 @@
       {
         "t": "14:42",
         "text": "Store mønter: har ikke købt i 45 min. Sult 4/4: løsner mine indgangskrav 60 %."
-      },
-      {
-        "t": "14:42",
-        "text": "Momentum: har ikke købt i 15 min. Sult 2/4: løsner mine indgangskrav 30 %."
-      },
-      {
-        "t": "14:40",
-        "text": "PROFIT-MÅL: Holdet står $8.137 af $9.000 (-9,6%). Vi tjener ikke nok. For at nå over start inden slut skal vi tjene $428 i timen, og vi tjente -$46 den seneste time. Find handler, lær af vinderne, og drop det, der taber."
-      },
-      {
-        "t": "14:38",
-        "text": "Momentum: Breakout 1/2, snit -5.5%. Droppet. Prøver nu Mellem-exit."
-      },
-      {
-        "t": "14:36",
-        "text": "Mellem-pool: har ikke købt i 30 min. Sult 3/4: løsner mine indgangskrav 45 %."
-      },
-      {
-        "t": "14:33",
-        "text": "Scalping: Mellem-exit 3/1, snit +2.8%. Prøven bliver. Størrelsen op."
-      },
-      {
-        "t": "14:32",
-        "text": "KAPITAL: Store mønter og Polymarket stopper med at købe, fordi de taber. Store mønter $356, Polymarket $299 går til Mellem-pool, i alt $655."
-      },
-      {
-        "t": "14:32",
-        "text": "STJERNE: Mellem-pool har holdets kapital og handler nu med op til 30% af saldoen pr. handel (4,5x risiko). Overtager efter Trend."
       }
     ],
     "prev": null,
     "org": {
-      "equity": 8114.68,
+      "equity": 8115.01,
       "start": 9000.0,
-      "pnlPct": -9.84
+      "pnlPct": -9.83
     }
   },
   "sides": {
