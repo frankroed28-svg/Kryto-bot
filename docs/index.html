@@ -395,7 +395,8 @@ function stratCard(x, live) {
   const status = live
     ? (x.active ? `<span class="pill">aktiv · ${esc(fmt(w, 0))} % af loftet</span>` : `<span class="pill idle">hviler i dette humør</span>`)
     : "";
-  const size = x.approved ? `<span class="pill blue">fuld størrelse</span>` : `<span class="pill warn">25 % størrelse</span>`;
+  const sm = num(x.sizeMult, x.approved ? 1 : 0.25);
+  const size = sm >= 1 ? `<span class="pill blue">fuld størrelse</span>` : sm <= 0.1 ? `<span class="pill bad">10 % størrelse · underkendt</span>` : `<span class="pill warn">25 % størrelse</span>`;
   return `<div class="strat">
     <h3>${esc(x.label)}</h3>
     <div class="mute" style="font-size:12px;margin-top:2px">${esc(x.desc)} · stop -${esc(fmt(num(x.slPct, 0), 0))} % = 1R</div>
