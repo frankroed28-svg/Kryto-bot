@@ -1,19 +1,19 @@
 {
   "mode": "samlet",
   "updated": "6. dec. 2026 kl. 00:14 (Europe/Copenhagen)",
-  "updatedTs": 1796512464.9390447,
-  "lastTick": "6. dec. 2026 kl. 00:13 (Europe/Copenhagen)",
-  "lastTickTs": 1796512414.4460783,
-  "lastTickShort": "6/12 00:13",
+  "updatedTs": 1796512491.1818047,
+  "lastTick": "6. dec. 2026 kl. 00:14 (Europe/Copenhagen)",
+  "lastTickTs": 1796512490.6839194,
+  "lastTickShort": "6/12 00:14",
   "running": true,
   "paused": false,
   "pauseReason": "runde 3",
   "start": 1000.0,
   "samlet": {
-    "equity": 956.79,
+    "equity": 956.7,
     "start": 1000.0,
-    "pnlPct": -4.32,
-    "pnlUsd": -43.21,
+    "pnlPct": -4.33,
+    "pnlUsd": -43.3,
     "cash": 906.73,
     "pm": {
       "n": 19,
@@ -30,7 +30,7 @@
     "band": "køligt",
     "capPct": 30.0,
     "investedPct": 6.4,
-    "score": 46.7,
+    "score": 40.2,
     "strategies": [
       {
         "id": "mellem",
@@ -265,7 +265,7 @@
     ],
     "halted": false,
     "peak": 1000.06,
-    "ddPct": 4.33,
+    "ddPct": 4.34,
     "ddStop": 10.0,
     "log": [
       {
@@ -769,13 +769,13 @@
       "symbol": "BTC",
       "chain": "cex",
       "size": 49.03,
-      "pnlPct": -1.4,
-      "r": -0.28,
+      "pnlPct": -1.6,
+      "r": -0.32,
       "heldMin": 112,
       "tp1": false,
       "trailing": false,
       "entry": 43637.777985,
-      "last": 43026.28,
+      "last": 42948.85,
       "stop": 0,
       "slPct": 5.0,
       "url": "https://www.coinbase.com/advanced-trade/spot/BTC-USD",
@@ -790,7 +790,7 @@
       "size": 4.05,
       "pnlPct": -92.4,
       "r": null,
-      "heldMin": 11,
+      "heldMin": 12,
       "tp1": false,
       "trailing": false,
       "entry": 0.59,
@@ -809,7 +809,7 @@
       "size": 4.01,
       "pnlPct": -97.9,
       "r": null,
-      "heldMin": 11,
+      "heldMin": 12,
       "tp1": false,
       "trailing": false,
       "entry": 0.71,
@@ -828,7 +828,7 @@
       "size": 4.01,
       "pnlPct": -65.8,
       "r": null,
-      "heldMin": 10,
+      "heldMin": 11,
       "tp1": false,
       "trailing": false,
       "entry": 0.57,
@@ -1302,7 +1302,8 @@
       "00:10",
       "00:11",
       "00:12",
-      "00:13"
+      "00:13",
+      "00:14"
     ],
     "values": [
       1000.0,
@@ -1444,15 +1445,16 @@
       956.13,
       955.64,
       955.54,
-      956.79
+      956.79,
+      956.7
     ]
   },
   "regime": {
-    "score": 46.7,
-    "label": "neutral",
-    "sol": 2.0,
-    "eth": -3.49,
-    "text": "neutral 47/100 · SOL +2.0% ETH -3.5% (24t) · bredde 39% grønne (1t) · 60 aktive"
+    "score": 40.2,
+    "label": "kølig",
+    "sol": 1.04,
+    "eth": -4.74,
+    "text": "kølig 40/100 · SOL +1.0% ETH -4.7% (24t) · bredde 32% grønne (1t) · 79 aktive"
   },
   "round": {
     "n": 3,
@@ -1472,8 +1474,6 @@
     }
   ],
   "tail": [
-    "[12-06 00:03:17] [POLYMARKET] KØB BTC 15m Down $4.05 @ 0.590 slip 0.00% | papir (samlet bot): BTC 15m Down til 0.590. Modellen siger 85 % (kalibreret, rå 68 %; kurs vs. vinduets start, 11 min tilbage), kant 26 point over prisen. Lille beløb: kun en test.",
-    "[12-06 00:03:17] [POLYMARKET] KØB ETH 15m Down $4.01 @ 0.710 slip 0.00% | papir (samlet bot): ETH 15m Down til 0.710. Modellen siger 94 % (kalibreret, rå 79 %; kurs vs. vinduets start, 11 min tilbage), kant 23 point over prisen. Lille beløb: kun en test.",
     "[12-06 00:03:17] [TICK    ] #125 193 markeder, 1 kandidater, humør køligt 46 (loft 30.0%, investeret 5.5%) | samlet=$967 (10s)",
     "[12-06 00:04:18] [POLYMARKET] KØB SOL 15m Down $4.01 @ 0.570 slip 0.00% | papir (samlet bot): SOL 15m Down til 0.570. Modellen siger 96 % (kalibreret, rå 82 %; kurs vs. vinduets start, 10 min tilbage), kant 39 point over prisen. Lille beløb: kun en test.",
     "[12-06 00:04:18] [TICK    ] #126 192 markeder, 0 kandidater, humør køligt 43 (loft 30.0%, investeret 5.9%) | samlet=$966 (10s)",
@@ -1485,17 +1485,30 @@
     "[12-06 00:10:31] [TICK    ] #132 203 markeder, 1 kandidater, humør køligt 48 (loft 30.0%, investeret 6.4%) | samlet=$956 (11s)",
     "[12-06 00:11:31] [TICK    ] #133 190 markeder, 0 kandidater, humør køligt 48 (loft 30.0%, investeret 6.4%) | samlet=$956 (10s)",
     "[12-06 00:12:35] [TICK    ] #134 196 markeder, 1 kandidater, humør køligt 48 (loft 30.0%, investeret 6.4%) | samlet=$956 (11s)",
-    "[12-06 00:13:34] [TICK    ] #135 198 markeder, 1 kandidater, humør køligt 47 (loft 30.0%, investeret 6.4%) | samlet=$957 (10s)"
+    "[12-06 00:13:34] [TICK    ] #135 198 markeder, 1 kandidater, humør køligt 47 (loft 30.0%, investeret 6.4%) | samlet=$957 (10s)",
+    "[12-06 00:14:48] [SCANNER ] datakilde-fejl: pump.fun last_trade_timestamp: 404 Client Error: Not Found for url: https://frontend-api-v3.pump.fun/coins?offset=0&limit=50&sort=last_trade_timestamp&order=DESC&includeNsfw=false&complete=true",
+    "[12-06 00:14:50] [TICK    ] #136 264 markeder, 1 kandidater, humør køligt 40 (loft 30.0%, investeret 6.4%) | samlet=$957 (23s)"
   ],
   "agents": {
     "scanner": {
-      "markets": 198,
-      "new": 56,
-      "errors": 0
+      "markets": 264,
+      "new": 132,
+      "errors": 1,
+      "sources": {
+        "trending": 83,
+        "newpool": 82,
+        "search": 49,
+        "pumpfun": 39,
+        "profile": 15,
+        "boost": 13,
+        "topboost": 13,
+        "ad": 8,
+        "takeover": 4
+      }
     },
     "regime": {
       "band": "køligt",
-      "score": 46.7,
+      "score": 40.2,
       "cap": 30.0,
       "allowed": [
         "trend",
@@ -1507,16 +1520,16 @@
         "funding",
         "sentiment"
       ],
-      "label": "neutral",
-      "sol": 2.0,
-      "eth": -3.49
+      "label": "kølig",
+      "sol": 1.04,
+      "eth": -4.74
     },
     "signal": {
       "candidates": 1,
       "fails": [
         [
           "likviditet under $25k",
-          107
+          114
         ],
         [
           "ustabil likviditet",
@@ -1524,6 +1537,10 @@
         ],
         [
           "for",
+          1
+        ],
+        [
+          "likviditet",
           1
         ]
       ],
@@ -1557,10 +1574,10 @@
     "majors": {
       "coins": {
         "BTC": {
-          "px": 43026.28,
-          "rsi": 45.0,
+          "px": 42948.85,
+          "rsi": 44.0,
           "range24": 12.2,
-          "drop": 6.7,
+          "drop": 6.9,
           "grid": false,
           "dca": false,
           "emaUp": false,
@@ -1568,26 +1585,26 @@
           "funding": 11.0
         },
         "ETH": {
-          "px": 1328.84,
-          "rsi": 50.0,
+          "px": 1326.24,
+          "rsi": 49.0,
           "range24": 14.3,
-          "drop": 7.3,
+          "drop": 7.4,
           "grid": false,
           "dca": false,
           "emaUp": false,
           "emaCross": false,
-          "funding": 0.9
+          "funding": 0.3
         },
         "SOL": {
-          "px": 56.31,
-          "rsi": 49.0,
+          "px": 56.21,
+          "rsi": 48.0,
           "range24": 9.4,
-          "drop": 3.3,
+          "drop": 3.5,
           "grid": false,
           "dca": false,
           "emaUp": true,
           "emaCross": false,
-          "funding": 6.0
+          "funding": 4.6
         }
       },
       "fng": [
@@ -1601,7 +1618,7 @@
         "funding",
         "sentiment"
       ],
-      "ts": 1796512414
+      "ts": 1796512490
     },
     "pm": [
       {
@@ -1618,9 +1635,19 @@
       "invested": 6.4,
       "cap": 30.0
     },
-    "tickS": 9.9
+    "tickS": 23.0
   },
   "feed": [
+    {
+      "t": "00:14",
+      "agent": "TICK",
+      "text": "#136 264 markeder, 1 kandidater, humør køligt 40 (loft 30.0%, investeret 6.4%) | samlet=$957 (23s)"
+    },
+    {
+      "t": "00:14",
+      "agent": "SCANNER",
+      "text": "datakilde-fejl: pump.fun last_trade_timestamp: 404 Client Error: Not Found for url: https://frontend-api-v3.pump.fun/coins?offset=0&limit=50&sort=last_trade_timestamp&order=DESC&includeNsfw=false&complete=true"
+    },
     {
       "t": "00:13",
       "agent": "TICK",
@@ -1760,16 +1787,6 @@
       "t": "23:52",
       "agent": "TICK",
       "text": "#114 204 markeder, 1 kandidater, humør køligt 46 (loft 30.0%, investeret 6.3%) | samlet=$967 (10s)"
-    },
-    {
-      "t": "23:50",
-      "agent": "TICK",
-      "text": "#113 198 markeder, 0 kandidater, humør køligt 46 (loft 30.0%, investeret 6.3%) | samlet=$962 (10s)"
-    },
-    {
-      "t": "23:49",
-      "agent": "TICK",
-      "text": "#112 197 markeder, 0 kandidater, humør køligt 48 (loft 30.0%, investeret 6.3%) | samlet=$962 (10s)"
     }
   ],
   "prev": {
@@ -1885,7 +1902,7 @@
       }
     ]
   },
-  "markets": 198,
+  "markets": 264,
   "candidates": [
     {
       "sym": "JOB",
@@ -1895,7 +1912,7 @@
   "marketFails": [
     [
       "likviditet under $25k",
-      107
+      114
     ],
     [
       "ustabil likviditet",
@@ -1903,6 +1920,10 @@
     ],
     [
       "for",
+      1
+    ],
+    [
+      "likviditet",
       1
     ]
   ]
