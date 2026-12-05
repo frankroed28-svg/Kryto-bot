@@ -1,0 +1,226 @@
+{
+ "n": 3,
+ "start": "2026-12-05T20:50:04Z",
+ "end": "2026-12-05T20:50:26Z",
+ "startCph": "2026-12-05 21:50",
+ "endCph": "2026-12-05 21:50",
+ "finishedAt": "2026-12-05T20:50:26Z",
+ "leaderboard": [
+  {
+   "id": "samlet",
+   "label": "Samlet bot",
+   "equity": 1000.0,
+   "pnlUsd": 0.0,
+   "pnlPct": 0.0,
+   "capital": 0.0,
+   "realized": 0.0,
+   "wins": 0,
+   "losses": 0
+  }
+ ],
+ "accounts": {
+  "samlet": {
+   "label": "Samlet bot",
+   "equity": 1000.0,
+   "wins": 0,
+   "losses": 0,
+   "best": null,
+   "worst": null,
+   "learned": {}
+  }
+ },
+ "knowledge": [
+  {
+   "ts": 1796503804.7544732,
+   "acct": "samlet",
+   "text": "RUNDE 3 STARTER: ÉN samlet bot med Mellem-pool-trend, Dyk i optrend, Trend-følger og Polymarket fra samme konto, uden tidsgrænse. Bygget på lektierne fra runde 1: få, stramme handler, mål større end omkostningerne, ingen tynde pools og ingen frit slag."
+  },
+  {
+   "ts": 1796503826.7220962,
+   "acct": "samlet",
+   "text": "GENNEMGANG (rundeslut): $1.000 (+0,0 %), 0 handler. Mellem-pool-trend: for få handler (0) til en konklusion. Dyk i optrend: for få handler (0) til en konklusion. Trend-følger: for få handler (0) til en konklusion."
+  },
+  {
+   "ts": 1796503826.7223148,
+   "acct": "samlet",
+   "text": "Samlet bot: +0,0% · 0/0 · gevinst +0,0% mod tab +0,0%. Fører. Holder grebene."
+  }
+ ],
+ "learned": {
+  "majors": {
+   "time_stop_min": 75,
+   "sl_pct": 4.5,
+   "tp1_pct": 6.0,
+   "stale_min": 120,
+   "max_pos_pct": 4.0
+  },
+  "forsigtig": {
+   "time_stop_min": 39,
+   "sl_pct": 10.0,
+   "max_pos_pct": 4.0,
+   "min_age_min": 100,
+   "m5_min": 2.37,
+   "vol_x_min": 2.77
+  },
+  "vild": {
+   "sl_pct": 12.03,
+   "max_pos_pct": 4.0,
+   "time_stop_min": 39,
+   "min_age_min": 90,
+   "tp1_pct": 8.0,
+   "m5_min": 2.37
+  },
+  "sweetspot": {
+   "sl_pct": 12.01,
+   "max_pos_pct": 5.0,
+   "time_stop_min": 39,
+   "m5_min": 4.0,
+   "min_liq": 40000
+  },
+  "momentum": {
+   "sl_pct": 12.0,
+   "max_pos_pct": 5.4,
+   "time_stop_min": 39,
+   "tp1_pct": 7.99,
+   "m5_min": 1.74
+  },
+  "scalper": {
+   "time_stop_min": 39,
+   "sl_pct": 6.5,
+   "max_pos_pct": 4.0,
+   "m5_min": 1.5
+  },
+  "trend": {
+   "sl_pct": 12.0,
+   "trail_pct": 4.99,
+   "time_stop_min": 40,
+   "max_pos_pct": 6.01,
+   "m5_min": 1.48
+  }
+ },
+ "lab": {
+  "tried": [
+   {
+    "acct": "forsigtig",
+    "id": "mellem-exit",
+    "label": "Mellem-exit",
+    "status": "dropped",
+    "n": 4,
+    "wins": 3,
+    "losses": 1,
+    "sumPct": -27.1
+   },
+   {
+    "acct": "momentum",
+    "id": "breakout",
+    "label": "Breakout",
+    "status": "dropped",
+    "n": 3,
+    "wins": 1,
+    "losses": 2,
+    "sumPct": -16.36
+   },
+   {
+    "acct": "vild",
+    "id": "dip-mellem",
+    "label": "Dip-mellem",
+    "status": "promoted",
+    "n": 6,
+    "wins": 5,
+    "losses": 1,
+    "sumPct": 17.4
+   },
+   {
+    "acct": "trend",
+    "id": "dip-mellem",
+    "label": "Dip-mellem",
+    "status": "promoted",
+    "n": 5,
+    "wins": 4,
+    "losses": 1,
+    "sumPct": 23.62
+   },
+   {
+    "acct": "scalper",
+    "id": "breakout",
+    "label": "Breakout",
+    "status": "dropped",
+    "n": 3,
+    "wins": 1,
+    "losses": 2,
+    "sumPct": -7.63
+   },
+   {
+    "acct": "majors",
+    "id": "major-dip",
+    "label": "Major-dip",
+    "status": "dropped",
+    "n": 4,
+    "wins": 1,
+    "losses": 3,
+    "sumPct": -13.4
+   },
+   {
+    "acct": "polymarket",
+    "id": "sen-kontrakt",
+    "label": "Sen-kontrakt",
+    "status": "promoted",
+    "n": 19,
+    "wins": 13,
+    "losses": 6,
+    "sumPct": -95.28
+   },
+   {
+    "acct": "majors",
+    "id": "major-trend",
+    "label": "Major-trend",
+    "status": "trial",
+    "n": 0,
+    "wins": 0,
+    "losses": 0,
+    "sumPct": 0.0
+   },
+   {
+    "acct": "forsigtig",
+    "id": "dip-mellem",
+    "label": "Dip-mellem",
+    "status": "promoted",
+    "n": 5,
+    "wins": 4,
+    "losses": 1,
+    "sumPct": 14.6
+   },
+   {
+    "acct": "scalper",
+    "id": "mellem-exit",
+    "label": "Mellem-exit",
+    "status": "promoted",
+    "n": 18,
+    "wins": 9,
+    "losses": 9,
+    "sumPct": -23.37
+   },
+   {
+    "acct": "momentum",
+    "id": "mellem-exit",
+    "label": "Mellem-exit",
+    "status": "dropped",
+    "n": 5,
+    "wins": 3,
+    "losses": 2,
+    "sumPct": -20.76
+   },
+   {
+    "acct": "momentum",
+    "id": "dip-mellem",
+    "label": "Dip-mellem",
+    "status": "promoted",
+    "n": 4,
+    "wins": 4,
+    "losses": 0,
+    "sumPct": 23.83
+   }
+  ],
+  "sittingOut": []
+ }
+}
