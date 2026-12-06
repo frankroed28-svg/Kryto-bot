@@ -172,7 +172,11 @@ def security_rules(f, a, chain):
     if f["top10"] > a.top10_max:
         fails.append(f"top10 ejer {f['top10']:.0f}% > {a.top10_max:.0f}%")
     if f["insiders"] > a.insiders_max:
-        fails.append(f"insider-netværk {f['insiders']}")
+        # 6/12: mange holdere og spredt ejerskab = insiderne (typisk launch-snipere) kan ikke tømme mønten alene.
+        if f["holders"] >= 1000 and f["top10"] <= 30:
+            notes.append(f"insidere {f['insiders']} ok (spredt: {f['holders']} holdere)")
+        else:
+            fails.append(f"insider-netværk {f['insiders']}")
     if f["creator_pct"] > a.creator_pct_max:
         fails.append(f"dev/creator ejer {f['creator_pct']:.1f}%")
     if f["holders"] and f["holders"] < a.holders_min:
