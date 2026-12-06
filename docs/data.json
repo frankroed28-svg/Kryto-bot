@@ -1,20 +1,20 @@
 {
   "mode": "samlet",
   "updated": "6. dec. 2026 kl. 23:06 (Europe/Copenhagen)",
-  "updatedTs": 1796594771.9892387,
-  "lastTick": "6. dec. 2026 kl. 23:05 (Europe/Copenhagen)",
-  "lastTickTs": 1796594721.4931822,
-  "lastTickShort": "6/12 23:05",
+  "updatedTs": 1796594784.3919048,
+  "lastTick": "6. dec. 2026 kl. 23:06 (Europe/Copenhagen)",
+  "lastTickTs": 1796594783.9545443,
+  "lastTickShort": "6/12 23:06",
   "running": true,
   "paused": false,
   "pauseReason": "runde 5",
   "start": 1000.0,
   "samlet": {
-    "equity": 996.95,
+    "equity": 996.48,
     "start": 1000.0,
-    "pnlPct": -0.31,
-    "pnlUsd": -3.05,
-    "cash": 996.95,
+    "pnlPct": -0.35,
+    "pnlUsd": -3.52,
+    "cash": 944.49,
     "pm": {
       "n": 0,
       "wins": 0,
@@ -29,14 +29,14 @@
       "invested": 0
     },
     "realized": -3.05,
-    "fees": 1.76,
-    "slip": 1.56,
+    "fees": 2.03,
+    "slip": 1.77,
     "wins": 0,
     "losses": 5,
     "band": "neutralt",
     "capPct": 45.0,
     "investedPct": 0.0,
-    "score": 55.5,
+    "score": 57.3,
     "strategies": [
       {
         "id": "mellem",
@@ -125,7 +125,7 @@
         "approved": false,
         "approvedWhy": "backtest PF 0,46 på 101 handler - underkendt, 10 % størrelse",
         "sizeMult": 0.1,
-        "open": 0,
+        "open": 1,
         "backtest": {
           "n": 101,
           "winRate": 28.7,
@@ -324,9 +324,17 @@
     ],
     "halted": false,
     "peak": 1008.33,
-    "ddPct": 1.13,
+    "ddPct": 1.18,
     "ddStop": 10.0,
     "log": [
+      {
+        "ts": 1796594783,
+        "kind": "køb",
+        "sym": "mihao",
+        "strat": "trend",
+        "size": 52.46,
+        "why": "[Trend-følger] LONG klar trend 1t +2.0% 24t +15%, 5m +0.5% | humør neutralt 57 (loft 45%) | stop 7% = 1R, mål 14% = 2R | risiko 1% → $52 (strategi-budget) · backtest PF 0,46 på 101 handler - underkendt, 10 % størrelse | omkostning ~1.9% | long | rug-tjek OK: insidere 37 ok (spredt: 79466 holdere), t"
+      },
       {
         "ts": 1796594476,
         "kind": "luk",
@@ -472,7 +480,71 @@
       "Store mønter (BTC, ETH, SOL via Coinbase-kurser): Grid i sidelæns marked, Smart DCA i fald (højst 3 ekstra køb, stop -15 %), EMA/RSI-trend, Sentiment (Fear & Greed) og Funding-arbitrage (Hyperliquid). Hver strategi kan gå lang eller kort. Short på memecoins er papir-simuleret (lån 0,01 %/t). Omkostning 0,1 % + 0,05 % pr. vej."
     ]
   },
-  "positions": [],
+  "positions": [
+    {
+      "acctId": "samlet",
+      "strat": "trend",
+      "stratLabel": "Trend-følger",
+      "symbol": "mihao",
+      "chain": "solana",
+      "size": 52.46,
+      "pnlPct": -0.4,
+      "r": -0.06,
+      "heldMin": 0,
+      "tp1": false,
+      "trailing": false,
+      "entry": 0.0030040461841459015,
+      "last": 0.002992,
+      "stop": 0.0027937629512556884,
+      "slPct": 7.0,
+      "url": "https://dexscreener.com/solana/ho1asg6wgh1ffxdehrk2f4ggt1hoxo9s5jclmdqeyebz",
+      "reason": "[Trend-følger] LONG klar trend 1t +2.0% 24t +15%, 5m +0.5% | humør neutralt 57 (loft 45%) | stop 7% = 1R, mål 14% = 2R | risiko 1% → $52 (strategi-budget) · backtest PF 0,46 på 101 handler - underkendt, 10 % størrelse | omkostning ~1.9% | long | rug-tjek OK: insidere 37 ok (spredt: 79466 holdere), top10 21%",
+      "plan": [
+        {
+          "t": "Købt",
+          "px": 0.0030040461841459015,
+          "state": "done"
+        },
+        {
+          "t": "Stop -7 % = 1R",
+          "px": 0.0027937629512556884,
+          "state": "next"
+        },
+        {
+          "t": "Trailing fra +7 % (1R): stop følger 4,5 % under toppen",
+          "px": 0.0032143294170361146,
+          "state": "wait"
+        },
+        {
+          "t": "Sælg halvdelen ved +14 % (2R), stop til breakeven",
+          "px": 0.003424612649926328,
+          "state": "wait"
+        },
+        {
+          "t": "Resten løber med trailing-stoppet; alt sælges ved +100 %",
+          "px": 0.006008092368291803,
+          "state": "wait"
+        },
+        {
+          "t": "Tids-exit: ikke +2 % inden 120 min (om 120 min)",
+          "px": null,
+          "state": "wait"
+        },
+        {
+          "t": "Tids-stop efter 5 t",
+          "px": null,
+          "state": "wait"
+        },
+        {
+          "t": "Nødexit, hvis puljens likviditet styrtdykker (rug-vagt)",
+          "px": null,
+          "state": "wait"
+        }
+      ],
+      "side": "long",
+      "maxPct": -0.4
+    }
+  ],
   "trades": [
     {
       "time": "6/12 23:01",
@@ -704,7 +776,8 @@
       "23:02",
       "23:03",
       "23:04",
-      "23:05"
+      "23:05",
+      "23:06"
     ],
     "values": [
       999.82,
@@ -854,15 +927,16 @@
       996.95,
       996.95,
       996.95,
-      996.95
+      996.95,
+      996.48
     ]
   },
   "regime": {
-    "score": 55.5,
+    "score": 57.3,
     "label": "neutral",
     "sol": 6.9,
     "eth": 6.71,
-    "text": "neutral 56/100 · SOL +6.9% ETH +6.7% (24t) · bredde 29% grønne (1t) · 79 aktive"
+    "text": "neutral 57/100 · SOL +6.9% ETH +6.7% (24t) · bredde 32% grønne (1t) · 79 aktive"
   },
   "round": {
     "n": 5,
@@ -882,9 +956,6 @@
     }
   ],
   "tail": [
-    "[12-06 22:56:09] [TICK    ] #139 304 markeder, 0 kandidater, humør neutralt 61 (loft 45.0%, investeret 12.0%) | samlet=$998 (10s)",
-    "[12-06 22:57:10] [TICK    ] #140 303 markeder, 0 kandidater, humør neutralt 60 (loft 45.0%, investeret 12.0%) | samlet=$998 (11s)",
-    "[12-06 22:58:14] [TICK    ] #141 290 markeder, 0 kandidater, humør neutralt 58 (loft 45.0%, investeret 12.0%) | samlet=$998 (11s)",
     "[12-06 22:59:13] [TICK    ] #142 295 markeder, 0 kandidater, humør neutralt 57 (loft 45.0%, investeret 12.0%) | samlet=$998 (9s)",
     "[12-06 23:00:17] [TICK    ] #143 298 markeder, 0 kandidater, humør neutralt 56 (loft 45.0%, investeret 12.0%) | samlet=$998 (12s)",
     "[12-06 23:01:16] [SAMLET  ] LUK BTC [EMA/RSI-trend] -0.45% ($-0.54) = -0.39R | lukkede under 20 EMA",
@@ -895,19 +966,22 @@
     "[12-06 23:04:20] [POLYMARKET] tick sprunget over: 'n'",
     "[12-06 23:04:20] [TICK    ] #147 289 markeder, 0 kandidater, humør neutralt 56 (loft 45.0%, investeret 0.0%) | samlet=$997 (9s)",
     "[12-06 23:05:21] [POLYMARKET] tick sprunget over: 'n'",
-    "[12-06 23:05:21] [TICK    ] #148 291 markeder, 0 kandidater, humør neutralt 56 (loft 45.0%, investeret 0.0%) | samlet=$997 (10s)"
+    "[12-06 23:05:21] [TICK    ] #148 291 markeder, 0 kandidater, humør neutralt 56 (loft 45.0%, investeret 0.0%) | samlet=$997 (10s)",
+    "[12-06 23:06:22] [SAMLET  ] KØB mihao $52.46 [Trend-følger] | [Trend-følger] LONG klar trend 1t +2.0% 24t +15%, 5m +0.5% | humør neutralt 57 (loft 45%) | stop 7% = 1R, mål 14% = 2R | risiko 1% → $52 (strategi-budget) · backtest PF 0,46 på 101 handler - underkendt, 10 % størrelse | omkostning ~1.9% | long | rug-tjek OK: insidere 37 ok (spredt: 79466 holdere), top10 21%",
+    "[12-06 23:06:23] [POLYMARKET] tick sprunget over: 'n'",
+    "[12-06 23:06:23] [TICK    ] #149 292 markeder, 1 kandidater, humør neutralt 57 (loft 45.0%, investeret 0.0%) | samlet=$996 (10s)"
   ],
   "agents": {
     "scanner": {
-      "markets": 291,
-      "new": 65,
+      "markets": 292,
+      "new": 68,
       "errors": 0,
       "sources": {
-        "newpool": 115,
+        "newpool": 118,
         "trending": 87,
         "search": 53,
         "pumpfun": 46,
-        "profile": 21,
+        "profile": 20,
         "boost": 17,
         "topboost": 17,
         "ad": 8,
@@ -916,7 +990,7 @@
     },
     "regime": {
       "band": "neutralt",
-      "score": 55.5,
+      "score": 57.3,
       "cap": 45.0,
       "allowed": [
         "mellem",
@@ -932,45 +1006,77 @@
       "eth": 6.71
     },
     "signal": {
-      "candidates": 0,
+      "candidates": 1,
       "funnel": {
-        "set": 282,
-        "likviditet": 156,
-        "stabil": 149,
-        "signal": 4,
-        "filtre": 0
+        "set": 283,
+        "likviditet": 159,
+        "stabil": 152,
+        "signal": 9,
+        "filtre": 1,
+        "rug": 1,
+        "købt": 1
       },
       "fails": [
         [
           "likviditet under $40k",
-          126
+          124
+        ],
+        [
+          "for",
+          8
         ],
         [
           "ustabil likviditet",
           7
         ],
         [
-          "for",
-          4
+          "likviditet",
+          1
         ]
       ],
-      "list": []
+      "list": [
+        {
+          "sym": "mihao",
+          "strat": "trend"
+        }
+      ]
     },
     "rug": {
-      "fetched": 0,
+      "fetched": 1,
       "rejected": [],
-      "last": null
+      "last": {
+        "sym": "mihao",
+        "ok": true,
+        "note": "insidere 37 ok (spredt: 79466 holdere), top10 21%, 79466 holdere",
+        "acct": "samlet"
+      }
     },
-    "sizer": null,
+    "sizer": {
+      "sym": "mihao",
+      "ok": true,
+      "note": "$52 (strategi-budget)",
+      "acct": "samlet",
+      "pct": 5.3
+    },
     "executor": {
-      "opens": [],
+      "opens": [
+        {
+          "acct": "samlet",
+          "sym": "mihao",
+          "size": 52.45691649370063,
+          "slip": 0.40261310648066256,
+          "reason": "[Trend-følger] LONG klar trend 1t +2.0% 24t +15%, 5m +0.5% | humør neutralt 57 (loft 45%) | stop 7% = 1R, mål 14% = 2R | risiko 1% → $52 (strategi-budget) · backtest PF 0,46 på 101 handler - underkendt, 10 % størrelse | omkostning ~1.9% | long | rug-tjek OK: insidere 37 ok (spredt: 79466 holdere), top10 21%",
+          "side": "long",
+          "strat": "trend"
+        }
+      ],
       "closes": []
     },
     "majors": {
       "coins": {
         "BTC": {
-          "px": 46378.03,
-          "rsi": 51.0,
+          "px": 46349.71,
+          "rsi": 50.0,
           "range24": 10.7,
           "drop": 1.9,
           "grid": false,
@@ -981,7 +1087,7 @@
           "funding": 11.0
         },
         "ETH": {
-          "px": 1437.89,
+          "px": 1437.97,
           "rsi": 47.0,
           "range24": 11.0,
           "drop": 1.8,
@@ -990,10 +1096,10 @@
           "emaUp": true,
           "emaCross": false,
           "short": false,
-          "funding": -10.7
+          "funding": -11.9
         },
         "SOL": {
-          "px": 61.52,
+          "px": 61.48,
           "rsi": 47.0,
           "range24": 12.0,
           "drop": 2.3,
@@ -1002,7 +1108,7 @@
           "emaUp": true,
           "emaCross": false,
           "short": false,
-          "funding": -2.0
+          "funding": -3.2
         }
       },
       "fng": [
@@ -1015,7 +1121,7 @@
         "funding",
         "sentiment"
       ],
-      "ts": 1796594721
+      "ts": 1796594784
     },
     "pm": [
       {
@@ -1056,9 +1162,24 @@
       "invested": 0.0,
       "cap": 45.0
     },
-    "tickS": 10.0
+    "tickS": 9.7
   },
   "feed": [
+    {
+      "t": "23:06",
+      "agent": "TICK",
+      "text": "#149 292 markeder, 1 kandidater, humør neutralt 57 (loft 45.0%, investeret 0.0%) | samlet=$996 (10s)"
+    },
+    {
+      "t": "23:06",
+      "agent": "POLYMARK",
+      "text": "] tick sprunget over: 'n'"
+    },
+    {
+      "t": "23:06",
+      "agent": "SAMLET",
+      "text": "KØB mihao $52.46 [Trend-følger] | [Trend-følger] LONG klar trend 1t +2.0% 24t +15%, 5m +0.5% | humør neutralt 57 (loft 45%) | stop 7% = 1R, mål 14% = 2R | risiko 1% → $52 (strategi-budget) · backtest PF 0,46 på 101 hand…"
+    },
     {
       "t": "23:05",
       "agent": "TICK",
@@ -1193,25 +1314,24 @@
       "t": "22:44",
       "agent": "POLYMARK",
       "text": "] tick sprunget over: 'n'"
-    },
-    {
-      "t": "22:43",
-      "agent": "TICK",
-      "text": "#127 303 markeder, 0 kandidater, humør neutralt 65 (loft 45.0%, investeret 12.0%) | samlet=$998 (10s)"
-    },
-    {
-      "t": "22:43",
-      "agent": "POLYMARK",
-      "text": "] tick sprunget over: 'n'"
-    },
-    {
-      "t": "22:42",
-      "agent": "TICK",
-      "text": "#126 290 markeder, 0 kandidater, humør neutralt 62 (loft 45.0%, investeret 12.0%) | samlet=$998 (10s)"
     }
   ],
   "forum": {
     "posts": [
+      {
+        "t": "23:06",
+        "agent": "trend",
+        "name": "📈 Trend-følger",
+        "text": "Jeg købte mihao. [Trend-følger] LONG klar trend 1t +2.0% 24t +15%, 5m +0.5% | humør neutralt 57 (loft 45%) | stop 7% = 1R, mål 14% = 2R | risiko 1% → $52 (strategi-budget) · bac",
+        "kind": "handel"
+      },
+      {
+        "t": "23:06",
+        "agent": "dommer",
+        "name": "⚖️ Dommeren",
+        "text": "Godkendt long mihao · 1% risiko. long mihao · Chefen nej 1% (nyheder -0.29; F&G 8 · globalt 24t +3.3% · BTC 46510 1t -0.5% 24t +8.6% flad (42834-47268) · ETH 1442 1t -0.6% 24t +9.3% flad (1319-1464) · SOL 62 1t -0.7%) · Strategen ja 1% (ingen dårlig historik i runden, 1 %; F&G 8 · globalt 24t +3.3% · BTC 46510 1t -0.5% 24t +8.6% fl",
+        "kind": "beslutning"
+      },
       {
         "t": "23:01",
         "agent": "ema",
@@ -1639,7 +1759,8 @@
         "ema|BTC|long|godkendt|1.0",
         "trend|QI|long|godkendt|1.0",
         "ema|ETH|long|godkendt|1.0",
-        "ema|SOL|long|godkendt|1.0"
+        "ema|SOL|long|godkendt|1.0",
+        "trend|mihao|long|godkendt|1.0"
       ],
       "decisions": [
         {
@@ -1685,6 +1806,15 @@
           "decision": "godkendt",
           "risk_pct": 1.0,
           "reason": "long SOL · Chefen nej 1% (nyheder -0.29; F&G 8 · globalt 24t +1.6% · BTC 46573 1t -0.4% 24t +8.7% flad (42834-47268) · ETH 1446 1t -0.3% 24t +9.6% flad (1319-1464) · SOL 62 1t -0.7%) · Strategen ja 1% (ingen dårlig historik i runden, 1 %; F&G 8 · globalt 24t +1.6% · BTC 46573 1t -0.4% 24t +8.7% flad (42834-47268) · ETH 1446 1t -0.3% 24t +9.6% flad (1319-1464) · SOL 62 1t -0.7%) · Dommeren ja 1% (uenighed. drawdown 0.0 %; pulje dyb; risiko 1 %; F&G 8 · globalt 24t +1.6% · BTC 46573 1t -0.4% 24t +8.7% flad (42834-47268) · ETH 1446 1t -0.3% 24t +9.6% flad (1319-1464) · SOL 62 1t -0.7%)",
+          "by": "dommer"
+        },
+        {
+          "ts": 1796594783,
+          "agent": "trend",
+          "side": "long",
+          "decision": "godkendt",
+          "risk_pct": 1.0,
+          "reason": "long mihao · Chefen nej 1% (nyheder -0.29; F&G 8 · globalt 24t +3.3% · BTC 46510 1t -0.5% 24t +8.6% flad (42834-47268) · ETH 1442 1t -0.6% 24t +9.3% flad (1319-1464) · SOL 62 1t -0.7%) · Strategen ja 1% (ingen dårlig historik i runden, 1 %; F&G 8 · globalt 24t +3.3% · BTC 46510 1t -0.5% 24t +8.6% flad (42834-47268) · ETH 1442 1t -0.6% 24t +9.3% flad (1319-1464) · SOL 62 1t -0.7%) · Dommeren ja 1% (uenighed. drawdown 0.0 %; pulje dyb; risiko 1 %; F&G 8 · globalt 24t +3.3% · BTC 46510 1t -0.5% 24t +8.6% flad (42834-47268) · ETH 1442 1t -0.6% 24t +9.3% flad (1319-1464) · SOL 62 1t -0.7%)",
           "by": "dommer"
         }
       ],
@@ -2080,7 +2210,7 @@
             "sumR": 0.0
           },
           "interest": 34.8,
-          "open": 5
+          "open": 6
         },
         {
           "id": "lab_meme_launch",
@@ -2107,20 +2237,29 @@
     }
   },
   "prev": null,
-  "markets": 291,
-  "candidates": [],
+  "markets": 292,
+  "candidates": [
+    {
+      "sym": "mihao",
+      "strat": "trend"
+    }
+  ],
   "marketFails": [
     [
       "likviditet under $40k",
-      126
+      124
+    ],
+    [
+      "for",
+      8
     ],
     [
       "ustabil likviditet",
       7
     ],
     [
-      "for",
-      4
+      "likviditet",
+      1
     ]
   ]
 }
