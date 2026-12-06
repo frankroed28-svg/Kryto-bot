@@ -423,6 +423,11 @@ def samlet_tick(st, winding):
             del lh[k]
     rg = regime.update(st, markets, cfg)
     paused = st.get("control", {}).get("paused", False)
+    # Markedsbrief før forslag, så Chefen, Strategen, Dommeren og strategierne ser det samme billede.
+    try:
+        forum.chef_tick(st, cfg)
+    except Exception as exc:  # noqa
+        logger.event("FORUM", f"Chefen sprang over: {exc}")
     fl = samlet.tick(st, cfg, markets, rg, lh, winding, paused)
     # Polymarket-testen: kun med modellens kant, små beløb, aldrig efter et drawdown-stop.
     st["_no_buy"] = bool(winding or fl.get("halted"))
@@ -432,11 +437,6 @@ def samlet_tick(st, winding):
         logger.event("POLYMARKET", f"tick sprunget over: {exc}")
     samlet.drain_pm_log(st)
     st.pop("_no_buy", None)
-    # Forum: Chefen læser medierne, agenterne deler erfaringer
-    try:
-        forum.chef_tick(st, cfg)
-    except Exception as exc:  # noqa
-        logger.event("FORUM", f"Chefen sprang over: {exc}")
     try:
         forum.talk(st, fl, rg, {k: v.get("label", k) for k, v in samlet.ALL.items()})
     except Exception as exc:  # noqa
