@@ -121,6 +121,8 @@
   .trow .res small { display: block; font-size: 12px; font-weight: 600; }
   .trow .more { display: none; padding: 0 2px 12px; font-size: 13px; }
   .trow.open .more { display: block; }
+  .pstep { display: flex; gap: 6px; align-items: baseline; padding: 4px 0; border-top: 1px dashed var(--line); font-size: 13px; }
+  .pstep:first-of-type { border-top: 0; }
   .trow .more p { margin: 6px 0 0; word-break: break-word; }
   .tag { display: inline-block; width: 8px; height: 8px; border-radius: 99px; margin-right: 6px; vertical-align: middle; }
   .side { font-size: 10px; font-weight: 700; letter-spacing: .05em; padding: 1px 6px; border-radius: 6px; background: var(--green-bg); color: var(--green); vertical-align: 2px; margin-left: 4px; }
@@ -642,10 +644,27 @@ function renderSamlet(S) {
   } else if (tab === "forum") {
     body = renderForum(S);
   } else if (tab === "handler") {
-    const openHtml = pos.map((x) => `<div class="lrow2">
-        <div class="l1"><b>${esc(x.symbol)}</b>${tagS(x.strat)}<span class="r ${cls(num(x.pnlPct, 0))}">${esc(pct(x.pnlPct))}${x.r != null ? " · " + esc(rTxt(x.r)) : ""}</span></div>
-        <div class="l2 mute">${esc(money(x.size))} · ${esc(held(x.heldMin))}${x.tp1 ? " · halvt solgt" : ""}${x.trailing ? " · trailing" : ""}${x.url ? ` · <a href="${esc(x.url)}" target="_blank" rel="noopener">kurs ↗</a>` : ""}</div>
-      </div>`).join("");
+    const ICON = { done: ["✓", "var(--green)"], next: ["●", "var(--amber)"], wait: ["○", "var(--mute)"] };
+    const openHtml = pos.map((x, i) => {
+      const key = "op:" + x.symbol + ":" + (x.strat || "") + ":" + i; const open = openRows.has(key);
+      const plan = arr(x.plan).map((s) => {
+        const ic = ICON[s.state] || ICON.wait;
+        const pxTxt = s.px == null ? "" : Number(s.px) >= 0.01 ? fmtPx(s.px) : Number(s.px).toLocaleString("da-DK", { maximumSignificantDigits: 4 });
+        return `<div class="pstep"><span style="color:${ic[1]};flex:0 0 16px;text-align:center">${ic[0]}</span>
+          <span style="flex:1;min-width:0" class="${s.state === "wait" ? "mute" : ""}">${esc(s.t)}</span>${pxTxt ? `<span style="white-space:nowrap;font-variant-numeric:tabular-nums">${esc(pxTxt)}</span>` : ""}</div>`;
+      }).join("");
+      return `<div class="trow${open ? " open" : ""}"><button type="button" data-toggle="${esc(key)}" aria-expanded="${open}">
+        <span style="min-width:0"><div class="sym">${esc(x.symbol)} ${tagS(x.strat)}${x.side === "short" ? ' <span class="tg warn">short</span>' : ""}</div>
+          <div class="sub">${esc(money(x.size))} · ${esc(held(x.heldMin))}${x.tp1 ? " · halvt solgt" : ""}${x.trailing ? " · trailing" : ""} · tryk for plan</div></span>
+        <span class="res ${cls(num(x.pnlPct, 0))}">${esc(pct(x.pnlPct))}<small>${x.r != null ? esc(rTxt(x.r)) : ""}</small></span>
+      </button><div class="more">
+        <p><span class="mute">Nu:</span> ${esc(Number(x.last) >= 0.01 ? fmtPx(x.last) : Number(x.last).toLocaleString("da-DK", { maximumSignificantDigits: 4 }))}${x.maxPct != null ? ` · bedst ${esc(pct(x.maxPct))}` : ""}</p>
+        <div class="lbl" style="margin-top:6px">Planen</div>
+        ${plan || `<div class="mute">ingen plan</div>`}
+        <p style="margin-top:8px"><span class="mute">Hvorfor købt:</span> ${esc(x.reason || "—")}</p>
+        ${x.url ? `<p><a href="${esc(x.url)}" target="_blank" rel="noopener">Se kurs ↗</a></p>` : ""}
+      </div></div>`;
+    }).join("");
     const closed = trades.slice(0, 80).map((t, i) => {
       const key = "st:" + t.ts + ":" + i; const open = openRows.has(key);
       return `<div class="trow${open ? " open" : ""}"><button type="button" data-toggle="${esc(key)}" aria-expanded="${open}">
@@ -656,7 +675,7 @@ function renderSamlet(S) {
     }).join("");
     body = `<section class="card">
         <div class="lbl">Åbne (${esc(pos.length)})</div>
-        ${pos.length ? openHtml : `<div class="empty">ingen åbne · ${esc(fmt(100 - inv, 0))} % i kontanter</div>`}
+        ${pos.length ? `<div class="tlist">${openHtml}</div>` : `<div class="empty">ingen åbne · ${esc(fmt(100 - inv, 0))} % i kontanter</div>`}
       </section>
       <section class="card" style="margin-top:10px">
         <div class="lbl">Lukkede i runden (${esc(trades.length)})</div>

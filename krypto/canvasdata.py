@@ -105,6 +105,92 @@ def snapshot_preview(cfg, st):
     return d
 
 
+def trade_plan(p, arms, st=None):
+    """Planen for en åben handel: trin med pris og status (done / next / wait)."""
+    from . import majors as MJ, polymarket as PMM
+    e = float(p.get("entry_price") or 0)
+    last = float(p.get("last_price") or e)
+    held = (now() - float(p.get("opened") or now())) / 60
+    sid = p.get("arm")
+    steps = []
+
+    def add(text, price=None, state="wait"):
+        steps.append({"t": text, "px": price, "state": state})
+    if p.get("chain") == "polymarket":
+        avg = float(p.get("avg_px") or e)
+        add(f"Købt {p.get('outcome', '')} til {avg:.2f} pr. andel", avg, "done")
+        add(f"Sælg før tid, hvis buddet når {PMM.TP_BID:.2f} eller +{PMM.TP_GAIN * 100:.0f} % ({avg * (1 + PMM.TP_GAIN):.2f})",
+            min(PMM.TP_BID, avg * (1 + PMM.TP_GAIN)), "next")
+        add("Ellers afgøres den ved vinduets slut: $1 pr. andel ved rigtigt, $0 ved forkert")
+        return steps
+    if p.get("chain") == "cex":
+        if sid == "dca":
+            first = float(p.get("first_px") or e)
+            add(f"Første køb {first:,.2f}", first, "done")
+            for i, (d, mult) in enumerate(MJ.DCA_STEPS):
+                done = len(p.get("adds") or []) > i
+                add(f"Køb mere (x{_g(mult)}) ved -{_g(d)} %", first * (1 - d / 100), "done" if done else "wait")
+            add(f"Sælg alt ved +{_g(MJ.DCA_TP)} % over gennemsnit", e * (1 + (MJ.DCA_TP + MJ.COST_RT) / 100), "next")
+            add(f"Stop: sælg alt {_g(MJ.DCA_STOP)} % under første køb", first * (1 - MJ.DCA_STOP / 100))
+        elif sid == "grid":
+            add(f"Købt på gitterlinje {e:,.2f}", e, "done")
+            if p.get("target"):
+                add("Sælg en linje højere", float(p["target"]), "next")
+            add("Stop, hvis kursen falder 3 % under gitteret")
+        elif sid == "ema":
+            sl = float(p.get("sl_used") or 3)
+            add(f"Købt {e:,.2f}", e, "done")
+            add(f"Stop -{_g(round(sl, 1))} % (2x ATR) = 1R", e * (1 - sl / 100), "next")
+            add("Sælg, når RSI går over 75 (overkøbt)", None, "next")
+            add("Sælg, når kursen lukker under 20 EMA", None, "next")
+        elif sid == "sentiment":
+            add(f"Købt {e:,.2f}" + (" (fyldt op)" if p.get("topped") else ""), e, "done")
+            trail_on = float(p.get("max_price") or e) > e * 1.01
+            add("Stop -5 %", e * 0.95, "wait" if trail_on else "next")
+            add("Trailing aktiv: sælg 3 % under toppen" if trail_on else "Trailing starter ved +1 %: sælg 3 % under toppen",
+                float(p.get("max_price") or e) * 0.97 if trail_on else e * 1.01, "next" if trail_on else "wait")
+            add(f"Sælg senest efter 48 timer (om {max(0, 48 * 60 - held) / 60:.0f} t)")
+        elif sid == "short":
+            sl = float(p.get("sl_used") or 3)
+            add(f"Short fra {e:,.2f} (tjener når kursen falder)", e, "done")
+            add(f"Stop, hvis kursen stiger {_g(round(sl, 1))} % = 1R", e * (1 + sl / 100), "next")
+            add(f"Trailing efter -{_g(round(sl, 1))} %: luk {_g(round(sl / 2, 1))} % over bunden", e * (1 - sl / 100))
+            add("Luk, når kursen lukker over 20 EMA (nedtrend brudt)", None, "next")
+            add(f"Luk senest efter 24 timer (om {max(0, 24 * 60 - held) / 60:.0f} t)")
+        elif sid == "funding":
+            add(f"Spot long + perp short fra {e:,.2f}: kursen er ligegyldig, renten tjenes", e, "done")
+            add(f"Tjent indtil nu ${float(p.get('funding_usd') or 0):.2f}", None, "done")
+            add(f"Luk, når renten falder under {_g(MJ.FUND_OUT)} % om året", None, "next")
+        return steps
+    a = arms.get(sid)
+    if a is None:
+        return steps
+    sl, tp1, ta, tr = float(p.get("sl_used") or a.sl_pct), float(a.tp1_pct), float(a.trail_act_pct), float(a.trail_pct)
+    tp_done, trailing = bool(p.get("tp1_done")), bool(p.get("trailing"))
+    add("Købt", e, "done")
+    add(f"Stop -{_g(sl)} % = 1R" + (" (flyttet til breakeven)" if tp_done and not trailing else ""),
+        float(p.get("sl") or e * (1 - sl / 100)), "done" if trailing else "next")
+    add(f"Trailing fra +{_g(ta)} % (1R): stop følger {_g(tr)} % under toppen", e * (1 + ta / 100),
+        "done" if trailing else "wait")
+    add(f"Sælg halvdelen ved +{_g(tp1)} % (2R), stop til breakeven", e * (1 + tp1 / 100), "done" if tp_done else "wait")
+    add("Resten løber med trailing-stoppet; alt sælges ved +100 %", e * 2, "wait")
+    if not tp_done:
+        add(f"Tids-exit: ikke +{_g(float(a.stale_gain_pct))} % inden {_g(float(a.stale_min))} min"
+            f" (om {max(0, float(a.stale_min) - held):.0f} min)", None, "wait")
+    add(f"Tids-stop efter {_g(float(a.time_stop_min) / 60)} t", None, "wait")
+    add("Nødexit, hvis puljens likviditet styrtdykker (rug-vagt)", None, "wait")
+    return steps
+
+
+def _g(x):
+    return f"{float(x):g}".replace(".", ",")
+
+
+def _px(x):
+    x = float(x or 0)
+    return f"{x:,.2f}" if x >= 1 else f"{x:.6g}"
+
+
 def snapshot_samlet(cfg, st, preview=False):
     """Runde 2+: dashboard-data for ÉN samlet bot."""
     samlet.install(cfg)
@@ -128,6 +214,9 @@ def snapshot_samlet(cfg, st, preview=False):
                 "trailing": bool(p.get("trailing")), "entry": p["entry_price"], "last": p["last_price"],
                 "stop": p.get("sl"), "slPct": sl or None, "url": p.get("url"),
                 "reason": _cut(p.get("entry_reason"), 400),
+                "plan": trade_plan(p, cfg.arms or {}, st), "side": p.get("side", "long"),
+                "maxPct": round(E.pos_pnl_pct(p, p.get("min_price") if p.get("side") == "short" else p.get("max_price")), 1)
+                          if p.get("max_price") else None,
             })
     start_r = float(rnd.get("start") or 0)
     trades = []
