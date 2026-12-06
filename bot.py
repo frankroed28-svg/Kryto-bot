@@ -21,7 +21,7 @@ import sys
 import time
 from collections import Counter
 
-from krypto import config, data as D, engine as E, equity, lab, leader, learner, logger, polymarket, regime, rounds, scanner, chance, pressure, samlet, security, sides, star, state, team, vote
+from krypto import config, data as D, engine as E, equity, lab, leader, learner, logger, polymarket, regime, rounds, scanner, chance, forum, pressure, samlet, security, sides, star, state, team, vote
 from krypto.state import now
 
 cfg = config.load()
@@ -406,6 +406,9 @@ def samlet_tick(st, winding):
     all_pos = [(n, p) for n, a in accts.items() for p in a["positions"] if p.get("chain") != "polymarket"]
     st["_pos_keys"] = {p["key"] for _, p in all_pos}
     extra = [(p["key"], p["chain"], p["token"]) for _, p in all_pos]
+    # Chefens varme puljer (fra medierne) scannes også
+    have = {e[0] for e in extra}
+    extra += [h for h in forum.hot_tokens(st, cfg.chains) if h[0] not in have and h[0] not in st["watchlist"]]
     markets, sstats = scanner.refresh(st, cfg, extra)
     st.pop("_pos_keys", None)
     for e in sstats["errors"][:3]:
@@ -429,6 +432,15 @@ def samlet_tick(st, winding):
         logger.event("POLYMARKET", f"tick sprunget over: {exc}")
     samlet.drain_pm_log(st)
     st.pop("_no_buy", None)
+    # Forum: Chefen læser medierne, agenterne deler erfaringer
+    try:
+        forum.chef_tick(st, cfg)
+    except Exception as exc:  # noqa
+        logger.event("FORUM", f"Chefen sprang over: {exc}")
+    try:
+        forum.talk(st, fl, rg, {k: v.get("label", k) for k, v in samlet.ALL.items()})
+    except Exception as exc:  # noqa
+        logger.event("FORUM", f"forum sprang over: {exc}")
     vals = equity.update(st, "tick")
     st["ticks"] = st.get("ticks", 0) + 1
     st["last_tick"] = now()
