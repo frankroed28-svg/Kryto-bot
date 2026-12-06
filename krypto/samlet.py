@@ -460,6 +460,7 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
     # SIGNALER (+ tragt: hvor mange klarer hvert trin)
     cand = {}
     near = []           # Optimisten: mønter uden signal, men med gode tegn
+    opt_dbg = Counter()
     from . import forum as _forum
     fun = {"set": 0, "likviditet": 0, "stabil": 0, "signal": 0, "filtre": 0}
     for k, m in markets.items():
@@ -496,15 +497,22 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
                     if not security.market_rules(m, arms[lid], hist[:-1]):
                         cand[k] = [(lid, strateg.meme_flags(lid, m))]
                         break
-        if k not in cand and not sig_hit and allowed and SID_OPT in arms:
+        if k not in cand and allowed and SID_OPT in arms:
             pts, why = optimist.evidence(m, _forum.is_hot(st, k))
-            if pts >= optimist.MIN_SCORE and not security.market_rules(m, arms[SID_OPT], hist[:-1]):
-                near.append((k, pts, why))
+            if pts >= optimist.MIN_SCORE:
+                ofails = security.market_rules(m, arms[SID_OPT], hist[:-1])
+                if ofails:
+                    opt_dbg[ofails[0].split(" ")[0]] += 1
+                else:
+                    near.append((k, pts, why))
+            else:
+                opt_dbg["for få tegn" if pts else "falder / for få køb"] += 1
         fun["signal"] += 1 if sig_hit else 0
         fun["filtre"] += 1 if k in cand else 0
     pushed = optimist.pick(st, near, b["now"], a, eq, b.get("results") or {}, markets)
     cand.update(pushed)
     fun["optimist"] = len(pushed)
+    box(st)["optimistWhy"] = dict(opt_dbg.most_common(6))
     b["funnel"] = fun
     # Chefens varme puljer først, ellers efter volumen
     for k in cand:

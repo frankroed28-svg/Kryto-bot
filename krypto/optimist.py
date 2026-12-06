@@ -42,7 +42,8 @@ def register(st, cfg):
     d = dict(vars(host))
     d.update({"name": SID, "label": LABEL, "desc": "Presser på: køber memecoins med mange gode tegn, halv størrelse",
               "sl_pct": SL, "sl_cap": SL, "assumed_stop_loss_pct": SL, "tp1_pct": 2 * SL, "trail_act_pct": SL,
-              "time_stop_min": 180, "stale_min": 60, "max_open": MAX_OPEN_OPT, "max_liq": 5_000_000})
+              "time_stop_min": 180, "stale_min": 60, "max_open": MAX_OPEN_OPT, "max_liq": 5_000_000,
+              "min_age_min": 45, "max_age_h": 24 * 60})
     arms[SID] = SimpleNamespace(**d)
 
 
