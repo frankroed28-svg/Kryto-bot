@@ -18,6 +18,7 @@ TALK_EVERY = 60 * 60          # runde i forummet hver time
 HOT_TTL = 2 * 3600            # varme puljer følges i 2 timer
 MAX_POSTS = 250
 
+# Reddit blokerer GitHub Actions (403); den prøves stadig, men fejler stille.
 RSS = (("Cointelegraph", "https://cointelegraph.com/rss"),
        ("CoinDesk", "https://www.coindesk.com/arc/outboundfeeds/rss/"),
        ("Decrypt", "https://decrypt.co/feed"))
@@ -115,6 +116,7 @@ def read_trends():
         errs.append(f"CoinGecko: {str(e)[:60]}")
     for net, chain in GT_NETS.items():
         try:
+            time.sleep(2.5)     # GeckoTerminal giver 429 ved hurtige kald i træk
             for p in (_get(GT.format(net=net)).get("data") or [])[:8]:
                 a = p.get("attributes") or {}
                 bt = ((((p.get("relationships") or {}).get("base_token") or {}).get("data") or {}).get("id") or "")
