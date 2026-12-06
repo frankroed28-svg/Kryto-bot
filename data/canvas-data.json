@@ -1,20 +1,20 @@
 {
   "mode": "samlet",
-  "updated": "6. dec. 2026 kl. 16:58 (Europe/Copenhagen)",
-  "updatedTs": 1796572736.6879458,
-  "lastTick": "6. dec. 2026 kl. 16:58 (Europe/Copenhagen)",
-  "lastTickTs": 1796572736.1375942,
-  "lastTickShort": "6/12 16:58",
+  "updated": "6. dec. 2026 kl. 17:00 (Europe/Copenhagen)",
+  "updatedTs": 1796572809.449003,
+  "lastTick": "6. dec. 2026 kl. 17:00 (Europe/Copenhagen)",
+  "lastTickTs": 1796572808.8424466,
+  "lastTickShort": "6/12 17:00",
   "running": true,
   "paused": false,
   "pauseReason": "runde 3",
   "start": 1000.0,
   "samlet": {
-    "equity": 938.56,
+    "equity": 937.41,
     "start": 1000.0,
-    "pnlPct": -6.14,
-    "pnlUsd": -61.44,
-    "cash": 569.33,
+    "pnlPct": -6.26,
+    "pnlUsd": -62.59,
+    "cash": 586.48,
     "pm": {
       "n": 26,
       "wins": 8,
@@ -230,15 +230,15 @@
       "open": 0,
       "invested": 0
     },
-    "realized": -63.53,
-    "fees": 5.04,
-    "slip": 4.11,
+    "realized": -65.17,
+    "fees": 5.12,
+    "slip": 4.23,
     "wins": 13,
-    "losses": 35,
+    "losses": 36,
     "band": "stærkt",
     "capPct": 60.0,
-    "investedPct": 37.1,
-    "score": 86.1,
+    "investedPct": 37.2,
+    "score": 88.1,
     "strategies": [
       {
         "id": "mellem",
@@ -252,7 +252,7 @@
           "pf": 0.0,
           "sumR": -3.52
         },
-        "weight": 0.052,
+        "weight": 0.054,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,46 på 45 handler - underkendt, 10 % størrelse",
@@ -285,19 +285,19 @@
         "label": "Dyk i optrend",
         "desc": "Køb kun et kort fald i en mønt, der allerede stiger",
         "stats": {
-          "n": 1,
+          "n": 2,
           "winRate": 0.0,
           "avgWinR": 0.0,
-          "avgLossR": -1.32,
+          "avgLossR": -1.54,
           "pf": 0.0,
-          "sumR": -1.32
+          "sumR": -3.07
         },
-        "weight": 0.093,
+        "weight": 0.063,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,54 på 53 handler - underkendt, 10 % størrelse",
         "sizeMult": 0.1,
-        "open": 1,
+        "open": 0,
         "backtest": {
           "n": 53,
           "winRate": 30.2,
@@ -332,7 +332,7 @@
           "pf": 0.1,
           "sumR": -3.04
         },
-        "weight": 0.062,
+        "weight": 0.064,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,46 på 101 handler - underkendt, 10 % størrelse",
@@ -442,7 +442,7 @@
           "pf": 2.25,
           "sumR": 2.8
         },
-        "weight": 0.314,
+        "weight": 0.325,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,66 på 109 handler - ejeren tror på BTC: 60 % størrelse",
@@ -482,7 +482,7 @@
           "pf": 10.67,
           "sumR": 0.68
         },
-        "weight": 0.192,
+        "weight": 0.198,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,38 på 8 handler - ejeren tror på BTC: 75 % størrelse",
@@ -517,7 +517,7 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.287,
+        "weight": 0.296,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,00 på 0 handler - 25 % størrelse",
@@ -581,9 +581,18 @@
     ],
     "halted": false,
     "peak": 1000.06,
-    "ddPct": 6.15,
+    "ddPct": 6.26,
     "ddStop": 10.0,
     "log": [
+      {
+        "ts": 1796572798,
+        "kind": "luk",
+        "sym": "POLYBEAR",
+        "strat": "dyk",
+        "pct": -8.7,
+        "r": -1.75,
+        "why": "stop-loss -5% (fyldt -7%)"
+      },
       {
         "ts": 1796572735,
         "kind": "køb",
@@ -1045,15 +1054,6 @@
         "usd": -4.01,
         "pct": -100.0,
         "why": "afgjort Up: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende"
-      },
-      {
-        "ts": 1796515005,
-        "kind": "luk",
-        "sym": "ETH",
-        "strat": "short",
-        "pct": -0.5,
-        "r": -0.3,
-        "why": "lukkede over 20 EMA: nedtrenden er brudt"
       }
     ],
     "reviews": [
@@ -1327,13 +1327,13 @@
       "symbol": "JOB",
       "chain": "solana",
       "size": 13.54,
-      "pnlPct": -4.6,
-      "r": -0.65,
-      "heldMin": 165,
+      "pnlPct": -5.3,
+      "r": -0.75,
+      "heldMin": 167,
       "tp1": false,
       "trailing": false,
       "entry": 0.005117097615498747,
-      "last": 0.004883,
+      "last": 0.004847,
       "stop": 0.004758900782413834,
       "slPct": 7.0,
       "url": "https://dexscreener.com/solana/hauvbmnthcfmg9srxmvz1gaxnpu955hkpdsasc2cx4c8",
@@ -1390,13 +1390,13 @@
       "symbol": "SOL",
       "chain": "cex",
       "size": 113.06,
-      "pnlPct": 2.0,
-      "r": 0.97,
-      "heldMin": 129,
+      "pnlPct": 2.1,
+      "r": 1.05,
+      "heldMin": 131,
       "tp1": false,
       "trailing": false,
       "entry": 60.420195,
-      "last": 61.6,
+      "last": 61.69,
       "stop": 0,
       "slPct": 2.006008563385617,
       "url": "https://www.coinbase.com/advanced-trade/spot/SOL-USD",
@@ -1433,13 +1433,13 @@
       "symbol": "ETH",
       "chain": "cex",
       "size": 130.06,
-      "pnlPct": 1.1,
-      "r": 0.63,
-      "heldMin": 126,
+      "pnlPct": 1.3,
+      "r": 0.73,
+      "heldMin": 128,
       "tp1": false,
       "trailing": false,
       "entry": 1416.8180549999997,
-      "last": 1432.78,
+      "last": 1435.57,
       "stop": 0,
       "slPct": 1.8020190118402797,
       "url": "https://www.coinbase.com/advanced-trade/spot/ETH-USD",
@@ -1476,13 +1476,13 @@
       "symbol": "FLOAT",
       "chain": "solana",
       "size": 13.44,
-      "pnlPct": -2.0,
-      "r": -0.28,
-      "heldMin": 20,
+      "pnlPct": -0.6,
+      "r": -0.08,
+      "heldMin": 21,
       "tp1": false,
       "trailing": false,
       "entry": 0.0014131700606083524,
-      "last": 0.001385,
+      "last": 0.001405,
       "stop": 0.0013142481563657676,
       "slPct": 7.0,
       "url": "https://dexscreener.com/solana/fjk9sajdc2q4herppu3ylzkmf2zbyzkpihqlv9e2bn5a",
@@ -1514,7 +1514,7 @@
           "state": "wait"
         },
         {
-          "t": "Tids-exit: ikke +2 % inden 120 min (om 100 min)",
+          "t": "Tids-exit: ikke +2 % inden 120 min (om 99 min)",
           "px": null,
           "state": "wait"
         },
@@ -1539,13 +1539,13 @@
       "symbol": "Suzy",
       "chain": "solana",
       "size": 78.26,
-      "pnlPct": 0.3,
-      "r": 0.06,
-      "heldMin": 10,
+      "pnlPct": 0.1,
+      "r": 0.01,
+      "heldMin": 11,
       "tp1": false,
       "trailing": false,
       "entry": 0.00028362854513204895,
-      "last": 0.0002846,
+      "last": 0.0002838,
       "stop": 0.000266610832424126,
       "slPct": 6.0,
       "url": "https://dexscreener.com/solana/8j8pni7n269rfdxzywzkdqgdt24tfrz38lbu38oktwwq",
@@ -1577,7 +1577,7 @@
           "state": "wait"
         },
         {
-          "t": "Tids-exit: ikke +1,5 % inden 60 min (om 50 min)",
+          "t": "Tids-exit: ikke +1,5 % inden 60 min (om 49 min)",
           "px": null,
           "state": "wait"
         },
@@ -1594,72 +1594,25 @@
       ],
       "side": "long",
       "maxPct": 1.6
-    },
+    }
+  ],
+  "trades": [
     {
+      "time": "6/12 16:59",
+      "ts": 1796572797.5665202,
       "acctId": "samlet",
       "strat": "dyk",
       "stratLabel": "Dyk i optrend",
       "symbol": "POLYBEAR",
-      "chain": "solana",
+      "pnlPct": -8.7,
+      "pnlUsd": -1.64,
+      "r": -1.75,
       "size": 18.79,
-      "pnlPct": -0.5,
-      "r": -0.1,
-      "heldMin": 0,
-      "tp1": false,
-      "trailing": false,
-      "entry": 0.00012866373855678224,
-      "last": 0.000128,
-      "stop": 0.00012223055162894313,
-      "slPct": 5.0,
-      "url": "https://dexscreener.com/solana/5nq4b1sjnzlqrcicvkdxey3vbukg219qtjrjgm9k8ytw",
-      "reason": "[Dyk i optrend] dyk 5m -6.0% i optrend 1t +25.6% 24t +114% | humør stærkt 86 (loft 60%) | stop -5% = 1R, mål +10% = 2R, trailing efter +1R | risiko 1% → $19 (risiko 1%) · backtest PF 0,54 på 53 handler - underkendt, 10 % størrelse | omkostning ~1.8% | rug-tjek OK: insidere 55 ok (spredt: 1661 holdere), top10 27%",
-      "plan": [
-        {
-          "t": "Købt",
-          "px": 0.00012866373855678224,
-          "state": "done"
-        },
-        {
-          "t": "Stop -5 % = 1R",
-          "px": 0.00012223055162894313,
-          "state": "next"
-        },
-        {
-          "t": "Trailing fra +5 % (1R): stop følger 3 % under toppen",
-          "px": 0.00013509692548462136,
-          "state": "wait"
-        },
-        {
-          "t": "Sælg halvdelen ved +10 % (2R), stop til breakeven",
-          "px": 0.00014153011241246048,
-          "state": "wait"
-        },
-        {
-          "t": "Resten løber med trailing-stoppet; alt sælges ved +100 %",
-          "px": 0.0002573274771135645,
-          "state": "wait"
-        },
-        {
-          "t": "Tids-exit: ikke +1,5 % inden 50 min (om 50 min)",
-          "px": null,
-          "state": "wait"
-        },
-        {
-          "t": "Tids-stop efter 2 t",
-          "px": null,
-          "state": "wait"
-        },
-        {
-          "t": "Nødexit, hvis puljens likviditet styrtdykker (rug-vagt)",
-          "px": null,
-          "state": "wait"
-        }
-      ],
-      "side": "long",
-      "maxPct": -0.5
-    }
-  ],
-  "trades": [
+      "heldMin": 1,
+      "exit": "stop-loss -5% (fyldt -7%)",
+      "entry": "[Dyk i optrend] dyk 5m -6.0% i optrend 1t +25.6% 24t +114% | humør stærkt 86 (loft 60%) | stop -5% = 1R, mål +10% = 2R, trailing efter +1R | risiko 1% → $19 (risiko 1%) · backtest PF 0,54 på 53 handler - underkendt, 10 % størrelse | omkostning ~1.8% | rug-tjek OK: insidere 55 ok (spredt: 1661 holdere), top10 27%",
+      "url": "https://dexscreener.com/solana/5nq4b1sjnzlqrcicvkdxey3vbukg219qtjrjgm9k8ytw"
+    },
     {
       "time": "6/12 15:54",
       "ts": 1796568852.8187041,
@@ -2512,86 +2465,86 @@
       "07:11",
       "07:18",
       "07:26",
-      "07:32",
-      "07:39",
-      "07:46",
-      "07:53",
-      "08:00",
-      "08:08",
-      "08:15",
-      "08:22",
-      "08:29",
-      "08:36",
-      "08:44",
-      "08:51",
-      "08:58",
-      "09:05",
-      "09:12",
-      "09:20",
-      "09:27",
-      "09:34",
-      "09:41",
-      "09:48",
-      "09:56",
-      "10:03",
-      "10:10",
-      "10:17",
-      "10:24",
-      "10:32",
-      "10:39",
-      "10:46",
-      "10:53",
-      "11:00",
-      "11:08",
-      "11:15",
-      "11:22",
-      "11:29",
-      "11:36",
-      "11:44",
-      "11:51",
-      "11:58",
-      "12:05",
-      "12:12",
-      "12:20",
-      "12:27",
-      "12:34",
-      "12:41",
-      "12:48",
-      "12:55",
-      "13:02",
-      "13:09",
-      "13:17",
-      "13:24",
-      "13:31",
-      "13:38",
-      "13:45",
-      "13:53",
-      "14:00",
-      "14:07",
-      "14:14",
-      "14:21",
-      "14:28",
-      "14:36",
-      "14:43",
-      "14:50",
-      "14:57",
-      "15:04",
-      "15:12",
-      "15:19",
-      "15:26",
-      "15:33",
-      "15:40",
-      "15:48",
-      "15:55",
-      "16:02",
-      "16:09",
-      "16:16",
-      "16:24",
-      "16:31",
-      "16:38",
-      "16:45",
-      "16:52",
-      "16:58"
+      "07:33",
+      "07:40",
+      "07:47",
+      "07:54",
+      "08:01",
+      "08:09",
+      "08:16",
+      "08:23",
+      "08:30",
+      "08:37",
+      "08:45",
+      "08:52",
+      "08:59",
+      "09:06",
+      "09:13",
+      "09:21",
+      "09:28",
+      "09:35",
+      "09:42",
+      "09:49",
+      "09:57",
+      "10:04",
+      "10:11",
+      "10:18",
+      "10:25",
+      "10:33",
+      "10:40",
+      "10:47",
+      "10:54",
+      "11:01",
+      "11:09",
+      "11:16",
+      "11:23",
+      "11:30",
+      "11:37",
+      "11:45",
+      "11:52",
+      "11:59",
+      "12:06",
+      "12:13",
+      "12:21",
+      "12:28",
+      "12:35",
+      "12:42",
+      "12:49",
+      "12:56",
+      "13:03",
+      "13:11",
+      "13:18",
+      "13:25",
+      "13:32",
+      "13:39",
+      "13:46",
+      "13:54",
+      "14:01",
+      "14:08",
+      "14:15",
+      "14:22",
+      "14:29",
+      "14:37",
+      "14:44",
+      "14:51",
+      "14:58",
+      "15:05",
+      "15:13",
+      "15:20",
+      "15:27",
+      "15:34",
+      "15:41",
+      "15:49",
+      "15:56",
+      "16:03",
+      "16:10",
+      "16:17",
+      "16:25",
+      "16:32",
+      "16:39",
+      "16:46",
+      "16:53",
+      "17:00"
     ],
     "values": [
       1000.0,
@@ -2675,94 +2628,94 @@
       937.3,
       937.16,
       937.24,
-      937.24,
-      937.15,
-      937.04,
-      936.92,
-      936.8,
-      936.78,
-      937.1,
-      936.87,
-      936.91,
-      937.13,
-      937.17,
-      937.25,
-      937.31,
-      937.37,
-      937.17,
-      937.12,
-      937.24,
-      937.34,
       937.23,
-      937.29,
+      937.09,
+      937.06,
+      936.94,
+      936.85,
+      936.75,
+      937.03,
+      936.81,
+      937.0,
+      937.19,
+      937.21,
+      937.22,
+      937.27,
+      937.21,
+      937.17,
+      937.16,
+      937.22,
+      937.27,
+      937.22,
+      937.28,
       937.26,
       936.94,
-      937.17,
-      937.28,
-      936.65,
-      935.8,
-      936.85,
-      936.29,
-      936.69,
-      938.78,
-      938.68,
-      938.44,
-      940.0,
-      938.74,
-      938.73,
-      938.26,
-      938.67,
-      939.03,
-      940.54,
-      940.08,
-      939.81,
-      939.16,
-      939.86,
-      940.1,
-      940.56,
-      939.86,
-      939.16,
-      940.49,
-      940.57,
-      942.07,
-      946.15,
-      949.11,
-      950.83,
-      948.24,
-      947.75,
-      948.06,
-      947.24,
-      947.06,
-      945.63,
-      944.93,
-      943.52,
-      941.69,
-      942.4,
-      943.64,
-      944.44,
-      943.52,
-      944.31,
-      945.36,
-      945.48,
-      944.56,
-      938.44,
-      938.35,
-      939.07,
-      939.51,
-      940.18,
-      940.23,
+      937.22,
+      937.23,
+      936.59,
+      936.68,
+      936.0,
+      937.21,
+      937.89,
+      937.96,
+      939.24,
+      939.46,
+      938.94,
+      938.9,
+      938.49,
+      938.3,
+      939.05,
+      938.93,
       940.66,
-      939.81,
-      939.26,
-      938.56
+      939.53,
+      939.21,
+      940.5,
+      939.71,
+      940.1,
+      940.46,
+      939.5,
+      939.13,
+      940.16,
+      941.0,
+      941.5,
+      947.13,
+      948.26,
+      949.22,
+      949.22,
+      947.54,
+      947.43,
+      947.72,
+      946.85,
+      945.95,
+      944.65,
+      943.22,
+      942.14,
+      943.14,
+      944.14,
+      945.04,
+      942.9,
+      943.79,
+      945.06,
+      945.7,
+      943.62,
+      938.48,
+      938.25,
+      938.92,
+      939.31,
+      939.72,
+      940.67,
+      940.14,
+      939.46,
+      939.75,
+      937.41
     ]
   },
   "regime": {
-    "score": 86.1,
+    "score": 88.1,
     "label": "hed",
     "sol": 13.71,
     "eth": 11.61,
-    "text": "hed 86/100 · SOL +13.7% ETH +11.6% (24t) · bredde 67% grønne (1t) · 86 aktive"
+    "text": "hed 88/100 · SOL +13.7% ETH +11.6% (24t) · bredde 71% grønne (1t) · 90 aktive"
   },
   "round": {
     "n": 3,
@@ -2858,8 +2811,6 @@
     }
   ],
   "tail": [
-    "[12-06 16:47:37] [TICK    ] #1102 267 markeder, 0 kandidater, humør stærkt 84 (loft 60.0%, investeret 28.7%) | samlet=$939 (8s)",
-    "[12-06 16:48:40] [SAMLET  ] KØB Suzy $78.26 [Optimisten] | [Optimisten] 🚀 Optimisten: 3 gode tegn, volumen 1.7x normalen, 1t +3.3%, 5m +10.9% (stiger nu) | humør stærkt 84 (loft 60%) | stop -6% = 1R, mål +12% = 2R, trailing efter +1R | risiko 1% → $78 (risiko 1%) · Optimistens pres: halv størrelse | omkostning ~2.4% | rug-tjek OK: insidere 36 ok (spredt: 4134 holdere), top10 19%",
     "[12-06 16:48:41] [TICK    ] #1103 268 markeder, 1 kandidater, humør stærkt 84 (loft 60.0%, investeret 28.8%) | samlet=$938 (9s)",
     "[12-06 16:49:41] [TICK    ] #1104 273 markeder, 0 kandidater, humør stærkt 86 (loft 60.0%, investeret 37.1%) | samlet=$939 (8s)",
     "[12-06 16:50:44] [TICK    ] #1105 264 markeder, 0 kandidater, humør stærkt 87 (loft 60.0%, investeret 37.1%) | samlet=$938 (9s)",
@@ -2871,15 +2822,17 @@
     "[12-06 16:56:54] [TICK    ] #1111 268 markeder, 2 kandidater, humør stærkt 86 (loft 60.0%, investeret 37.1%) | samlet=$939 (9s)",
     "[12-06 16:57:54] [TICK    ] #1112 270 markeder, 1 kandidater, humør stærkt 86 (loft 60.0%, investeret 37.1%) | samlet=$940 (9s)",
     "[12-06 16:58:55] [SAMLET  ] KØB POLYBEAR $18.79 [Dyk i optrend] | [Dyk i optrend] dyk 5m -6.0% i optrend 1t +25.6% 24t +114% | humør stærkt 86 (loft 60%) | stop -5% = 1R, mål +10% = 2R, trailing efter +1R | risiko 1% → $19 (risiko 1%) · backtest PF 0,54 på 53 handler - underkendt, 10 % størrelse | omkostning ~1.8% | rug-tjek OK: insidere 55 ok (spredt: 1661 holdere), top10 27%",
-    "[12-06 16:58:56] [TICK    ] #1113 267 markeder, 1 kandidater, humør stærkt 86 (loft 60.0%, investeret 37.1%) | samlet=$939 (8s)"
+    "[12-06 16:58:56] [TICK    ] #1113 267 markeder, 1 kandidater, humør stærkt 86 (loft 60.0%, investeret 37.1%) | samlet=$939 (8s)",
+    "[12-06 16:59:57] [SAMLET  ] LUK POLYBEAR [Dyk i optrend] -8.7% = -1.75R ($-1.64) | stop-loss -5% (fyldt -7%)",
+    "[12-06 17:00:08] [TICK    ] #1114 264 markeder, 1 kandidater, humør stærkt 88 (loft 60.0%, investeret 37.2%) | samlet=$937 (20s)"
   ],
   "agents": {
     "scanner": {
-      "markets": 267,
-      "new": 59,
+      "markets": 264,
+      "new": 47,
       "errors": 0,
       "sources": {
-        "newpool": 136,
+        "newpool": 139,
         "trending": 83,
         "search": 51,
         "pumpfun": 46,
@@ -2892,7 +2845,7 @@
     },
     "regime": {
       "band": "stærkt",
-      "score": 86.1,
+      "score": 88.1,
       "cap": 60.0,
       "allowed": [
         "mellem",
@@ -2909,37 +2862,36 @@
     "signal": {
       "candidates": 1,
       "funnel": {
-        "set": 259,
-        "likviditet": 162,
+        "set": 256,
+        "likviditet": 161,
         "stabil": 155,
         "signal": 8,
-        "filtre": 1,
-        "optimist": 0,
-        "rug": 1,
-        "købt": 1
+        "filtre": 0,
+        "optimist": 1,
+        "rug": 1
       },
       "fails": [
         [
           "likviditet under $25k",
-          97
-        ],
-        [
-          "ustabil likviditet",
-          7
+          95
         ],
         [
           "for",
-          5
+          8
+        ],
+        [
+          "ustabil likviditet",
+          6
         ],
         [
           "likviditet",
-          3
+          2
         ]
       ],
       "list": [
         {
-          "sym": "POLYBEAR",
-          "strat": "dyk"
+          "sym": "NIO",
+          "strat": "optimist"
         }
       ]
     },
@@ -2947,40 +2899,41 @@
       "fetched": 0,
       "rejected": [],
       "last": {
-        "sym": "POLYBEAR",
+        "sym": "NIO",
         "ok": true,
-        "note": "insidere 55 ok (spredt: 1661 holdere), top10 27%, 1661 holdere",
+        "note": "insidere 159 ok (spredt: 38980 holdere), top10 22%, 38980 holdere",
         "acct": "samlet"
       }
     },
     "sizer": {
-      "sym": "POLYBEAR",
-      "ok": true,
-      "note": "$19 (risiko 1%)",
+      "sym": "NIO",
+      "ok": false,
+      "note": "$6 (strategi-budget 15%)",
       "acct": "samlet",
-      "pct": 2.0
+      "pct": 0
     },
     "executor": {
-      "opens": [
+      "opens": [],
+      "closes": [
         {
           "acct": "samlet",
           "sym": "POLYBEAR",
-          "size": 18.79043031399494,
-          "slip": 0.5185457474861385,
-          "reason": "[Dyk i optrend] dyk 5m -6.0% i optrend 1t +25.6% 24t +114% | humør stærkt 86 (loft 60%) | stop -5% = 1R, mål +10% = 2R, trailing efter +1R | risiko 1% → $19 (risiko 1%) · backtest PF 0,54 på 53 handler - underkendt, 10 % størrelse | omkostning ~1.8% | rug-tjek OK: insidere 55 ok (spredt: 1661 holdere), top10 27%",
+          "pnl": -1.64,
+          "pct": -8.7,
+          "why": "stop-loss -5% (fyldt -7%)",
           "side": "long",
+          "r": -1.75,
           "strat": "dyk"
         }
-      ],
-      "closes": []
+      ]
     },
     "majors": {
       "coins": {
         "BTC": {
-          "px": 46310.57,
-          "rsi": 59.0,
+          "px": 46378.15,
+          "rsi": 60.0,
           "range24": 11.9,
-          "drop": 2.0,
+          "drop": 1.9,
           "grid": false,
           "dca": false,
           "emaUp": true,
@@ -2989,10 +2942,10 @@
           "funding": 11.0
         },
         "ETH": {
-          "px": 1432.78,
-          "rsi": 58.0,
+          "px": 1435.57,
+          "rsi": 60.0,
           "range24": 13.4,
-          "drop": 1.4,
+          "drop": 1.2,
           "grid": false,
           "dca": false,
           "emaUp": true,
@@ -3001,10 +2954,10 @@
           "funding": 11.0
         },
         "SOL": {
-          "px": 61.6,
-          "rsi": 63.0,
+          "px": 61.69,
+          "rsi": 64.0,
           "range24": 14.5,
-          "drop": 0.8,
+          "drop": 0.6,
           "grid": false,
           "dca": false,
           "emaUp": true,
@@ -3022,7 +2975,7 @@
         "funding",
         "sentiment"
       ],
-      "ts": 1796572736
+      "ts": 1796572798
     },
     "pm": [
       {
@@ -3060,12 +3013,22 @@
     ],
     "risk": {
       "dd": null,
-      "invested": 37.1,
+      "invested": 37.2,
       "cap": 60.0
     },
-    "tickS": 7.8
+    "tickS": 19.5
   },
   "feed": [
+    {
+      "t": "17:00",
+      "agent": "TICK",
+      "text": "#1114 264 markeder, 1 kandidater, humør stærkt 88 (loft 60.0%, investeret 37.2%) | samlet=$937 (20s)"
+    },
+    {
+      "t": "16:59",
+      "agent": "SAMLET",
+      "text": "LUK POLYBEAR [Dyk i optrend] -8.7% = -1.75R ($-1.64) | stop-loss -5% (fyldt -7%)"
+    },
     {
       "t": "16:58",
       "agent": "TICK",
@@ -3205,20 +3168,38 @@
       "t": "16:34",
       "agent": "TICK",
       "text": "#1089 266 markeder, 0 kandidater, humør stærkt 89 (loft 60.0%, investeret 27.3%) | samlet=$941 (9s)"
-    },
-    {
-      "t": "16:33",
-      "agent": "TICK",
-      "text": "#1088 263 markeder, 0 kandidater, humør stærkt 90 (loft 60.0%, investeret 27.3%) | samlet=$941 (9s)"
-    },
-    {
-      "t": "16:32",
-      "agent": "TICK",
-      "text": "#1087 257 markeder, 0 kandidater, humør stærkt 88 (loft 60.0%, investeret 27.3%) | samlet=$941 (9s)"
     }
   ],
   "forum": {
     "posts": [
+      {
+        "t": "17:00",
+        "agent": "dyk",
+        "name": "🤿 Dyk i optrend",
+        "text": "Stoppet ud på POLYBEAR (-1.75R). Lærdom: for tidligt ind, eller markedet vendte.",
+        "kind": "erfaring"
+      },
+      {
+        "t": "17:00",
+        "agent": "chef",
+        "name": "👔 Chefen",
+        "text": "Medierne er negative. Short og forsigtige memecoin-køb, hold stop stramme.",
+        "kind": "ordre"
+      },
+      {
+        "t": "17:00",
+        "agent": "chef",
+        "name": "👔 Chefen",
+        "text": "Nyhedsstemningen er negativ (45 overskrifter fra CoinDesk, Cointelegraph, Decrypt). trending på CoinGecko: STRK, BTC, PENGU, SOL, RAIL, QTC. 2 nye varme memecoin-puljer sendt til scanneren: BTCB, POWER.",
+        "kind": "nyhed"
+      },
+      {
+        "t": "16:59",
+        "agent": "optimist",
+        "name": "🚀 Optimisten",
+        "text": "Jeg presser på: NIO har 3 gode tegn - 2.2x flere køb end salg, 1t +12.5%, 5m +0.6% (stiger nu). Køber med halv størrelse, stop -6 %.",
+        "kind": "pres"
+      },
       {
         "t": "16:58",
         "agent": "dyk",
@@ -3750,41 +3731,12 @@
         "name": "👔 Chefen",
         "text": "Nyhedsstemningen er negativ (45 overskrifter fra CoinDesk, Cointelegraph, Decrypt). trending på CoinGecko: BTC, STRK, PENGU, SOL, ALGO, ZEC. 8 nye varme memecoin-puljer sendt til scanneren: 羊太子, EVAA, $BANANA, ARK, PIEVERSE.",
         "kind": "nyhed"
-      },
-      {
-        "t": "13:39",
-        "agent": "chef",
-        "name": "👔 Chefen",
-        "text": "Medierne er negative. Short og forsigtige memecoin-køb, hold stop stramme.",
-        "kind": "ordre"
-      },
-      {
-        "t": "13:39",
-        "agent": "chef",
-        "name": "👔 Chefen",
-        "text": "Nyhedsstemningen er negativ (45 overskrifter fra CoinDesk, Cointelegraph, Decrypt). trending på CoinGecko: STRK, BTC, PENGU, ALGO, SOL, ZEC.",
-        "kind": "nyhed"
-      },
-      {
-        "t": "13:34",
-        "agent": "trend",
-        "name": "📈 Trend-følger",
-        "text": "Jeg købte mihao. [Trend-følger] klar trend 1t +2.1% 24t +25%, 5m +3.3%, 🔥 varm hos Chefen | humør stærkt 87 (loft 60%) | stop -7% = 1R, mål +14% = 2R, trailing efter +1R | risik",
-        "kind": "handel"
-      },
-      {
-        "t": "13:32",
-        "agent": "ema",
-        "name": "〰️ EMA/RSI-trend",
-        "text": "Vandt +1.44R på ETH (RSI 77 > 75 (overkøbt)). Det der virkede: gå med trenden og lade vinderen løbe.",
-        "kind": "erfaring"
       }
     ],
     "chef": {
       "errors": [
         "Reddit: 403 Client Error: Blocked for url: https://www.reddit.com/r/",
-        "GeckoTerminal base: 429 Client Error: Too Many Requests for url: https://api.gec",
-        "GeckoTerminal bsc: 429 Client Error: Too Many Requests for url: https://api.gec"
+        "GeckoTerminal eth: 429 Client Error: Too Many Requests for url: https://api.gec"
       ],
       "mood": -0.29,
       "moodLabel": "negativ",
@@ -3859,8 +3811,8 @@
         {
           "sym": "STRK",
           "name": "Starknet",
-          "rank": 93,
-          "h24": 36.2
+          "rank": 91,
+          "h24": 39.3
         },
         {
           "sym": "BTC",
@@ -3872,54 +3824,54 @@
           "sym": "PENGU",
           "name": "Pudgy Penguins",
           "rank": 136,
-          "h24": 10.5
-        },
-        {
-          "sym": "QTC",
-          "name": "Quantus",
-          "rank": 808,
-          "h24": -29.9
+          "h24": 11.0
         },
         {
           "sym": "SOL",
           "name": "Solana",
           "rank": 7,
-          "h24": 12.8
-        },
-        {
-          "sym": "TORN",
-          "name": "Tornado Cash",
-          "rank": 907,
-          "h24": -11.7
+          "h24": 13.8
         },
         {
           "sym": "RAIL",
           "name": "Railgun",
-          "rank": 368,
-          "h24": -16.8
+          "rank": 392,
+          "h24": -23.2
         },
         {
-          "sym": "ZEC",
-          "name": "Zcash",
-          "rank": 11,
-          "h24": 5.6
+          "sym": "QTC",
+          "name": "Quantus",
+          "rank": 812,
+          "h24": -30.9
         },
         {
-          "sym": "ALGO",
-          "name": "Algorand",
-          "rank": 56,
-          "h24": 10.8
+          "sym": "TORN",
+          "name": "Tornado Cash",
+          "rank": 875,
+          "h24": -7.3
         },
         {
-          "sym": "ETH",
-          "name": "Ethereum",
-          "rank": 2,
-          "h24": 10.8
+          "sym": "NEAR",
+          "name": "NEAR Protocol",
+          "rank": 22,
+          "h24": 15.9
+        },
+        {
+          "sym": "HYPE",
+          "name": "Hyperliquid",
+          "rank": 10,
+          "h24": 9.1
+        },
+        {
+          "sym": "SUI",
+          "name": "Sui",
+          "rank": 31,
+          "h24": 13.7
         }
       ],
-      "ts": 1796571882
+      "ts": 1796572809
     },
-    "hot": 36,
+    "hot": 37,
     "lab": {
       "methods": [
         {
@@ -4073,7 +4025,7 @@
             "sumR": 0.0
           },
           "interest": 29.5,
-          "open": 7
+          "open": 8
         }
       ],
       "wish": [],
@@ -4082,19 +4034,19 @@
       "pass": "Bestået = mindst 15 handler, PF 1,3+ og plus i alt"
     },
     "optimist": {
-      "ts": 1796572735,
+      "ts": 1796572798,
       "near": 1,
       "good": 1,
       "ok": true,
       "why": "",
       "top": [
         {
-          "sym": "FLOAT",
+          "sym": "NIO",
           "pts": 3,
           "why": [
-            "1.9x flere køb end salg",
-            "1t +11.5%",
-            "24t +45%"
+            "2.2x flere køb end salg",
+            "1t +12.5%",
+            "5m +0.6% (stiger nu)"
           ]
         }
       ]
@@ -4215,29 +4167,29 @@
       }
     ]
   },
-  "markets": 267,
+  "markets": 264,
   "candidates": [
     {
-      "sym": "POLYBEAR",
-      "strat": "dyk"
+      "sym": "NIO",
+      "strat": "optimist"
     }
   ],
   "marketFails": [
     [
       "likviditet under $25k",
-      97
-    ],
-    [
-      "ustabil likviditet",
-      7
+      95
     ],
     [
       "for",
-      5
+      8
+    ],
+    [
+      "ustabil likviditet",
+      6
     ],
     [
       "likviditet",
-      3
+      2
     ]
   ]
 }
