@@ -138,13 +138,15 @@ def begin_round(st, cfg, keep_learning):
         st["accounts"] = samlet.new_accounts(cfg)
         sb = samlet.box(st)
         sb.update({"log": [], "reviews": [], "peak": float(cfg.start_balance), "halted": False,
-                   "lastReview": start, "now": {}})
-        # R-resultaterne fra tidligere runder i samme strategi bevares (erfaring), men kun de seneste 30.
-        sb["results"] = {k: list(v)[-30:] for k, v in (sb.get("results") or {}).items()}
+                   "lastReview": start, "now": {}, "results": {s: [] for s in samlet.ALL},
+                   "tune": {}, "pm": {"n": 0, "wins": 0, "usd": 0.0}, "pmShadow": {}, "grid": {}})
+        for key in ("learned", "strateg", "forum", "sides", "team", "vote", "leader",
+                    "pressure", "lab", "optimist", "lessons", "knowledge"):
+            st.pop(key, None)
         board = [{"ts": start, "acct": "samlet", "text":
-                  f"RUNDE {n} STARTER: ÉN samlet bot med Mellem-pool-trend, Dyk i optrend, Trend-følger "
-                  f"og Polymarket fra samme konto, uden tidsgrænse. Bygget på lektierne fra runde {prev.get('n')}: få, stramme handler, "
-                  "mål større end omkostningerne, ingen tynde pools og ingen frit slag."}]
+                  f"RUNDE {n} STARTER på $1.000. Ingen erfaring fra tidligere runder bruges. "
+                  "Alle må foreslå. Chefen og Strategen stemmer. Uenighed afgør Dommeren. "
+                  "Standard 1 % risiko, større kun ved enighed. Stop, mål, ingen tynde puljer."}]
     else:
         st["accounts"] = {name: new_account(name, cfg) for name in _account_names(cfg)}
     st["learner"] = {"arm": cfg.learner_default_arm, "since": start, "changes": [], "blocked": {}, "posterior": {}}

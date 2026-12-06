@@ -39,8 +39,8 @@ RISK_PCT = 1.0                  # % af kontoen, der tabes, hvis stoppet rammes
 MAX_OPEN = 10                   # ejeren: højst 10 åbne handler ad gangen (alle strategier + Polymarket)
 MAX_POS_PCT = 20.0              # højst så stor en del af kontoen i én handel
 POOL_PCT = 0.5                  # højst så stor en del af poolens likviditet
-MIN_LIQ = 25000.0               # laveste pulje for nogen memecoin-strategi (hver strategi har sin egen grænse)
-LIQ_STABLE = 0.85               # laveste/højeste likviditet de seneste ticks
+MIN_LIQ = 40000.0               # laveste pulje for nogen memecoin-strategi (hver strategi har sin egen grænse)
+LIQ_STABLE = 0.92               # højst 8 % fald i likviditet over de seneste ticks (var 15 %)
 COST_X = 1.5                    # målet skal være mindst så mange gange omkostningerne
 DD_STOP = 10.0                  # % fald fra toppen, hvor botten stopper runden
 REVIEW_SEC = 6 * 3600
@@ -51,11 +51,12 @@ SMALL = 0.25                    # størrelse før en strategi er godkendt
 TINY = 0.10                     # størrelse når backtesten har underkendt strategien
 BT_FAIL_PF = 0.8                # PF under dette på mindst BT_MIN_N handler = underkendt
 
-# Markedshumør -> (navn, højst investeret %, tilladte strategier)
+# Markedshumør -> (navn, højst investeret %, strategier der må foreslå).
+# Chefen afgør hvert forslag. De hårde regler er allerede tjekket inden.
 BANDS = [
-    (35, "svagt", 15.0, ("short", "trend", "dyk", "mellem", "dca", "grid", "funding", "sentiment")),
-    (50, "køligt", 30.0, ("short", "trend", "dyk", "mellem", "dca", "grid", "ema", "funding", "sentiment")),
-    (65, "neutralt", 45.0, ("mellem", "dyk", "trend", "ema", "grid", "funding", "sentiment", "short")),
+    (35, "svagt", 15.0, ("trend", "dyk", "mellem", "dca", "grid", "funding", "sentiment")),
+    (50, "køligt", 30.0, ("trend", "dyk", "mellem", "dca", "grid", "ema", "funding", "sentiment")),
+    (65, "neutralt", 45.0, ("mellem", "dyk", "trend", "ema", "grid", "funding", "sentiment")),
     (101, "stærkt", 60.0, ("mellem", "dyk", "trend", "ema", "funding", "sentiment")),
 ]
 
@@ -64,21 +65,21 @@ STRATS = {
         "label": "Mellem-pool-trend", "kind": "midtrend",
         "desc": "Mellemstore puljer i optrend med god volumen (hovedstrategi)",
         # Runde 1: Mellem-pool tjente på puljer på $20-80k. Grænsen er $25k; handlen højst 0,5 % af puljen.
-        "min_liq": 25000, "max_liq": 600000, "min_age_min": 60, "max_age_h": 24 * 7,
+        "min_liq": 40000, "max_liq": 600000, "min_age_min": 90, "max_age_h": 24 * 7,
         "sl_pct": 6.0, "trail_pct": 3.5, "time_stop_min": 150, "stale_min": 60, "stale_gain_pct": 1.5,
         "max_open": 3, "cooldown_min": 60,
     },
     "dyk": {
         "label": "Dyk i optrend", "kind": "pullback",
         "desc": "Køb kun et kort fald i en mønt, der allerede stiger",
-        "min_liq": 25000, "max_liq": 3_000_000, "min_age_min": 90, "max_age_h": 24 * 14,
+        "min_liq": 40000, "max_liq": 3_000_000, "min_age_min": 120, "max_age_h": 24 * 14,
         "sl_pct": 5.0, "trail_pct": 3.0, "time_stop_min": 120, "stale_min": 50, "stale_gain_pct": 1.5,
         "max_open": 3, "cooldown_min": 60,
     },
     "trend": {
         "label": "Trend-følger", "kind": "trend",
         "desc": "Længere hold i klare trends, få handler",
-        "min_liq": 50000, "max_liq": 20_000_000, "min_age_min": 180, "max_age_h": 24 * 60,
+        "min_liq": 75000, "max_liq": 20_000_000, "min_age_min": 240, "max_age_h": 24 * 60,
         "sl_pct": 7.0, "trail_pct": 4.5, "time_stop_min": 300, "stale_min": 120, "stale_gain_pct": 2.0,
         "max_open": 2, "cooldown_min": 120,
     },
@@ -111,6 +112,7 @@ def build_arms():
             "risk_pct": RISK_PCT, "assumed_stop_loss_pct": sl,
             "max_pos_pct": MAX_POS_PCT, "max_total_pct": 100.0, "max_pos_liq_pct": POOL_PCT,
             "slip_cap": 1.5, "min_pos_usd": 10, "regime_min": 0,
+            "liq_tick_drop_pct": 8.0, "liq_drain_pct": 8.0,
         })
         arms[sid] = SimpleNamespace(**d)
     return arms
@@ -466,7 +468,7 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
             continue
         fun["set"] += 1
         if m["liq"] < MIN_LIQ:
-            mfail["likviditet under $25k"] += 1
+            mfail["likviditet under $40k"] += 1
             continue
         fun["likviditet"] += 1
         hist = lh.get(k, [])
@@ -478,22 +480,31 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
         fun["stabil"] += 1
         sig_hit = False
         for sid in [x for x in allowed if x in STRATS]:
-            ok, flags = signal(m, STRATS[sid]["kind"])
-            if not ok:
+            ok_l, flags_l = signal(m, STRATS[sid]["kind"])
+            ok_s, flags_s = signal(E.mirror(m), STRATS[sid]["kind"])
+            if ok_l and not ok_s:
+                side, flags = "long", flags_l
+            elif ok_s and not ok_l:
+                side, flags = "short", ["PAPIR-SHORT"] + flags_s
+            elif ok_l and ok_s:
+                side = "long" if m["ch_m5"] >= 0 else "short"
+                flags = (flags_l if side == "long" else ["PAPIR-SHORT"] + flags_s)
+            else:
                 continue
             sig_hit = True
-            fails = security.market_rules(m, arms[sid], hist[:-1])
+            view = m if side == "long" else E.mirror(m)
+            fails = security.market_rules(view, arms[sid], hist[:-1])
             if fails:
                 mfail[fails[0].split(" ")[0]] += 1
                 continue
-            cand.setdefault(k, []).append((sid, flags))
+            cand.setdefault(k, []).append((sid, flags, side))
             break           # én strategi pr. mønt: den første tilladte i humørets rækkefølge
         if k not in cand and allowed:
             for lid in strateg.live_meme(st):      # Strategens godkendte meme-metoder
                 if lid in arms and strateg.meme_hit(lid, m):
                     sig_hit = True
                     if not security.market_rules(m, arms[lid], hist[:-1]):
-                        cand[k] = [(lid, strateg.meme_flags(lid, m))]
+                        cand[k] = [(lid, strateg.meme_flags(lid, m), "long")]
                         break
         fun["signal"] += 1 if sig_hit else 0
         fun["filtre"] += 1 if k in cand else 0
@@ -501,7 +512,7 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
     # Chefens varme puljer først, ellers efter volumen
     for k in cand:
         if _forum.is_hot(st, k):
-            cand[k] = [(sid, list(flags) + ["🔥 varm hos Chefen"]) for sid, flags in cand[k]]
+            cand[k] = [(sid, list(flags) + ["varm hos Chefen"], side) for sid, flags, side in cand[k]]
     ranked = sorted(cand, key=lambda k: (_forum.is_hot(st, k), markets[k].get("vol_ratio") or 0, markets[k]["vol_m5"]),
                     reverse=True)
     fetched = 0
@@ -510,7 +521,7 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
         if cap_left < 10 or len(a["positions"]) >= MAX_OPEN:
             break
         m = markets[k]
-        sid, flags = cand[k][0]
+        sid, flags, side = cand[k][0]
         arm = arms[sid]
         if (any(p["key"] == k for p in a["positions"]) or a["cooldowns"].get(k, 0) > now()
                 or not tuning.cooldown_ok(st, sid, k)):
@@ -531,30 +542,41 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
         fun["rug"] = fun.get("rug", 0) + 1
         mult, bt_why = size_mult(st, sid, bt)
         ok_bt = mult >= 1.0
-        mult *= tuning.get(st, sid, "size")
+        risk_ask = 1.0 if not ok_bt else min(3.0, 1.0 * max(mult, 1.0))
         w_sid = w.get(sid, strateg.LAB_W if sid.startswith("lab_") else 0)
         budget = eq * cap_pct / 100 * w_sid - invested(a, sid)
-        risk_size = eq_c * RISK_PCT / 100 / (arm.sl_pct / 100) * mult
-        caps = {"risiko 1%": risk_size, "max 20% pr. handel": eq_c * MAX_POS_PCT / 100,
-                f"humør-loft {cap_pct:.0f}%": cap_left, f"strategi-budget {w_sid * 100:.0f}%": budget,
+        borrow = (arm.time_stop_min / 60.0) * float(getattr(cfg, "short_borrow_pct_h", 0.05)) if side == "short" else 0.0
+        cost = est_cost_pct(max(eq_c * 0.01 / (arm.sl_pct / 100), 10), m["liq"], cfg) + borrow
+        target = 2 * arm.sl_pct
+        if target < COST_X * cost or target <= cost:
+            sizes.append({"sym": m["symbol"], "ok": False, "acct": NAME, "pct": 0,
+                          "note": f"mål +{target:.0f}% dækker ikke omkostninger {cost:.1f}%"})
+            continue
+        from . import forum
+        verdict = forum.approve_trade(st, {
+            "agent": sid, "kind": "handel", "symbol": m["symbol"], "side": side,
+            "stop_pct": arm.sl_pct, "target_pct": target, "cost_pct": cost,
+            "risk_ask": risk_ask, "pool": True, "liq": m["liq"],
+            "min_liq": arm.min_liq, "age_min": m.get("age_min"), "min_age": arm.min_age_min,
+            "summary": f"{side} {m['symbol']} [{arm.label}] stop {arm.sl_pct:g}% mål {target:g}%",
+        })
+        if not verdict:
+            continue
+        risk = float(verdict["risk_pct"])
+        risk_size = eq_c * risk / 100 / (arm.sl_pct / 100)
+        caps = {f"aftalt risiko {risk:g}%": risk_size,
+                f"humør-loft {cap_pct:.0f}%": cap_left, f"strategi-budget": max(budget, 0),
                 "0,5% af poolen": m["liq"] * POOL_PCT / 100, "kontanter": a["cash"]}
         bind = min(caps, key=caps.get)
         size = caps[bind]
         if size < arm.min_pos_usd:
-            sizes.append({"sym": m["symbol"], "ok": False, "note": f"${size:.0f} ({bind})", "acct": NAME, "pct": 0})
             continue
-        cost = est_cost_pct(size, m["liq"], cfg)
-        target = 2 * arm.sl_pct
-        if target < COST_X * cost:
-            sizes.append({"sym": m["symbol"], "ok": False, "acct": NAME, "pct": 0,
-                          "note": f"mål +{target:.0f}% dækker ikke {COST_X}x omkostninger {cost:.1f}%"})
-            log(st, "spring", sym=m["symbol"], strat=sid, why=f"mål +{target:.0f}% < {COST_X}x omkostninger {cost:.1f}%")
-            continue
-        reason = (f"[{arm.label}] {', '.join(flags)} | humør {bname} {score:.0f} (loft {cap_pct:.0f}%) | "
-                  f"stop -{arm.sl_pct:g}% = 1R, mål +{target:g}% = 2R, trailing efter +1R | "
-                  f"risiko {RISK_PCT:g}% → ${size:.0f} ({bind}){'' if ok_bt else ' · ' + bt_why} | "
-                  f"omkostning ~{cost:.1f}% | rug-tjek OK: {', '.join(notes[:2])}")
-        pos = E.open_pos(a, m, size, arm, cfg, reason, {"strat": sid, "regime": score})
+        reason = (f"[{arm.label}] {side.upper()} {', '.join(flags)} | humør {bname} {score:.0f} (loft {cap_pct:.0f}%) | "
+                  f"stop {arm.sl_pct:g}% = 1R, mål {target:g}% = 2R | "
+                  f"risiko {risk:g}% → ${size:.0f} ({bind}){'' if ok_bt else ' · ' + bt_why} | "
+                  f"omkostning ~{cost:.1f}%{' inkl. lånegebyr' if side == 'short' else ''} | "
+                  f"{'papir-short' if side == 'short' else 'long'} | rug-tjek OK: {', '.join(notes[:2])}")
+        pos = E.open_pos(a, m, size, arm, cfg, reason, {"strat": sid, "regime": score}, side=side)
         if not pos:
             continue
         cap_left -= size
@@ -562,7 +584,7 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
         sizes.append({"sym": m["symbol"], "ok": True, "note": f"${size:.0f} ({bind})", "acct": NAME,
                       "pct": round(size / max(eq_c, 1e-9) * 100, 1)})
         opens.append({"acct": NAME, "sym": m["symbol"], "size": size, "slip": pos["entry_slip"], "reason": reason,
-                      "side": "long", "strat": sid})
+                      "side": side, "strat": sid})
         log(st, "køb", sym=m["symbol"], strat=sid, size=round(size, 2), why=reason[:300])
         logger.event("SAMLET", f"KØB {m['symbol']} ${size:.2f} [{arm.label}] | {reason}")
     # De fem strategier på store mønter (grid, DCA, EMA/RSI, sentiment, funding)
@@ -647,8 +669,9 @@ RULES_TEXT = [
     "Rug-tjek som i runde 1 (uændret).",
     "Stop -1R, halvt salg ved +2R (stop til breakeven), trailing efter +1R.",
     "Målet (+2R) skal være mindst 1,5x gebyr + slippage (~2 % pr. tur).",
-    "Risiko: højst 1 % af kontoen tabt, hvis stoppet rammes. Højst 20 % i én handel. Højst 10 åbne handler ad gangen.",
-    "Pulje mindst $25k (Mellem-pool-trend, Dyk) / $50k (Trend-følger), stabil likviditet de seneste ticks, handlen højst 0,5 % af puljen.",
+    "Standardrisiko 1 % af kontoen hvis stoppet rammes. Større kun når Chefen og Strategen er enige; uenighed afgør Dommeren. Intet fast loft. Stadig begrænset af kontanter og 0,5 % af puljen.",
+    "Pulje mindst $40k (Mellem-pool og Dyk) / $75k (Trend), højst 8 % likviditetsfald, handlen højst 0,5 % af puljen.",
+    "Chefen godkender hvert forslag efter de hårde regler. Erfaring fra tidligere runder bruges ikke.",
     "Markedshumør: svagt 15 % · køligt 30 % · neutralt 45 % · stærkt 60 % investeret.",
     "25 % størrelse, indtil backtest (PF ≥ 1,1 på 20+ handler) eller egne handler (PF ≥ 1,2 på 10+) godkender strategien. Underkendt i backtest (PF < 0,8 på 20+): 10 % størrelse.",
     "-10 % fra toppen: alt sælges, og botten handler ikke mere i runden.",
@@ -656,8 +679,9 @@ RULES_TEXT = [
     "Polymarket: i skygge (ingen penge) siden 6/12 00:50. Agenten går selv live igen ved 30+ forudsigelser, 75 % ramt og positivt 'som om'-resultat.",
     "Selvjustering hver 30. min: hver agent retter sin egen størrelse, pause efter salg, exit-bekræftelse og likviditetskrav ud fra sine handler.",
     "Store mønter (BTC, ETH, SOL via Coinbase-kurser): Grid i sidelæns marked, Smart DCA i fald (højst 3 ekstra køb, stop -15 %), "
-    "EMA/RSI-trend, Sentiment (Fear & Greed), Funding-arbitrage (Hyperliquid) og Short i nedtrend "
-    "(lån 0,01 %/t, ikke i stærkt marked). Omkostning 0,1 % + 0,05 % pr. vej.",
+    "EMA/RSI-trend, Sentiment (Fear & Greed) og Funding-arbitrage (Hyperliquid). "
+    "Hver strategi kan gå lang eller kort. Short på memecoins er papir-simuleret (lån 0,01 %/t). "
+    "Omkostning 0,1 % + 0,05 % pr. vej.",
 ]
 
 

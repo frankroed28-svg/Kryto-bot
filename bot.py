@@ -485,24 +485,31 @@ def stop_all(why="manuel stop"):
 
 
 def start_trading():
+    """Afslut den nuværende runde (også hvis drawdown har stoppet den) og start den næste fra $1.000."""
     with state.lock(wait=True):
         st = state.load(cfg)
+        if getattr(cfg, "mode", "") == "samlet" or st.get("mode") == "samlet":
+            samlet.install(cfg)
         rnd = st.get("round") or {}
-        if rnd.get("status") == "finished":
-            n_prev = rnd.get("n")
-            short = (not rnd.get("closes")
-                     and float(rnd.get("finishedAt") or 0) - float(rnd.get("start") or 0) < 15 * 60)
-            if not short:
-                rounds.archive_history(n_prev)
-            rounds.begin_round(st, cfg, keep_learning=True)
-            if not short:
-                rounds.wipe_history()
+        halted = bool((st.get("samlet") or {}).get("halted"))
+        status = rnd.get("status")
+        if status in ("running", "finished") or halted:
+            n_prev = int(rnd.get("n") or 0)
+            if status != "finished":
+                try:
+                    samlet.review(st, cfg, final=True)
+                except Exception as exc:  # noqa
+                    logger.event("SAMLET", f"slut-gennemgang sprang over: {exc}")
+                rounds.finish(st, cfg)
+            rounds.archive_history(n_prev)
+            rounds.begin_round(st, cfg, keep_learning=False)
+            rounds.wipe_history()
             st.pop("_restart", None)
             n = st["round"]["n"]
             st["control"] = {"paused": False, "since": now(), "reason": f"runde {n}"}
             st["resetGen"] = st["control"]["since"]
             state.save(st)
-            logger.event("CONTROL", f"START: runde {n} (efter runde {n_prev}), saldo nulstillet, læring beholdt")
+            logger.event("CONTROL", f"START: runde {n} efter runde {n_prev}. Saldo $1000, erfaring nulstillet.")
         else:
             st["control"] = {"paused": False, "since": now(), "reason": "manuel start"}
             state.save(st)

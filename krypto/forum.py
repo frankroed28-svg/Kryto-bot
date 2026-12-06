@@ -7,11 +7,15 @@ Kun papirpenge. Chefen kan ikke handle selv; han
   * skriver i forummet, og de andre agenter svarer med deres erfaringer.
 Alle netværkskald er korte og fejler stille: et medie, der ikke svarer, springes bare over.
 """
+import json
+import os
 import re
 import time
 import xml.etree.ElementTree as ET
 
 import requests
+
+from .config import DATA_DIR
 
 NEWS_EVERY = 15 * 60          # Chefen læser medierne hvert 15. minut
 TALK_EVERY = 60 * 60          # runde i forummet hver time
@@ -22,7 +26,6 @@ MAX_POSTS = 250
 RSS = (("Cointelegraph", "https://cointelegraph.com/rss"),
        ("CoinDesk", "https://www.coindesk.com/arc/outboundfeeds/rss/"),
        ("Decrypt", "https://decrypt.co/feed"))
-REDDIT = "https://www.reddit.com/r/CryptoCurrency/hot.json?limit=25"
 CG_TRENDING = "https://api.coingecko.com/api/v3/search/trending"
 GT = "https://api.geckoterminal.com/api/v2/networks/{net}/trending_pools"
 GT_NETS = {"solana": "solana", "base": "base", "bsc": "bsc", "eth": "ethereum"}
@@ -33,7 +36,7 @@ BEAR = ("crash", "plunge", "tumble", "slump", "drop", "fall", "sell-off", "sello
         "sue", "ban", "bear", "outflow", "liquidat", "fear", "collapse", "fraud", "scam", "dump", "warn")
 
 AGENTS = {
-    "chef": "👔 Chefen", "strateg": "🧪 Strategen", "scanner": "🔭 Scanner", "signal": "📡 Memecoin-signal", "rug": "🛡️ Rug-tjek",
+    "chef": "👔 Chefen", "strateg": "🧪 Strategen", "dommer": "⚖️ Dommeren", "scanner": "🔭 Scanner", "signal": "📡 Memecoin-signal", "rug": "🛡️ Rug-tjek",
     "regime": "🌡️ Markedshumør", "risk": "⚖️ Risiko", "tuning": "🔧 Selvjustering", "pm": "🎯 Polymarket",
     "mellem": "🌊 Mellem-pool-trend", "dyk": "🤿 Dyk i optrend", "trend": "📈 Trend-følger", "grid": "🧱 Grid",
     "dca": "🪜 Smart DCA", "ema": "〰️ EMA/RSI-trend", "sentiment": "😨 Sentiment", "funding": "💱 Funding",
@@ -49,7 +52,11 @@ def now():
 
 
 def box(st):
-    return st.setdefault("forum", {"posts": [], "meta": {}, "chef": {}})
+    b = st.setdefault("forum", {})
+    b.setdefault("posts", [])
+    b.setdefault("meta", {})
+    b.setdefault("chef", {})
+    return b
 
 
 def post(st, agent, text, kind="info", reply_to=None):
@@ -94,16 +101,6 @@ def read_news():
                     break
         except Exception as e:  # noqa
             errs.append(f"{name}: {str(e)[:60]}")
-    try:
-        for ch in (_get(REDDIT).get("data") or {}).get("children") or []:
-            d = ch.get("data") or {}
-            if d.get("stickied"):
-                continue
-            title = (d.get("title") or "").strip()
-            if title:
-                out.append(("Reddit", title, _mood_of(title)))
-    except Exception as e:  # noqa
-        errs.append(f"Reddit: {str(e)[:60]}")
     return out, errs
 
 
@@ -154,6 +151,291 @@ def hot_tokens(st, chains):
 def is_hot(st, key):
     v = ((box(st).get("chef") or {}).get("hot") or {}).get(key)
     return bool(v and now() - v.get("ts", 0) < HOT_TTL)
+
+
+def _log_signal(row):
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    with open(DATA_DIR / "social_signals.jsonl", "a") as fh:
+        fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def _signal(source, token, signal, score, used="no"):
+    row = {"ts": round(now()), "source": source, "token": token or "", "signal": str(signal)[:180],
+           "score": round(float(score), 2), "used_by_strategy": used}
+    _log_signal(row)
+    return row
+
+
+def scan_social(st, coins=None, pools=None, headlines=None):
+    """Kun input. CoinGecko, GeckoTerminal, DexScreener og nyhedsoverskrifter. Ingen handler."""
+    found = []
+    for c in coins or []:
+        if c.get("sym"):
+            sc = 1.0 + (0.5 if (c.get("h24") or 0) > 0 else 0)
+            found.append(_signal("coingecko", c["sym"], f"trending rank {c.get('rank')}", sc))
+    for p in (pools or [])[:8]:
+        sym = (p.get("name") or "").split(" / ")[0].strip()
+        if sym:
+            found.append(_signal("geckoterminal", sym, "trending pool", 1.0))
+    try:
+        boosts = _get("https://api.dexscreener.com/token-boosts/top/v1", timeout=5)
+        if isinstance(boosts, dict):
+            boosts = boosts.get("data") or boosts.get("boosts") or []
+        for b in (boosts or [])[:6]:
+            sym = (b.get("description") or b.get("tokenAddress") or "")[:24]
+            found.append(_signal("dexscreener", sym, f"boost {b.get('chainId', '')}", 1.5))
+    except Exception as exc:  # noqa
+        found.append(_signal("dexscreener", "", f"boosts fejlede: {str(exc)[:60]}", 0))
+    for src, title, mood in (headlines or [])[:6]:
+        found.append(_signal("nyhed", "", f"{src}: {title[:110]}", float(mood)))
+    ch = box(st).setdefault("chef", {})
+    ch["social"] = [{"source": r["source"], "token": r["token"], "signal": r["signal"], "score": r["score"]}
+                    for r in found[-8:]]
+    scores = [r["score"] for r in found if r["score"]]
+    ch["socialMood"] = round(sum(scores) / len(scores), 2) if scores else 0
+    ch["socialSources"] = sorted({r["source"] for r in found})
+    return found
+
+
+def _brief_coin(product):
+    raw = _get(f"https://api.exchange.coinbase.com/products/{product}/candles?granularity=3600", timeout=5)
+    rows = sorted(raw, key=lambda r: r[0])[-24:]
+    if len(rows) < 3:
+        return None
+    last, prev = rows[-1][4], rows[-2][4]
+    first = rows[0][4]
+    hi, lo = max(r[2] for r in rows), min(r[3] for r in rows)
+    return {"px": last, "h1": round((last / prev - 1) * 100, 2), "h24": round((last / first - 1) * 100, 2),
+            "high": hi, "low": lo, "trend": "op" if last > prev and last > first else "ned" if last < prev and last < first else "flad"}
+
+
+def market_brief(st, headlines):
+    """Kort markedsoverblik. Fejl sluges. Gemmes i state, fil og forum."""
+    brief = {"ts": round(now()), "headlines": [{"src": s, "title": t[:140], "mood": m} for s, t, m in (headlines or [])[:6]]}
+    try:
+        fng = _get("https://api.alternative.me/fng/?limit=1", timeout=5)
+        brief["fearGreed"] = int(fng["data"][0]["value"])
+    except Exception:
+        brief["fearGreed"] = None
+    try:
+        g = _get("https://api.coingecko.com/api/v3/global", timeout=5)
+        chg = ((g.get("data") or {}).get("market_cap_change_percentage_24h_usd"))
+        brief["globalChg"] = round(float(chg), 2) if chg is not None else None
+    except Exception:
+        brief["globalChg"] = None
+    coins = {}
+    for sym, prod in (("BTC", "BTC-USD"), ("ETH", "ETH-USD"), ("SOL", "SOL-USD")):
+        try:
+            row = _brief_coin(prod)
+            if row:
+                coins[sym] = row
+        except Exception:
+            continue
+    brief["coins"] = coins
+    mood = 0
+    if headlines:
+        mood = sum(x[2] for x in headlines) / len(headlines)
+    bits = []
+    if brief.get("fearGreed") is not None:
+        bits.append(f"F&G {brief['fearGreed']}")
+    if brief.get("globalChg") is not None:
+        bits.append(f"globalt 24t {brief['globalChg']:+.1f}%")
+    for sym, c in coins.items():
+        bits.append(f"{sym} {c['px']:.0f} 1t {c['h1']:+.1f}% 24t {c['h24']:+.1f}% {c['trend']} ({c['low']:.0f}-{c['high']:.0f})")
+    bits.append(f"overskrifter {'positive' if mood > 0.08 else 'negative' if mood < -0.08 else 'blandede'}")
+    brief["line"] = " · ".join(bits)[:320]
+    ch = box(st).setdefault("chef", {})
+    ch["brief"] = brief
+    try:
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        (DATA_DIR / "market_brief.json").write_text(json.dumps(brief, ensure_ascii=False) + "\n")
+        with open(DATA_DIR / "market_brief.jsonl", "a") as fh:
+            fh.write(json.dumps(brief, ensure_ascii=False) + "\n")
+    except OSError:
+        pass
+    if brief["line"]:
+        post(st, "chef", "Markedsbrief: " + brief["line"], "nyhed")
+    return brief
+
+
+def hard_block(p):
+    """Returnerer en afvisningsgrund, eller None hvis forslaget må sendes til Chefen."""
+    if p.get("kind") == "strategi":
+        return None
+    if p.get("polymarket"):
+        rr = float(p.get("rr") or 0)
+        edge = float(p.get("edge") or 0)
+        if rr < 1.9 and edge < 0.08:
+            return "Polymarket uden ca. 2:1 eller en klar kant over prisen"
+        return None
+    stop = float(p.get("stop_pct") or 0)
+    target = float(p.get("target_pct") or 0)
+    cost = float(p.get("cost_pct") or 0)
+    if stop <= 0 or target + 1e-6 < 2 * stop:
+        return "mål skal være mindst dobbelt så stort som stoppet"
+    if cost and target <= cost:
+        return "målet dækker ikke omkostningerne"
+    if p.get("pool"):
+        if float(p.get("liq") or 0) < float(p.get("min_liq") or 40000):
+            return "puljen er for tynd"
+        age = p.get("age_min")
+        if age is not None and float(age) < float(p.get("min_age") or 0):
+            return "mønten er for ung"
+    return None
+
+
+def _ctx(st):
+    score = float((st.get("regime") or {}).get("score") or ((st.get("samlet") or {}).get("now") or {}).get("score") or 50)
+    ch = (st.get("forum") or {}).get("chef") or {}
+    mood = float(ch.get("mood") or 0)
+    social = float(ch.get("socialMood") or 0)
+    brief = ((ch.get("brief") or {}).get("line") or "")[:140]
+    dd = float((st.get("samlet") or {}).get("ddNow") or 0)
+    return score, mood, social, brief, dd
+
+
+def _track(st, agent):
+    rs = ((st.get("samlet") or {}).get("results") or {}).get(agent) or []
+    if len(rs) < 4:
+        return None
+    return sum(rs) / len(rs)
+
+
+def chef_vote(st, proposal):
+    """Godkend/afvis og et risikoforslag. Standard er 1 %. Større kun i et stærkt marked."""
+    score, mood, social, brief, _dd = _ctx(st)
+    side = proposal.get("side") or "long"
+    agent = proposal.get("agent") or "?"
+    mean = _track(st, agent)
+    ask = float(proposal.get("risk_ask") or 1.0)
+    ok, why = True, []
+    if mean is not None and mean < -0.25:
+        ok = False
+        why.append(f"snit {mean:+.2f}R i runden")
+    if side == "long" and score < 35:
+        ok = False
+        why.append(f"humør {score:.0f} for koldt til long")
+    if side == "short" and score >= 70:
+        ok = False
+        why.append(f"humør {score:.0f} for stærkt til short")
+    if side == "long" and mood < -0.2:
+        ok = False
+        why.append(f"nyheder {mood:+.2f}")
+    if side == "short" and mood > 0.25:
+        ok = False
+        why.append(f"nyheder {mood:+.2f}")
+    risk = 1.0
+    if ok and score >= 60 and mood >= 0 and ask > 1:
+        risk = ask
+        why.append(f"større risiko {risk:g} % fordi humøret er stærkt")
+    if ok and not why:
+        why.append(f"humør {score:.0f}, standard 1 %")
+    if brief:
+        why.append(brief)
+    return {"ok": ok, "risk_pct": risk, "reason": "; ".join(why)}
+
+
+def strateg_vote(st, proposal):
+    """Skyggetesterens stemme. Større størrelse kun hvis denne rundes egne tal er gode."""
+    agent = proposal.get("agent") or "?"
+    mean = _track(st, agent)
+    ask = float(proposal.get("risk_ask") or 1.0)
+    score, _mood, _social, brief, _dd = _ctx(st)
+    ok, risk, why = True, 1.0, []
+    if mean is not None and mean < 0:
+        ok = False
+        why.append(f"egne handler {mean:+.2f}R")
+    elif mean is not None and mean > 0.3 and ask > 1:
+        risk = ask
+        why.append(f"egne handler {mean:+.2f}R, enig i {risk:g} %")
+    else:
+        why.append("ingen dårlig historik i runden, 1 %")
+    if score < 30 and (proposal.get("side") or "long") == "long":
+        ok = False
+        why.append(f"humør {score:.0f}")
+    if brief:
+        why.append(brief)
+    return {"ok": ok, "risk_pct": risk, "reason": "; ".join(why)}
+
+
+def dommer_vote(st, proposal, chef, strateg):
+    """Kun ved uenighed. Ser på likviditet, risiko og drawdown. Foreslår aldrig selv en handel."""
+    _score, _mood, _social, brief, dd = _ctx(st)
+    liq = float(proposal.get("liq") or 0)
+    need = float(proposal.get("min_liq") or 40000)
+    deep = (not proposal.get("pool")) or liq >= need * 2
+    want = [v for v in (chef, strateg) if v["ok"]]
+    why = [f"uenighed. drawdown {dd:.1f} %", f"pulje {'dyb' if deep else 'lige over gulvet'}"]
+    if dd >= 7:
+        ok, risk = False, 1.0
+        why.append("for tæt på -10 % stop")
+    elif not want:
+        ok, risk = False, 1.0
+        why.append("ingen af dem ville ind")
+    elif dd >= 4 or not deep:
+        ok, risk = True, 1.0
+        why.append("kun standard 1 %")
+    else:
+        ok = True
+        risk = min(v["risk_pct"] for v in want) if len(want) == 1 else min(chef["risk_pct"], strateg["risk_pct"])
+        why.append(f"risiko {risk:g} %")
+    if brief:
+        why.append(brief)
+    return {"ok": ok, "risk_pct": risk, "reason": "; ".join(why)}
+
+
+def _log_decision(row):
+    try:
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        with open(DATA_DIR / "decisions.jsonl", "a") as fh:
+            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+    except OSError:
+        pass
+
+
+def approve_trade(st, proposal):
+    """Hårde regler først. Chefen og Strategen stemmer. Dommeren kun ved uenighed.
+
+    Returnerer {"risk_pct", "reason"} eller None.
+    """
+    blocked = hard_block(proposal)
+    if blocked:
+        return None
+    chef = chef_vote(st, proposal)
+    strateg = strateg_vote(st, proposal)
+    same = chef["ok"] == strateg["ok"] and abs(chef["risk_pct"] - strateg["risk_pct"]) < 0.2
+    judge = None
+    if same:
+        final = chef
+        who = "enig"
+    else:
+        judge = dommer_vote(st, proposal, chef, strateg)
+        final = judge
+        who = "dommer"
+    side = proposal.get("side") or "long"
+    text = (f"{side} {proposal.get('symbol') or ''} · Chefen {'ja' if chef['ok'] else 'nej'} {chef['risk_pct']:g}% ({chef['reason']}) · "
+            f"Strategen {'ja' if strateg['ok'] else 'nej'} {strateg['risk_pct']:g}% ({strateg['reason']})")
+    if judge:
+        text += f" · Dommeren {'ja' if judge['ok'] else 'nej'} {judge['risk_pct']:g}% ({judge['reason']})"
+    row = {"ts": round(now()), "agent": proposal.get("agent"), "proposal": (proposal.get("summary") or "")[:180],
+           "side": side, "chef": chef, "strateg": strateg, "dommer": judge,
+           "decision": "godkendt" if final["ok"] else "afvist", "risk_pct": final["risk_pct"], "reason": text, "by": who}
+    ch = box(st).setdefault("chef", {})
+    key = f"{row['agent']}|{proposal.get('symbol')}|{side}|{row['decision']}|{final['risk_pct']}"
+    seen = ch.setdefault("decisionKeys", [])
+    fresh = key not in seen
+    seen.append(key)
+    del seen[:-80]
+    ch.setdefault("decisions", []).append({k: row[k] for k in ("ts", "agent", "side", "decision", "risk_pct", "reason", "by")})
+    del ch["decisions"][:-40]
+    _log_decision(row)
+    if fresh:
+        post(st, "dommer" if judge else "chef",
+             f"{'Godkendt' if final['ok'] else 'Afvist'} {side} {proposal.get('symbol')} · {final['risk_pct']:g}% risiko. {text[:300]}",
+             "beslutning")
+    if not final["ok"]:
+        return None
+    return {"risk_pct": final["risk_pct"], "reason": text}
 
 
 def chef_tick(st, cfg):
@@ -213,6 +495,11 @@ def chef_tick(st, cfg):
             post(st, "chef", "Medierne er positive. Long-strategierne må gerne være aktive; Memecoin-signal: kig på de varme puljer.", "ordre")
     elif ch["errors"]:
         post(st, "chef", "Kunne ikke nå medierne denne gang: " + "; ".join(ch["errors"][:2]), "fejl")
+    scan_social(st, coins, pools, news)
+    try:
+        market_brief(st, news)
+    except Exception:
+        pass
 
 
 # ---------------------------------------------------------------- agenternes snak

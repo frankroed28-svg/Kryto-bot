@@ -525,7 +525,7 @@ function renderForum(S) {
       <div class="l2 mute">${m.n ? `${esc(m.n)} skyggehandler · ${esc(m.hit)} % vundet · PF ${esc(fmt(num(m.pf, 0), 2))}` : "ingen handler endnu"}${m.open ? ` · ${esc(m.open)} åbne` : ""}${num(m.interest, 0) >= 1 ? ` · omtalt på nettet ${esc(fmt(num(m.interest, 0), 0))}` : ""}${m.state === "live" ? ` · live ${esc((m.live || {}).n || 0)} h ${esc(rTxt((m.live || {}).sumR || 0))}` : ""}</div>
       <div class="l2 mute">${esc(m.desc)}</div></div>`).join("");
   const wish = arr(L.wish).map((w) => `${esc(w.name.toUpperCase())} (${esc(w.n)})`).join(" · ");
-  const kindTag = { pres: ["ok", "pres"], svar: ["", "svar"], research: ["", "research"], forslag: ["warn", "forslag"], status: ["", "status"], ordre: ["warn", "ordre"], nyhed: ["", "nyhed"], erfaring: ["ok", "erfaring"], juster: ["warn", "justering"], handel: ["ok", "handel"], fejl: ["bad", "fejl"] };
+  const kindTag = { pres: ["ok", "pres"], svar: ["", "svar"], research: ["", "research"], forslag: ["warn", "forslag"], status: ["", "status"], ordre: ["warn", "ordre"], nyhed: ["", "nyhed"], erfaring: ["ok", "erfaring"], juster: ["warn", "justering"], handel: ["ok", "handel"], fejl: ["bad", "fejl"], beslutning: ["warn", "beslutning"] };
   const posts = arr(F.posts).map((p) => {
     const k = kindTag[p.kind];
     return `<div class="lrow2"${p.agent === "chef" ? ' style="border-left:3px solid var(--amber);padding-left:8px"' : ""}>
@@ -534,6 +534,9 @@ function renderForum(S) {
   }).join("");
   return `<section class="card">
       <div class="lbl">👔 Chefen · trends og nyheder</div>
+      ${ch.brief && ch.brief.line ? `<div class="l2" style="margin-top:6px"><span class="mute">Marked:</span> ${esc(ch.brief.line)}</div>` : ""}
+      ${arr(ch.decisions).length ? `<div class="lbl" style="margin-top:8px">Beslutninger</div>${arr(ch.decisions).slice(-6).reverse().map((d) => `<div class="l2"><b class="${d.decision === "godkendt" ? "win" : "loss"}">${esc(d.decision)}</b> ${esc(d.side || "")} ${esc(d.agent)} ${esc(d.risk_pct)}% · ${esc(d.reason)}</div>`).join("")}` : ""}
+      ${arr(ch.social).length ? `<div class="lbl" style="margin-top:8px">Sociale signaler · kun input</div>${arr(ch.social).slice(-6).reverse().map((s) => `<div class="l2">${esc(s.source)} ${s.token ? esc(s.token) + " · " : ""}${esc(s.signal)} <span class="mute">${esc(s.score)}</span></div>`).join("")}` : ""}
       ${ch.ts ? `<div class="l1" style="margin-top:4px">Nyhedsstemning ${moodTag} <span class="mute">· ${esc(arr(ch.sources).join(", ") || "ingen kilder")} · ${esc(num(F.hot, 0))} varme puljer følges</span></div>
         ${coins ? `<div class="l2" style="margin-top:4px"><span class="mute">Trending:</span> ${coins}</div>` : ""}
         <div style="margin-top:6px">${heads}</div>

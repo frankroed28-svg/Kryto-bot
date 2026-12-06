@@ -40,7 +40,6 @@ STRATS = {
     "ema": {"label": "EMA/RSI-trend", "desc": "20 EMA over 50 EMA og RSI 50-70 på 15 min", "risk": 3.0},
     "sentiment": {"label": "Sentiment", "desc": "Fear & Greed: køb BTC, når ekstrem frygt vender", "risk": 5.0},
     "funding": {"label": "Funding-arbitrage", "desc": "Spot long + perp short: tjen fundingrenten, prisneutral", "risk": 2.0},
-    "short": {"label": "Short", "desc": "Sats på fald i BTC, ETH og SOL, når kursen er i nedtrend", "risk": 3.0},
 }
 SHORT_BORROW_H = 0.01      # % pr. time (som en perp-short: lån/funding)
 
@@ -233,7 +232,21 @@ def fng(st):
 
 
 # ---------------- papir-handler ----------------
-def _open(acct, sym, px, usd, sid, reason, tag="", risk=None, side="long"):
+def _open(acct, sym, px, usd, sid, reason, tag="", risk=None, side="long", st=None, target_pct=None):
+    if st is not None:
+        from . import forum
+        stop = float(risk or STRATS.get(sid, {}).get("risk") or 0)
+        target = float(target_pct if target_pct is not None else stop * 2)
+        verdict = forum.approve_trade(st, {
+            "agent": sid, "kind": "handel", "symbol": sym, "side": side,
+            "stop_pct": stop, "target_pct": target, "cost_pct": COST_RT,
+            "risk_ask": 1.0, "pool": False, "summary": reason[:180],
+        })
+        if not verdict:
+            return None
+        usd = min(usd * (float(verdict["risk_pct"]) / 1.0), acct["cash"] - 5)
+        if usd < 5:
+            return None
     # En short sælger først: slippage trækker salgsprisen ned.
     fill = px * (1 - SLIP / 100) if side == "short" else px * (1 + SLIP / 100)
     fee = usd * FEE / 100
@@ -356,6 +369,13 @@ def tick(st, cfg, acct, allowed, budget_of, size_mult_of, cap_left, samlet_mod, 
         if p.get("chain") != "cex":
             continue
         sym, sid = p["token"], p["arm"]
+        if p.get("side") == "short" and sym in rows:
+            why = short_exit(rows[sym], p["entry_price"], p["sl_used"], p["min_price"], tuning.get(st, sid, "confirm"))
+            if not why and now() - p["opened"] > 24 * 3600:
+                why = "24 timer gået"
+            if why:
+                close(p, px[sym], why)
+            continue
         if sid == "funding":
             ann = funding_ann(fund.get(sym, 0.0)) if sym in fund else None
             if ann is not None and ann < FUND_OUT:
@@ -386,12 +406,6 @@ def tick(st, cfg, acct, allowed, budget_of, size_mult_of, cap_left, samlet_mod, 
             if price <= stop:
                 close(p, price, f"stop -{p['sl_used']:.1f} % (2x ATR)")
             elif why:
-                close(p, price, why)
-        elif sid == "short":
-            why = short_exit(rows[sym], p["entry_price"], p["sl_used"], p["min_price"], tuning.get(st, "short", "confirm"))
-            if not why and now() - p["opened"] > 24 * 3600:
-                why = "24 timer gået"
-            if why:
                 close(p, price, why)
         elif sid == "sentiment":
             trail = p["max_price"] * 0.97
@@ -434,10 +448,13 @@ def tick(st, cfg, acct, allowed, budget_of, size_mult_of, cap_left, samlet_mod, 
                     lot = max(5.0, budget_of("grid") * size_mult_of("grid") / n_grids / plan.get("n", GRID_N))
                     for lv in plan["levels"][:-1]:
                         if price <= lv and round(lv, 8) not in held and lot >= 5 and room("grid") >= lot:
+                            step_pct = plan["step"] / max(price, 1e-9) * 100
                             pos = _open(acct, sym, price, lot, "grid",
                                         f"[Grid] {sym} ramte gitterlinje {lv:.2f} (gitter {plan['lo']:.2f}-{plan['hi']:.2f}, "
                                         f"24t-spænd {plan['range']:.1f} %, sidelæns). Sælges ved {lv + plan['step']:.2f}.",
-                                        tag=f":{lv:.4f}")
+                                        tag=f":{lv:.4f}", st=st, risk=3.0, target_pct=step_pct)
+                            if not pos:
+                                continue
                             pos["level"], pos["target"] = round(lv, 8), lv + plan["step"]
                             used += lot
                             opens.append({"sym": sym, "strat": "grid", "size": lot, "why": pos["entry_reason"]})
@@ -450,7 +467,10 @@ def tick(st, cfg, acct, allowed, budget_of, size_mult_of, cap_left, samlet_mod, 
                 why = dca_start(rr)
                 if why and base >= 5 and room("dca") >= base:
                     pos = _open(acct, sym, price, base, "dca", f"[Smart DCA] {sym}: {why}. Køber mere ved -3/-6/-9 %, "
-                                                               f"sælger alt ved +{DCA_TP:.0f} % over gennemsnit, stop -{DCA_STOP:.0f} %.")
+                                                               f"sælger alt ved +{DCA_TP:.0f} % over gennemsnit, stop -{DCA_STOP:.0f} %.",
+                                        st=st, risk=DCA_STOP, target_pct=DCA_TP)
+                    if not pos:
+                        continue
                     used += base
                     opens.append({"sym": sym, "strat": "dca", "size": base, "why": pos["entry_reason"]})
             else:
@@ -474,22 +494,29 @@ def tick(st, cfg, acct, allowed, budget_of, size_mult_of, cap_left, samlet_mod, 
                 usd = min(eq * 0.01 / (stop / 100), eq * 0.2) * size_mult_of("ema")
                 if usd >= 10 and room("ema") >= usd and 2 * stop >= 1.5 * COST_RT:
                     pos = _open(acct, sym, price, usd, "ema", f"[EMA/RSI] {sym}: {why}. Stop -{stop:.1f} % (2x ATR) = 1R, "
-                                                               "sælger ved RSI > 75 eller luk under 20 EMA.", risk=stop)
+                                                               "sælger ved RSI > 75 eller luk under 20 EMA.", risk=stop, st=st, target_pct=2 * stop)
+                    if not pos:
+                        continue
                     used += usd
                     opens.append({"sym": sym, "strat": "ema", "size": usd, "why": pos["entry_reason"]})
-        # 6 short (faldende marked)
-        if ("short" in allowed and not mine(acct, "short", sym) and not mine(acct, "dca", sym)
-                and not mine(acct, "grid", sym) and tuning.cooldown_ok(st, "short", sym)):
-            why = short_signal(rr)
-            if why:
+        # Short-siden af den strategi, der må handle: samme nedtrend-signal, ikke en særskilt Short-konto.
+        why_s = short_signal(rr)
+        if why_s and not any(p.get("token") == sym and p.get("side") == "short" for p in acct["positions"]):
+            for sid in ("ema", "sentiment", "dca", "grid", "funding"):
+                if sid not in allowed or mine(acct, sid, sym):
+                    continue
                 stop = max(1.5, 2 * atr_pct(rr))
-                usd = min(eq * 0.01 / (stop / 100), eq * 0.2) * size_mult_of("short")
-                if usd >= 10 and room("short") >= usd and 2 * stop >= 1.5 * COST_RT:
-                    pos = _open(acct, sym, price, usd, "short", f"[Short] {sym}: {why}. Stop +{stop:.1f} % (2x ATR) = 1R, "
-                                                                f"trailing efter +1R, lukkes over 20 EMA eller efter 24 t.",
-                                risk=stop, side="short")
+                usd = min(eq * 0.01 / (stop / 100), room(sid))
+                if usd >= 10 and 2 * stop >= 1.5 * COST_RT:
+                    pos = _open(acct, sym, price, usd, sid,
+                                f"[{STRATS[sid]['label']} short] {sym}: {why_s}. Papir-short. "
+                                f"Stop +{stop:.1f} % over indgang = 1R, mål -{2 * stop:.1f} % = 2R, inkl. lånegebyr.",
+                                risk=stop, side="short", st=st, target_pct=2 * stop)
+                    if not pos:
+                        break
                     used += usd
-                    opens.append({"sym": sym, "strat": "short", "size": usd, "why": pos["entry_reason"]})
+                    opens.append({"sym": sym, "strat": sid, "size": usd, "why": pos["entry_reason"]})
+                break
     # 4 sentiment (BTC)
     # Opkøb: en åben sentiment-long i plus og over 20 EMA fyldes op til fuld størrelse én gang.
     for p in mine(acct, "sentiment"):
@@ -510,9 +537,11 @@ def tick(st, cfg, acct, allowed, budget_of, size_mult_of, cap_left, samlet_mod, 
         if why:
             usd = min(eq * 0.01 / 0.05, eq * 0.2) * size_mult_of("sentiment")
             if usd >= 10 and room("sentiment") >= usd:
-                pos = _open(acct, "BTC", px["BTC"], usd, "sentiment", f"[Sentiment] {why}. Stop -5 %, trailing -3 %, højst 48 t.")
-                used += usd
-                opens.append({"sym": "BTC", "strat": "sentiment", "size": usd, "why": pos["entry_reason"]})
+                pos = _open(acct, "BTC", px["BTC"], usd, "sentiment", f"[Sentiment] {why}. Stop -5 %, trailing -3 %, højst 48 t.",
+                            st=st, risk=5.0, target_pct=10.0)
+                if pos:
+                    used += usd
+                    opens.append({"sym": "BTC", "strat": "sentiment", "size": usd, "why": pos["entry_reason"]})
     # 5 funding
     if "funding" in allowed:
         for sym, r_h in fund.items():
@@ -522,7 +551,10 @@ def tick(st, cfg, acct, allowed, budget_of, size_mult_of, cap_left, samlet_mod, 
                 if usd >= 10 and room("funding") >= usd:
                     pos = _open(acct, sym, 1.0, usd, "funding",
                                 f"[Funding] {sym} perp-funding {ann:.1f} %/år på Hyperliquid. Spot long + perp short = "
-                                f"prisneutral; tjener renten, lukker under {FUND_OUT:.0f} %/år.")
+                                f"prisneutral; tjener renten, lukker under {FUND_OUT:.0f} %/år.",
+                                st=st, risk=2.0, target_pct=4.0)
+                    if not pos:
+                        continue
                     # Prisneutral: 'kursen' er positionens værdi pr. $ (1,0 + optjent funding).
                     pos["entry_price"] = 1.0
                     pos["qty"] = pos["cost"] * (1 - FEE / 100) * (1 - 0.045 / 100)

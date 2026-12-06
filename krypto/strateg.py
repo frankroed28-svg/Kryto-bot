@@ -315,12 +315,16 @@ def promote(st):
             if m["state"] == "test":
                 forum.post(st, "strateg", f"Chef: {label} har bestået skyggetesten ({m['n']} handler, PF {pf(m):.2f}, "
                            f"{m['sumR']:+.1f}R). Må den handle for alvor?", "forslag")
-            if against:
+            ok = forum.decide(st, {
+                "agent": "strateg", "kind": "strategi", "symbol": label,
+                "side": "short" if short else "long",
+                "summary": f"{label} bestod skyggetesten ({m['n']} handler, PF {pf(m):.2f}, {m['sumR']:+.1f}R)",
+            })
+            if not ok or against:
                 if m["state"] != "venter":
-                    forum.post(st, "chef", f"Ikke endnu, Strateg. Nyhederne og markedet ({band}) taler imod {label}. Vi venter.", "ordre")
+                    forum.post(st, "chef", f"Ikke endnu, Strateg. {label} venter.", "ordre")
                 m["state"] = "venter"
             else:
-                forum.post(st, "chef", f"Godkendt. {label} går live med halv størrelse. Rug-tjek og risikoregler gælder som altid.", "ordre")
                 m["state"] = "live"
                 m["live"] = {"n": 0, "sumR": 0.0}
                 logger.event("STRATEG", f"{label} går live (skygge: {m['n']} handler, PF {pf(m):.2f}, {m['sumR']:+.1f}R)")
@@ -386,7 +390,10 @@ def trade_cex(st, acct, rows, eq, cap_left, samlet_mod, entries_ok):
                 continue
             pos = MJ._open(acct, sym, px[sym], usd, mid,
                            f"[🧪 {label}] {sym}: {why}. Stop -{stop:.1f} % = 1R, mål +{stop * rr_:.1f} % ({rr_:g}R), "
-                           f"højst 24 t. Bestod Strategens skyggetest; godkendt af Chefen.", risk=stop, side=side)
+                           f"højst 24 t. Bestod Strategens skyggetest.", risk=stop, side=side, st=st,
+                           target_pct=stop * rr_)
+            if not pos:
+                continue
             pos["tp_pct"] = round(stop * rr_, 2)
             used += usd
             opens.append({"sym": sym, "strat": mid, "size": usd, "why": pos["entry_reason"]})

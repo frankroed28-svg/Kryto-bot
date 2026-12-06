@@ -356,7 +356,7 @@ SHADOW_MIN_N = 30          # forudsigelser før vi tør bruge penge igen
 SHADOW_MIN_HIT = 0.75      # og de skal ramme mindst så ofte (når modellen siger >= 80 %)
 
 
-def _model_buy(acct, m, books, limits):
+def _model_buy(acct, m, books, limits, st=None):
     """Samlet bot: køb kun når modellens vinderchance er mindst pmodel.EDGE over prisen.
 
     Runde 1 vandt 57 % af væddemålene, men købte omkring 0,66-0,74 og tabte derfor penge.
@@ -422,12 +422,21 @@ def _model_buy(acct, m, books, limits):
                   f"Modellen siger {p * 100:.0f} % (kalibreret, rå {(raw if str(side['name']).lower().startswith('up') else 1 - raw) * 100:.0f} %; "
                   f"kurs vs. vinduets start, {int(left // 60)} min tilbage), "
                   f"kant {(p - ask) * 100:.0f} point over prisen. Lille beløb: kun en test.")
+        if st is not None:
+            from . import forum
+            if not forum.approve_trade(st, {
+            "agent": "polymarket", "kind": "handel", "symbol": f"{LABEL.get(m['asset'], m['asset'])} {m['kind']} {side['name']}",
+            "side": "short" if str(side["name"]).lower().startswith("down") else "long",
+            "polymarket": True, "rr": (1 - ask) / ask if ask else 0, "edge": p - ask,
+            "summary": reason[:180],
+            }):
+                continue
         if _fill(acct, m, side, q, usd, reason):
             return 1
     return 0
 
 
-def _maybe_buy(acct, m, books, cfg, clip_pct=0.02, limits=None):
+def _maybe_buy(acct, m, books, cfg, clip_pct=0.02, limits=None, st=None):
     """One modest clip: either the moderate favourite, or the other side to lock a pair.
 
     A win pays $1 and a loss pays $0, so the win rate has to beat the price paid.
@@ -435,7 +444,7 @@ def _maybe_buy(acct, m, books, cfg, clip_pct=0.02, limits=None):
     costs the whole stake and each win only pays the leftover to $1.
     """
     if (limits or {}).get("model"):
-        return _model_buy(acct, m, books, limits)
+        return _model_buy(acct, m, books, limits, st)
     eq = equity(acct)
     if eq <= 0 or acct["cash"] < 5:
         return 0
@@ -650,7 +659,7 @@ def _tick(st, cfg):
     for m in ordered:
         if n >= 2 or m["closed"] or _winner(m) is not None:
             continue
-        got = _maybe_buy(acct, m, books, cfg, stake, limits)
+        got = _maybe_buy(acct, m, books, cfg, stake, limits, st)
         n += got
     st.setdefault("polymarket_note", {})
     st["polymarket_note"] = {
