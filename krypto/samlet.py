@@ -230,11 +230,17 @@ def approved(st, sid, bt):
     return False, "ingen backtest endnu"
 
 
+# Ejerens tro på BTC (6/12): BTC-long-strategierne handler mindst med denne størrelse.
+OWNER_FLOOR = {"sentiment": 0.75, "ema": 0.6}
+
+
 def size_mult(st, sid, bt):
     """1,0 når godkendt, 0,10 når backtesten har underkendt strategien, ellers 0,25."""
     ok, why = approved(st, sid, bt)
     if ok:
         return 1.0, why
+    if sid in OWNER_FLOOR:
+        return OWNER_FLOOR[sid], why + f" - ejeren tror på BTC: {OWNER_FLOOR[sid] * 100:.0f} % størrelse"
     s = (bt.get("strategies") or {}).get(sid) or {}
     if s.get("n", 0) >= BT_MIN_N and (s.get("pf") or 0) < BT_FAIL_PF:
         return TINY, why + " - underkendt, 10 % størrelse"

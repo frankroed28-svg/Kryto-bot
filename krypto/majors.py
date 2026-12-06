@@ -101,6 +101,12 @@ def ema_signal(closes):
     crossed = any(e20[-k - 1] <= e50[-k - 1] and e20[-k] > e50[-k] for k in (1, 2))
     if crossed and 50 <= r[-1] <= 70:
         return "køb", f"20 EMA krydsede over 50 EMA, RSI {r[-1]:.0f}"
+    # Tilbagefald i optrend: 20 EMA over en stigende 50 EMA, kursen har rørt 20 EMA og lukker igen over den.
+    up = e20[-1] > e50[-1] and e50[-1] > e50[-6]
+    touched = min(closes[-3:-1]) <= max(e20[-3:-1]) * 1.002
+    bounce = closes[-1] > e20[-1] and closes[-1] > closes[-2]
+    if up and touched and bounce and 45 <= r[-1] <= 65:
+        return "køb", f"optrend (20 EMA over stigende 50 EMA), rørte 20 EMA og vendte op, RSI {r[-1]:.0f}"
     return None, ""
 
 
@@ -482,6 +488,19 @@ def tick(st, cfg, acct, allowed, budget_of, size_mult_of, cap_left, samlet_mod, 
                     used += usd
                     opens.append({"sym": sym, "strat": "short", "size": usd, "why": pos["entry_reason"]})
     # 4 sentiment (BTC)
+    # Opkøb: en åben sentiment-long i plus og over 20 EMA fyldes op til fuld størrelse én gang.
+    for p in mine(acct, "sentiment"):
+        target = min(eq * 0.01 / 0.05, eq * 0.2) * size_mult_of("sentiment")
+        c_btc = [x[4] for x in rows.get("BTC") or []]
+        if (not p.get("topped") and len(c_btc) > 25 and px.get("BTC", 0) > p["entry_price"]
+                and c_btc[-1] > ema(c_btc, 20)[-1] and target - p["cost_open"] >= 10):
+            usd = min(target - p["cost_open"], room_add("sentiment"))
+            if usd >= 10:
+                _add(acct, p, px["BTC"], usd, "BTC i optrend og positionen i plus - fylder op til fuld størrelse")
+                p["topped"] = True
+                used += usd
+                opens.append({"sym": "BTC", "strat": "sentiment", "size": usd,
+                              "why": f"[Sentiment] BTC: køber ${usd:.0f} mere (optrend, positionen i plus)"})
     if "sentiment" in allowed and "BTC" in rows and not mine(acct, "sentiment"):
         f = fng(st)
         why = sentiment_signal(f[0], f[1], [x[4] for x in rows["BTC"]]) if f else None
