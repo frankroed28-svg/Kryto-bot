@@ -20,7 +20,7 @@ import time
 
 import requests
 
-from . import logger
+from . import logger, tuning
 from . import engine as E
 from .state import now
 
@@ -104,14 +104,14 @@ def ema_signal(closes):
     return None, ""
 
 
-def ema_exit(closes):
-    if len(closes) < 20:
+def ema_exit(closes, confirm=1):
+    if len(closes) < 20 + confirm:
         return None
     e20, r = ema(closes, 20), rsi(closes)
     if r[-1] > 75:
         return f"RSI {r[-1]:.0f} > 75 (overkøbt)"
-    if closes[-1] < e20[-1]:
-        return "lukkede under 20 EMA"
+    if all(closes[-k] < e20[-k] for k in range(1, confirm + 1)):
+        return "lukkede under 20 EMA" + (f" ({confirm} lys i træk)" if confirm > 1 else "")
     return None
 
 
@@ -159,7 +159,7 @@ def short_signal(rows):
     return None
 
 
-def short_exit(rows, entry, stop_pct, low_seen):
+def short_exit(rows, entry, stop_pct, low_seen, confirm=1):
     """None eller grunden til at lukke en short."""
     px = rows[-1][4]
     gain = (1 - px / entry) * 100
@@ -168,9 +168,10 @@ def short_exit(rows, entry, stop_pct, low_seen):
     best = (1 - low_seen / entry) * 100
     if best >= stop_pct and px >= low_seen * (1 + stop_pct / 2 / 100):
         return f"trailing: {stop_pct / 2:.1f} % fra bunden (bedst {best:+.1f} %, nu {gain:+.1f} %)"
-    e20 = ema([r[4] for r in rows], 20)[-1]
-    if px > e20 and gain < stop_pct:
-        return "lukkede over 20 EMA: nedtrenden er brudt"
+    closes = [r[4] for r in rows]
+    e20 = ema(closes, 20)
+    if gain < stop_pct and len(closes) > confirm and all(closes[-k] > e20[-k] for k in range(1, confirm + 1)):
+        return "lukkede over 20 EMA: nedtrenden er brudt" + (f" ({confirm} lys i træk)" if confirm > 1 else "")
     return None
 
 
@@ -295,6 +296,7 @@ def _close(st, acct, pos, px, reason, samlet_mod):
                         "held_min": (now() - pos["opened"]) / 60, "entry_reason": pos["entry_reason"],
                         "url": pos.get("url"), "side": pos.get("side", "long")})
     r = samlet_mod.record_close(st, pos, pct, reason)
+    tuning.mark_exit(st, pos["arm"], pos["token"])
     logger.event("SAMLET", f"LUK {pos['symbol']} [{STRATS[pos['arm']]['label']}] {pct:+.2f}% (${pnl:+.2f}) = {r:+.2f}R | {reason}")
     return pnl, pct
 
@@ -370,14 +372,14 @@ def tick(st, cfg, acct, allowed, budget_of, size_mult_of, cap_left, samlet_mod, 
             elif price <= first * (1 - DCA_STOP / 100):
                 close(p, price, f"DCA stop: {DCA_STOP:.0f} % under første køb")
         elif sid == "ema":
-            why = ema_exit(closes_)
+            why = ema_exit(closes_, tuning.get(st, "ema", "confirm"))
             stop = p["entry_price"] * (1 - p["sl_used"] / 100)
             if price <= stop:
                 close(p, price, f"stop -{p['sl_used']:.1f} % (2x ATR)")
             elif why:
                 close(p, price, why)
         elif sid == "short":
-            why = short_exit(rows[sym], p["entry_price"], p["sl_used"], p["min_price"])
+            why = short_exit(rows[sym], p["entry_price"], p["sl_used"], p["min_price"], tuning.get(st, "short", "confirm"))
             if not why and now() - p["opened"] > 24 * 3600:
                 why = "24 timer gået"
             if why:
@@ -456,7 +458,7 @@ def tick(st, cfg, acct, allowed, budget_of, size_mult_of, cap_left, samlet_mod, 
                                           "why": f"[Smart DCA] {sym}: køber mere {drop:.0f} % under første køb (x{mult:g}), "
                                                  f"ny gennemsnitspris {p['entry_price']:.2f}"})
         # 3 EMA/RSI
-        if "ema" in allowed and not mine(acct, "ema", sym):
+        if "ema" in allowed and not mine(acct, "ema", sym) and tuning.cooldown_ok(st, "ema", sym):
             sig, why = ema_signal(closes_)
             if sig == "køb":
                 stop = max(1.0, 2 * atr_pct(rr))
@@ -467,7 +469,8 @@ def tick(st, cfg, acct, allowed, budget_of, size_mult_of, cap_left, samlet_mod, 
                     used += usd
                     opens.append({"sym": sym, "strat": "ema", "size": usd, "why": pos["entry_reason"]})
         # 6 short (faldende marked)
-        if "short" in allowed and not mine(acct, "short", sym) and not mine(acct, "dca", sym) and not mine(acct, "grid", sym):
+        if ("short" in allowed and not mine(acct, "short", sym) and not mine(acct, "dca", sym)
+                and not mine(acct, "grid", sym) and tuning.cooldown_ok(st, "short", sym)):
             why = short_signal(rr)
             if why:
                 stop = max(1.5, 2 * atr_pct(rr))

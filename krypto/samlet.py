@@ -27,7 +27,7 @@ from types import SimpleNamespace
 
 from . import config as C
 from . import engine as E
-from . import logger, majors, security
+from . import logger, majors, security, tuning
 from .config import ROOT, DATA_DIR
 from .state import now
 
@@ -346,6 +346,19 @@ def review(st, cfg, final=False):
     return rv
 
 
+def _load_trades():
+    p = DATA_DIR / "shadow_trades.jsonl"
+    if not p.exists():
+        return []
+    out = []
+    for line in p.read_text().splitlines()[-3000:]:
+        try:
+            out.append(json.loads(line))
+        except ValueError:
+            continue
+    return out
+
+
 # ---------------- konto ----------------
 def total_equity(st):
     return sum(E.equity(st["accounts"][n]) for n in (NAME, PM) if n in st["accounts"])
@@ -386,6 +399,9 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
     b = box(st)
     a = st["accounts"][NAME]
     arms = cfg.arms
+    for sid in STRATS:   # agentens eget likviditetskrav (selvjustering)
+        if sid in arms:
+            arms[sid].min_liq = float(STRATS[sid]["min_liq"]) * tuning.get(st, sid, "liq")
     bt = backtest()
     closes, opens, rug, sizes = [], [], [], []
     mfail, rejected = Counter(), Counter()
@@ -401,6 +417,7 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
         if why:
             pnl, pct = E.close(a, pos, m, cfg, why, arm.cooldown_min)
             r = record_close(st, pos, pct, why)
+            tuning.mark_exit(st, pos.get("arm"), pos["key"])
             closes.append({"acct": NAME, "sym": pos["symbol"], "pnl": round(pnl, 2), "pct": round(pct, 1),
                            "why": why, "side": "long", "r": round(r, 2), "strat": pos.get("arm")})
             logger.event("SAMLET", f"LUK {pos['symbol']} [{arm.label}] {pct:+.1f}% = {r:+.2f}R (${pnl:+.2f}) | {why}")
@@ -454,7 +471,8 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
         m = markets[k]
         sid, flags = cand[k][0]
         arm = arms[sid]
-        if any(p["key"] == k for p in a["positions"]) or a["cooldowns"].get(k, 0) > now():
+        if (any(p["key"] == k for p in a["positions"]) or a["cooldowns"].get(k, 0) > now()
+                or not tuning.cooldown_ok(st, sid, k)):
             continue
         if sum(1 for p in a["positions"] if p.get("arm") == sid) >= arm.max_open:
             continue
@@ -471,6 +489,7 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
         rug.append({"sym": m["symbol"], "ok": True, "note": ", ".join(notes[:3]), "acct": NAME})
         mult, bt_why = size_mult(st, sid, bt)
         ok_bt = mult >= 1.0
+        mult *= tuning.get(st, sid, "size")
         budget = eq * cap_pct / 100 * w.get(sid, 0) - invested(a, sid)
         risk_size = eq_c * RISK_PCT / 100 / (arm.sl_pct / 100) * mult
         caps = {"risiko 1%": risk_size, "max 20% pr. handel": eq_c * MAX_POS_PCT / 100,
@@ -508,13 +527,17 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
         st, cfg, a, [x for x in allowed if x in majors.STRATS],
         # En gennemsnitlig strategi må bruge halvdelen af loftet; den bedste hele loftet. Loftet gælder samlet.
         budget_of=lambda sid: eq * cap_pct / 100 * max(0.25, min(1.0, w.get(sid, 0.0) * len(w) / 2)),
-        size_mult_of=lambda sid: size_mult(st, sid, bt)[0],
+        size_mult_of=lambda sid: size_mult(st, sid, bt)[0] * tuning.get(st, sid, "size"),
         cap_left=max(0.0, cap_left), samlet_mod=me, entries_ok=True)
     for o in mo:
         opens.append({"acct": NAME, "sym": o["sym"], "size": o["size"], "side": "long", "strat": o["strat"]})
         log(st, "køb", sym=o["sym"], strat=o["strat"], size=round(o["size"], 2), why=str(o.get("why") or "")[:300])
     for c in mc:
         closes.append({"acct": NAME, "sym": c["sym"], "pnl": c["pnl"], "pct": c["pct"], "why": c["why"], "strat": c["strat"]})
+    tuning.review(st, {k: v["label"] for k, v in ALL.items()}, _load_trades,
+                  lambda sid: ALL.get(sid, {}).get("sl_pct"),
+                  note=lambda t: note(st, t), log=lambda sid, ch: log(st, "juster", strat=sid, why=ch))
+    tuning.pm_live(st)
     review(st, cfg)
     return {"closes": closes, "opens": opens, "rug": rug, "sizes": sizes, "cand": cand, "mfail": mfail,
             "rejected": rejected, "fetched": fetched, "halted": halted}
@@ -541,11 +564,13 @@ def view(st, cfg):
             "open": sum(1 for p in a.get("positions", []) if p.get("arm") == sid),
             "backtest": (bt.get("strategies") or {}).get(sid),
             "slPct": s["sl_pct"], "group": "meme" if sid in STRATS else "major",
+            "tune": {**tuning.START, **((b.get("tune") or {}).get(sid) or {})},
         })
     return {
         "equity": round(eq, 2), "start": start, "pnlPct": round((eq / start - 1) * 100, 2),
         "pnlUsd": round(eq - start, 2), "cash": round(float(a.get("cash") or 0), 2),
         "pm": {**(b.get("pm") or {"n": 0, "wins": 0, "usd": 0.0}), "shadow": b.get("pmShadow") or {"n": 0, "hits": 0, "pnl": 0.0},
+               "live": bool(b.get("pmLive")),
                "open": sum(1 for p in a.get("positions", []) if p.get("chain") == "polymarket"),
                "invested": round(sum(p.get("cost_open") or 0 for p in a.get("positions", []) if p.get("chain") == "polymarket"), 2)},
         "realized": round(float(a.get("realized_pnl") or 0) + float(pm.get("realized_pnl") or 0), 2),
@@ -575,7 +600,8 @@ RULES_TEXT = [
     "25 % størrelse, indtil backtest (PF ≥ 1,1 på 20+ handler) eller egne handler (PF ≥ 1,2 på 10+) godkender strategien. Underkendt i backtest (PF < 0,8 på 20+): 10 % størrelse.",
     "-10 % fra toppen: alt sælges, og botten handler ikke mere i runden.",
     "Kapital flyttes mod den strategi, der virker bedst (profit factor i R).",
-    "Polymarket: i skygge (ingen penge) siden 6/12 00:50, fordi modellen ramte 5 af 20. Den registrerer sine forudsigelser og om de holdt.",
+    "Polymarket: i skygge (ingen penge) siden 6/12 00:50. Agenten går selv live igen ved 30+ forudsigelser, 75 % ramt og positivt 'som om'-resultat.",
+    "Selvjustering hver 30. min: hver agent retter sin egen størrelse, pause efter salg, exit-bekræftelse og likviditetskrav ud fra sine handler.",
     "Store mønter (BTC, ETH, SOL via Coinbase-kurser): Grid i sidelæns marked, Smart DCA i fald (højst 3 ekstra køb, stop -15 %), "
     "EMA/RSI-trend, Sentiment (Fear & Greed), Funding-arbitrage (Hyperliquid) og Short i nedtrend "
     "(lån 0,01 %/t, ikke i stærkt marked). Omkostning 0,1 % + 0,05 % pr. vej.",
