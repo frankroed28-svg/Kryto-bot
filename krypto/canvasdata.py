@@ -183,7 +183,7 @@ def snapshot_samlet(cfg, st, preview=False):
                         key=lambda kv: -kv[1]))},
         "regime": {"band": nw.get("band"), "score": nw.get("score"), "cap": nw.get("capPct"),
                    "allowed": nw.get("allowed") or [], "label": rg.get("label"), "sol": rg.get("sol"), "eth": rg.get("eth")},
-        "signal": {"candidates": (ag.get("signal") or {}).get("candidates", 0),
+        "signal": {"candidates": (ag.get("signal") or {}).get("candidates", 0), "funnel": sb.get("funnel") or {},
                    "fails": (ag.get("signal") or {}).get("market_fail_top") or [],
                    "list": fl.get("candidates") or []},
         "rug": {"fetched": (ag.get("rugcheck") or {}).get("fetched", 0),

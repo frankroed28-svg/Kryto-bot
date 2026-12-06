@@ -552,7 +552,9 @@ function renderAgents(S) {
       ${agentCard("🔭", "Scanner", true, `kigger på <b>${esc(sc.markets || 0)}</b> markeder`, `${esc(sc.new || 0)} nye mønter fundet · ${esc(sc.errors || 0)} datafejl`
         + (sc.sources ? `<div style="display:flex;flex-wrap:wrap;gap:4px">${Object.entries(sc.sources).map(([k, v]) => `<span class="tg">${esc({ pumpfun: "pump.fun", search: "DexScreener-søgning", trending: "GeckoTerminal trending", newpool: "nye puljer", profile: "DexScreener-profil", boost: "boost", topboost: "top-boost", takeover: "takeover", ad: "annonce" }[k] || k)} ${esc(v)}</span>`).join("")}</div>` : ""))}
       ${agentCard("🌡️", "Markedshumør", true, `<b>${esc(rg.band || "—")}</b> ${esc(fmt(num(rg.score, 0), 0))}/100 → højst <b>${esc(fmt(num(rg.cap, 0), 0))} %</b> investeret`, allowed)}
-      ${agentCard("📡", "Memecoin-signal", num(sg.candidates, 0) > 0, `<b>${esc(sg.candidates || 0)}</b> kandidater`, fails ? "sorteret fra: " + fails : "")}
+      ${agentCard("📡", "Memecoin-signal", num(sg.candidates, 0) > 0, `<b>${esc(sg.candidates || 0)}</b> kandidater`,
+        (sg.funnel && sg.funnel.set ? `<div class="mute">tragt: ${[["set", "set"], ["likviditet", "likviditet ok"], ["stabil", "stabil"], ["signal", "signal"], ["filtre", "filtre ok"], ["rug", "rug ok"], ["købt", "købt"]]
+          .map(([k, l]) => `${esc(l)} <b>${esc(num(sg.funnel[k], 0))}</b>`).join(" → ")}</div>` : "") + (fails ? "sorteret fra: " + fails : ""))}
       ${agentCard("🛡️", "Rug-tjek", num(rug.fetched, 0) > 0, `${esc(rug.fetched || 0)} tjekket i dette tick`, rug.last ? `${esc(rug.last.sym)}: ${rug.last.ok ? "godkendt" : "afvist"} · ${esc(rug.last.note || "")}` : "")}
       ${agentCard("📈", "Store mønter", true, mx.fng ? `Fear &amp; Greed <b>${esc(mx.fng[0])}</b> (i går ${esc(mx.fng[1])})` : "BTC · ETH · SOL", coinRows)}
       ${agentCard("🎯", "Polymarket-model", pmS.length > 0, pmS.length ? "vurderer 15-min markeder" : "venter på et marked", pmRows)}

@@ -53,7 +53,7 @@ BT_FAIL_PF = 0.8                # PF under dette på mindst BT_MIN_N handler = u
 
 # Markedshumør -> (navn, højst investeret %, tilladte strategier)
 BANDS = [
-    (35, "svagt", 15.0, ("short", "trend", "dyk", "dca", "grid", "funding", "sentiment")),
+    (35, "svagt", 15.0, ("short", "trend", "dyk", "mellem", "dca", "grid", "funding", "sentiment")),
     (50, "køligt", 30.0, ("short", "trend", "dyk", "mellem", "dca", "grid", "ema", "funding", "sentiment")),
     (65, "neutralt", 45.0, ("mellem", "dyk", "trend", "ema", "grid", "funding", "sentiment", "short")),
     (101, "stærkt", 60.0, ("mellem", "dyk", "trend", "ema", "funding", "sentiment")),
@@ -64,21 +64,21 @@ STRATS = {
         "label": "Mellem-pool-trend", "kind": "midtrend",
         "desc": "Mellemstore puljer i optrend med god volumen (hovedstrategi)",
         # Runde 1: Mellem-pool tjente på puljer på $20-80k. Grænsen er $25k; handlen højst 0,5 % af puljen.
-        "min_liq": 25000, "max_liq": 600000, "min_age_min": 120, "max_age_h": 72,
+        "min_liq": 25000, "max_liq": 600000, "min_age_min": 60, "max_age_h": 24 * 7,
         "sl_pct": 6.0, "trail_pct": 3.5, "time_stop_min": 150, "stale_min": 60, "stale_gain_pct": 1.5,
         "max_open": 3, "cooldown_min": 60,
     },
     "dyk": {
         "label": "Dyk i optrend", "kind": "pullback",
         "desc": "Køb kun et kort fald i en mønt, der allerede stiger",
-        "min_liq": 50000, "max_liq": 3_000_000, "min_age_min": 180, "max_age_h": 24 * 14,
+        "min_liq": 25000, "max_liq": 3_000_000, "min_age_min": 90, "max_age_h": 24 * 14,
         "sl_pct": 5.0, "trail_pct": 3.0, "time_stop_min": 120, "stale_min": 50, "stale_gain_pct": 1.5,
         "max_open": 3, "cooldown_min": 60,
     },
     "trend": {
         "label": "Trend-følger", "kind": "trend",
         "desc": "Længere hold i klare trends, få handler",
-        "min_liq": 100000, "max_liq": 20_000_000, "min_age_min": 360, "max_age_h": 24 * 60,
+        "min_liq": 50000, "max_liq": 20_000_000, "min_age_min": 180, "max_age_h": 24 * 60,
         "sl_pct": 7.0, "trail_pct": 4.5, "time_stop_min": 300, "stale_min": 120, "stale_gain_pct": 2.0,
         "max_open": 2, "cooldown_min": 120,
     },
@@ -168,19 +168,20 @@ def signal(f, kind):
     b, s = f.get("buys_h1"), f.get("sells_h1")
     flags = []
     if kind == "midtrend":
-        ok = (1.0 <= h1 <= 20 and 3 <= h24 <= 80 and 0.3 <= m5 <= 4
-              and ((vr is not None and vr >= 1.3) or vol >= 2500)
-              and (b is None or b >= s))
+        # Åbnet 6/12: optrend på 1 time er nok (24 t må være let negativ), volumen-kravet lavere.
+        ok = (0.5 <= h1 <= 25 and -5 <= h24 <= 120 and 0.2 <= m5 <= 6
+              and ((vr is not None and vr >= 1.1) or vol >= 1500)
+              and (b is None or b >= 0.9 * s))
         if ok:
             flags.append(f"optrend 1t {h1:+.1f}% 24t {h24:+.0f}%, 5m {m5:+.1f}%" + (f", vol {vr:.1f}x" if vr else ""))
     elif kind == "pullback":
-        ok = (1.5 <= h1 <= 25 and 4 <= h24 <= 90 and -6 <= m5 <= -0.8
-              and ((vr is not None and vr >= 1.2) or vol >= 2000)
-              and (b is None or b >= 0.85 * s))
+        ok = (1.0 <= h1 <= 30 and 2 <= h24 <= 150 and -8 <= m5 <= -0.5
+              and ((vr is not None and vr >= 1.0) or vol >= 1500)
+              and (b is None or b >= 0.8 * s))
         if ok:
             flags.append(f"dyk 5m {m5:+.1f}% i optrend 1t {h1:+.1f}% 24t {h24:+.0f}%")
     elif kind == "trend":
-        ok = (2 < h1 < 40 and 6 < h24 < 150 and 0 <= m5 <= 3 and vol >= 1000 and (b is None or b > s))
+        ok = (1.5 < h1 < 50 and 4 < h24 < 200 and -0.5 <= m5 <= 4 and vol >= 800 and (b is None or b >= s))
         if ok:
             flags.append(f"klar trend 1t {h1:+.1f}% 24t {h24:+.0f}%, 5m {m5:+.1f}%")
     else:
@@ -438,30 +439,39 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
                         "strat": c["strat"]} for c in mc]
         return {"closes": closes, "opens": [], "rug": rug, "sizes": sizes, "cand": {}, "mfail": mfail,
                 "rejected": rejected, "fetched": 0, "halted": halted}
-    # SIGNALER
+    # SIGNALER (+ tragt: hvor mange klarer hvert trin)
     cand = {}
+    fun = {"set": 0, "likviditet": 0, "stabil": 0, "signal": 0, "filtre": 0}
     for k, m in markets.items():
         if m.get("major"):
             continue
+        fun["set"] += 1
         if m["liq"] < MIN_LIQ:
             mfail["likviditet under $25k"] += 1
             continue
+        fun["likviditet"] += 1
         hist = lh.get(k, [])
         if len(hist) >= 3:
             liqs = [x[1] for x in hist[-10:]]
             if min(liqs) / max(max(liqs), 1) < LIQ_STABLE:
                 mfail["ustabil likviditet"] += 1
                 continue
+        fun["stabil"] += 1
+        sig_hit = False
         for sid in [x for x in allowed if x in STRATS]:
             ok, flags = signal(m, STRATS[sid]["kind"])
             if not ok:
                 continue
+            sig_hit = True
             fails = security.market_rules(m, arms[sid], hist[:-1])
             if fails:
                 mfail[fails[0].split(" ")[0]] += 1
                 continue
             cand.setdefault(k, []).append((sid, flags))
             break           # én strategi pr. mønt: den første tilladte i humørets rækkefølge
+        fun["signal"] += 1 if sig_hit else 0
+        fun["filtre"] += 1 if k in cand else 0
+    b["funnel"] = fun
     ranked = sorted(cand, key=lambda k: (markets[k].get("vol_ratio") or 0, markets[k]["vol_m5"]), reverse=True)
     fetched = 0
     cap_left = eq * cap_pct / 100 - invested(a)
@@ -487,6 +497,7 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
             rug.append({"sym": m["symbol"], "ok": False, "note": "; ".join(fails[:2]), "acct": NAME})
             continue
         rug.append({"sym": m["symbol"], "ok": True, "note": ", ".join(notes[:3]), "acct": NAME})
+        fun["rug"] = fun.get("rug", 0) + 1
         mult, bt_why = size_mult(st, sid, bt)
         ok_bt = mult >= 1.0
         mult *= tuning.get(st, sid, "size")
@@ -515,6 +526,7 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
         if not pos:
             continue
         cap_left -= size
+        fun["købt"] = fun.get("købt", 0) + 1
         sizes.append({"sym": m["symbol"], "ok": True, "note": f"${size:.0f} ({bind})", "acct": NAME,
                       "pct": round(size / max(eq_c, 1e-9) * 100, 1)})
         opens.append({"acct": NAME, "sym": m["symbol"], "size": size, "slip": pos["entry_slip"], "reason": reason,
@@ -595,7 +607,7 @@ RULES_TEXT = [
     "Stop -1R, halvt salg ved +2R (stop til breakeven), trailing efter +1R.",
     "Målet (+2R) skal være mindst 1,5x gebyr + slippage (~2 % pr. tur).",
     "Risiko: højst 1 % af kontoen tabt, hvis stoppet rammes. Højst 20 % i én handel. Højst 10 åbne handler ad gangen.",
-    "Pulje mindst $25k (Mellem-pool-trend) / $50k (Dyk) / $100k (Trend-følger), stabil likviditet de seneste ticks, handlen højst 0,5 % af puljen.",
+    "Pulje mindst $25k (Mellem-pool-trend, Dyk) / $50k (Trend-følger), stabil likviditet de seneste ticks, handlen højst 0,5 % af puljen.",
     "Markedshumør: svagt 15 % · køligt 30 % · neutralt 45 % · stærkt 60 % investeret.",
     "25 % størrelse, indtil backtest (PF ≥ 1,1 på 20+ handler) eller egne handler (PF ≥ 1,2 på 10+) godkender strategien. Underkendt i backtest (PF < 0,8 på 20+): 10 % størrelse.",
     "-10 % fra toppen: alt sælges, og botten handler ikke mere i runden.",
