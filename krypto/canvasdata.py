@@ -204,6 +204,8 @@ def snapshot_samlet(cfg, st, preview=False):
     samlet.install(cfg)
     from . import strateg as _st0
     _st0.register(st, cfg)
+    from . import optimist as _op0
+    _op0.register(st, cfg)
     accts = st["accounts"]
     rg = st.get("regime", {})
     lt = st.get("last_tick")
@@ -211,7 +213,7 @@ def snapshot_samlet(cfg, st, preview=False):
     rnd = st.get("round") or {}
     view = samlet.view(st, cfg)
     from . import strateg as _strateg
-    names = {**{s: samlet.ALL[s]["label"] for s in samlet.ALL}, **_strateg.LABELS}
+    names = {**{s: samlet.ALL[s]["label"] for s in samlet.ALL}, **_strateg.LABELS, "optimist": "Optimisten"}
     positions = []
     for n in (samlet.NAME, samlet.PM):
         for p in (accts.get(n) or {}).get("positions", []):
@@ -318,7 +320,9 @@ def snapshot_samlet(cfg, st, preview=False):
                             for p in ((st.get("forum") or {}).get("posts") or [])[-80:]][::-1],
                   "chef": {k: v for k, v in ((st.get("forum") or {}).get("chef") or {}).items() if k != "hot"},
                   "hot": len(((st.get("forum") or {}).get("chef") or {}).get("hot") or {}),
-                  "lab": _strateg.view(st)},
+                  "lab": _strateg.view(st), "optimist": (st.get("optimist") or {}).get("last") or {},
+                  "optimistR": round(sum(((st.get("samlet") or {}).get("results") or {}).get("optimist") or []), 2),
+                  "optimistN": len(((st.get("samlet") or {}).get("results") or {}).get("optimist") or [])},
         "prev": _prev_summary(prev_n) if prev_n >= 1 else None,
         "markets": (st.get("agents") or {}).get("scanner", {}).get("markets") or 0,
         "candidates": (st.get("flow") or {}).get("candidates") or [],

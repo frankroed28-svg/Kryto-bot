@@ -27,7 +27,7 @@ from types import SimpleNamespace
 
 from . import config as C
 from . import engine as E
-from . import logger, majors, security, strateg, tuning
+from . import logger, majors, optimist, security, strateg, tuning
 from .config import ROOT, DATA_DIR
 from .state import now
 
@@ -36,6 +36,7 @@ PM = "polymarket"
 LABEL = "Samlet bot"
 PM_START = 0.0                  # Polymarket handles fra samme konto (højst 5 % af den)
 RISK_PCT = 1.0                  # % af kontoen, der tabes, hvis stoppet rammes
+SID_OPT = "optimist"
 MAX_OPEN = 10                   # ejeren: højst 10 åbne handler ad gangen (alle strategier + Polymarket)
 MAX_POS_PCT = 20.0              # højst så stor en del af kontoen i én handel
 POOL_PCT = 0.5                  # højst så stor en del af poolens likviditet
@@ -238,6 +239,8 @@ def size_mult(st, sid, bt):
     """1,0 når godkendt, 0,10 når backtesten har underkendt strategien, ellers 0,25."""
     if sid.startswith("lab_"):
         return 0.5, "Strategens metode: bestod skyggetesten, halv størrelse"
+    if sid == SID_OPT:
+        return 0.5, "Optimistens pres: halv størrelse"
     ok, why = approved(st, sid, bt)
     if ok:
         return 1.0, why
@@ -411,6 +414,7 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
     a = st["accounts"][NAME]
     arms = cfg.arms
     strateg.register(st, cfg)   # Strategens live-metoder
+    optimist.register(st, cfg)  # Optimisten
     for sid in STRATS:   # agentens eget likviditetskrav (selvjustering)
         if sid in arms:
             arms[sid].min_liq = float(STRATS[sid]["min_liq"]) * tuning.get(st, sid, "liq")
@@ -455,6 +459,8 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
                 "rejected": rejected, "fetched": 0, "halted": halted}
     # SIGNALER (+ tragt: hvor mange klarer hvert trin)
     cand = {}
+    near = []           # Optimisten: mønter uden signal, men med gode tegn
+    from . import forum as _forum
     fun = {"set": 0, "likviditet": 0, "stabil": 0, "signal": 0, "filtre": 0}
     for k, m in markets.items():
         if m.get("major"):
@@ -490,11 +496,17 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
                     if not security.market_rules(m, arms[lid], hist[:-1]):
                         cand[k] = [(lid, strateg.meme_flags(lid, m))]
                         break
+        if k not in cand and not sig_hit and allowed and SID_OPT in arms:
+            pts, why = optimist.evidence(m, _forum.is_hot(st, k))
+            if pts >= optimist.MIN_SCORE and not security.market_rules(m, arms[SID_OPT], hist[:-1]):
+                near.append((k, pts, why))
         fun["signal"] += 1 if sig_hit else 0
         fun["filtre"] += 1 if k in cand else 0
+    pushed = optimist.pick(st, near, b["now"], a, eq, b.get("results") or {}, markets)
+    cand.update(pushed)
+    fun["optimist"] = len(pushed)
     b["funnel"] = fun
     # Chefens varme puljer først, ellers efter volumen
-    from . import forum as _forum
     for k in cand:
         if _forum.is_hot(st, k):
             cand[k] = [(sid, list(flags) + ["🔥 varm hos Chefen"]) for sid, flags in cand[k]]
@@ -528,7 +540,7 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
         mult, bt_why = size_mult(st, sid, bt)
         ok_bt = mult >= 1.0
         mult *= tuning.get(st, sid, "size")
-        w_sid = w.get(sid, strateg.LAB_W if sid.startswith("lab_") else 0)
+        w_sid = w.get(sid, strateg.LAB_W if sid.startswith("lab_") else optimist.OPT_W if sid == SID_OPT else 0)
         budget = eq * cap_pct / 100 * w_sid - invested(a, sid)
         risk_size = eq_c * RISK_PCT / 100 / (arm.sl_pct / 100) * mult
         caps = {"risiko 1%": risk_size, "max 20% pr. handel": eq_c * MAX_POS_PCT / 100,
