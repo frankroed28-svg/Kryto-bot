@@ -478,7 +478,13 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
         fun["signal"] += 1 if sig_hit else 0
         fun["filtre"] += 1 if k in cand else 0
     b["funnel"] = fun
-    ranked = sorted(cand, key=lambda k: (markets[k].get("vol_ratio") or 0, markets[k]["vol_m5"]), reverse=True)
+    # Chefens varme puljer først, ellers efter volumen
+    from . import forum as _forum
+    for k in cand:
+        if _forum.is_hot(st, k):
+            cand[k] = [(sid, list(flags) + ["🔥 varm hos Chefen"]) for sid, flags in cand[k]]
+    ranked = sorted(cand, key=lambda k: (_forum.is_hot(st, k), markets[k].get("vol_ratio") or 0, markets[k]["vol_m5"]),
+                    reverse=True)
     fetched = 0
     cap_left = eq * cap_pct / 100 - invested(a)
     for k in ranked:

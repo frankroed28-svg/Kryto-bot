@@ -510,6 +510,32 @@ const STRAT_NAME = { mellem: "Mellem-pool-trend", dyk: "Dyk i optrend", trend: "
 function chip(label, value, extra) { return `<span class="c2"><span class="mute">${esc(label)}</span> <b>${value}</b>${extra || ""}</span>`; }
 function tagS(id) { return `<span class="tg tg-${esc(id)}">${esc(STRAT_NAME[id] || id || "")}</span>`; }
 
+function renderForum(S) {
+  const F = S.forum || {}, ch = F.chef || {};
+  const moodTag = ch.moodLabel ? `<span class="tg ${ch.moodLabel === "positiv" ? "ok" : ch.moodLabel === "negativ" ? "bad" : "warn"}">${esc(ch.moodLabel)}</span>` : "";
+  const heads = arr(ch.headlines).slice(0, 6).map((h) => `<div class="l2"><span class="${cls(h.mood)}">${h.mood > 0 ? "▲" : h.mood < 0 ? "▼" : "•"}</span> ${esc(h.title)} <span class="mute">· ${esc(h.src)}</span></div>`).join("");
+  const coins = arr(ch.coins).slice(0, 8).map((c) => `${esc(c.sym)}${c.h24 != null ? ` <span class="${cls(c.h24)}">${esc(pct(c.h24))}</span>` : ""}`).join(" · ");
+  const kindTag = { ordre: ["warn", "ordre"], nyhed: ["", "nyhed"], erfaring: ["ok", "erfaring"], juster: ["warn", "justering"], handel: ["ok", "handel"], fejl: ["bad", "fejl"] };
+  const posts = arr(F.posts).map((p) => {
+    const k = kindTag[p.kind];
+    return `<div class="lrow2"${p.agent === "chef" ? ' style="border-left:3px solid var(--amber);padding-left:8px"' : ""}>
+      <div class="l1"><b>${esc(p.name)}</b>${k ? `<span class="tg ${k[0]}">${esc(k[1])}</span>` : ""}<span class="r mute">${esc(p.t)}</span></div>
+      <div class="l2">${esc(p.text)}</div></div>`;
+  }).join("");
+  return `<section class="card">
+      <div class="lbl">👔 Chefen · trends og nyheder</div>
+      ${ch.ts ? `<div class="l1" style="margin-top:4px">Nyhedsstemning ${moodTag} <span class="mute">· ${esc(arr(ch.sources).join(", ") || "ingen kilder")} · ${esc(num(F.hot, 0))} varme puljer følges</span></div>
+        ${coins ? `<div class="l2" style="margin-top:4px"><span class="mute">Trending:</span> ${coins}</div>` : ""}
+        <div style="margin-top:6px">${heads}</div>
+        ${arr(ch.errors).length ? `<div class="l2 mute" style="margin-top:4px">kunne ikke nå: ${esc(arr(ch.errors).map((e) => e.split(":")[0]).join(", "))}</div>` : ""}`
+        : `<div class="empty">Chefen læser medierne hvert 15. minut · første runde kommer snart</div>`}
+    </section>
+    <section class="card" style="margin-top:10px">
+      <div class="lbl">Forum · agenterne snakker og deler erfaringer</div>
+      ${posts || `<div class="empty">stille endnu</div>`}
+    </section>`;
+}
+
 function agentCard(icon, name, active, now, detail) {
   return `<div class="ag${active ? " on" : ""}">
     <div class="ag-h"><span class="ag-i">${icon}</span><b>${esc(name)}</b><span class="ag-dot" title="${active ? "arbejdede i seneste tick" : "venter"}"></span></div>
@@ -606,13 +632,15 @@ function renderSamlet(S) {
       <div class="meta"><span>seneste tick ${esc(S.lastTickShort || "—")}</span><span>hentet <span id="fetched">lige nu</span></span></div>
     </section>
     <nav class="tabs" role="tablist">
-      ${[["handler", "Handler" + (pos.length ? " " + pos.length : "")], ["agenter", "Agenter"], ["log", "Logbog"], ["strat", "Strategi"], ["mere", "Mere"]]
+      ${[["handler", "Handler" + (pos.length ? " " + pos.length : "")], ["agenter", "Agenter"], ["forum", "Forum"], ["log", "Logbog"], ["strat", "Strategi"], ["mere", "Mere"]]
         .map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${tab === k}" class="${tab === k ? "on" : ""}">${esc(l)}</button>`).join("")}
     </nav>`;
 
   let body = "";
   if (tab === "agenter") {
     body = renderAgents(S);
+  } else if (tab === "forum") {
+    body = renderForum(S);
   } else if (tab === "handler") {
     const openHtml = pos.map((x) => `<div class="lrow2">
         <div class="l1"><b>${esc(x.symbol)}</b>${tagS(x.strat)}<span class="r ${cls(num(x.pnlPct, 0))}">${esc(pct(x.pnlPct))}${x.r != null ? " · " + esc(rTxt(x.r)) : ""}</span></div>

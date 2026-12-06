@@ -213,6 +213,11 @@ def snapshot_samlet(cfg, st, preview=False):
                   "ended": rnd.get("status") == "finished",
                   "winding": rnd.get("status") == "running" and bool(rnd.get("end")) and now() >= float(rnd["end"])},
         "talk": talk, "tail": tail, "agents": agents, "feed": feed,
+        "forum": {"posts": [{"t": _dt(float(p["ts"])).strftime("%H:%M"), "agent": p["agent"], "name": p["name"],
+                             "text": p["text"], "kind": p.get("kind")}
+                            for p in ((st.get("forum") or {}).get("posts") or [])[-80:]][::-1],
+                  "chef": {k: v for k, v in ((st.get("forum") or {}).get("chef") or {}).items() if k != "hot"},
+                  "hot": len(((st.get("forum") or {}).get("chef") or {}).get("hot") or {})},
         "prev": _prev_summary(prev_n) if prev_n >= 1 else None,
         "markets": (st.get("agents") or {}).get("scanner", {}).get("markets") or 0,
         "candidates": (st.get("flow") or {}).get("candidates") or [],
