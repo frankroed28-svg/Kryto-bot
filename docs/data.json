@@ -1,19 +1,19 @@
 {
   "mode": "samlet",
-  "updated": "6. dec. 2026 kl. 22:10 (Europe/Copenhagen)",
-  "updatedTs": 1796591455.960358,
-  "lastTick": "6. dec. 2026 kl. 22:10 (Europe/Copenhagen)",
-  "lastTickTs": 1796591405.463941,
-  "lastTickShort": "6/12 22:10",
+  "updated": "6. dec. 2026 kl. 22:11 (Europe/Copenhagen)",
+  "updatedTs": 1796591471.9743361,
+  "lastTick": "6. dec. 2026 kl. 22:11 (Europe/Copenhagen)",
+  "lastTickTs": 1796591471.506461,
+  "lastTickShort": "6/12 22:11",
   "running": true,
   "paused": false,
   "pauseReason": "runde 5",
   "start": 1000.0,
   "samlet": {
-    "equity": 999.48,
+    "equity": 999.47,
     "start": 1000.0,
     "pnlPct": -0.05,
-    "pnlUsd": -0.52,
+    "pnlUsd": -0.53,
     "cash": 758.91,
     "pm": {
       "n": 0,
@@ -36,7 +36,7 @@
     "band": "stærkt",
     "capPct": 60.0,
     "investedPct": 24.0,
-    "score": 68.0,
+    "score": 67.7,
     "strategies": [
       {
         "id": "mellem",
@@ -467,12 +467,12 @@
       "chain": "cex",
       "size": 119.94,
       "pnlPct": 0.5,
-      "r": 0.41,
+      "r": 0.4,
       "heldMin": 85,
       "tp1": false,
       "trailing": false,
       "entry": 46362.849839999995,
-      "last": 46579.64,
+      "last": 46574.38,
       "stop": 0,
       "slPct": 1.1399671790075852,
       "url": "https://www.coinbase.com/advanced-trade/spot/BTC-USD",
@@ -616,7 +616,8 @@
       "22:07",
       "22:08",
       "22:09",
-      "22:10"
+      "22:10",
+      "22:11"
     ],
     "values": [
       999.82,
@@ -712,15 +713,16 @@
       999.15,
       999.29,
       999.29,
-      999.48
+      999.48,
+      999.47
     ]
   },
   "regime": {
-    "score": 68.0,
+    "score": 67.7,
     "label": "varm",
     "sol": 9.65,
     "eth": 9.26,
-    "text": "varm 68/100 · SOL +9.7% ETH +9.3% (24t) · bredde 40% grønne (1t) · 76 aktive"
+    "text": "varm 68/100 · SOL +9.7% ETH +9.3% (24t) · bredde 40% grønne (1t) · 78 aktive"
   },
   "round": {
     "n": 5,
@@ -740,7 +742,6 @@
     }
   ],
   "tail": [
-    "[12-06 21:58:52] [TICK    ] #83 300 markeder, 0 kandidater, humør stærkt 80 (loft 60.0%, investeret 24.0%) | samlet=$1001 (9s)",
     "[12-06 21:59:54] [POLYMARKET] tick sprunget over: 'n'",
     "[12-06 21:59:54] [TICK    ] #84 303 markeder, 0 kandidater, humør stærkt 81 (loft 60.0%, investeret 24.0%) | samlet=$1000 (9s)",
     "[12-06 22:00:57] [TICK    ] #85 286 markeder, 0 kandidater, humør stærkt 83 (loft 60.0%, investeret 24.0%) | samlet=$1000 (11s)",
@@ -753,12 +754,13 @@
     "[12-06 22:07:59] [SCANNER ] datakilde-fejl: gecko base/trending: 429 (rate limit, skipped rest)",
     "[12-06 22:08:01] [TICK    ] #92 282 markeder, 0 kandidater, humør stærkt 73 (loft 60.0%, investeret 24.0%) | samlet=$999 (7s)",
     "[12-06 22:09:06] [TICK    ] #93 294 markeder, 0 kandidater, humør stærkt 69 (loft 60.0%, investeret 24.0%) | samlet=$999 (11s)",
-    "[12-06 22:10:05] [TICK    ] #94 305 markeder, 0 kandidater, humør stærkt 68 (loft 60.0%, investeret 24.0%) | samlet=$999 (10s)"
+    "[12-06 22:10:05] [TICK    ] #94 305 markeder, 0 kandidater, humør stærkt 68 (loft 60.0%, investeret 24.0%) | samlet=$999 (10s)",
+    "[12-06 22:11:11] [TICK    ] #95 306 markeder, 0 kandidater, humør stærkt 68 (loft 60.0%, investeret 24.0%) | samlet=$999 (13s)"
   ],
   "agents": {
     "scanner": {
-      "markets": 305,
-      "new": 68,
+      "markets": 306,
+      "new": 72,
       "errors": 0,
       "sources": {
         "newpool": 88,
@@ -766,15 +768,15 @@
         "search": 70,
         "pumpfun": 55,
         "profile": 20,
+        "boost": 17,
         "topboost": 17,
-        "boost": 16,
         "ad": 9,
         "takeover": 3
       }
     },
     "regime": {
       "band": "stærkt",
-      "score": 68.0,
+      "score": 67.7,
       "cap": 60.0,
       "allowed": [
         "mellem",
@@ -791,16 +793,16 @@
     "signal": {
       "candidates": 0,
       "funnel": {
-        "set": 296,
-        "likviditet": 166,
-        "stabil": 155,
+        "set": 297,
+        "likviditet": 164,
+        "stabil": 153,
         "signal": 3,
         "filtre": 0
       },
       "fails": [
         [
           "likviditet under $40k",
-          130
+          133
         ],
         [
           "ustabil likviditet",
@@ -808,7 +810,11 @@
         ],
         [
           "for",
-          3
+          2
+        ],
+        [
+          "likviditet",
+          1
         ]
       ],
       "list": []
@@ -826,7 +832,7 @@
     "majors": {
       "coins": {
         "BTC": {
-          "px": 46579.64,
+          "px": 46574.38,
           "rsi": 56.0,
           "range24": 10.7,
           "drop": 1.5,
@@ -838,16 +844,16 @@
           "funding": 11.0
         },
         "ETH": {
-          "px": 1445.34,
+          "px": 1445.28,
           "rsi": 54.0,
           "range24": 11.0,
-          "drop": 1.2,
+          "drop": 1.3,
           "grid": false,
           "dca": false,
           "emaUp": true,
           "emaCross": false,
           "short": false,
-          "funding": -16.2
+          "funding": -16.5
         },
         "SOL": {
           "px": 61.99,
@@ -859,7 +865,7 @@
           "emaUp": true,
           "emaCross": false,
           "short": false,
-          "funding": -1.9
+          "funding": -2.4
         }
       },
       "fng": [
@@ -871,7 +877,7 @@
         "funding",
         "sentiment"
       ],
-      "ts": 1796591405
+      "ts": 1796591471
     },
     "pm": [
       {
@@ -879,32 +885,32 @@
         "pUp": 0.013,
         "raw": 0.035,
         "askUp": null,
-        "askDown": 0.98,
-        "min": 4
+        "askDown": 0.995,
+        "min": 3
       },
       {
         "m": "XRP 15m",
         "pUp": 0.013,
-        "raw": 0.006,
-        "askUp": 0.01,
+        "raw": 0.005,
+        "askUp": 0.018,
         "askDown": 0.996,
-        "min": 4
+        "min": 3
       },
       {
         "m": "BTC 1h",
         "pUp": 0.013,
-        "raw": 0.028,
+        "raw": 0.026,
         "askUp": null,
         "askDown": null,
-        "min": 49
+        "min": 48
       },
       {
         "m": "ETH 1h",
         "pUp": 0.013,
-        "raw": 0.021,
+        "raw": 0.014,
         "askUp": null,
         "askDown": null,
-        "min": 49
+        "min": 48
       },
       {
         "m": "SOL 1h",
@@ -912,15 +918,15 @@
         "raw": 0.035,
         "askUp": null,
         "askDown": null,
-        "min": 49
+        "min": 48
       },
       {
         "m": "XRP 1h",
         "pUp": 0.013,
-        "raw": 0.006,
+        "raw": 0.005,
         "askUp": null,
         "askDown": null,
-        "min": 49
+        "min": 48
       }
     ],
     "risk": {
@@ -928,9 +934,14 @@
       "invested": 24.0,
       "cap": 60.0
     },
-    "tickS": 10.0
+    "tickS": 13.0
   },
   "feed": [
+    {
+      "t": "22:11",
+      "agent": "TICK",
+      "text": "#95 306 markeder, 0 kandidater, humør stærkt 68 (loft 60.0%, investeret 24.0%) | samlet=$999 (13s)"
+    },
     {
       "t": "22:10",
       "agent": "TICK",
@@ -1075,11 +1086,6 @@
       "t": "21:51",
       "agent": "POLYMARK",
       "text": "] tick sprunget over: 'n'"
-    },
-    {
-      "t": "21:50",
-      "agent": "TICK",
-      "text": "#75 284 markeder, 0 kandidater, humør stærkt 82 (loft 60.0%, investeret 24.0%) | samlet=$1000 (10s)"
     }
   ],
   "forum": {
@@ -1738,16 +1744,16 @@
           "type": "meme",
           "desc": "Memecoin: 5m-volumen 3x normalen, 5m +0,5-5 %, flere køb end salg; stop 7 %, mål 14 %, 90 min",
           "state": "test",
-          "n": 4,
+          "n": 5,
           "hit": 0,
           "pf": 0.0,
-          "sumR": -2.1,
+          "sumR": -2.27,
           "live": {
             "n": 0,
             "sumR": 0.0
           },
           "interest": 29.5,
-          "open": 7
+          "open": 6
         },
         {
           "id": "lab_meme_climb",
@@ -1791,12 +1797,12 @@
     }
   },
   "prev": null,
-  "markets": 305,
+  "markets": 306,
   "candidates": [],
   "marketFails": [
     [
       "likviditet under $40k",
-      130
+      133
     ],
     [
       "ustabil likviditet",
@@ -1804,7 +1810,11 @@
     ],
     [
       "for",
-      3
+      2
+    ],
+    [
+      "likviditet",
+      1
     ]
   ]
 }
