@@ -83,12 +83,16 @@ def refresh(st, cfg, extra_tokens=()):
             else:
                 disc[k] = d
     combos = D.gecko_combos(cfg.chains)
+    # Chefen læser GeckoTerminal i dette tick (hvert 15. min): scanneren holder pause, så de ikke giver 429 sammen.
+    from . import forum as _forum
+    if _forum.chef_due(st):
+        combos = []
     # Nye Solana-pools først hver tick (der kommer flest nye memes), resten på skift.
     first = ("solana", "new_pools")
     rest = [c for c in combos if c != first]
     cur = st.get("gecko_cursor", 0) % max(len(rest), 1)
     n = max(0, min(cfg.gecko_calls_per_tick, len(combos)) - (1 if first in combos else 0))
-    sel = ([first] if first in combos else []) + [rest[(cur + i) % len(rest)] for i in range(n)]
+    sel = ([first] if first in combos else []) + ([rest[(cur + i) % len(rest)] for i in range(n)] if combos else [])
     st["gecko_cursor"] = cur + n
     gd = D.gecko_discovery(sel, cfg.http_timeout)
     stats["errors"] += gd.pop("_errors", [])
