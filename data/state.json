@@ -5,7 +5,7 @@
  "accounts": {
   "samlet": {
    "name": "samlet",
-   "cash": 877.9084119233114,
+   "cash": 651.5452122047225,
    "positions": [
     {
      "id": 43,
@@ -24,13 +24,13 @@
      "cost_open": 39.42308918381439,
      "proceeds": 0.0,
      "entry_liq": 34271.2,
-     "prev_liq": 34226.49,
+     "prev_liq": 34223.75,
      "sl": 0.00026980798042864593,
      "sl_used": 6.0,
      "side": "long",
      "tp1_done": false,
      "trailing": false,
-     "last_price": 0.0002849,
+     "last_price": 0.0002848,
      "max_price": 0.000293,
      "min_price": 0.0002798,
      "missing": 0,
@@ -59,15 +59,15 @@
      "cost_open": 13.537671255857896,
      "proceeds": 0.0,
      "entry_liq": 206212.74,
-     "prev_liq": 201126.05,
+     "prev_liq": 199752.74,
      "sl": 0.002726408387349427,
      "sl_used": 7.0,
      "side": "long",
      "tp1_done": false,
      "trailing": false,
-     "last_price": 0.00282,
+     "last_price": 0.002782,
      "max_price": 0.003017,
-     "min_price": 0.002795,
+     "min_price": 0.002782,
      "missing": 0,
      "entry_reason": "[Trend-f\u00f8lger] klar trend 1t +2.1% 24t +25%, 5m +3.3%, \ud83d\udd25 varm hos Chefen | hum\u00f8r st\u00e6rkt 87 (loft 60%) | stop -7% = 1R, m\u00e5l +14% = 2R, trailing efter +1R | risiko 1% \u2192 $14 (risiko 1%) \u00b7 backtest PF 0,59 p\u00e5 88 handler - underkendt, 10 % st\u00f8rrelse | omkostning ~1.6% | rug-tjek OK: insidere 37 ok (spredt: 79027 holdere), top10 21%",
      "features": {
@@ -94,13 +94,13 @@
      "cost_open": 13.535745453455673,
      "proceeds": 0.0,
      "entry_liq": 249778.64,
-     "prev_liq": 247248.09,
+     "prev_liq": 248636.58,
      "sl": 0.004758900782413834,
      "sl_used": 7.0,
      "side": "long",
      "tp1_done": false,
      "trailing": false,
-     "last_price": 0.005098,
+     "last_price": 0.005155,
      "max_price": 0.005201,
      "min_price": 0.004967,
      "missing": 0,
@@ -111,13 +111,81 @@
      },
      "partials": [],
      "entry_slip": 0.4928832580272392
+    },
+    {
+     "id": 47,
+     "key": "cb:ETH:ema",
+     "chain": "cex",
+     "token": "ETH",
+     "symbol": "ETH",
+     "url": "https://www.coinbase.com/advanced-trade/spot/ETH-USD",
+     "dex": "coinbase",
+     "opened": 1796564723.8630881,
+     "arm": "ema",
+     "entry_price": 1415.5074,
+     "qty": 0.0798783660611277,
+     "cost": 113.18159985929441,
+     "cost_open": 113.18159985929441,
+     "proceeds": 0.0,
+     "last_price": 1414.8,
+     "max_price": 1414.8,
+     "min_price": 1414.8,
+     "sl": 0,
+     "sl_used": 1.735631487539881,
+     "side": "long",
+     "tp1_done": false,
+     "trailing": false,
+     "missing": 0,
+     "entry_reason": "[EMA/RSI] ETH: optrend (20 EMA over stigende 50 EMA), r\u00f8rte 20 EMA og vendte op, RSI 54. Stop -1.7 % (2x ATR) = 1R, s\u00e6lger ved RSI > 75 eller luk under 20 EMA.",
+     "features": {
+      "strat": "ema"
+     },
+     "partials": [],
+     "entry_slip": 0.05,
+     "first_px": 1415.5074,
+     "entry_liq": 1000000000000.0,
+     "prev_liq": 1000000000000.0
+    },
+    {
+     "id": 48,
+     "key": "cb:SOL:ema",
+     "chain": "cex",
+     "token": "SOL",
+     "symbol": "SOL",
+     "url": "https://www.coinbase.com/advanced-trade/spot/SOL-USD",
+     "dex": "coinbase",
+     "opened": 1796564723.8635375,
+     "arm": "ema",
+     "entry_price": 60.380175,
+     "qty": 1.8726083231695687,
+     "cost": 113.18159985929441,
+     "cost_open": 113.18159985929441,
+     "proceeds": 0.0,
+     "last_price": 60.35,
+     "max_price": 60.35,
+     "min_price": 60.35,
+     "sl": 0,
+     "sl_used": 1.9599952657119204,
+     "side": "long",
+     "tp1_done": false,
+     "trailing": false,
+     "missing": 0,
+     "entry_reason": "[EMA/RSI] SOL: optrend (20 EMA over stigende 50 EMA), r\u00f8rte 20 EMA og vendte op, RSI 55. Stop -2.0 % (2x ATR) = 1R, s\u00e6lger ved RSI > 75 eller luk under 20 EMA.",
+     "features": {
+      "strat": "ema"
+     },
+     "partials": [],
+     "entry_slip": 0.05,
+     "first_px": 60.380175,
+     "entry_liq": 1000000000000.0,
+     "prev_liq": 1000000000000.0
     }
    ],
    "wins": 12,
    "losses": 31,
    "realized_pnl": -55.59508218356078,
-   "fees_paid": 3.1621155308219064,
-   "slip_cost": 2.115393796565478,
+   "fees_paid": 3.388478730540495,
+   "slip_cost": 2.2285753964247728,
    "trades_closed": 43,
    "peak_equity": 1000.0582666666667,
    "cooldowns": {
@@ -125,7 +193,7 @@
     "solana:GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump": 1796556206.667143,
     "solana:HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump": 1796566288.0561142
    },
-   "next_id": 47,
+   "next_id": 49,
    "results": [
     -100.0,
     -100.0,
@@ -171,10 +239,10 @@
     -6.62,
     3.39
    ],
-   "equity_last": 943.2182418648273,
+   "equity_last": 942.8406237154313,
    "entries_skipped": 0,
    "start": 1000.0,
-   "last_entry_ts": 1796562811.9323664,
+   "last_entry_ts": 1796564723.8635356,
    "_round_closes": [
     {
      "acct": "polymarket",
@@ -518,7 +586,7 @@
    "chain": "solana",
    "address": "GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump",
    "first_seen": 1796442403.850807,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "boost",
     "pumpfun",
@@ -531,7 +599,7 @@
    "chain": "solana",
    "address": "24wZwCMRFeqrgt7CyBsALmFgx3LxXWKEKZwPkQjYpump",
    "first_seen": 1796442523.7618387,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "boost",
     "pumpfun",
@@ -544,7 +612,7 @@
    "chain": "solana",
    "address": "DtcicPCKTKeAh7TDEzTym3hXeoHAoMiBdYJhMYxZpump",
    "first_seen": 1796466654.815833,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "ad",
     "boost",
@@ -591,7 +659,7 @@
    "chain": "solana",
    "address": "4nudep46jxo3zfFX17dtVGDSrw2PGGHuVioxXLbypump",
    "first_seen": 1796472688.815239,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "pumpfun",
     "trending"
@@ -603,7 +671,7 @@
    "chain": "solana",
    "address": "CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump",
    "first_seen": 1796472688.815239,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "pumpfun",
     "trending"
@@ -615,7 +683,7 @@
    "chain": "solana",
    "address": "8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ",
    "first_seen": 1796472688.815239,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "pumpfun",
     "trending"
@@ -627,7 +695,7 @@
    "chain": "solana",
    "address": "8qaUqpEvLPLL7Yy8Qrh9U3Bm2XfQgaHRRSc3iDe7pump",
    "first_seen": 1796472688.815239,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "pumpfun",
     "trending"
@@ -639,7 +707,7 @@
    "chain": "solana",
    "address": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
    "first_seen": 1796472688.815239,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "newpool",
     "search",
@@ -664,7 +732,7 @@
    "chain": "solana",
    "address": "9xtn8md2dUVnbweTHaVGAD2TyNUayHDKHugv6H9npump",
    "first_seen": 1796472688.815239,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "pumpfun",
     "trending"
@@ -676,7 +744,7 @@
    "chain": "solana",
    "address": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
    "first_seen": 1796472688.815239,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search",
     "trending"
@@ -688,7 +756,7 @@
    "chain": "solana",
    "address": "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump",
    "first_seen": 1796472688.815239,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "pumpfun",
     "trending"
@@ -700,7 +768,7 @@
    "chain": "solana",
    "address": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
    "first_seen": 1796472688.815239,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "pumpfun",
     "trending"
@@ -722,7 +790,7 @@
    "chain": "solana",
    "address": "CN8tC8gLJeDR7npEh9RUx5oKZBw49rRVn51Sq2qApump",
    "first_seen": 1796472869.0737333,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "ad"
    ],
@@ -733,7 +801,7 @@
    "chain": "solana",
    "address": "ACb7gZZvc73phDQfaLxUffHcdBymyiJsGCqioFQrpump",
    "first_seen": 1796472869.0737333,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "ad"
    ],
@@ -744,7 +812,7 @@
    "chain": "solana",
    "address": "2G7ywVNdtLXvSnGKGFkZ38SS4bh58SQSnVGWBeUGv28q",
    "first_seen": 1796472869.0737333,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "ad"
    ],
@@ -989,7 +1057,7 @@
    "chain": "solana",
    "address": "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn",
    "first_seen": 1796482861.1417518,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search",
     "trending"
@@ -1023,7 +1091,7 @@
    "chain": "solana",
    "address": "GfCYBjm53ccUbyyDUqWTQc2idTsjM1EQCPPYUiR3pump",
    "first_seen": 1796486331.7455559,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "boost",
     "topboost"
@@ -1035,7 +1103,7 @@
    "chain": "solana",
    "address": "DDmGnuvroxVrb7CSyjYcezFU8gnAfhKasg4ZZezmpump",
    "first_seen": 1796504132.9706824,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "takeover"
    ],
@@ -1045,7 +1113,7 @@
    "chain": "solana",
    "address": "3myTmnz8aNNuqebrrB5DSJrkYLPGfibGRwnH54Bv4hUC",
    "first_seen": 1796504132.9706824,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "takeover"
    ],
@@ -1056,7 +1124,7 @@
    "chain": "solana",
    "address": "AUjM4bZpYBCSzsT4gLJUHfh61PJ4HnJXhCTenc15pump",
    "first_seen": 1796504132.9706824,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "takeover"
    ],
@@ -1067,7 +1135,7 @@
    "chain": "arbitrum",
    "address": "0x9218a2a1f80a994c419b6f50c5eb7aa36aac4ba6",
    "first_seen": 1796504192.580569,
-   "last_seen": 1796564468.1995325,
+   "last_seen": 1796564715.8636117,
    "src": [
     "newpool"
    ],
@@ -1077,7 +1145,7 @@
    "chain": "arbitrum",
    "address": "0x77bc9a3541ff88e2fa4f6568fdea8a8840e42ce7",
    "first_seen": 1796504192.580569,
-   "last_seen": 1796564468.1995325,
+   "last_seen": 1796564715.8636117,
    "src": [
     "newpool"
    ],
@@ -1087,7 +1155,7 @@
    "chain": "arbitrum",
    "address": "0x131467526230733a1c1a9f769a39688b3d4a1319",
    "first_seen": 1796504192.580569,
-   "last_seen": 1796564468.1995325,
+   "last_seen": 1796564715.8636117,
    "src": [
     "newpool"
    ],
@@ -1107,7 +1175,7 @@
    "chain": "solana",
    "address": "5pw5jABqGauY2eM34yij1UxvX2r1HGtkqyWRuZF9pump",
    "first_seen": 1796504256.0297961,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "boost",
     "pumpfun",
@@ -1121,7 +1189,7 @@
    "chain": "solana",
    "address": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
    "first_seen": 1796504256.0297961,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "pumpfun",
     "trending"
@@ -1133,7 +1201,7 @@
    "chain": "solana",
    "address": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
    "first_seen": 1796504256.0297961,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search",
     "trending"
@@ -1156,7 +1224,7 @@
    "chain": "arbitrum",
    "address": "0xc61a4dd06363df5bc5e701a662907b75a6217d2a",
    "first_seen": 1796505056.5898006,
-   "last_seen": 1796564468.1995325,
+   "last_seen": 1796564715.8636117,
    "src": [
     "newpool"
    ],
@@ -1166,7 +1234,7 @@
    "chain": "arbitrum",
    "address": "0x1b7b6238746371534484d7f4030827877d450959",
    "first_seen": 1796505056.5898006,
-   "last_seen": 1796564468.1995325,
+   "last_seen": 1796564715.8636117,
    "src": [
     "newpool"
    ],
@@ -1176,7 +1244,7 @@
    "chain": "arbitrum",
    "address": "0x73a84fe1fa2923766253caf62ccc7d29e525b02d",
    "first_seen": 1796505056.5898006,
-   "last_seen": 1796564468.1995325,
+   "last_seen": 1796564715.8636117,
    "src": [
     "newpool"
    ],
@@ -1186,7 +1254,7 @@
    "chain": "arbitrum",
    "address": "0xa4567958c8b99e3bb39dc6bcece9972fcacea99c",
    "first_seen": 1796505056.5898006,
-   "last_seen": 1796564468.1995325,
+   "last_seen": 1796564715.8636117,
    "src": [
     "newpool"
    ],
@@ -1196,7 +1264,7 @@
    "chain": "arbitrum",
    "address": "0xda7d44e7e063e0c20d6ebd24e9d7e40458579d2d",
    "first_seen": 1796505056.5898006,
-   "last_seen": 1796564468.1995325,
+   "last_seen": 1796564715.8636117,
    "src": [
     "newpool"
    ],
@@ -1206,7 +1274,7 @@
    "chain": "arbitrum",
    "address": "0x0c369249f6003417992034c1f31d0b1f17e6501e",
    "first_seen": 1796505056.5898006,
-   "last_seen": 1796564468.1995325,
+   "last_seen": 1796564715.8636117,
    "src": [
     "newpool"
    ],
@@ -1216,7 +1284,7 @@
    "chain": "arbitrum",
    "address": "0x1314903b7cfa4218ddc84ef10bb90eb01a591319",
    "first_seen": 1796505056.5898006,
-   "last_seen": 1796564468.1995325,
+   "last_seen": 1796564715.8636117,
    "src": [
     "newpool"
    ],
@@ -1226,7 +1294,7 @@
    "chain": "arbitrum",
    "address": "0x3e4494c5e8d814d0c498a68c7c01ecbd0d99ae9c",
    "first_seen": 1796505056.5898006,
-   "last_seen": 1796564468.1995325,
+   "last_seen": 1796564715.8636117,
    "src": [
     "newpool"
    ],
@@ -1236,7 +1304,7 @@
    "chain": "arbitrum",
    "address": "0x358faeb6cc194dfabd94a662438a3a445c34a0dd",
    "first_seen": 1796505056.5898006,
-   "last_seen": 1796564468.1995325,
+   "last_seen": 1796564715.8636117,
    "src": [
     "newpool"
    ],
@@ -1246,7 +1314,7 @@
    "chain": "arbitrum",
    "address": "0x35a8a79f64a3418f98b9653c7d89304a984a384a",
    "first_seen": 1796505056.5898006,
-   "last_seen": 1796564468.1995325,
+   "last_seen": 1796564715.8636117,
    "src": [
     "newpool"
    ],
@@ -1267,7 +1335,7 @@
    "chain": "solana",
    "address": "CqsfiKuJmC3TFFgM4uN3frQ6cphP2TMP5yXUbHpipump",
    "first_seen": 1796505180.262933,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "profile",
     "pumpfun",
@@ -1314,7 +1382,7 @@
    "chain": "arbitrum",
    "address": "0xdbd44ed79fdd590f8aab8f9db966eac2f56040a6",
    "first_seen": 1796506168.8522215,
-   "last_seen": 1796564468.1995325,
+   "last_seen": 1796564715.8636117,
    "src": [
     "newpool"
    ],
@@ -1378,7 +1446,7 @@
    "chain": "arbitrum",
    "address": "0x5979d7b546e38e414f7e9822514be443a4800529",
    "first_seen": 1796509752.8985493,
-   "last_seen": 1796564407.2979639,
+   "last_seen": 1796564715.8636117,
    "src": [
     "trending"
    ],
@@ -1389,7 +1457,7 @@
    "chain": "arbitrum",
    "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
    "first_seen": 1796509752.8985493,
-   "last_seen": 1796564407.2979639,
+   "last_seen": 1796564715.8636117,
    "src": [
     "trending"
    ],
@@ -1399,7 +1467,7 @@
    "chain": "arbitrum",
    "address": "0x0c1c1c109fe34733fca54b82d7b46b75cfb71f6e",
    "first_seen": 1796509752.8985493,
-   "last_seen": 1796564407.2979639,
+   "last_seen": 1796564715.8636117,
    "src": [
     "trending"
    ],
@@ -1410,7 +1478,7 @@
    "chain": "arbitrum",
    "address": "0xfc5a1a6eb076a2c7ad06ed22c90d7e710e35ad0a",
    "first_seen": 1796509752.8985493,
-   "last_seen": 1796564407.2979639,
+   "last_seen": 1796564715.8636117,
    "src": [
     "trending"
    ],
@@ -1421,7 +1489,7 @@
    "chain": "arbitrum",
    "address": "0x9623063377ad1b27544c965ccd7342f7ea7e88c7",
    "first_seen": 1796509752.8985493,
-   "last_seen": 1796564407.2979639,
+   "last_seen": 1796564715.8636117,
    "src": [
     "trending"
    ],
@@ -1432,7 +1500,7 @@
    "chain": "arbitrum",
    "address": "0x2f2a2543b76a4166549f7aab2e75bef0aefc5b0f",
    "first_seen": 1796509752.8985493,
-   "last_seen": 1796564407.2979639,
+   "last_seen": 1796564715.8636117,
    "src": [
     "trending"
    ],
@@ -1443,7 +1511,7 @@
    "chain": "arbitrum",
    "address": "0x004b506865409877c9fa29bfb1eba929984b9bbc",
    "first_seen": 1796509752.8985493,
-   "last_seen": 1796564407.2979639,
+   "last_seen": 1796564715.8636117,
    "src": [
     "trending"
    ],
@@ -1454,7 +1522,7 @@
    "chain": "arbitrum",
    "address": "0x912ce59144191c1204e64559fe8253a0e49e6548",
    "first_seen": 1796510864.7538896,
-   "last_seen": 1796564407.2979639,
+   "last_seen": 1796564715.8636117,
    "src": [
     "trending"
    ],
@@ -1465,7 +1533,7 @@
    "chain": "arbitrum",
    "address": "0xf97f4df75117a78c1a5a0dbb814af92458539fb4",
    "first_seen": 1796510864.7538896,
-   "last_seen": 1796564407.2979639,
+   "last_seen": 1796564715.8636117,
    "src": [
     "trending"
    ],
@@ -1476,7 +1544,7 @@
    "chain": "solana",
    "address": "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
    "first_seen": 1796512035.3151803,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "pumpfun",
     "trending"
@@ -1488,7 +1556,7 @@
    "chain": "solana",
    "address": "5xpFkGq6bQ7YdBu55UNcqv75XUH3KMA5FqqtMgSupump",
    "first_seen": 1796512281.1525948,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "pumpfun",
     "trending"
@@ -1500,7 +1568,7 @@
    "chain": "solana",
    "address": "7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "pumpfun"
    ],
@@ -1511,7 +1579,7 @@
    "chain": "solana",
    "address": "Hg5Ja55T5wESq4vyFoiVCMeHXtGyVA69X2UHq8hgpump",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "pumpfun"
    ],
@@ -1521,7 +1589,7 @@
    "chain": "solana",
    "address": "9AvytnUKsLxPxFHFqS6VLxaxt5p6BhYNr53SD2Chpump",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "pumpfun"
    ],
@@ -1532,7 +1600,7 @@
    "chain": "solana",
    "address": "9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "pumpfun"
    ],
@@ -1543,7 +1611,7 @@
    "chain": "solana",
    "address": "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "pumpfun"
    ],
@@ -1554,7 +1622,7 @@
    "chain": "solana",
    "address": "BJL6UgRceGFc5JVtX7EPrVQdCbertqNtyVdAFWyHETCH",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "pumpfun"
    ],
@@ -1564,7 +1632,7 @@
    "chain": "solana",
    "address": "HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "pumpfun"
    ],
@@ -1575,7 +1643,7 @@
    "chain": "solana",
    "address": "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "pumpfun"
    ],
@@ -1586,7 +1654,7 @@
    "chain": "solana",
    "address": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "pumpfun",
     "search"
@@ -1610,7 +1678,7 @@
    "chain": "bsc",
    "address": "0xB7C0007ab75350c582d5eAb1862b872B5cF53F0C",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -1621,7 +1689,7 @@
    "chain": "solana",
    "address": "9593dFjsLKKRAaz4LX1eK2DDEgrzfu3idb6yvMysD6A1",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -1632,7 +1700,7 @@
    "chain": "solana",
    "address": "A27uy1QD9wbag7wuqNFdFrgVfuMcZJXnAeAtTU7jgd1C",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -1643,7 +1711,7 @@
    "chain": "bsc",
    "address": "0x22b4fA9a13A0D303Ad258Ee6D62A6ac60364B0C9",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -1654,7 +1722,7 @@
    "chain": "ethereum",
    "address": "0xc49E96b52be500f0085feD21B5d5496cB6ab2734",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -1665,7 +1733,7 @@
    "chain": "ethereum",
    "address": "0x5dC8ebdeeee63A0987e1827641c934ea12e352f8",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -1676,7 +1744,7 @@
    "chain": "ethereum",
    "address": "0xf25B075EC87ABf9B7B151d2D516d745202CF9C8F",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -1687,7 +1755,7 @@
    "chain": "solana",
    "address": "DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search",
     "trending"
@@ -1698,7 +1766,7 @@
    "chain": "solana",
    "address": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -1709,7 +1777,7 @@
    "chain": "solana",
    "address": "HcRLc9VDgjLeK154xDawfb1dmVJ98DoSqcwTHGqiDeJR",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -1719,7 +1787,7 @@
    "chain": "solana",
    "address": "y1AZt42vceCmStjW4zetK3VoNarC1VxJ5iDjpiupump",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "pumpfun"
    ],
@@ -1730,7 +1798,7 @@
    "chain": "solana",
    "address": "HuAXPyDWDaMYFKuwQHpqL1oPnj93zdzWmtvFGzCeCUa7",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -1740,7 +1808,7 @@
    "chain": "solana",
    "address": "63LfDmNb3MQ8mw9MtZ2To9bEA2M71kZUUGq5tiJxcqj9",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -1751,7 +1819,7 @@
    "chain": "solana",
    "address": "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "pumpfun",
     "trending"
@@ -1763,7 +1831,7 @@
    "chain": "solana",
    "address": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -1774,7 +1842,7 @@
    "chain": "solana",
    "address": "ApZuxdpzMrbEYTGEzeY9afh5pj9d6qPRJCTgQYiipbKg",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -1785,7 +1853,7 @@
    "chain": "solana",
    "address": "Dfh5DzRgSvvCFDoYc2ciTkMrbDfRKybA4SoFbPmApump",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "pumpfun"
    ],
@@ -1796,7 +1864,7 @@
    "chain": "solana",
    "address": "8ZHE4ow1a2jjxuoMfyExuNamQNALv5ekZhsBn5nMDf5e",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -1807,7 +1875,7 @@
    "chain": "solana",
    "address": "CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "pumpfun"
    ],
@@ -1818,7 +1886,7 @@
    "chain": "solana",
    "address": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -1829,7 +1897,7 @@
    "chain": "solana",
    "address": "74SBV4zDXxTRgv1pEMoECskKBkZHc2yGPnc7GYVepump",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "pumpfun"
    ],
@@ -1840,7 +1908,7 @@
    "chain": "solana",
    "address": "43VWkd99HjqkhFTZbWBpMpRhjG469nWa7x7uEsgSH7We",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -1851,7 +1919,7 @@
    "chain": "solana",
    "address": "Bv1a7cEj5aRnJQhMw4kRQqAFesMSd5LwcDnUzq52BMmr",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -1862,7 +1930,7 @@
    "chain": "solana",
    "address": "F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -1872,7 +1940,7 @@
    "chain": "solana",
    "address": "5wsjHxT5nW5jQuVupXUNnYszF3WoWCfGGk9LMcsCJzY8",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -1882,7 +1950,7 @@
    "chain": "solana",
    "address": "AUuCEHQ7sm2i5GmaHrpE961voWcTY8U6mgrkhcV7pump",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "pumpfun"
    ],
@@ -1893,7 +1961,7 @@
    "chain": "solana",
    "address": "65iH8k736QNhuUHm1tt8X7yJXpJ517HPPq8BrVdwring",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -1904,7 +1972,7 @@
    "chain": "solana",
    "address": "B2HU7PEkoKmhkMhfZa5tFN3YJdwLeLq6Fg85saoo111",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -1915,7 +1983,7 @@
    "chain": "solana",
    "address": "FjPKUGnF5zBpdEv18gT8FJCtxh3MKrFkoeYekgYr1win",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -1926,7 +1994,7 @@
    "chain": "solana",
    "address": "68Nq68CrtLVpyvK5Un7UADiNczaGf39hBbj3diRsYj6D",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -1937,7 +2005,7 @@
    "chain": "solana",
    "address": "9VY2rDbtsBmTsBxoRF8hWSEUKGqnoQoe9V6W3JnjNgfm",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -1948,7 +2016,7 @@
    "chain": "solana",
    "address": "1zJX5gRnjLgmTpq5sVwkq69mNDQkCemqoasyjaPW6jm",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -1959,7 +2027,7 @@
    "chain": "solana",
    "address": "BPxxfRCXkUVhig4HS1Lh7kZqV6SPJhzfEk4x6fVBjPCy",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -1970,7 +2038,7 @@
    "chain": "solana",
    "address": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -1981,7 +2049,7 @@
    "chain": "solana",
    "address": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -1992,7 +2060,7 @@
    "chain": "solana",
    "address": "2tbHkvuJnaG1X2U4VXvKTFsvaoW2cZ2W4iM9ZmdYmoon",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -2003,7 +2071,7 @@
    "chain": "solana",
    "address": "96egraTCizRpzNx4WvMMhPJf7TKS7W5kUHeenmd1XfuN",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -2014,7 +2082,7 @@
    "chain": "solana",
    "address": "CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -2025,7 +2093,7 @@
    "chain": "solana",
    "address": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -2036,7 +2104,7 @@
    "chain": "solana",
    "address": "GM8EysYT8NRSsoULdeYShbRsUdhoUoiB9EN4eW3YETCH",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -2046,7 +2114,7 @@
    "chain": "solana",
    "address": "5dvXTZ5qwgafnHtwu3Ls3QrWx1U4LQsFeCuJgkk4QEC6",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -2056,7 +2124,7 @@
    "chain": "solana",
    "address": "TKLSidmLVt3cqGaaodG8tyRzoANfQwoh67AccjmubeZ",
    "first_seen": 1796512467.6775324,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -2078,7 +2146,7 @@
    "chain": "solana",
    "address": "ANvsL4A6tJKAXJsPg7XVSHQA7KYmFcpW42jPuhVtpump",
    "first_seen": 1796513266.3258033,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "pumpfun"
    ],
@@ -2089,7 +2157,7 @@
    "chain": "solana",
    "address": "HgBRWfYxEfvPhtqkaeymCQtHCrKE46qQ43pKe8HCpump",
    "first_seen": 1796513759.7310889,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "pumpfun"
    ],
@@ -2100,7 +2168,7 @@
    "chain": "solana",
    "address": "C8fU5GdfAt5mnw2RK7HE6XJGFNxHpaskZMkXxdm88888",
    "first_seen": 1796514069.835867,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -2111,7 +2179,7 @@
    "chain": "solana",
    "address": "znv3FZt2HFAvzYf5LxzVyryh3mBXWuTRRng25gEZAjh",
    "first_seen": 1796516078.0448174,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -2122,7 +2190,7 @@
    "chain": "solana",
    "address": "7xJyitSgMkx9uM9Wxsc5bukhXaeRah7W4LwkL3nWkbH5",
    "first_seen": 1796518734.7762444,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "newpool",
     "profile",
@@ -2147,7 +2215,7 @@
    "chain": "solana",
    "address": "HsRpHQn6VbyMs5b5j5SV6xQ2VvpvvCCzu19GjytVSCoz",
    "first_seen": 1796520530.5654414,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search",
     "trending"
@@ -2170,7 +2238,7 @@
    "chain": "solana",
    "address": "2FYs4vApfj4ErsggpFDfzMv1WvxnyiLtzNEj84mS6TLh",
    "first_seen": 1796525481.6607184,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -2180,7 +2248,7 @@
    "chain": "solana",
    "address": "DfXxGVgxPz2gLP4cya65bLNRVC2WSBXsGCeRYYiDpump",
    "first_seen": 1796526783.853924,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "newpool",
     "profile",
@@ -2193,7 +2261,7 @@
    "chain": "solana",
    "address": "4N4DnNo3qpPks9aQCkcWkzoir8tnvT6diS4TnnZibonk",
    "first_seen": 1796528337.3756173,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -2204,7 +2272,7 @@
    "chain": "solana",
    "address": "H8WTvo3ZXSYHJAcYqzCforbG8coR1FDAX2kHFfqHBAGS",
    "first_seen": 1796529515.587904,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -2226,7 +2294,7 @@
    "chain": "solana",
    "address": "GviMXQYgpdkTZJix1WDUxyhx8z8BoTMGfwWMis27pump",
    "first_seen": 1796530699.5621772,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "profile",
     "pumpfun"
@@ -2238,7 +2306,7 @@
    "chain": "solana",
    "address": "FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump",
    "first_seen": 1796533735.985752,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "pumpfun"
    ],
@@ -2249,7 +2317,7 @@
    "chain": "solana",
    "address": "6J2ge8rPWKsPkyLG4TaMZzBJq9U2rUfymi9AZi2spump",
    "first_seen": 1796536154.383834,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "boost",
     "newpool",
@@ -2262,7 +2330,7 @@
    "chain": "solana",
    "address": "GXjSWDoMQkDEbhon9ALxz8chUUsVKg3x8V3NajjDpump",
    "first_seen": 1796538657.663034,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "boost",
     "pumpfun",
@@ -2274,7 +2342,7 @@
    "chain": "solana",
    "address": "Fp4JkqEcKYKBKhb9iMu9NSDeo71HWgq2q9QtXaaKpump",
    "first_seen": 1796538657.663034,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "takeover"
    ],
@@ -2285,7 +2353,7 @@
    "chain": "ethereum",
    "address": "0x703286f28AF5488Beb1b7027F5e5387bC2036377",
    "first_seen": 1796538781.0712597,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -2296,7 +2364,7 @@
    "chain": "solana",
    "address": "HwmurLFF9M1YxjMKQPKpnQirvVKTZxgoh9Pdo7H9pump",
    "first_seen": 1796540013.2215831,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "pumpfun"
    ],
@@ -2307,7 +2375,7 @@
    "chain": "solana",
    "address": "A8C3xuqscfmyLrte3VmTqrAq8kgMASius9AFNANwpump",
    "first_seen": 1796542667.6283488,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "pumpfun"
    ],
@@ -2318,7 +2386,7 @@
    "chain": "solana",
    "address": "2czA996zn3KGDrdfjvFnm7WzSv212gGSp8M5ptsRTxFH",
    "first_seen": 1796543036.8635929,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "ad"
    ],
@@ -2351,7 +2419,7 @@
    "chain": "solana",
    "address": "BY3hJm9HDTNhbHdqLw9NxxifyzErAwuiSuN2RqT5LTtu",
    "first_seen": 1796547230.6927707,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "ad",
     "boost",
@@ -2386,7 +2454,7 @@
    "chain": "arbitrum",
    "address": "0x1314221700b487644e7a7cbecef807f41e3c1319",
    "first_seen": 1796551180.0169232,
-   "last_seen": 1796564468.1995325,
+   "last_seen": 1796564715.8636117,
    "src": [
     "newpool"
    ],
@@ -2441,7 +2509,7 @@
    "chain": "solana",
    "address": "2xHkesAQteG9yz48SDaVAtKdFU6Bvdo9sXS3uQCbpump",
    "first_seen": 1796552538.8135502,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "boost",
     "topboost"
@@ -2453,7 +2521,7 @@
    "chain": "bsc",
    "address": "0xDF5eF9d9CC1230286030837736e39971B207492e",
    "first_seen": 1796552845.1828988,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "profile"
    ],
@@ -2464,7 +2532,7 @@
    "chain": "arbitrum",
    "address": "0xcebad5bb7c64a7b9955be945fadd232090cb9400",
    "first_seen": 1796553091.5528028,
-   "last_seen": 1796564468.1995325,
+   "last_seen": 1796564715.8636117,
    "src": [
     "newpool"
    ],
@@ -2485,7 +2553,7 @@
    "chain": "solana",
    "address": "HaCBNGr9qRwopKTVp5vdY4ZpL1pPc87wvS9Nsmgkpump",
    "first_seen": 1796553277.8552315,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "boost",
     "newpool",
@@ -2521,7 +2589,7 @@
    "chain": "solana",
    "address": "DYHe8XLXtdDoFHYp5zxjjqqthkN85esNettvdeSgKQhy",
    "first_seen": 1796554698.7353446,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "newpool",
     "profile"
@@ -2533,7 +2601,7 @@
    "chain": "bsc",
    "address": "0xc85F17725C6Aa68a873339Ee07D01D020AF27777",
    "first_seen": 1796554882.597396,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "profile"
    ],
@@ -2555,7 +2623,7 @@
    "chain": "arbitrum",
    "address": "0xba5ddd1f9d7f570dc94a51479a000e3bce967196",
    "first_seen": 1796556425.7914689,
-   "last_seen": 1796564407.2979639,
+   "last_seen": 1796564715.8636117,
    "src": [
     "trending"
    ],
@@ -2588,7 +2656,7 @@
    "chain": "arbitrum",
    "address": "0x77b7787a09818502305c95d68a2571f090abb135",
    "first_seen": 1796557290.1739364,
-   "last_seen": 1796564468.1995325,
+   "last_seen": 1796564715.8636117,
    "src": [
     "newpool"
    ],
@@ -2609,7 +2677,7 @@
    "chain": "solana",
    "address": "ASQAXq3M6N7WKJHdKNFUJMPfRcBCfpjR6qXFRnNjHPAY",
    "first_seen": 1796557880.3472857,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "boost",
     "topboost"
@@ -2632,7 +2700,7 @@
    "chain": "solana",
    "address": "2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump",
    "first_seen": 1796558807.2532628,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "newpool",
     "profile"
@@ -2643,7 +2711,7 @@
    "chain": "solana",
    "address": "AirJbT7UvcZxbKSxENPAy9Vt3MX4WnvVAdsy5QcSFNiT",
    "first_seen": 1796559176.6814353,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "newpool",
     "profile"
@@ -2665,7 +2733,7 @@
    "chain": "solana",
    "address": "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2",
    "first_seen": 1796560158.953111,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "pumpfun"
    ],
@@ -2687,7 +2755,7 @@
    "chain": "solana",
    "address": "D7uneejj16Wehftz7uUK9uqeWisWgaYwsscu2EF8a7EN",
    "first_seen": 1796560281.821587,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -2708,7 +2776,7 @@
    "chain": "base",
    "address": "0xd92157FB15Df6dE5fa142402c463fB7221549FE3",
    "first_seen": 1796561390.2335877,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "boost",
     "topboost"
@@ -2720,7 +2788,7 @@
    "chain": "arbitrum",
    "address": "0x0c880f6761f1af8d9aa9c466984b80dab9a8c9e8",
    "first_seen": 1796561390.2335877,
-   "last_seen": 1796564407.2979639,
+   "last_seen": 1796564715.8636117,
    "src": [
     "trending"
    ],
@@ -2794,7 +2862,7 @@
    "chain": "solana",
    "address": "3JgFwoYV74f6LwWjQWnr3YDPFnmBdwQfNyubv99jqUoq",
    "first_seen": 1796562866.3801925,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "search"
    ],
@@ -2920,24 +2988,13 @@
    "chain": "solana",
    "address": "E25hS13Q4vNntgEpP8wDdZqBLPU6HbueqMnSTjbepump",
    "first_seen": 1796563296.1304107,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "boost",
     "topboost"
    ],
    "new": false,
    "symbol": "FOLD"
-  },
-  "solana:HKdbb14Bab4vWQcJJP2PzMZWSFANd4f3mQ6FdcfVU9FA": {
-   "chain": "solana",
-   "address": "HKdbb14Bab4vWQcJJP2PzMZWSFANd4f3mQ6FdcfVU9FA",
-   "first_seen": 1796563296.1304107,
-   "last_seen": 1796563296.1304107,
-   "src": [
-    "newpool"
-   ],
-   "new": false,
-   "symbol": "FLY"
   },
   "bsc:0x83c09ed594d62c4fb854476acf71430076b9c777": {
    "chain": "bsc",
@@ -2976,7 +3033,7 @@
    "chain": "arbitrum",
    "address": "0x64da93d808c1da41110ca644c785dd7ae806e574",
    "first_seen": 1796563358.6990058,
-   "last_seen": 1796564468.1995325,
+   "last_seen": 1796564715.8636117,
    "src": [
     "newpool"
    ],
@@ -3165,17 +3222,6 @@
    ],
    "new": false,
    "symbol": "BRUH"
-  },
-  "solana:BPBgzDEtCjNjESY2PqmWub7z6tHipFX9BUhow9UCgBpG": {
-   "chain": "solana",
-   "address": "BPBgzDEtCjNjESY2PqmWub7z6tHipFX9BUhow9UCgBpG",
-   "first_seen": 1796563789.4745865,
-   "last_seen": 1796563789.4745865,
-   "src": [
-    "newpool"
-   ],
-   "new": false,
-   "symbol": "FLY"
   },
   "solana:HJCbNhhBosnFAfWko6DU3jVC7qDpHeSchr5xLrPoGNLn": {
    "chain": "solana",
@@ -3538,7 +3584,7 @@
    "chain": "solana",
    "address": "BMRBCyYbgpnzLqY6iivcj6o4r4Ac7oFTEPX6ivpmSTNK",
    "first_seen": 1796564529.387278,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "ad"
    ],
@@ -3569,7 +3615,7 @@
    "chain": "solana",
    "address": "69PtxdxaN7DdAttdAqkXJt2goCwMnzWLdyG4FLeGpump",
    "first_seen": 1796564652.8000977,
-   "last_seen": 1796564652.8000977,
+   "last_seen": 1796564715.8636117,
    "src": [
     "ad"
    ],
@@ -3650,6 +3696,60 @@
    ],
    "new": false,
    "symbol": "ALM"
+  },
+  "solana:HHeXH1JGtuw7A6Yd6qmvrYQ4p9oasC3pvmy8fVKvmoon": {
+   "chain": "solana",
+   "address": "HHeXH1JGtuw7A6Yd6qmvrYQ4p9oasC3pvmy8fVKvmoon",
+   "first_seen": 1796564715.8636117,
+   "last_seen": 1796564715.8636117,
+   "src": [
+    "newpool"
+   ],
+   "new": false,
+   "symbol": "Yasline"
+  },
+  "solana:5uvYUfohv8ZufhzeY4Qu88dTmMVYocA7Q2S6fuuZr1Zd": {
+   "chain": "solana",
+   "address": "5uvYUfohv8ZufhzeY4Qu88dTmMVYocA7Q2S6fuuZr1Zd",
+   "first_seen": 1796564715.8636117,
+   "last_seen": 1796564715.8636117,
+   "src": [
+    "newpool"
+   ],
+   "new": false,
+   "symbol": "BOBBY"
+  },
+  "solana:EcDEnMrh4NCRVqprkBzjFZCxJdeHiWtNM7C9Yh7jbiVh": {
+   "chain": "solana",
+   "address": "EcDEnMrh4NCRVqprkBzjFZCxJdeHiWtNM7C9Yh7jbiVh",
+   "first_seen": 1796564715.8636117,
+   "last_seen": 1796564715.8636117,
+   "src": [
+    "newpool"
+   ],
+   "new": false,
+   "symbol": "USRD"
+  },
+  "solana:9qk3VUZUUzbfGELetRreroBEzDmYSFBnJk6Mj9XUvoCM": {
+   "chain": "solana",
+   "address": "9qk3VUZUUzbfGELetRreroBEzDmYSFBnJk6Mj9XUvoCM",
+   "first_seen": 1796564715.8636117,
+   "last_seen": 1796564715.8636117,
+   "src": [
+    "newpool"
+   ],
+   "new": false,
+   "symbol": "BOBBY"
+  },
+  "solana:2UETYeXwSrPWUm1ceR4ieXsTRPSLL9XJtDf7yWnbpump": {
+   "chain": "solana",
+   "address": "2UETYeXwSrPWUm1ceR4ieXsTRPSLL9XJtDf7yWnbpump",
+   "first_seen": 1796564715.8636117,
+   "last_seen": 1796564715.8636117,
+   "src": [
+    "newpool"
+   ],
+   "new": true
   }
  },
  "seccache": {
@@ -8980,11 +9080,6 @@
  "liqhist": {
   "solana:GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump": [
    [
-    1796563483,
-    34344,
-    0.0002827
-   ],
-   [
     1796563544,
     34351,
     0.0002828
@@ -9078,14 +9173,14 @@
     1796564653,
     34226,
     0.0002849
+   ],
+   [
+    1796564716,
+    34224,
+    0.0002848
    ]
   ],
   "solana:24wZwCMRFeqrgt7CyBsALmFgx3LxXWKEKZwPkQjYpump": [
-   [
-    1796563483,
-    20686,
-    0.0001066
-   ],
    [
     1796563544,
     20936,
@@ -9180,14 +9275,14 @@
     1796564653,
     20618,
     0.0001074
+   ],
+   [
+    1796564716,
+    20372,
+    0.000105
    ]
   ],
   "solana:iViPLHa1g7CLPUEZpVgKmWNwXpQFgwKfknzY5GYpump": [
-   [
-    1796563483,
-    3664,
-    5.133e-06
-   ],
    [
     1796563544,
     3664,
@@ -9282,14 +9377,14 @@
     1796564653,
     3323,
     4.449e-06
+   ],
+   [
+    1796564716,
+    3326,
+    4.458e-06
    ]
   ],
   "solana:DtcicPCKTKeAh7TDEzTym3hXeoHAoMiBdYJhMYxZpump": [
-   [
-    1796563483,
-    220725,
-    0.003726
-   ],
    [
     1796563544,
     220725,
@@ -9384,14 +9479,14 @@
     1796564653,
     221304,
     0.003746
+   ],
+   [
+    1796564716,
+    223252,
+    0.003812
    ]
   ],
   "solana:4nudep46jxo3zfFX17dtVGDSrw2PGGHuVioxXLbypump": [
-   [
-    1796563483,
-    38826,
-    0.0002239
-   ],
    [
     1796563544,
     38948,
@@ -9486,14 +9581,14 @@
     1796564653,
     38010,
     0.0002179
+   ],
+   [
+    1796564716,
+    37975,
+    0.0002175
    ]
   ],
   "solana:CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump": [
-   [
-    1796563483,
-    117002,
-    0.001733
-   ],
    [
     1796563544,
     116362,
@@ -9588,14 +9683,14 @@
     1796564653,
     114597,
     0.001688
+   ],
+   [
+    1796564716,
+    114568,
+    0.001687
    ]
   ],
   "solana:8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ": [
-   [
-    1796563483,
-    96229,
-    0.0007701
-   ],
    [
     1796563544,
     96618,
@@ -9690,14 +9785,14 @@
     1796564653,
     93787,
     0.0007414
+   ],
+   [
+    1796564716,
+    94153,
+    0.0007485
    ]
   ],
   "solana:8qaUqpEvLPLL7Yy8Qrh9U3Bm2XfQgaHRRSc3iDe7pump": [
-   [
-    1796563483,
-    44673,
-    0.0002828
-   ],
    [
     1796563544,
     45536,
@@ -9792,14 +9887,14 @@
     1796564653,
     42629,
     0.0002615
+   ],
+   [
+    1796564716,
+    39807,
+    0.0002279
    ]
   ],
   "solana:6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx": [
-   [
-    1796563483,
-    449696,
-    0.05379
-   ],
    [
     1796563544,
     449696,
@@ -9894,14 +9989,14 @@
     1796564653,
     442802,
     0.05315
+   ],
+   [
+    1796564716,
+    443528,
+    0.05336
    ]
   ],
   "solana:GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump": [
-   [
-    1796563483,
-    1154312,
-    0.01045
-   ],
    [
     1796563544,
     1155006,
@@ -9996,14 +10091,14 @@
     1796564653,
     1133394,
     0.01023
+   ],
+   [
+    1796564716,
+    1136453,
+    0.01028
    ]
   ],
   "solana:9xtn8md2dUVnbweTHaVGAD2TyNUayHDKHugv6H9npump": [
-   [
-    1796563483,
-    95178,
-    0.001789
-   ],
    [
     1796563544,
     94179,
@@ -10098,14 +10193,14 @@
     1796564653,
     91516,
     0.00168
+   ],
+   [
+    1796564716,
+    91527,
+    0.00168
    ]
   ],
   "solana:6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN": [
-   [
-    1796563483,
-    99517,
-    0.756
-   ],
    [
     1796563544,
     99443,
@@ -10200,14 +10295,14 @@
     1796564653,
     98295,
     0.7506
+   ],
+   [
+    1796564716,
+    98391,
+    0.7526
    ]
   ],
   "solana:4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump": [
-   [
-    1796563483,
-    202306,
-    0.002809
-   ],
    [
     1796563544,
     202149,
@@ -10302,14 +10397,14 @@
     1796564653,
     201126,
     0.00282
+   ],
+   [
+    1796564716,
+    199753,
+    0.002782
    ]
   ],
   "solana:2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM": [
-   [
-    1796563483,
-    486701,
-    0.01109
-   ],
    [
     1796563544,
     486852,
@@ -10404,14 +10499,14 @@
     1796564653,
     476814,
     0.01081
+   ],
+   [
+    1796564716,
+    478216,
+    0.01087
    ]
   ],
   "solana:CN8tC8gLJeDR7npEh9RUx5oKZBw49rRVn51Sq2qApump": [
-   [
-    1796563483,
-    17099,
-    7.293e-05
-   ],
    [
     1796563544,
     17099,
@@ -10504,17 +10599,17 @@
    ],
    [
     1796564653,
+    17099,
+    7.293e-05
+   ],
+   [
+    1796564716,
     17099,
     7.293e-05
    ]
   ],
   "solana:ACb7gZZvc73phDQfaLxUffHcdBymyiJsGCqioFQrpump": [
    [
-    1796563483,
-    32874,
-    0.0002578
-   ],
-   [
     1796563544,
     32874,
     0.0002578
@@ -10608,15 +10703,15 @@
     1796564653,
     32672,
     0.0002552
+   ],
+   [
+    1796564716,
+    32065,
+    0.0002494
    ]
   ],
   "solana:2G7ywVNdtLXvSnGKGFkZ38SS4bh58SQSnVGWBeUGv28q": [
    [
-    1796563483,
-    18895,
-    5.722e-05
-   ],
-   [
     1796563544,
     18895,
     5.722e-05
@@ -10708,17 +10803,17 @@
    ],
    [
     1796564653,
+    18895,
+    5.722e-05
+   ],
+   [
+    1796564716,
     18895,
     5.722e-05
    ]
   ],
   "solana:2czA996zn3KGDrdfjvFnm7WzSv212gGSp8M5ptsRTxFH": [
    [
-    1796563483,
-    5284,
-    9.441e-06
-   ],
-   [
     1796563544,
     5284,
     9.441e-06
@@ -10810,17 +10905,17 @@
    ],
    [
     1796564653,
+    5240,
+    9.231e-06
+   ],
+   [
+    1796564716,
     5240,
     9.231e-06
    ]
   ],
   "solana:GgVeJehA6qdN6cVrZSS4NfvAAYTmTausrthiyA4Spump": [
    [
-    1796563483,
-    12777,
-    4.43e-05
-   ],
-   [
     1796563544,
     12777,
     4.43e-05
@@ -10914,14 +11009,14 @@
     1796564653,
     12777,
     4.43e-05
+   ],
+   [
+    1796564716,
+    12777,
+    4.43e-05
    ]
   ],
   "solana:9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump": [
-   [
-    1796563483,
-    248625,
-    0.00508
-   ],
    [
     1796563544,
     248256,
@@ -11016,14 +11111,14 @@
     1796564653,
     247248,
     0.005098
+   ],
+   [
+    1796564716,
+    248637,
+    0.005155
    ]
   ],
   "solana:8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn": [
-   [
-    1796563483,
-    2092687,
-    0.02329
-   ],
    [
     1796563544,
     2096222,
@@ -11118,14 +11213,14 @@
     1796564653,
     2073464,
     0.02317
+   ],
+   [
+    1796564716,
+    2069241,
+    0.02312
    ]
   ],
   "solana:B2hcnpjxy68KAmUqZW3ijHfcwmkgkW3i6iEmGZoG5y3x": [
-   [
-    1796563483,
-    4589,
-    5.827e-06
-   ],
    [
     1796563544,
     4589,
@@ -11220,14 +11315,14 @@
     1796564653,
     4589,
     5.827e-06
+   ],
+   [
+    1796564716,
+    4589,
+    5.827e-06
    ]
   ],
   "solana:GfCYBjm53ccUbyyDUqWTQc2idTsjM1EQCPPYUiR3pump": [
-   [
-    1796563483,
-    13139,
-    4.459e-05
-   ],
    [
     1796563544,
     13151,
@@ -11322,14 +11417,14 @@
     1796564653,
     12926,
     4.376e-05
+   ],
+   [
+    1796564716,
+    13065,
+    4.47e-05
    ]
   ],
   "solana:3myXXRG81P5qbUjmL3QqH9JqB5PxBXKWcQ9LRNz96TqS": [
-   [
-    1796563483,
-    0,
-    5.704e-06
-   ],
    [
     1796563544,
     0,
@@ -11422,17 +11517,17 @@
    ],
    [
     1796564653,
+    0,
+    5.578e-06
+   ],
+   [
+    1796564716,
     0,
     5.578e-06
    ]
   ],
   "solana:55kQE7ZNTxrGA6AW6rUGhYw2am2GTrb7UgLoi3mrmars": [
    [
-    1796563483,
-    2568,
-    2.224e-07
-   ],
-   [
     1796563544,
     2568,
     2.224e-07
@@ -11524,17 +11619,17 @@
    ],
    [
     1796564653,
+    2568,
+    2.224e-07
+   ],
+   [
+    1796564716,
     2568,
     2.224e-07
    ]
   ],
   "solana:C513thmurABUVwFrV4p8Z329NmdYUx8QRuZZbQyWpump": [
    [
-    1796563483,
-    0,
-    2.878e-06
-   ],
-   [
     1796563544,
     0,
     2.878e-06
@@ -11626,17 +11721,17 @@
    ],
    [
     1796564653,
+    0,
+    2.878e-06
+   ],
+   [
+    1796564716,
     0,
     2.878e-06
    ]
   ],
   "solana:3myTmnz8aNNuqebrrB5DSJrkYLPGfibGRwnH54Bv4hUC": [
    [
-    1796563483,
-    7904,
-    1.58e-05
-   ],
-   [
     1796563544,
     7904,
     1.58e-05
@@ -11730,14 +11825,14 @@
     1796564653,
     7741,
     1.538e-05
+   ],
+   [
+    1796564716,
+    7741,
+    1.538e-05
    ]
   ],
   "solana:AUjM4bZpYBCSzsT4gLJUHfh61PJ4HnJXhCTenc15pump": [
-   [
-    1796563483,
-    12541,
-    3.669e-05
-   ],
    [
     1796563544,
     12541,
@@ -11832,14 +11927,14 @@
     1796564653,
     12623,
     3.719e-05
+   ],
+   [
+    1796564716,
+    12515,
+    3.708e-05
    ]
   ],
   "solana:CmesU36CBVKtbwyEz3geQJ86wwsqgcFXs6YdrE4upump": [
-   [
-    1796563483,
-    0,
-    3.67e-06
-   ],
    [
     1796563544,
     0,
@@ -11932,17 +12027,17 @@
    ],
    [
     1796564653,
+    0,
+    3.744e-06
+   ],
+   [
+    1796564716,
     0,
     3.744e-06
    ]
   ],
   "solana:DrEYUU74vCUVTp5pGAH35nti7JYwyGgYgzyZgQGjpump": [
    [
-    1796563483,
-    0,
-    2.311e-06
-   ],
-   [
     1796563544,
     0,
     2.311e-06
@@ -12036,14 +12131,14 @@
     1796564653,
     0,
     2.311e-06
+   ],
+   [
+    1796564716,
+    0,
+    2.311e-06
    ]
   ],
   "solana:69PtxdxaN7DdAttdAqkXJt2goCwMnzWLdyG4FLeGpump": [
-   [
-    1796563483,
-    4738,
-    7.937e-06
-   ],
    [
     1796563544,
     4738,
@@ -12138,14 +12233,14 @@
     1796564653,
     5032,
     8.746e-06
+   ],
+   [
+    1796564716,
+    5108,
+    8.965e-06
    ]
   ],
   "solana:5PTFPWpfgmwKNZvDBdLXGLH86j2HSyCq7fkA7wh4pump": [
-   [
-    1796563483,
-    0,
-    1.86e-06
-   ],
    [
     1796563544,
     0,
@@ -12240,14 +12335,14 @@
     1796564653,
     0,
     1.86e-06
+   ],
+   [
+    1796564716,
+    0,
+    1.86e-06
    ]
   ],
   "solana:So11111111111111111111111111111111111111112": [
-   [
-    1796563483,
-    14058076,
-    61.029
-   ],
    [
     1796563544,
     14071914,
@@ -12342,14 +12437,14 @@
     1796564653,
     13929482,
     60.29
+   ],
+   [
+    1796564716,
+    13920107,
+    60.28
    ]
   ],
   "solana:JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN": [
-   [
-    1796563483,
-    423836,
-    0.2088
-   ],
    [
     1796563544,
     423883,
@@ -12444,14 +12539,14 @@
     1796564653,
     418598,
     0.2072
+   ],
+   [
+    1796564716,
+    418742,
+    0.2074
    ]
   ],
   "bsc:0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9": [
-   [
-    1796563483,
-    6317,
-    3.17
-   ],
    [
     1796563544,
     6304,
@@ -12546,14 +12641,14 @@
     1796564653,
     6292,
     3.15
+   ],
+   [
+    1796564716,
+    6292,
+    3.15
    ]
   ],
   "bsc:0x3b4de3c7855c03bb9f50ea252cd2c9fa1125ab07": [
-   [
-    1796563483,
-    1092672,
-    0.02483
-   ],
    [
     1796563544,
     1091389,
@@ -12648,14 +12743,14 @@
     1796564653,
     1075926,
     0.02438
+   ],
+   [
+    1796564716,
+    1074602,
+    0.02434
    ]
   ],
   "bsc:0x7ec43cf65f1663f820427c62a5780b8f2e25593a": [
-   [
-    1796563483,
-    42929,
-    0.01821
-   ],
    [
     1796563544,
     42929,
@@ -12750,14 +12845,14 @@
     1796564653,
     42929,
     0.01821
+   ],
+   [
+    1796564716,
+    42929,
+    0.01821
    ]
   ],
   "bsc:0xaa036928c9c0df07d525b55ea8ee690bb5a628c1": [
-   [
-    1796563483,
-    129221,
-    0.4995
-   ],
    [
     1796563544,
     128844,
@@ -12852,14 +12947,14 @@
     1796564653,
     129813,
     0.5044
+   ],
+   [
+    1796564716,
+    130256,
+    0.5083
    ]
   ],
   "bsc:0xda7ad9dea9397cffddae2f8a052b82f1484252b3": [
-   [
-    1796563483,
-    132769,
-    0.5
-   ],
    [
     1796563544,
     132622,
@@ -12954,14 +13049,14 @@
     1796564653,
     132773,
     0.4995
+   ],
+   [
+    1796564716,
+    132731,
+    0.4988
    ]
   ],
   "bsc:0xcae117ca6bc8a341d2e7207f30e180f0e5618b9d": [
-   [
-    1796563483,
-    58208083,
-    6.33
-   ],
    [
     1796563544,
     58207492,
@@ -13056,14 +13151,14 @@
     1796564653,
     58183286,
     6.32
+   ],
+   [
+    1796564716,
+    58186614,
+    6.32
    ]
   ],
   "bsc:0x2c3a8ee94ddd97244a93bc48298f97d2c412f7db": [
-   [
-    1796563483,
-    239526,
-    0.0005084
-   ],
    [
     1796563544,
     238781,
@@ -13158,14 +13253,14 @@
     1796564653,
     236381,
     0.0005017
+   ],
+   [
+    1796564716,
+    236647,
+    0.000503
    ]
   ],
   "bsc:0x3d4f0513e8a29669b960f9dbca61861548a9a760": [
-   [
-    1796563483,
-    2439304,
-    0.00417
-   ],
    [
     1796563544,
     2435140,
@@ -13260,14 +13355,14 @@
     1796564653,
     2407168,
     0.004115
+   ],
+   [
+    1796564716,
+    2405269,
+    0.004112
    ]
   ],
   "bsc:0x55f894413ffedef2343ed2946dd2a5eeaf227777": [
-   [
-    1796563483,
-    10765,
-    1.855e-05
-   ],
    [
     1796563544,
     10765,
@@ -13362,14 +13457,14 @@
     1796564653,
     10640,
     1.837e-05
+   ],
+   [
+    1796564716,
+    10640,
+    1.837e-05
    ]
   ],
   "bsc:0x500a02a20b0b0a3f3efccfc0559543f5743bd1c4": [
-   [
-    1796563483,
-    4001042,
-    0.8598
-   ],
    [
     1796563544,
     4006221,
@@ -13464,14 +13559,14 @@
     1796564653,
     4087592,
     0.8799
+   ],
+   [
+    1796564716,
+    4084467,
+    0.8792
    ]
   ],
   "bsc:0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c": [
-   [
-    1796563483,
-    6612991,
-    455.12
-   ],
    [
     1796563544,
     6612515,
@@ -13566,14 +13661,14 @@
     1796564653,
     6522529,
     449.29
+   ],
+   [
+    1796564716,
+    6530956,
+    449.93
    ]
   ],
   "bsc:0x7130d2A12B9BCbFAe4f2634d864A1Ee1Ce3Ead9c": [
-   [
-    1796563483,
-    1475989,
-    46637.88
-   ],
    [
     1796563544,
     1481022,
@@ -13668,14 +13763,14 @@
     1796564653,
     1462519,
     45945.88
+   ],
+   [
+    1796564716,
+    1461400,
+    45910.75
    ]
   ],
   "ethereum:0xa038a26bf960451b8ce75ec4c92013c6307f8e4e": [
-   [
-    1796563483,
-    434444,
-    1.28
-   ],
    [
     1796563544,
     434444,
@@ -13770,14 +13865,14 @@
     1796564653,
     434217,
     1.28
+   ],
+   [
+    1796564716,
+    434217,
+    1.28
    ]
   ],
   "ethereum:0xe0f63a424a4439cbe457d80e4f4b51ad25b2c56c": [
-   [
-    1796563483,
-    6894808,
-    0.2418
-   ],
    [
     1796563544,
     6885877,
@@ -13872,14 +13967,14 @@
     1796564653,
     6820878,
     0.2401
+   ],
+   [
+    1796564716,
+    6820878,
+    0.2401
    ]
   ],
   "ethereum:0x45804880de22913dafe09f4980848ece6ecbaf78": [
-   [
-    1796563483,
-    1977537,
-    3756.45
-   ],
    [
     1796563544,
     1977537,
@@ -13974,14 +14069,14 @@
     1796564653,
     1977153,
     3755.53
+   ],
+   [
+    1796564716,
+    1978894,
+    3759.65
    ]
   ],
   "ethereum:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2": [
-   [
-    1796563483,
-    53160723,
-    1428.85
-   ],
    [
     1796563544,
     53142755,
@@ -14076,14 +14171,14 @@
     1796564653,
     52704832,
     1414.45
+   ],
+   [
+    1796564716,
+    52704157,
+    1414.43
    ]
   ],
   "ethereum:0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599": [
-   [
-    1796563483,
-    16749119,
-    46562.11
-   ],
    [
     1796563544,
     16737060,
@@ -14178,14 +14273,14 @@
     1796564653,
     16537241,
     45861.6
+   ],
+   [
+    1796564716,
+    16561930,
+    45930.22
    ]
   ],
   "base:0x07b3d902783c3c12b077508c3b5c00113d1291d0": [
-   [
-    1796563483,
-    682947,
-    0.01294
-   ],
    [
     1796563544,
     683472,
@@ -14280,14 +14375,14 @@
     1796564653,
     674980,
     0.0128
+   ],
+   [
+    1796564716,
+    675867,
+    0.01283
    ]
   ],
   "base:0x311935cd80b76769bf2ecc9d8ab7635b2139cf82": [
-   [
-    1796563483,
-    204625,
-    61.039
-   ],
    [
     1796563544,
     204592,
@@ -14382,14 +14477,14 @@
     1796564653,
     203464,
     60.3
+   ],
+   [
+    1796564716,
+    203531,
+    60.35
    ]
   ],
   "base:0x940181a94a35a4569e4529a3cdfb74e38fd98631": [
-   [
-    1796563483,
-    2413205,
-    0.3306
-   ],
    [
     1796563544,
     2412772,
@@ -14484,14 +14579,14 @@
     1796564653,
     2399170,
     0.3268
+   ],
+   [
+    1796564716,
+    2399170,
+    0.3268
    ]
   ],
   "base:0x3ec2156d4c0a9cbdab4a016633b7bcf6a8d68ea2": [
-   [
-    1796563483,
-    702098,
-    7.299e-05
-   ],
    [
     1796563544,
     702098,
@@ -14586,14 +14681,14 @@
     1796564653,
     695394,
     7.244e-05
+   ],
+   [
+    1796564716,
+    693622,
+    7.226e-05
    ]
   ],
   "base:0xacfe6019ed1a7dc6f7b508c02d1b04ec88cc21bf": [
-   [
-    1796563483,
-    6268114,
-    23.78
-   ],
    [
     1796563544,
     6268114,
@@ -14688,14 +14783,14 @@
     1796564653,
     6201314,
     23.57
+   ],
+   [
+    1796564716,
+    6213029,
+    23.61
    ]
   ],
   "base:0xc0634090f2fe6c6d75e61be2b949464abb498973": [
-   [
-    1796563483,
-    2120420,
-    0.03342
-   ],
    [
     1796563544,
     2120420,
@@ -14790,14 +14885,14 @@
     1796564653,
     2078346,
     0.03271
+   ],
+   [
+    1796564716,
+    2078346,
+    0.03271
    ]
   ],
   "base:0xb20000000000000000000078ee7ce2fe4908108c": [
-   [
-    1796563483,
-    1837119,
-    135.42
-   ],
    [
     1796563544,
     1836798,
@@ -14892,14 +14987,14 @@
     1796564653,
     1828136,
     135.032
+   ],
+   [
+    1796564716,
+    1822658,
+    134.99
    ]
   ],
   "base:0xed664536023d8e4b1640c394777d34abaff1df8f": [
-   [
-    1796563483,
-    2557951,
-    0.3001
-   ],
    [
     1796563544,
     2557951,
@@ -14994,14 +15089,14 @@
     1796564653,
     2554819,
     0.2997
+   ],
+   [
+    1796564716,
+    2554819,
+    0.2997
    ]
   ],
   "base:0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22": [
-   [
-    1796563483,
-    1148033,
-    1632.58
-   ],
    [
     1796563544,
     1148033,
@@ -15096,14 +15191,14 @@
     1796564653,
     1072282,
     1609.15
+   ],
+   [
+    1796564716,
+    1072283,
+    1609.16
    ]
   ],
   "base:0x4200000000000000000000000000000000000006": [
-   [
-    1796563483,
-    2384906,
-    1428.79
-   ],
    [
     1796563544,
     2385015,
@@ -15198,14 +15293,14 @@
     1796564653,
     2361571,
     1413.62
+   ],
+   [
+    1796564716,
+    2363406,
+    1414.83
    ]
   ],
   "solana:5pw5jABqGauY2eM34yij1UxvX2r1HGtkqyWRuZF9pump": [
-   [
-    1796563483,
-    28078,
-    0.0001818
-   ],
    [
     1796563544,
     28331,
@@ -15300,14 +15395,14 @@
     1796564653,
     29302,
     0.0001999
+   ],
+   [
+    1796564716,
+    28419,
+    0.0001884
    ]
   ],
   "solana:9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump": [
-   [
-    1796563483,
-    3714488,
-    0.05924
-   ],
    [
     1796563544,
     3714488,
@@ -15402,14 +15497,14 @@
     1796564653,
     3659775,
     0.05828
+   ],
+   [
+    1796564716,
+    3659775,
+    0.05828
    ]
   ],
   "solana:Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": [
-   [
-    1796563483,
-    2330681,
-    0.0827
-   ],
    [
     1796563544,
     2329049,
@@ -15504,14 +15599,14 @@
     1796564653,
     2291438,
     0.08101
+   ],
+   [
+    1796564716,
+    2291438,
+    0.08101
    ]
   ],
   "ethereum:0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9": [
-   [
-    1796563483,
-    287210,
-    83.38
-   ],
    [
     1796563544,
     286904,
@@ -15606,14 +15701,14 @@
     1796564653,
     283636,
     82.35
+   ],
+   [
+    1796564716,
+    283636,
+    82.35
    ]
   ],
   "arbitrum:0xec70dcb4a1efa46b8f2d97c310c9c4790ba5ffa8": [
-   [
-    1796563483,
-    35265,
-    1653.09
-   ],
    [
     1796563544,
     35265,
@@ -15708,14 +15803,14 @@
     1796564653,
     34441,
     1616.076
+   ],
+   [
+    1796564716,
+    34441,
+    1616.076
    ]
   ],
   "solana:CqsfiKuJmC3TFFgM4uN3frQ6cphP2TMP5yXUbHpipump": [
-   [
-    1796563483,
-    131278,
-    0.003443
-   ],
    [
     1796563544,
     132099,
@@ -15810,14 +15905,14 @@
     1796564653,
     137525,
     0.00383
+   ],
+   [
+    1796564716,
+    138525,
+    0.003885
    ]
   ],
   "ethereum:0x72dfb2e44f59c5ad2bafe84314e5b99a7cd5075e": [
-   [
-    1796563483,
-    5173798,
-    46535.23
-   ],
    [
     1796563544,
     5173364,
@@ -15912,14 +16007,14 @@
     1796564653,
     5129787,
     45883.094
+   ],
+   [
+    1796564716,
+    5130580,
+    45894.76
    ]
   ],
   "ethereum:0x6982508145454ce325ddbe47a25d4ec3d2311933": [
-   [
-    1796563483,
-    21262685,
-    3.485e-06
-   ],
    [
     1796563544,
     21243943,
@@ -16014,14 +16109,14 @@
     1796564653,
     21040264,
     3.461e-06
+   ],
+   [
+    1796564716,
+    21040264,
+    3.461e-06
    ]
   ],
   "ethereum:0x26c8afbbfe1ebaca03c2bb082e69d0476bffe099": [
-   [
-    1796563483,
-    113665,
-    0.1298
-   ],
    [
     1796563544,
     113665,
@@ -16116,14 +16211,14 @@
     1796564653,
     113408,
     0.1295
+   ],
+   [
+    1796564716,
+    113408,
+    0.1295
    ]
   ],
   "bsc:0xd98438889ae7364c7e2a3540547fad042fb24642": [
-   [
-    1796563483,
-    224923,
-    0.09362
-   ],
    [
     1796563544,
     224923,
@@ -16218,14 +16313,14 @@
     1796564653,
     223049,
     0.09284
+   ],
+   [
+    1796564716,
+    223049,
+    0.09284
    ]
   ],
   "ethereum:0xae7ab96520de3a18e5e111b5eaab095312d7fe84": [
-   [
-    1796563483,
-    53080330,
-    1429.21
-   ],
    [
     1796563544,
     53080330,
@@ -16318,17 +16413,17 @@
    ],
    [
     1796564653,
+    52902857,
+    1424.52
+   ],
+   [
+    1796564716,
     52902857,
     1424.52
    ]
   ],
   "ethereum:0x8ed97a637a790be1feff5e888d43629dc05408f6": [
    [
-    1796563483,
-    2540449,
-    0.009355
-   ],
-   [
     1796563544,
     2540449,
     0.009355
@@ -16422,14 +16517,14 @@
     1796564653,
     2508925,
     0.009239
+   ],
+   [
+    1796564716,
+    2508925,
+    0.009239
    ]
   ],
   "ethereum:0x99194c790dd6de7d959b98c919b884e995dbfd6f": [
-   [
-    1796563483,
-    206087,
-    0.007524
-   ],
    [
     1796563544,
     206494,
@@ -16524,14 +16619,14 @@
     1796564653,
     201190,
     0.00727
+   ],
+   [
+    1796564716,
+    203194,
+    0.007393
    ]
   ],
   "arbitrum:0x5979d7b546e38e414f7e9822514be443a4800529": [
-   [
-    1796563483,
-    518760,
-    1785.005
-   ],
    [
     1796563544,
     517486,
@@ -16626,14 +16721,14 @@
     1796564653,
     510689,
     1757.23
+   ],
+   [
+    1796564716,
+    510689,
+    1757.23
    ]
   ],
   "arbitrum:0x0c1c1c109fe34733fca54b82d7b46b75cfb71f6e": [
-   [
-    1796563483,
-    1029328,
-    0.01937
-   ],
    [
     1796563544,
     1028908,
@@ -16728,14 +16823,14 @@
     1796564653,
     1030014,
     0.01939
+   ],
+   [
+    1796564716,
+    1029827,
+    0.01939
    ]
   ],
   "arbitrum:0xfc5a1a6eb076a2c7ad06ed22c90d7e710e35ad0a": [
-   [
-    1796563483,
-    214597,
-    6.45
-   ],
    [
     1796563544,
     214597,
@@ -16830,14 +16925,14 @@
     1796564653,
     214597,
     6.45
+   ],
+   [
+    1796564716,
+    214597,
+    6.45
    ]
   ],
   "arbitrum:0x9623063377ad1b27544c965ccd7342f7ea7e88c7": [
-   [
-    1796563483,
-    276060,
-    0.01501
-   ],
    [
     1796563544,
     276060,
@@ -16932,14 +17027,14 @@
     1796564653,
     273194,
     0.01487
+   ],
+   [
+    1796564716,
+    273194,
+    0.01487
    ]
   ],
   "arbitrum:0x2f2a2543b76a4166549f7aab2e75bef0aefc5b0f": [
-   [
-    1796563483,
-    14792622,
-    46499.85
-   ],
    [
     1796563544,
     14767547,
@@ -17034,14 +17129,14 @@
     1796564653,
     14573009,
     45767.22
+   ],
+   [
+    1796564716,
+    14573009,
+    45767.22
    ]
   ],
   "arbitrum:0x912ce59144191c1204e64559fe8253a0e49e6548": [
-   [
-    1796563483,
-    1448467,
-    0.1165
-   ],
    [
     1796563544,
     1447861,
@@ -17136,14 +17231,14 @@
     1796564653,
     1441262,
     0.1167
+   ],
+   [
+    1796564716,
+    1440955,
+    0.1166
    ]
   ],
   "arbitrum:0xf97f4df75117a78c1a5a0dbb814af92458539fb4": [
-   [
-    1796563483,
-    162231,
-    7.51
-   ],
    [
     1796563544,
     162231,
@@ -17238,14 +17333,14 @@
     1796564653,
     160178,
     7.4
+   ],
+   [
+    1796564716,
+    160262,
+    7.41
    ]
   ],
   "solana:B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump": [
-   [
-    1796563483,
-    64556,
-    0.0003349
-   ],
    [
     1796563544,
     64515,
@@ -17340,14 +17435,14 @@
     1796564653,
     63338,
     0.000327
+   ],
+   [
+    1796564716,
+    63647,
+    0.0003307
    ]
   ],
   "solana:5xpFkGq6bQ7YdBu55UNcqv75XUH3KMA5FqqtMgSupump": [
-   [
-    1796563483,
-    25676,
-    0.0001213
-   ],
    [
     1796563544,
     25638,
@@ -17442,14 +17537,14 @@
     1796564653,
     21444,
     8.663e-05
+   ],
+   [
+    1796564716,
+    20791,
+    8.162e-05
    ]
   ],
   "solana:7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump": [
-   [
-    1796563483,
-    108724,
-    0.0008458
-   ],
    [
     1796563544,
     109437,
@@ -17544,14 +17639,14 @@
     1796564653,
     108478,
     0.0008547
+   ],
+   [
+    1796564716,
+    107286,
+    0.0008362
    ]
   ],
   "solana:9AvytnUKsLxPxFHFqS6VLxaxt5p6BhYNr53SD2Chpump": [
-   [
-    1796563483,
-    170600,
-    0.0007793
-   ],
    [
     1796563544,
     170600,
@@ -17646,14 +17741,14 @@
     1796564653,
     170010,
     0.0007798
+   ],
+   [
+    1796564716,
+    168170,
+    0.0007743
    ]
   ],
   "solana:9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump": [
-   [
-    1796563483,
-    665140,
-    0.01623
-   ],
    [
     1796563544,
     667056,
@@ -17748,14 +17843,14 @@
     1796564653,
     650772,
     0.01574
+   ],
+   [
+    1796564716,
+    650031,
+    0.01574
    ]
   ],
   "solana:Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": [
-   [
-    1796563483,
-    1153284,
-    0.02059
-   ],
    [
     1796563544,
     1153358,
@@ -17850,14 +17945,14 @@
     1796564653,
     1131215,
     0.02007
+   ],
+   [
+    1796564716,
+    1125730,
+    0.01992
    ]
   ],
   "solana:HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump": [
-   [
-    1796563483,
-    40348,
-    0.0003007
-   ],
    [
     1796563544,
     40348,
@@ -17952,14 +18047,14 @@
     1796564653,
     40041,
     0.0003
+   ],
+   [
+    1796564716,
+    40588,
+    0.0003086
    ]
   ],
   "solana:Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump": [
-   [
-    1796563483,
-    1227149,
-    0.01801
-   ],
    [
     1796563544,
     1229036,
@@ -18054,14 +18149,14 @@
     1796564653,
     1214953,
     0.01793
+   ],
+   [
+    1796564716,
+    1218007,
+    0.01802
    ]
   ],
   "solana:pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn": [
-   [
-    1796563483,
-    17366387,
-    0.00232
-   ],
    [
     1796563544,
     17366323,
@@ -18156,14 +18251,14 @@
     1796564653,
     17249511,
     0.002289
+   ],
+   [
+    1796564716,
+    17319728,
+    0.002308
    ]
   ],
   "solana:38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump": [
-   [
-    1796563483,
-    33886,
-    0.0001357
-   ],
    [
     1796563544,
     33871,
@@ -18258,14 +18353,14 @@
     1796564653,
     33716,
     0.0001363
+   ],
+   [
+    1796564716,
+    34105,
+    0.0001394
    ]
   ],
   "solana:2z2dXiCVk4e6Y7zE7bNZhTBQK66AsUF2SqXqVko9pump": [
-   [
-    1796563483,
-    1433,
-    1.297e-06
-   ],
    [
     1796563544,
     1433,
@@ -18358,17 +18453,17 @@
    ],
    [
     1796564653,
+    1463,
+    1.329e-06
+   ],
+   [
+    1796564716,
     1463,
     1.329e-06
    ]
   ],
   "solana:9593dFjsLKKRAaz4LX1eK2DDEgrzfu3idb6yvMysD6A1": [
    [
-    1796563483,
-    2050317,
-    0.002255
-   ],
-   [
     1796563544,
     2050317,
     0.002255
@@ -18460,17 +18555,17 @@
    ],
    [
     1796564653,
+    2050317,
+    0.002255
+   ],
+   [
+    1796564716,
     2050317,
     0.002255
    ]
   ],
   "solana:A27uy1QD9wbag7wuqNFdFrgVfuMcZJXnAeAtTU7jgd1C": [
    [
-    1796563483,
-    20836630,
-    0.005209
-   ],
-   [
     1796563544,
     20836630,
     0.005209
@@ -18564,14 +18659,14 @@
     1796564653,
     20836630,
     0.005209
+   ],
+   [
+    1796564716,
+    20836630,
+    0.005209
    ]
   ],
   "solana:CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp": [
-   [
-    1796563483,
-    2699207,
-    0.1363
-   ],
    [
     1796563544,
     2698115,
@@ -18666,14 +18761,14 @@
     1796564653,
     2682835,
     0.1351
+   ],
+   [
+    1796564716,
+    2679233,
+    0.1348
    ]
   ],
   "solana:y1AZt42vceCmStjW4zetK3VoNarC1VxJ5iDjpiupump": [
-   [
-    1796563483,
-    384712,
-    0.01068
-   ],
    [
     1796563544,
     384712,
@@ -18768,14 +18863,14 @@
     1796564653,
     381801,
     0.01069
+   ],
+   [
+    1796564716,
+    381801,
+    0.01069
    ]
   ],
   "solana:63LfDmNb3MQ8mw9MtZ2To9bEA2M71kZUUGq5tiJxcqj9": [
-   [
-    1796563483,
-    945582,
-    0.001198
-   ],
    [
     1796563544,
     945141,
@@ -18870,14 +18965,14 @@
     1796564653,
     934135,
     0.001185
+   ],
+   [
+    1796564716,
+    934135,
+    0.001185
    ]
   ],
   "solana:6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump": [
-   [
-    1796563483,
-    1221814,
-    0.007329
-   ],
    [
     1796563544,
     1221814,
@@ -18972,14 +19067,14 @@
     1796564653,
     1189353,
     0.0071
+   ],
+   [
+    1796564716,
+    1189403,
+    0.007101
    ]
   ],
   "solana:7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr": [
-   [
-    1796563483,
-    2024243,
-    0.02477
-   ],
    [
     1796563544,
     2025194,
@@ -19074,14 +19169,14 @@
     1796564653,
     1996865,
     0.02443
+   ],
+   [
+    1796564716,
+    1993820,
+    0.0244
    ]
   ],
   "solana:ApZuxdpzMrbEYTGEzeY9afh5pj9d6qPRJCTgQYiipbKg": [
-   [
-    1796563483,
-    227375,
-    0.00077
-   ],
    [
     1796563544,
     227375,
@@ -19176,14 +19271,14 @@
     1796564653,
     227077,
     0.000769
+   ],
+   [
+    1796564716,
+    227077,
+    0.000769
    ]
   ],
   "solana:Dfh5DzRgSvvCFDoYc2ciTkMrbDfRKybA4SoFbPmApump": [
-   [
-    1796563483,
-    2276713,
-    0.009555
-   ],
    [
     1796563544,
     2276713,
@@ -19278,14 +19373,14 @@
     1796564653,
     2253705,
     0.009513
+   ],
+   [
+    1796564716,
+    2255917,
+    0.009532
    ]
   ],
   "solana:8ZHE4ow1a2jjxuoMfyExuNamQNALv5ekZhsBn5nMDf5e": [
-   [
-    1796563483,
-    196545,
-    0.001943
-   ],
    [
     1796563544,
     196545,
@@ -19380,14 +19475,14 @@
     1796564653,
     196545,
     0.001943
+   ],
+   [
+    1796564716,
+    196545,
+    0.001943
    ]
   ],
   "solana:CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump": [
-   [
-    1796563483,
-    939618,
-    0.009929
-   ],
    [
     1796563544,
     939618,
@@ -19482,14 +19577,14 @@
     1796564653,
     927308,
     0.009801
+   ],
+   [
+    1796564716,
+    927308,
+    0.009801
    ]
   ],
   "solana:4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R": [
-   [
-    1796563483,
-    1166203,
-    1.24
-   ],
    [
     1796563544,
     1166411,
@@ -19584,14 +19679,14 @@
     1796564653,
     1149768,
     1.24
+   ],
+   [
+    1796564716,
+    1150048,
+    1.24
    ]
   ],
   "solana:74SBV4zDXxTRgv1pEMoECskKBkZHc2yGPnc7GYVepump": [
-   [
-    1796563483,
-    986108,
-    0.005656
-   ],
    [
     1796563544,
     986108,
@@ -19686,14 +19781,14 @@
     1796564653,
     967240,
     0.005529
+   ],
+   [
+    1796564716,
+    968953,
+    0.005549
    ]
   ],
   "solana:43VWkd99HjqkhFTZbWBpMpRhjG469nWa7x7uEsgSH7We": [
-   [
-    1796563483,
-    147156,
-    2.097
-   ],
    [
     1796563544,
     147156,
@@ -19788,14 +19883,14 @@
     1796564653,
     144310,
     2.053
+   ],
+   [
+    1796564716,
+    144310,
+    2.053
    ]
   ],
   "solana:Bv1a7cEj5aRnJQhMw4kRQqAFesMSd5LwcDnUzq52BMmr": [
-   [
-    1796563483,
-    181327,
-    0.001265
-   ],
    [
     1796563544,
     181327,
@@ -19890,14 +19985,14 @@
     1796564653,
     177167,
     0.001223
+   ],
+   [
+    1796564716,
+    177167,
+    0.001223
    ]
   ],
   "solana:AUuCEHQ7sm2i5GmaHrpE961voWcTY8U6mgrkhcV7pump": [
-   [
-    1796563483,
-    176696,
-    0.003066
-   ],
    [
     1796563544,
     176651,
@@ -19992,14 +20087,14 @@
     1796564653,
     177074,
     0.00312
+   ],
+   [
+    1796564716,
+    177175,
+    0.00313
    ]
   ],
   "solana:65iH8k736QNhuUHm1tt8X7yJXpJ517HPPq8BrVdwring": [
-   [
-    1796563483,
-    129583,
-    0.001953
-   ],
    [
     1796563544,
     212039,
@@ -20094,14 +20189,14 @@
     1796564653,
     211749,
     0.002009
+   ],
+   [
+    1796564716,
+    211749,
+    0.002009
    ]
   ],
   "solana:B2HU7PEkoKmhkMhfZa5tFN3YJdwLeLq6Fg85saoo111": [
-   [
-    1796563483,
-    69232,
-    0.0007171
-   ],
    [
     1796563544,
     69232,
@@ -20196,14 +20291,14 @@
     1796564653,
     68665,
     0.0007077
+   ],
+   [
+    1796564716,
+    68665,
+    0.0007077
    ]
   ],
   "solana:FjPKUGnF5zBpdEv18gT8FJCtxh3MKrFkoeYekgYr1win": [
-   [
-    1796563483,
-    696976,
-    0.03427
-   ],
    [
     1796563544,
     696976,
@@ -20298,14 +20393,14 @@
     1796564653,
     684181,
     0.03347
+   ],
+   [
+    1796564716,
+    683813,
+    0.0334
    ]
   ],
   "solana:68Nq68CrtLVpyvK5Un7UADiNczaGf39hBbj3diRsYj6D": [
-   [
-    1796563483,
-    225283,
-    0.0005876
-   ],
    [
     1796563544,
     225283,
@@ -20398,17 +20493,17 @@
    ],
    [
     1796564653,
+    224227,
+    0.0005849
+   ],
+   [
+    1796564716,
     224227,
     0.0005849
    ]
   ],
   "solana:9VY2rDbtsBmTsBxoRF8hWSEUKGqnoQoe9V6W3JnjNgfm": [
    [
-    1796563483,
-    43633,
-    0.0001199
-   ],
-   [
     1796563544,
     43633,
     0.0001199
@@ -20500,17 +20595,17 @@
    ],
    [
     1796564653,
+    43633,
+    0.0001199
+   ],
+   [
+    1796564716,
     43633,
     0.0001199
    ]
   ],
   "solana:1zJX5gRnjLgmTpq5sVwkq69mNDQkCemqoasyjaPW6jm": [
    [
-    1796563483,
-    408677,
-    0.01157
-   ],
-   [
     1796563544,
     402364,
     0.01139
@@ -20604,14 +20699,14 @@
     1796564653,
     399525,
     0.0113
+   ],
+   [
+    1796564716,
+    399525,
+    0.0113
    ]
   ],
   "solana:BPxxfRCXkUVhig4HS1Lh7kZqV6SPJhzfEk4x6fVBjPCy": [
-   [
-    1796563483,
-    880239,
-    0.6399
-   ],
    [
     1796563544,
     880239,
@@ -20706,14 +20801,14 @@
     1796564653,
     874701,
     0.6337
+   ],
+   [
+    1796564716,
+    874701,
+    0.6337
    ]
   ],
   "solana:oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp": [
-   [
-    1796563483,
-    209894,
-    80.091
-   ],
    [
     1796563544,
     209894,
@@ -20808,14 +20903,14 @@
     1796564653,
     207478,
     79.98
+   ],
+   [
+    1796564716,
+    207677,
+    80.3
    ]
   ],
   "solana:3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh": [
-   [
-    1796563483,
-    1245508,
-    46689.97
-   ],
    [
     1796563544,
     1244921,
@@ -20910,14 +21005,14 @@
     1796564653,
     1224389,
     45846.022
+   ],
+   [
+    1796564716,
+    1226169,
+    45830.14
    ]
   ],
   "solana:2tbHkvuJnaG1X2U4VXvKTFsvaoW2cZ2W4iM9ZmdYmoon": [
-   [
-    1796563483,
-    68998,
-    0.00115
-   ],
    [
     1796563544,
     68998,
@@ -21010,17 +21105,17 @@
    ],
    [
     1796564653,
+    68998,
+    0.00115
+   ],
+   [
+    1796564716,
     68998,
     0.00115
    ]
   ],
   "solana:96egraTCizRpzNx4WvMMhPJf7TKS7W5kUHeenmd1XfuN": [
    [
-    1796563483,
-    491790,
-    20.89
-   ],
-   [
     1796563544,
     491790,
     20.89
@@ -21114,14 +21209,14 @@
     1796564653,
     490271,
     20.86
+   ],
+   [
+    1796564716,
+    490271,
+    20.86
    ]
   ],
   "solana:CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu": [
-   [
-    1796563483,
-    401814,
-    0.04743
-   ],
    [
     1796563544,
     401814,
@@ -21216,14 +21311,14 @@
     1796564653,
     400502,
     0.04716
+   ],
+   [
+    1796564716,
+    399989,
+    0.04697
    ]
   ],
   "solana:METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL": [
-   [
-    1796563483,
-    171500,
-    0.1591
-   ],
    [
     1796563544,
     171386,
@@ -21318,14 +21413,14 @@
     1796564653,
     169178,
     0.1571
+   ],
+   [
+    1796564716,
+    169198,
+    0.1571
    ]
   ],
   "solana:TKLSidmLVt3cqGaaodG8tyRzoANfQwoh67AccjmubeZ": [
-   [
-    1796563483,
-    801468,
-    669.97
-   ],
    [
     1796563544,
     801468,
@@ -21418,17 +21513,17 @@
    ],
    [
     1796564653,
+    802931,
+    671.45
+   ],
+   [
+    1796564716,
     802931,
     671.45
    ]
   ],
   "bsc:0xB7C0007ab75350c582d5eAb1862b872B5cF53F0C": [
    [
-    1796563483,
-    61424,
-    0.002916
-   ],
-   [
     1796563544,
     61424,
     0.002916
@@ -21520,17 +21615,17 @@
    ],
    [
     1796564653,
+    61424,
+    0.002916
+   ],
+   [
+    1796564716,
     61424,
     0.002916
    ]
   ],
   "bsc:0x22b4fA9a13A0D303Ad258Ee6D62A6ac60364B0C9": [
    [
-    1796563483,
-    484273,
-    1.45e-07
-   ],
-   [
     1796563544,
     484273,
     1.45e-07
@@ -21622,17 +21717,17 @@
    ],
    [
     1796564653,
+    495257,
+    1.483e-07
+   ],
+   [
+    1796564716,
     495257,
     1.483e-07
    ]
   ],
   "ethereum:0xc49E96b52be500f0085feD21B5d5496cB6ab2734": [
    [
-    1796563483,
-    702500846,
-    0.001708
-   ],
-   [
     1796563544,
     702500846,
     0.001708
@@ -21724,17 +21819,17 @@
    ],
    [
     1796564653,
+    702500846,
+    0.001708
+   ],
+   [
+    1796564716,
     702500846,
     0.001708
    ]
   ],
   "ethereum:0x5dC8ebdeeee63A0987e1827641c934ea12e352f8": [
    [
-    1796563483,
-    506850856,
-    0.002181
-   ],
-   [
     1796563544,
     506850856,
     0.002181
@@ -21826,17 +21921,17 @@
    ],
    [
     1796564653,
+    506850856,
+    0.002181
+   ],
+   [
+    1796564716,
     506850856,
     0.002181
    ]
   ],
   "ethereum:0xf25B075EC87ABf9B7B151d2D516d745202CF9C8F": [
    [
-    1796563483,
-    435449968,
-    0.001898
-   ],
-   [
     1796563544,
     435449968,
     0.001898
@@ -21928,17 +22023,17 @@
    ],
    [
     1796564653,
+    435449968,
+    0.001898
+   ],
+   [
+    1796564716,
     435449968,
     0.001898
    ]
   ],
   "ethereum:0x6112c3509a8a787df576028450febb3786a2274d": [
    [
-    1796563483,
-    65250,
-    0.002989
-   ],
-   [
     1796563544,
     65250,
     0.002989
@@ -22032,14 +22127,14 @@
     1796564653,
     65250,
     0.002989
+   ],
+   [
+    1796564716,
+    65250,
+    0.002989
    ]
   ],
   "solana:ANvsL4A6tJKAXJsPg7XVSHQA7KYmFcpW42jPuhVtpump": [
-   [
-    1796563483,
-    42168,
-    0.0002542
-   ],
    [
     1796563544,
     41838,
@@ -22134,14 +22229,14 @@
     1796564653,
     42278,
     0.0002592
+   ],
+   [
+    1796564716,
+    43499,
+    0.0002739
    ]
   ],
   "solana:HgBRWfYxEfvPhtqkaeymCQtHCrKE46qQ43pKe8HCpump": [
-   [
-    1796563483,
-    633275,
-    0.008356
-   ],
    [
     1796563544,
     633275,
@@ -22236,14 +22331,14 @@
     1796564653,
     624114,
     0.00823
+   ],
+   [
+    1796564716,
+    624114,
+    0.00823
    ]
   ],
   "solana:C8fU5GdfAt5mnw2RK7HE6XJGFNxHpaskZMkXxdm88888": [
-   [
-    1796563483,
-    1786191,
-    0.1616
-   ],
    [
     1796563544,
     1786191,
@@ -22338,14 +22433,14 @@
     1796564653,
     1759036,
     0.1591
+   ],
+   [
+    1796564716,
+    1758730,
+    0.1591
    ]
   ],
   "solana:znv3FZt2HFAvzYf5LxzVyryh3mBXWuTRRng25gEZAjh": [
-   [
-    1796563483,
-    70518,
-    0.0002524
-   ],
    [
     1796563544,
     70518,
@@ -22440,14 +22535,14 @@
     1796564653,
     70518,
     0.0002524
+   ],
+   [
+    1796564716,
+    70518,
+    0.0002524
    ]
   ],
   "arbitrum:0x004b506865409877c9fa29bfb1eba929984b9bbc": [
-   [
-    1796563483,
-    892332,
-    1.001
-   ],
    [
     1796563544,
     892332,
@@ -22542,14 +22637,14 @@
     1796564653,
     892602,
     1.0013
+   ],
+   [
+    1796564716,
+    892602,
+    1.0013
    ]
   ],
   "solana:7xJyitSgMkx9uM9Wxsc5bukhXaeRah7W4LwkL3nWkbH5": [
-   [
-    1796563483,
-    28618,
-    0.0001966
-   ],
    [
     1796563544,
     28664,
@@ -22644,14 +22739,14 @@
     1796564653,
     29966,
     0.0002189
+   ],
+   [
+    1796564716,
+    30782,
+    0.0002308
    ]
   ],
   "solana:BULLENxRbvuwjo4DLBKBbh23cNQ4ZbpDeQKuoVXL7exN": [
-   [
-    1796563483,
-    58516,
-    0.0007564
-   ],
    [
     1796563544,
     58516,
@@ -22746,14 +22841,14 @@
     1796564653,
     58516,
     0.0007564
+   ],
+   [
+    1796564716,
+    58516,
+    0.0007564
    ]
   ],
   "solana:HsRpHQn6VbyMs5b5j5SV6xQ2VvpvvCCzu19GjytVSCoz": [
-   [
-    1796563483,
-    102684,
-    0.06867
-   ],
    [
     1796563544,
     102714,
@@ -22848,14 +22943,14 @@
     1796564653,
     101642,
     0.07003
+   ],
+   [
+    1796564716,
+    101642,
+    0.07003
    ]
   ],
   "base:0x29cc30f9d113b356ce408667aa6433589cecbdca": [
-   [
-    1796563483,
-    582992,
-    0.08995
-   ],
    [
     1796563544,
     583277,
@@ -22950,14 +23045,14 @@
     1796564653,
     581745,
     0.08961
+   ],
+   [
+    1796564716,
+    582311,
+    0.08976
    ]
   ],
   "solana:DfXxGVgxPz2gLP4cya65bLNRVC2WSBXsGCeRYYiDpump": [
-   [
-    1796563483,
-    49702,
-    0.0005375
-   ],
    [
     1796563544,
     49134,
@@ -23052,14 +23147,14 @@
     1796564653,
     46677,
     0.000482
+   ],
+   [
+    1796564716,
+    47083,
+    0.0004902
    ]
   ],
   "solana:4N4DnNo3qpPks9aQCkcWkzoir8tnvT6diS4TnnZibonk": [
-   [
-    1796563483,
-    145070,
-    0.000995
-   ],
    [
     1796563544,
     145070,
@@ -23154,14 +23249,14 @@
     1796564653,
     143100,
     0.0009898
+   ],
+   [
+    1796564716,
+    143100,
+    0.0009898
    ]
   ],
   "solana:H8WTvo3ZXSYHJAcYqzCforbG8coR1FDAX2kHFfqHBAGS": [
-   [
-    1796563483,
-    51247,
-    0.0001408
-   ],
    [
     1796563544,
     51247,
@@ -23256,14 +23351,14 @@
     1796564653,
     51061,
     0.0001403
+   ],
+   [
+    1796564716,
+    51061,
+    0.0001403
    ]
   ],
   "bsc:0x5d3a12c42e5372b2cc3264ab3cdcf660a1555238": [
-   [
-    1796563483,
-    2031066,
-    0.2182
-   ],
    [
     1796563544,
     2030714,
@@ -23358,14 +23453,14 @@
     1796564653,
     2029158,
     0.2173
+   ],
+   [
+    1796564716,
+    2029213,
+    0.2173
    ]
   ],
   "solana:GviMXQYgpdkTZJix1WDUxyhx8z8BoTMGfwWMis27pump": [
-   [
-    1796563483,
-    46122,
-    0.0004503
-   ],
    [
     1796563544,
     46478,
@@ -23460,14 +23555,14 @@
     1796564653,
     48892,
     0.0005117
+   ],
+   [
+    1796564716,
+    49069,
+    0.0005152
    ]
   ],
   "solana:3M6Xw1e86Cs5fZjMEmVRchXxD9w9BJVus2xwidkmpump": [
-   [
-    1796563483,
-    0,
-    1.646e-06
-   ],
    [
     1796563544,
     0,
@@ -23562,14 +23657,14 @@
     1796564653,
     0,
     1.687e-06
+   ],
+   [
+    1796564716,
+    0,
+    1.687e-06
    ]
   ],
   "solana:FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump": [
-   [
-    1796563483,
-    3336510,
-    0.04138
-   ],
    [
     1796563544,
     3337112,
@@ -23664,14 +23759,14 @@
     1796564653,
     3295156,
     0.04098
+   ],
+   [
+    1796564716,
+    3296322,
+    0.04101
    ]
   ],
   "solana:9SSKspvoLhNuBYAUcjCsXPQfWDXtPWTe8XH86rSGpump": [
-   [
-    1796563483,
-    2006,
-    2.2e-06
-   ],
    [
     1796563544,
     2006,
@@ -23764,17 +23859,17 @@
    ],
    [
     1796564653,
+    2006,
+    2.2e-06
+   ],
+   [
+    1796564716,
     2006,
     2.2e-06
    ]
   ],
   "solana:32hJN98faNNz4SaS4LhuQ2CkKHVyBug7RE5a3Wiepump": [
    [
-    1796563483,
-    0,
-    1.638e-06
-   ],
-   [
     1796563544,
     0,
     1.638e-06
@@ -23868,14 +23963,14 @@
     1796564653,
     0,
     1.638e-06
+   ],
+   [
+    1796564716,
+    0,
+    1.638e-06
    ]
   ],
   "solana:Fp4JkqEcKYKBKhb9iMu9NSDeo71HWgq2q9QtXaaKpump": [
-   [
-    1796563483,
-    51287,
-    0.0002732
-   ],
    [
     1796563544,
     51608,
@@ -23970,14 +24065,14 @@
     1796564653,
     50957,
     0.0002744
+   ],
+   [
+    1796564716,
+    50957,
+    0.0002744
    ]
   ],
   "ethereum:0x703286f28AF5488Beb1b7027F5e5387bC2036377": [
-   [
-    1796563483,
-    80500944,
-    0.001341
-   ],
    [
     1796563544,
     80500944,
@@ -24072,14 +24167,14 @@
     1796564653,
     80500944,
     0.001341
+   ],
+   [
+    1796564716,
+    80500944,
+    0.001341
    ]
   ],
   "solana:HwmurLFF9M1YxjMKQPKpnQirvVKTZxgoh9Pdo7H9pump": [
-   [
-    1796563483,
-    40332,
-    0.0003394
-   ],
    [
     1796563544,
     40364,
@@ -24174,14 +24269,14 @@
     1796564653,
     42170,
     0.0003747
+   ],
+   [
+    1796564716,
+    41057,
+    0.0003555
    ]
   ],
   "solana:A8C3xuqscfmyLrte3VmTqrAq8kgMASius9AFNANwpump": [
-   [
-    1796563483,
-    828325,
-    0.002603
-   ],
    [
     1796563544,
     828325,
@@ -24276,14 +24371,14 @@
     1796564653,
     818673,
     0.002576
+   ],
+   [
+    1796564716,
+    818673,
+    0.002576
    ]
   ],
   "bsc:0x000008d2175f9aeaddb2430c26f8a6f73c5a0000": [
-   [
-    1796563483,
-    546146,
-    0.1796
-   ],
    [
     1796563544,
     546146,
@@ -24378,14 +24473,14 @@
     1796564653,
     545854,
     0.1796
+   ],
+   [
+    1796564716,
+    545854,
+    0.1796
    ]
   ],
   "ethereum:0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3": [
-   [
-    1796563483,
-    1011745,
-    0.2328
-   ],
    [
     1796563544,
     1011745,
@@ -24478,17 +24573,17 @@
    ],
    [
     1796564653,
+    1001914,
+    0.2306
+   ],
+   [
+    1796564716,
     1001914,
     0.2306
    ]
   ],
   "solana:F72YwaKcrHrmB8QUhqYbHS7hFHMFeHnpq1sKtmBMpump": [
    [
-    1796563483,
-    1396,
-    1.31e-06
-   ],
-   [
     1796563544,
     1396,
     1.31e-06
@@ -24582,14 +24677,14 @@
     1796564653,
     1386,
     1.3e-06
+   ],
+   [
+    1796564716,
+    1386,
+    1.3e-06
    ]
   ],
   "solana:Gg3xyiEuM6HiAU94utUcVCPFowF5R4Q5fsffJMzApump": [
-   [
-    1796563483,
-    19376,
-    8.269e-05
-   ],
    [
     1796563544,
     19583,
@@ -24684,14 +24779,14 @@
     1796564653,
     19775,
     8.702e-05
+   ],
+   [
+    1796564716,
+    19879,
+    8.787e-05
    ]
   ],
   "base:0x6985884c4392d348587b19cb9eaaf157f13271cd": [
-   [
-    1796563483,
-    137073,
-    0.7098
-   ],
    [
     1796563544,
     137228,
@@ -24786,14 +24881,14 @@
     1796564653,
     141212,
     0.7002
+   ],
+   [
+    1796564716,
+    135542,
+    0.701
    ]
   ],
   "solana:81YswkVmBVYgZAGJWM7oZydhTXJyGN9X5fc6RUkacurv": [
-   [
-    1796563483,
-    0,
-    2.422e-05
-   ],
    [
     1796563544,
     0,
@@ -24886,17 +24981,17 @@
    ],
    [
     1796564653,
+    0,
+    2.422e-05
+   ],
+   [
+    1796564716,
     0,
     2.422e-05
    ]
   ],
   "solana:EvXoDfXUH7MPiry3N8GckdLowTPiXbTg8H654YSCpump": [
    [
-    1796563483,
-    1260,
-    1.211e-06
-   ],
-   [
     1796563544,
     1260,
     1.211e-06
@@ -24988,17 +25083,17 @@
    ],
    [
     1796564653,
+    1260,
+    1.211e-06
+   ],
+   [
+    1796564716,
     1260,
     1.211e-06
    ]
   ],
   "solana:CqFXY3ZCfQLZxV1or1vpbTTPbRaVYNtCtT8TSLXQvC8F": [
    [
-    1796563483,
-    338,
-    0.0002097
-   ],
-   [
     1796563544,
     338,
     0.0002097
@@ -25090,17 +25185,17 @@
    ],
    [
     1796564653,
+    338,
+    0.0002097
+   ],
+   [
+    1796564716,
     338,
     0.0002097
    ]
   ],
   "solana:8sBkmvNB2fxy3neMyFGTxwXLMxXaTDmLvyLVmVtypump": [
    [
-    1796563483,
-    1640,
-    1.707e-06
-   ],
-   [
     1796563544,
     1640,
     1.707e-06
@@ -25194,14 +25289,14 @@
     1796564653,
     1596,
     1.654e-06
+   ],
+   [
+    1796564716,
+    1596,
+    1.654e-06
    ]
   ],
   "base:0x767a739d1a152639e9ea1d8c1bd55fdc5b217d7f": [
-   [
-    1796563483,
-    27146,
-    0.005195
-   ],
    [
     1796563544,
     26976,
@@ -25296,14 +25391,14 @@
     1796564653,
     28454,
     0.005395
+   ],
+   [
+    1796564716,
+    28560,
+    0.005436
    ]
   ],
   "solana:7TMoUAPsi3Zzn1XViWvCLoRhLhii5bf8nDkZJUdFpump": [
-   [
-    1796563483,
-    0,
-    3.848e-06
-   ],
    [
     1796563544,
     0,
@@ -25398,14 +25493,14 @@
     1796564653,
     0,
     3.99e-06
+   ],
+   [
+    1796564716,
+    0,
+    3.99e-06
    ]
   ],
   "bsc:0x5dbde81fce337ff4bcaaee4ca3466c00aecae274": [
-   [
-    1796563483,
-    1387014,
-    0.02656
-   ],
    [
     1796563544,
     1383315,
@@ -25500,14 +25595,14 @@
     1796564653,
     1374469,
     0.02645
+   ],
+   [
+    1796564716,
+    1373501,
+    0.02643
    ]
   ],
   "solana:8jD3UzbyiB4W3uJw2A1DtNonTsgQXLhhJ294DcZFpump": [
-   [
-    1796563483,
-    0,
-    1.901e-06
-   ],
    [
     1796563544,
     0,
@@ -25600,17 +25695,17 @@
    ],
    [
     1796564653,
+    0,
+    1.889e-06
+   ],
+   [
+    1796564716,
     0,
     1.889e-06
    ]
   ],
   "solana:E81j5EQYfeSUAVwJeZioWunR9dRCzemu2xHMw9Jmpump": [
    [
-    1796563483,
-    0,
-    1.024e-05
-   ],
-   [
     1796563544,
     0,
     1.024e-05
@@ -25704,14 +25799,14 @@
     1796564653,
     0,
     1.024e-05
+   ],
+   [
+    1796564716,
+    0,
+    1.024e-05
    ]
   ],
   "ethereum:0x1f9840a85d5af5bf1d1762f925bdaddc4201f984": [
-   [
-    1796563483,
-    1229261,
-    4.011
-   ],
    [
     1796563544,
     1229261,
@@ -25806,14 +25901,14 @@
     1796564653,
     1215931,
     3.97
+   ],
+   [
+    1796564716,
+    1215931,
+    3.97
    ]
   ],
   "solana:5DLMQuAJdQp4sWvPoNqNqLx8uEjWcFBaTLxLDRCBpump": [
-   [
-    1796563483,
-    22387,
-    0.0001171
-   ],
    [
     1796563544,
     22502,
@@ -25908,14 +26003,14 @@
     1796564653,
     24427,
     0.0001395
+   ],
+   [
+    1796564716,
+    24206,
+    0.0001374
    ]
   ],
   "solana:2xHkesAQteG9yz48SDaVAtKdFU6Bvdo9sXS3uQCbpump": [
-   [
-    1796563483,
-    7279,
-    1.549e-05
-   ],
    [
     1796563544,
     7665,
@@ -26010,14 +26105,14 @@
     1796564653,
     7472,
     1.639e-05
+   ],
+   [
+    1796564716,
+    7430,
+    1.625e-05
    ]
   ],
   "bsc:0xDF5eF9d9CC1230286030837736e39971B207492e": [
-   [
-    1796563483,
-    163722,
-    0.02471
-   ],
    [
     1796563544,
     163683,
@@ -26112,14 +26207,14 @@
     1796564653,
     162420,
     0.02427
+   ],
+   [
+    1796564716,
+    171445,
+    0.02703
    ]
   ],
   "solana:HaCBNGr9qRwopKTVp5vdY4ZpL1pPc87wvS9Nsmgkpump": [
-   [
-    1796563483,
-    7734,
-    1.773e-05
-   ],
    [
     1796563544,
     7634,
@@ -26214,14 +26309,14 @@
     1796564653,
     7328,
     1.627e-05
+   ],
+   [
+    1796564716,
+    7328,
+    1.627e-05
    ]
   ],
   "ethereum:0xda5e1988097297dcdc1f90d4dfe7909e847cbef6": [
-   [
-    1796563483,
-    610263,
-    0.007658
-   ],
    [
     1796563544,
     610263,
@@ -26316,14 +26411,14 @@
     1796564653,
     599456,
     0.007498
+   ],
+   [
+    1796564716,
+    599456,
+    0.007498
    ]
   ],
   "solana:7pYXZoSNhNauk7dj3xfeimnkf7bponBh9eB3NNupump": [
-   [
-    1796563483,
-    0,
-    1.746e-05
-   ],
    [
     1796563544,
     0,
@@ -26418,14 +26513,14 @@
     1796564653,
     0,
     1.619e-05
+   ],
+   [
+    1796564716,
+    0,
+    1.651e-05
    ]
   ],
   "solana:GbYzh2wCThAThChQdXjRmV392gxHryhckNxhiDGEpump": [
-   [
-    1796563483,
-    1620,
-    1.673e-06
-   ],
    [
     1796563544,
     1620,
@@ -26518,17 +26613,17 @@
    ],
    [
     1796564653,
+    1541,
+    1.579e-06
+   ],
+   [
+    1796564716,
     1541,
     1.579e-06
    ]
   ],
   "solana:7bShtJ9PviUorQffcUrUaFKAeDCUJ75aiMW1kmVXpump": [
    [
-    1796563483,
-    1938,
-    2.105e-06
-   ],
-   [
     1796563544,
     1938,
     2.105e-06
@@ -26622,14 +26717,14 @@
     1796564653,
     1776,
     1.891e-06
+   ],
+   [
+    1796564716,
+    1776,
+    1.891e-06
    ]
   ],
   "solana:DCgFwoVGQjDLHYvbwUSNar1t31RJMLk6RLzuHFW9pump": [
-   [
-    1796563483,
-    13594,
-    3.733e-05
-   ],
    [
     1796563544,
     13500,
@@ -26724,14 +26819,14 @@
     1796564653,
     13313,
     3.636e-05
+   ],
+   [
+    1796564716,
+    13512,
+    3.738e-05
    ]
   ],
   "ethereum:0xca14007eff0db1f8135f4c25b34de49ab0d42766": [
-   [
-    1796563483,
-    64514,
-    0.06832
-   ],
    [
     1796563544,
     64609,
@@ -26826,14 +26921,14 @@
     1796564653,
     64238,
     0.06896
+   ],
+   [
+    1796564716,
+    64238,
+    0.06896
    ]
   ],
   "solana:DYHe8XLXtdDoFHYp5zxjjqqthkN85esNettvdeSgKQhy": [
-   [
-    1796563483,
-    16933,
-    6.584e-05
-   ],
    [
     1796563544,
     16997,
@@ -26928,14 +27023,14 @@
     1796564653,
     14487,
     4.939e-05
+   ],
+   [
+    1796564716,
+    14140,
+    4.701e-05
    ]
   ],
   "bsc:0xc85F17725C6Aa68a873339Ee07D01D020AF27777": [
-   [
-    1796563483,
-    106346,
-    0.000262
-   ],
    [
     1796563544,
     106178,
@@ -27030,14 +27125,14 @@
     1796564653,
     118681,
     0.0003234
+   ],
+   [
+    1796564716,
+    116052,
+    0.000309
    ]
   ],
   "solana:GocXFZi8bRbybVKwC6AwbDJFYba5e4XrN7Yeorbupump": [
-   [
-    1796563483,
-    10970,
-    2.64e-05
-   ],
    [
     1796563544,
     11128,
@@ -27132,14 +27227,14 @@
     1796564653,
     11020,
     2.692e-05
+   ],
+   [
+    1796564716,
+    10950,
+    2.661e-05
    ]
   ],
   "solana:BMvFKiTviQ1QgTMYX2xRKxsC78KkcnDe2hAcRMJopump": [
-   [
-    1796563483,
-    0,
-    1.859e-06
-   ],
    [
     1796563544,
     0,
@@ -27232,17 +27327,17 @@
    ],
    [
     1796564653,
+    0,
+    1.859e-06
+   ],
+   [
+    1796564716,
     0,
     1.859e-06
    ]
   ],
   "ethereum:0xb674f4090FCE08A81D33143e63F5Fb749AfD4B5D": [
    [
-    1796563483,
-    2558,
-    5.223e-06
-   ],
-   [
     1796563544,
     2558,
     5.223e-06
@@ -27336,14 +27431,14 @@
     1796564653,
     2500,
     4.988e-06
+   ],
+   [
+    1796564716,
+    2500,
+    4.988e-06
    ]
   ],
   "solana:9bRLqfacyD68Ec94xxPS6cLb5AauB8cF6cMoPWoupump": [
-   [
-    1796563483,
-    1561,
-    1.587e-06
-   ],
    [
     1796563544,
     1561,
@@ -27438,14 +27533,14 @@
     1796564653,
     1502,
     1.521e-06
+   ],
+   [
+    1796564716,
+    1502,
+    1.521e-06
    ]
   ],
   "arbitrum:0xba5ddd1f9d7f570dc94a51479a000e3bce967196": [
-   [
-    1796563483,
-    59851,
-    83.54
-   ],
    [
     1796563544,
     59677,
@@ -27540,14 +27635,14 @@
     1796564653,
     59088,
     82.53
+   ],
+   [
+    1796564716,
+    59223,
+    82.77
    ]
   ],
   "ethereum:0x582fd703a06140b52ac614fd6a5a6ce54bf24b70": [
-   [
-    1796563483,
-    6609,
-    2.132e-05
-   ],
    [
     1796563544,
     6609,
@@ -27642,14 +27737,14 @@
     1796564653,
     6609,
     2.132e-05
+   ],
+   [
+    1796564716,
+    6609,
+    2.132e-05
    ]
   ],
   "solana:EMZ5xL615DpukgANo5D1aWiJtc4iysKEQya9UFfayAuB": [
-   [
-    1796563483,
-    0,
-    3.34e-06
-   ],
    [
     1796563544,
     0,
@@ -27744,14 +27839,14 @@
     1796564653,
     0,
     2.62e-06
+   ],
+   [
+    1796564716,
+    0,
+    2.62e-06
    ]
   ],
   "ethereum:0x38edba25757a7bd9080f1f220058ab660303e309": [
-   [
-    1796563483,
-    37204,
-    3.544e-06
-   ],
    [
     1796563544,
     37204,
@@ -27846,14 +27941,14 @@
     1796564653,
     37204,
     3.544e-06
+   ],
+   [
+    1796564716,
+    37204,
+    3.544e-06
    ]
   ],
   "solana:3tbkeBbEverNEkZJLsW7bbA7KjA3X6os3zHHPf3bpump": [
-   [
-    1796563483,
-    0,
-    2.336e-06
-   ],
    [
     1796563544,
     0,
@@ -27948,14 +28043,14 @@
     1796564653,
     0,
     2.017e-06
+   ],
+   [
+    1796564716,
+    0,
+    2.017e-06
    ]
   ],
   "ethereum:0xe28b3b32b6c345a34ff64674606124dd5aceca30": [
-   [
-    1796563483,
-    78003,
-    5.42
-   ],
    [
     1796563544,
     78003,
@@ -28048,17 +28143,17 @@
    ],
    [
     1796564653,
+    77202,
+    5.38
+   ],
+   [
+    1796564716,
     77202,
     5.38
    ]
   ],
   "solana:ASQAXq3M6N7WKJHdKNFUJMPfRcBCfpjR6qXFRnNjHPAY": [
    [
-    1796563483,
-    10038,
-    2.865e-05
-   ],
-   [
     1796563544,
     10082,
     2.888e-05
@@ -28150,17 +28245,17 @@
    ],
    [
     1796564653,
+    10133,
+    2.914e-05
+   ],
+   [
+    1796564716,
     10133,
     2.914e-05
    ]
   ],
   "ethereum:0x0a86f8848ca5a51f319bc93fbab933e79cbf77d4": [
    [
-    1796563483,
-    8832,
-    1.832e-05
-   ],
-   [
     1796563544,
     8832,
     1.832e-05
@@ -28254,14 +28349,14 @@
     1796564653,
     8832,
     1.832e-05
+   ],
+   [
+    1796564716,
+    8832,
+    1.832e-05
    ]
   ],
   "solana:87p7c6M3cjJiGywxkvToZQfDY3wHvpfCcM8XCn6ppump": [
-   [
-    1796563483,
-    1379,
-    1.277e-06
-   ],
    [
     1796563544,
     1379,
@@ -28356,14 +28451,14 @@
     1796564653,
     1387,
     1.286e-06
+   ],
+   [
+    1796564716,
+    1387,
+    1.286e-06
    ]
   ],
   "ethereum:0x1d71ffe68520ea660bf7ef453d02345dffd9775a": [
-   [
-    1796563483,
-    352182,
-    0.02226
-   ],
    [
     1796563544,
     352182,
@@ -28458,14 +28553,14 @@
     1796564653,
     356135,
     0.02308
+   ],
+   [
+    1796564716,
+    360430,
+    0.02358
    ]
   ],
   "solana:ANT6YfWos2HqtfYQe6nf3Fud8nHMKxu8icYQ3aLgjFKa": [
-   [
-    1796563483,
-    4007,
-    0.0008611
-   ],
    [
     1796563544,
     4007,
@@ -28560,14 +28655,14 @@
     1796564653,
     3988,
     0.0008569
+   ],
+   [
+    1796564716,
+    3988,
+    0.0008569
    ]
   ],
   "solana:5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2": [
-   [
-    1796563483,
-    1679825,
-    0.02092
-   ],
    [
     1796563544,
     1679884,
@@ -28662,14 +28757,14 @@
     1796564653,
     1654802,
     0.02057
+   ],
+   [
+    1796564716,
+    1655231,
+    0.02063
    ]
   ],
   "ethereum:0xe00c09798fcc5756f2d6be91b35e3f8c9b2c478e": [
-   [
-    1796563483,
-    10137,
-    1.536e-05
-   ],
    [
     1796563544,
     10137,
@@ -28762,17 +28857,17 @@
    ],
    [
     1796564653,
+    10137,
+    1.536e-05
+   ],
+   [
+    1796564716,
     10137,
     1.536e-05
    ]
   ],
   "solana:D7uneejj16Wehftz7uUK9uqeWisWgaYwsscu2EF8a7EN": [
    [
-    1796563483,
-    42945,
-    0.0004392
-   ],
-   [
     1796563544,
     42945,
     0.0004392
@@ -28864,17 +28959,17 @@
    ],
    [
     1796564653,
+    42945,
+    0.0004392
+   ],
+   [
+    1796564716,
     42945,
     0.0004392
    ]
   ],
   "base:0xd92157FB15Df6dE5fa142402c463fB7221549FE3": [
    [
-    1796563483,
-    5152,
-    6.825e-08
-   ],
-   [
     1796563544,
     5152,
     6.825e-08
@@ -28968,14 +29063,14 @@
     1796564653,
     5152,
     6.825e-08
+   ],
+   [
+    1796564716,
+    5152,
+    6.825e-08
    ]
   ],
   "bsc:0x3e5d4f8aee0d9b3082d5f6da5d6e225d17ba9ea0": [
-   [
-    1796563483,
-    2147,
-    0.03525
-   ],
    [
     1796563544,
     2143,
@@ -29070,14 +29165,14 @@
     1796564653,
     2119,
     0.03433
+   ],
+   [
+    1796564716,
+    2119,
+    0.03433
    ]
   ],
   "bsc:0xb2d97c4ed2d0ef452654f5cab3da3735b5e6f3ab": [
-   [
-    1796563483,
-    127,
-    0.02094
-   ],
    [
     1796563544,
     127,
@@ -29172,14 +29267,14 @@
     1796564653,
     126,
     0.02075
+   ],
+   [
+    1796564716,
+    126,
+    0.02075
    ]
   ],
   "solana:28WxqKEezfcYLu4yqBGYTTe55hKzWuADg47CAgW2pump": [
-   [
-    1796563483,
-    0,
-    5.44e-06
-   ],
    [
     1796563544,
     0,
@@ -29274,14 +29369,14 @@
     1796564653,
     0,
     5.645e-06
+   ],
+   [
+    1796564716,
+    0,
+    5.578e-06
    ]
   ],
   "bsc:0x570a5d26f7765ecb712c0924e4de545b89fd43df": [
-   [
-    1796563483,
-    789366,
-    61.16
-   ],
    [
     1796563544,
     788105,
@@ -29376,14 +29471,14 @@
     1796564653,
     777938,
     60.29
+   ],
+   [
+    1796564716,
+    778458,
+    60.32
    ]
   ],
   "base:0xa87ee81b2c0bc659307ca2d9ffdc38514dd85263": [
-   [
-    1796563483,
-    2804218,
-    0.1918
-   ],
    [
     1796563544,
     2804247,
@@ -29478,14 +29573,14 @@
     1796564653,
     2806737,
     0.1922
+   ],
+   [
+    1796564716,
+    2806775,
+    0.1922
    ]
   ],
   "base:0xa1d0909b02184b8b7ef3bdefc5fbf08146d24777": [
-   [
-    1796563483,
-    22726,
-    2.452e-05
-   ],
    [
     1796563544,
     22726,
@@ -29578,17 +29673,17 @@
    ],
    [
     1796564653,
+    22726,
+    2.452e-05
+   ],
+   [
+    1796564716,
     22726,
     2.452e-05
    ]
   ],
   "base:0x5c441b9b5062d24a1f84e84341c3c4c6d3e43777": [
    [
-    1796563483,
-    17412,
-    1.437e-05
-   ],
-   [
     1796563544,
     17412,
     1.437e-05
@@ -29680,17 +29775,17 @@
    ],
    [
     1796564653,
+    17412,
+    1.437e-05
+   ],
+   [
+    1796564716,
     17412,
     1.437e-05
    ]
   ],
   "solana:3JgFwoYV74f6LwWjQWnr3YDPFnmBdwQfNyubv99jqUoq": [
    [
-    1796563483,
-    26892,
-    5.141e-08
-   ],
-   [
     1796563544,
     26892,
     5.141e-08
@@ -29782,17 +29877,17 @@
    ],
    [
     1796564653,
+    26857,
+    5.135e-08
+   ],
+   [
+    1796564716,
     26857,
     5.135e-08
    ]
   ],
   "base:0x9197b994913b61acf60435109aaabc856e9ff04e": [
    [
-    1796563483,
-    221672,
-    0.0002239
-   ],
-   [
     1796563544,
     221672,
     0.0002239
@@ -29884,17 +29979,17 @@
    ],
    [
     1796564653,
+    221672,
+    0.0002239
+   ],
+   [
+    1796564716,
     221672,
     0.0002239
    ]
   ],
   "solana:2E8GsgzUVDCTG32pgK2SLMQD8eTWmghGPsBWrieZpump": [
    [
-    1796563483,
-    0,
-    1.605e-05
-   ],
-   [
     1796563544,
     0,
     1.605e-05
@@ -29988,14 +30083,14 @@
     1796564653,
     0,
     1.59e-05
+   ],
+   [
+    1796564716,
+    0,
+    1.59e-05
    ]
   ],
   "solana:9p4TGZ9ba3YGG9vDLUCYHPJTucNvVtjoKGRrTXU4zNcR": [
-   [
-    1796563483,
-    91896,
-    5.235e-05
-   ],
    [
     1796563544,
     91500,
@@ -30090,14 +30185,14 @@
     1796564653,
     101799,
     5.898e-05
+   ],
+   [
+    1796564716,
+    102806,
+    5.982e-05
    ]
   ],
   "base:0x585bf1dc1dc6278bc827d0bc00a7d672e288b777": [
-   [
-    1796563483,
-    22715,
-    2.455e-05
-   ],
    [
     1796563544,
     22603,
@@ -30190,17 +30285,17 @@
    ],
    [
     1796564653,
+    22603,
+    2.431e-05
+   ],
+   [
+    1796564716,
     22603,
     2.431e-05
    ]
   ],
   "base:0x676fa144488f30d3ff8166e38f220ed2e341ed01": [
    [
-    1796563483,
-    217167,
-    0.0002193
-   ],
-   [
     1796563544,
     217167,
     0.0002193
@@ -30292,17 +30387,17 @@
    ],
    [
     1796564653,
+    217167,
+    0.0002193
+   ],
+   [
+    1796564716,
     217167,
     0.0002193
    ]
   ],
   "base:0x5725532e77bcca75bebfa76d327ed99d891de777": [
    [
-    1796563483,
-    17517,
-    1.46e-05
-   ],
-   [
     1796563544,
     17517,
     1.46e-05
@@ -30396,14 +30491,14 @@
     1796564653,
     17517,
     1.46e-05
+   ],
+   [
+    1796564716,
+    17517,
+    1.46e-05
    ]
   ],
   "solana:E25hS13Q4vNntgEpP8wDdZqBLPU6HbueqMnSTjbepump": [
-   [
-    1796563483,
-    33059,
-    0.0002144
-   ],
    [
     1796563544,
     33800,
@@ -30498,14 +30593,14 @@
     1796564653,
     30420,
     0.0001846
+   ],
+   [
+    1796564716,
+    30302,
+    0.0001835
    ]
   ],
   "solana:HKdbb14Bab4vWQcJJP2PzMZWSFANd4f3mQ6FdcfVU9FA": [
-   [
-    1796563483,
-    20436,
-    1.551e-05
-   ],
    [
     1796563544,
     21802,
@@ -30600,14 +30695,14 @@
     1796564653,
     23788,
     1.951e-05
+   ],
+   [
+    1796564716,
+    0,
+    1.979e-05
    ]
   ],
   "bsc:0x83c09ed594d62c4fb854476acf71430076b9c777": [
-   [
-    1796563483,
-    19078,
-    1.287e-05
-   ],
    [
     1796563544,
     19569,
@@ -30702,14 +30797,14 @@
     1796564653,
     20223,
     1.45e-05
+   ],
+   [
+    1796564716,
+    20223,
+    1.45e-05
    ]
   ],
   "bsc:0xe7c881894a1188607fec25bc5703ab51f09543d7": [
-   [
-    1796563483,
-    14304,
-    7.481e-05
-   ],
    [
     1796563544,
     14470,
@@ -30804,14 +30899,14 @@
     1796564653,
     15640,
     9.076e-05
+   ],
+   [
+    1796564716,
+    15640,
+    9.076e-05
    ]
   ],
   "bsc:0x3edf6294667b0e48aeb349ea32599a69d8e8e777": [
-   [
-    1796563483,
-    15152,
-    8.113e-06
-   ],
    [
     1796563544,
     15152,
@@ -30906,14 +31001,14 @@
     1796564653,
     15152,
     8.113e-06
+   ],
+   [
+    1796564716,
+    15152,
+    8.113e-06
    ]
   ],
   "solana:BfTipJD5vgHrrUkMYQ8kYcj2o4wqAXhiteWmKrEQLgdz": [
-   [
-    1796563483,
-    11287,
-    6.501e-06
-   ],
    [
     1796563544,
     11885,
@@ -31008,14 +31103,14 @@
     1796564653,
     16034,
     1.324e-05
+   ],
+   [
+    1796564716,
+    16844,
+    1.461e-05
    ]
   ],
   "base:0xe014d2a4da6e450f21b5050120d291e63c8940fd": [
-   [
-    1796563483,
-    547968,
-    0.003131
-   ],
    [
     1796563544,
     547968,
@@ -31109,6 +31204,11 @@
    [
     1796564653,
     547738,
+    0.003128
+   ],
+   [
+    1796564716,
+    547736,
     0.003128
    ]
   ],
@@ -31205,6 +31305,11 @@
    ],
    [
     1796564653,
+    2523675,
+    0.6309
+   ],
+   [
+    1796564716,
     2523675,
     0.6309
    ]
@@ -31304,6 +31409,11 @@
     1796564653,
     32709,
     2.914e-05
+   ],
+   [
+    1796564716,
+    33628,
+    3.082e-05
    ]
   ],
   "solana:98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g": [
@@ -31401,6 +31511,11 @@
     1796564653,
     34247,
     61.92
+   ],
+   [
+    1796564716,
+    34230,
+    61.9
    ]
   ],
   "bsc:0x7176b5415542d3cfc140a7047e5eb5d751ff873c": [
@@ -31498,6 +31613,11 @@
     1796564653,
     11003,
     6.479e-05
+   ],
+   [
+    1796564716,
+    11319,
+    6.845e-05
    ]
   ],
   "solana:3yxWwkNzeFxH2xUnHbyCit3iNYEfuuQjj6oDzAFRZpwL": [
@@ -31580,6 +31700,11 @@
     1796564653,
     21745,
     1.409e-05
+   ],
+   [
+    1796564716,
+    21843,
+    1.421e-05
    ]
   ],
   "base:0x6ec010cbc07ba5c8b05b7bacc44f409f34df0777": [
@@ -31660,6 +31785,11 @@
    ],
    [
     1796564653,
+    20615,
+    2.018e-05
+   ],
+   [
+    1796564716,
     20615,
     2.018e-05
    ]
@@ -31744,6 +31874,11 @@
     1796564653,
     231101,
     0.0002334
+   ],
+   [
+    1796564716,
+    231101,
+    0.0002334
    ]
   ],
   "base:0xd3e7cafcdebc82651a33db84d396bab338c0b777": [
@@ -31824,6 +31959,11 @@
    ],
    [
     1796564653,
+    16498,
+    1.295e-05
+   ],
+   [
+    1796564716,
     16498,
     1.295e-05
    ]
@@ -31908,6 +32048,11 @@
     1796564653,
     167753,
     0.0001694
+   ],
+   [
+    1796564716,
+    167753,
+    0.0001694
    ]
   ],
   "base:0x7c70f69f00e5c2a3c6b18a7cd29e8932a4461480": [
@@ -31988,6 +32133,11 @@
    ],
    [
     1796564653,
+    98581,
+    9.957e-05
+   ],
+   [
+    1796564716,
     98581,
     9.957e-05
    ]
@@ -32072,6 +32222,11 @@
     1796564653,
     185305,
     0.0001871
+   ],
+   [
+    1796564716,
+    183335,
+    0.0001851
    ]
   ],
   "solana:PgFtGGquvnv2zEkjG2N2QPvBTBrafuExGYEqahRpump": [
@@ -32149,6 +32304,11 @@
     1796564653,
     69681,
     0.0007822
+   ],
+   [
+    1796564716,
+    69350,
+    0.0007749
    ]
   ],
   "solana:BPBgzDEtCjNjESY2PqmWub7z6tHipFX9BUhow9UCgBpG": [
@@ -32226,6 +32386,11 @@
     1796564653,
     38493,
     3.406e-05
+   ],
+   [
+    1796564716,
+    0,
+    3.182e-05
    ]
   ],
   "solana:HJCbNhhBosnFAfWko6DU3jVC7qDpHeSchr5xLrPoGNLn": [
@@ -32303,6 +32468,11 @@
     1796564653,
     25446,
     1.67e-05
+   ],
+   [
+    1796564716,
+    26191,
+    1.769e-05
    ]
   ],
   "ethereum:0x6c76de483f1752ac8473e2b4983a873991e70da7": [
@@ -32380,6 +32550,11 @@
     1796564653,
     8000,
     0.04816
+   ],
+   [
+    1796564716,
+    8000,
+    0.04816
    ]
   ],
   "solana:LfdH3FUhgMQZ4SHdAddDobB2yDbXbVhMnxmaeGuowa1": [
@@ -32452,6 +32627,11 @@
     1796564653,
     89639,
     5.013e-07
+   ],
+   [
+    1796564716,
+    90315,
+    5.07e-07
    ]
   ],
   "solana:8fx3mtZgxBEAH9yv47kjuFuxRLgmWovvN68dRkezDgRn": [
@@ -32522,6 +32702,11 @@
    ],
    [
     1796564653,
+    39040,
+    1.0001
+   ],
+   [
+    1796564716,
     39040,
     1.0001
    ]
@@ -32596,6 +32781,11 @@
     1796564653,
     14334,
     7.625e-11
+   ],
+   [
+    1796564716,
+    14646,
+    7.947e-11
    ]
   ],
   "bsc:0x69a4712ecee645b7c3f8d0a9335cf65a3ec0942c": [
@@ -32668,6 +32858,11 @@
     1796564653,
     65996,
     8.048e-05
+   ],
+   [
+    1796564716,
+    65996,
+    8.048e-05
    ]
   ],
   "solana:Br3WxtHPGVkZXoNSReFbGE5JHri62KCjiodr2rEhPcqF": [
@@ -32735,6 +32930,11 @@
     1796564653,
     30828,
     1.958e-05
+   ],
+   [
+    1796564716,
+    30439,
+    1.908e-05
    ]
   ],
   "solana:Gf1cGJEdYR1vvcFBuRhTXtmDmnX5exhyXgf9PjfxERJr": [
@@ -32802,6 +33002,11 @@
     1796564653,
     30668,
     1.956e-05
+   ],
+   [
+    1796564716,
+    30403,
+    1.924e-05
    ]
   ],
   "solana:G7AJA8QcFjb11HJuRVGM31nWFZWUxkkxYKQc3uL5R4pm": [
@@ -32869,6 +33074,11 @@
     1796564653,
     31642,
     2.064e-05
+   ],
+   [
+    1796564716,
+    31624,
+    2.061e-05
    ]
   ],
   "solana:EJLEhbCwF9q5mb8PYCMf8wESVdcUaCuDwqv2sRNbokz": [
@@ -32931,6 +33141,11 @@
     1796564653,
     77377,
     4.283e-07
+   ],
+   [
+    1796564716,
+    77809,
+    4.317e-07
    ]
   ],
   "solana:6DmmMP5gSqT4e6KKFGJD9QEeCmz7kQsZLYuAqBXMpump": [
@@ -32993,6 +33208,11 @@
     1796564653,
     12035,
     4.029e-05
+   ],
+   [
+    1796564716,
+    5929,
+    1.325e-06
    ]
   ],
   "solana:CooDt4QpJXK4oLx7K5p8v8inAXKvnygB59xTKjP18jAv": [
@@ -33050,6 +33270,11 @@
     1796564653,
     20405,
     1.432e-05
+   ],
+   [
+    1796564716,
+    21408,
+    1.573e-05
    ]
   ],
   "solana:8ePdVYoMcR8e9roYe6whvda7NHryrT68x4NVLPit7V9B": [
@@ -33100,6 +33325,11 @@
    ],
    [
     1796564653,
+    31408,
+    1.00011
+   ],
+   [
+    1796564716,
     31408,
     1.00011
    ]
@@ -33154,58 +33384,11 @@
     1796564653,
     124477,
     2.91
-   ]
-  ],
-  "bsc:0x65dda8a32612525f0f8630047b3c5e5a742d8b5a": [
-   [
-    1796564097,
-    5924,
-    3.328e-05
    ],
    [
-    1796564160,
-    5907,
-    3.313e-05
-   ],
-   [
-    1796564220,
-    5836,
-    3.248e-05
-   ],
-   [
-    1796564283,
-    6014,
-    3.466e-05
-   ],
-   [
-    1796564344,
-    6064,
-    3.525e-05
-   ],
-   [
-    1796564407,
-    6088,
-    3.555e-05
-   ],
-   [
-    1796564468,
-    6347,
-    3.867e-05
-   ],
-   [
-    1796564529,
-    6240,
-    3.733e-05
-   ],
-   [
-    1796564593,
-    6368,
-    3.897e-05
-   ],
-   [
-    1796564653,
-    0,
-    1.214e-07
+    1796564716,
+    124543,
+    2.91
    ]
   ],
   "bsc:0x9e0cdd49960761191b3255a433671a479b12e816": [
@@ -33258,6 +33441,11 @@
     1796564653,
     133896,
     1.222e-05
+   ],
+   [
+    1796564716,
+    136307,
+    1.264e-05
    ]
   ],
   "solana:Ckso1muDeYiwxsmHcctkGBSgbBjRSUaWRqbP2hT8L9MV": [
@@ -33305,6 +33493,11 @@
     1796564653,
     26103,
     1.7e-05
+   ],
+   [
+    1796564716,
+    26427,
+    1.742e-05
    ]
   ],
   "solana:2J4aiTh4GAPA5HLm3C1UjN8LbxC4kB2GJmVtp147pzL5": [
@@ -33352,6 +33545,11 @@
     1796564653,
     18963,
     1.154e-05
+   ],
+   [
+    1796564716,
+    19282,
+    1.193e-05
    ]
   ],
   "solana:2ZQitNMtQLNy7P8oGf2N35QtzSPSaDrujz2GjsS5ifEF": [
@@ -33394,6 +33592,11 @@
     1796564653,
     24981,
     1.554e-05
+   ],
+   [
+    1796564716,
+    25540,
+    1.623e-05
    ]
   ],
   "base:0x49561f42e2ffc9e156c91d4ec6cbb9fbeb241777": [
@@ -33429,6 +33632,11 @@
    ],
    [
     1796564653,
+    17840,
+    1.531e-05
+   ],
+   [
+    1796564716,
     17840,
     1.531e-05
    ]
@@ -33468,6 +33676,11 @@
     1796564653,
     238924,
     0.0002413
+   ],
+   [
+    1796564716,
+    238924,
+    0.0002413
    ]
   ],
   "bsc:0xdfd0c406c506e10f7be3b31cd241453c97232e7e": [
@@ -33495,6 +33708,11 @@
     1796564653,
     16050,
     4.655e-05
+   ],
+   [
+    1796564716,
+    17866,
+    5.771e-05
    ]
   ],
   "bsc:0x6711f249b61221f677cda8558a532c7a90620778": [
@@ -33522,6 +33740,11 @@
     1796564653,
     8011,
     0.0004516
+   ],
+   [
+    1796564716,
+    8125,
+    0.0004636
    ]
   ],
   "bsc:0xe223081ff6f21aef1422cb6afa3768f8a996ffff": [
@@ -33549,6 +33772,11 @@
     1796564653,
     32751,
     0.2357
+   ],
+   [
+    1796564716,
+    34193,
+    0.2565
    ]
   ],
   "bsc:0xa5313f55a7bc4f630172836d5e1b9d74705286ea": [
@@ -33576,6 +33804,11 @@
     1796564653,
     10209,
     1.202e-05
+   ],
+   [
+    1796564716,
+    10646,
+    1.274e-05
    ]
   ],
   "bsc:0x3696f44975847cd1deb5bcd94db5f6e8a0a1987f": [
@@ -33603,6 +33836,11 @@
     1796564653,
     5814,
     1.338e-05
+   ],
+   [
+    1796564716,
+    5838,
+    1.349e-05
    ]
   ],
   "solana:5mGXTeqwuzedeyAKAJ6Xy1qEPoeWmXQS9eGAq8AziXWk": [
@@ -33625,6 +33863,11 @@
     1796564653,
     28568,
     1.686e-05
+   ],
+   [
+    1796564716,
+    30158,
+    1.876e-05
    ]
   ],
   "solana:7vwcJ7iiYkWbsKjfctmQzRVKBwBV6rM3PzKvccNfgZDE": [
@@ -33647,6 +33890,11 @@
     1796564653,
     37197,
     2.246e-05
+   ],
+   [
+    1796564716,
+    40653,
+    2.684e-05
    ]
   ],
   "solana:8nq6CKcCNm5ejijckGw9tsBoDQfduUzAtin7ALGCMKoc": [
@@ -33664,153 +33912,11 @@
     1796564653,
     77845,
     4.933e-05
-   ]
-  ],
-  "solana:BCdUTypX9xn3XxhUK3sxtHLnBvpqC3M2YpBRCQnupump": [
+   ],
    [
-    1796564653,
-    0,
-    2.992e-06
-   ]
-  ],
-  "solana:AR5hZChneLcZ311oH7igk62dB49uGEbRPUxtLfR2pump": [
-   [
-    1796564653,
-    0,
-    7.617e-07
-   ]
-  ],
-  "solana:DkZDoAQZDJcKWEFxme5Dh7KZ3No6AHwe4Yc1Z3Lupump": [
-   [
-    1796564653,
-    0,
-    1.996e-06
-   ]
-  ],
-  "solana:3Uhix3Jmd8bxtCUjKAtU6sQsBNVtWufrntZdLeF6pump": [
-   [
-    1796564653,
-    0,
-    2.075e-07
-   ]
-  ],
-  "solana:6897RAu7rMrvJCtLRpFnWW11ZepvKFQMayXNJkNWpump": [
-   [
-    1796564653,
-    0,
-    1.843e-06
-   ]
-  ],
-  "solana:FewosGaBcuSxdyeHSuepxCcESkAxoMaThJcLz54Hpump": [
-   [
-    1796564653,
-    0,
-    1.152e-07
-   ]
-  ],
-  "solana:ETB3CYXuQQ21prq8UFu7QoAXBVAoZRSr9ogBvGQZpump": [
-   [
-    1796564653,
-    0,
-    1.592e-06
-   ]
-  ],
-  "solana:92qso7jGQ7xbnHB62dtp33whF32Wnv91xNMHsS7Cpump": [
-   [
-    1796564653,
-    0,
-    1.238e-07
-   ]
-  ],
-  "solana:DpdUDH83FhH7vMLLy21Ba4JmVwws4wNjkoEez5svpump": [
-   [
-    1796564653,
-    0,
-    2.011e-06
-   ]
-  ],
-  "solana:7ADfdm4xFL1335xzHCofzZSzo518UoCgMQohh3wopump": [
-   [
-    1796564653,
-    0,
-    2.08e-06
-   ]
-  ],
-  "solana:FkMB1kRkMy1m8hTw3XZb2C4RzXbFkRdhpB9AzMV8pump": [
-   [
-    1796564653,
-    0,
-    1.834e-06
-   ]
-  ],
-  "solana:HbFCt4NEZ43m42CSciVb48CfLLbcPZNuG53M1paZpump": [
-   [
-    1796564653,
-    0,
-    6.901e-07
-   ]
-  ],
-  "solana:9UVFVHMAg1rbKyL419eEX7XGWDfQrsriX9wD6BDhpump": [
-   [
-    1796564653,
-    0,
-    1.687e-06
-   ]
-  ],
-  "solana:BYNXx5NVHNwX9NAb2bjb9nCzSvUHA3fdXYELYzgppump": [
-   [
-    1796564653,
-    0,
-    1.624e-06
-   ]
-  ],
-  "solana:GSrMUwY3z9TQSbmhwgfYNr2J9ndgPE4ATGqnXZwxp1LY": [
-   [
-    1796564653,
-    0,
-    1.712e-06
-   ]
-  ],
-  "solana:Gt5sV9waUGNeUhuBFGtsyAHfhHsJwRBPAVpJWwd3pump": [
-   [
-    1796564653,
-    0,
-    3.189e-07
-   ]
-  ],
-  "solana:7nMjqjD7W6BgbWguDLKGN79Juowmy5JBavLtu62opump": [
-   [
-    1796564653,
-    0,
-    1.465e-06
-   ]
-  ],
-  "solana:E9jy8jH6UEFDynnaqhusspnPnvDXEc7p7xma8QEMpump": [
-   [
-    1796564653,
-    0,
-    2.731e-06
-   ]
-  ],
-  "bsc:0x1d28d989f9e3ccb8b15d0cec601734514f958e4d": [
-   [
-    1796564653,
-    1579,
-    0.0343
-   ]
-  ],
-  "bsc:0x9dc44ae5be187eca9e2a67e33f27a4c91cea1223": [
-   [
-    1796564653,
-    4879,
-    0.08499
-   ]
-  ],
-  "bsc:0x101d3939963006014fa187775437a5673a1affff": [
-   [
-    1796564653,
-    0,
-    3.185e-06
+    1796564716,
+    78848,
+    5.04e-05
    ]
   ],
   "bsc:0x4f7b14defd2a74ad639bb247f2b94e36418586ea": [
@@ -33818,20 +33924,11 @@
     1796564653,
     9730,
     4.248e-05
-   ]
-  ],
-  "bsc:0xb385386048d38e9ed2552aa27aa3cd89bb9bffff": [
+   ],
    [
-    1796564653,
-    0,
-    3.184e-06
-   ]
-  ],
-  "bsc:0x3d82f56c8852a0a49f4927ea4890e2c8ebdaffff": [
-   [
-    1796564653,
-    0,
-    3.184e-06
+    1796564716,
+    11768,
+    6.199e-05
    ]
   ],
   "bsc:0xb5c8042b4081709c6671d6d0a159dd27a48f5488": [
@@ -33839,13 +33936,11 @@
     1796564653,
     49948,
     0.0001468
-   ]
-  ],
-  "bsc:0x3a1b2b47cef6c6510799164b6ab86a42c52c7777": [
+   ],
    [
-    1796564653,
-    2816,
-    35.24
+    1796564716,
+    52525,
+    0.000162
    ]
   ],
   "bsc:0x42605fd691607d1f4044f40585b560e358017777": [
@@ -33853,6 +33948,11 @@
     1796564653,
     9072,
     3.694e-05
+   ],
+   [
+    1796564716,
+    10003,
+    4.484e-05
    ]
   ],
   "bsc:0x587c40ec49a60b65b2633bfc2b481558fc7d86ea": [
@@ -33860,13 +33960,11 @@
     1796564653,
     25933,
     0.0001057
-   ]
-  ],
-  "bsc:0x21dfe434f730aa9010136cb8408326c15b8e1aab": [
+   ],
    [
-    1796564653,
-    2550,
-    7.614e-06
+    1796564716,
+    26128,
+    0.0001071
    ]
   ],
   "bsc:0x23564a163d4e30e8809091cdd267f860951b6777": [
@@ -33874,67 +33972,177 @@
     1796564653,
     19335,
     1.344e-05
+   ],
+   [
+    1796564716,
+    19097,
+    1.31e-05
    ]
   ],
-  "bsc:0x7ff2c5c4a2b3806407e0d76765d24d741107ffff": [
+  "solana:5EQx9Gs1T3BL82qBPsH7HA5AqYTX7tZH1wgeaJ1spump": [
    [
-    1796564653,
+    1796564716,
     0,
-    3.175e-06
+    1.72e-06
    ]
   ],
-  "bsc:0x0f6d0c6d206eb40b9a55678c0021f084ba7bffff": [
+  "solana:AeK8LCRU4VddhnSdn2VC83NTqKSmA6ydgwK94ubGpump": [
    [
-    1796564653,
+    1796564716,
     0,
-    3.189e-06
+    1.333e-06
    ]
   ],
-  "bsc:0xf3e4c6b6cb7d6fbe8c46f176385ec6dcee61ffff": [
+  "solana:9Gs7aYFhgAzq9jy2XPGGC9T3qViQAkLajTFWcqgkpump": [
    [
-    1796564653,
+    1796564716,
     0,
-    3.178e-06
+    3.245e-07
    ]
   ],
-  "bsc:0x30fa7705efdd0297dda8febb169ef626dc05ae85": [
+  "solana:HHeXH1JGtuw7A6Yd6qmvrYQ4p9oasC3pvmy8fVKvmoon": [
    [
-    1796564653,
-    232,
-    1.71e-07
+    1796564716,
+    78627,
+    0.04839
    ]
   ],
-  "bsc:0xf04fac1bf382b6a847bd8c38df1c6867b129e9b1": [
+  "solana:5uvYUfohv8ZufhzeY4Qu88dTmMVYocA7Q2S6fuuZr1Zd": [
    [
-    1796564653,
-    2692,
-    1.614e-07
+    1796564716,
+    14242,
+    9.196e-06
+   ]
+  ],
+  "solana:8L4RDGXmc1wrecRwfP7NSsKSG5sqmPNCcn6i7aUnpump": [
+   [
+    1796564716,
+    0,
+    2.998e-06
+   ]
+  ],
+  "solana:9tHbjQStT7QSAQmtmQnj1oD91mLKWdeHvHnoL6Scpump": [
+   [
+    1796564716,
+    0,
+    2.469e-06
+   ]
+  ],
+  "solana:BTMEHc3Kg5JNPDFPj8EeALtWSSTYkTMNA8cXb7a1pump": [
+   [
+    1796564716,
+    0,
+    2.118e-07
+   ]
+  ],
+  "solana:EcDEnMrh4NCRVqprkBzjFZCxJdeHiWtNM7C9Yh7jbiVh": [
+   [
+    1796564716,
+    167576,
+    1.0000015
+   ]
+  ],
+  "solana:EyD9wZoRMM37sCou9EHPy2UEraxrifFkkYYMZyHdpump": [
+   [
+    1796564716,
+    0,
+    2.188e-06
+   ]
+  ],
+  "solana:D8UdpyAKSAFeHe7EFJVtjnUFaSbcQ5QFNnb83atme3gU": [
+   [
+    1796564716,
+    0,
+    2.436e-05
+   ]
+  ],
+  "solana:DZDS3BLjBCgJJ7vAJrbnQMMWEW7CFPCUn7wfbWQLpump": [
+   [
+    1796564716,
+    0,
+    1.271e-06
+   ]
+  ],
+  "solana:9qk3VUZUUzbfGELetRreroBEzDmYSFBnJk6Mj9XUvoCM": [
+   [
+    1796564716,
+    18156,
+    1.082e-05
+   ]
+  ],
+  "solana:6qfGn1mfPJT41NQfEJworUYSdGszRY1apWGSb2w83ZLe": [
+   [
+    1796564716,
+    0,
+    2.456e-05
+   ]
+  ],
+  "solana:D2V2MJLqq4MzWtb4ozFqD2c2fE1hN9feHhZPBrb3s6j7": [
+   [
+    1796564716,
+    0,
+    2.513e-06
+   ]
+  ],
+  "solana:EeUjZ7BgFVyWBe2PrdPBYYrX13Lkn6weEgBd1RYrpump": [
+   [
+    1796564716,
+    0,
+    1.498e-07
+   ]
+  ],
+  "solana:CvaGpBQneif8FzVq587RV5bd8cq7cuxAtzJ91tkXpump": [
+   [
+    1796564716,
+    0,
+    1.482e-06
+   ]
+  ],
+  "solana:CwC78DRUtuvASVh8KJ81suwZfkciAFpm5PsKb9aipump": [
+   [
+    1796564716,
+    0,
+    1.367e-05
+   ]
+  ],
+  "solana:4J5T2hb9NGUNx87tQ4xtzj2Ssao4WDGbBLMih5oopump": [
+   [
+    1796564716,
+    0,
+    1.996e-06
+   ]
+  ],
+  "arbitrum:0x6c2dc1ad11dca32f21ec4f09343d100e2e27edc4": [
+   [
+    1796564716,
+    2435,
+    2.437e-06
    ]
   ]
  },
- "ticks": 982,
- "last_tick": 1796564661.2825782,
+ "ticks": 983,
+ "last_tick": 1796564724.6221893,
  "stats": {},
  "agents": {
   "scanner": {
-   "markets": 294,
-   "new": 72,
+   "markets": 283,
+   "new": 53,
    "errors": 0
   },
   "signal": {
-   "candidates": 0,
+   "candidates": 1,
    "market_fail_top": [
     [
      "likviditet under $25k",
-     116
-    ],
-    [
-     "for",
-     6
+     103
     ],
     [
      "ustabil likviditet",
      6
+    ],
+    [
+     "for",
+     5
     ],
     [
      "FDV/liq",
@@ -33947,40 +34155,39 @@
    "rejected_top": []
   },
   "regime": {
-   "score": 67.9,
+   "score": 67.5,
    "label": "varm",
    "sol": 11.29,
    "eth": 10.35,
-   "breadth": 0.386,
-   "active": 99,
+   "breadth": 0.381,
+   "active": 101,
    "mult": 1.04
   },
   "executor": {
-   "opened": []
+   "opened": [
+    "ETH",
+    "SOL"
+   ]
   },
-  "tick_s": 8.5
+  "tick_s": 8.8
  },
- "gecko_cursor": 7,
+ "gecko_cursor": 9,
  "regime": {
   "sol": 11.29,
   "eth": 10.35,
   "bnb": 8.63,
   "sol_usd": 60.4,
   "cg_ts": 1796564535.638155,
-  "breadth": 0.386,
+  "breadth": 0.381,
   "median_m5": 0.0,
-  "median_h1": -0.4,
-  "active": 99,
-  "n": 215,
-  "score": 67.9,
+  "median_h1": -0.45,
+  "active": 101,
+  "n": 218,
+  "score": 67.5,
   "label": "varm",
   "mult": 1.04
  },
  "regime_hist": [
-  [
-   1796546253,
-   65.5
-  ],
   [
    1796546314,
    64.5
@@ -35176,6 +35383,10 @@
   [
    1796564660,
    67.9
+  ],
+  [
+   1796564723,
+   67.5
   ]
  ],
  "learner": {
@@ -35195,28 +35406,48 @@
   "next": null,
   "checkedTick": 0,
   "checked": 0,
-  "filtered": 129,
+  "filtered": 115,
   "skipped": 0,
   "rug": null,
   "sizer": null,
-  "opens": [],
+  "opens": [
+   {
+    "acct": "samlet",
+    "sym": "ETH",
+    "size": 113.18159985929441,
+    "side": "long",
+    "strat": "ema"
+   },
+   {
+    "acct": "samlet",
+    "sym": "SOL",
+    "size": 113.18159985929441,
+    "side": "long",
+    "strat": "ema"
+   }
+  ],
   "closes": [],
-  "candidates": [],
-  "active": "SCANNER",
+  "candidates": [
+   {
+    "sym": "JOB",
+    "strat": "trend"
+   }
+  ],
+  "active": "EXECUTOR",
   "paused": false,
-  "tick_s": 8.5,
+  "tick_s": 8.8,
   "marketFails": [
    [
     "likviditet under $25k",
-    116
-   ],
-   [
-    "for",
-    6
+    103
    ],
    [
     "ustabil likviditet",
     6
+   ],
+   [
+    "for",
+    5
    ],
    [
     "FDV/liq",
@@ -35226,7 +35457,7 @@
  },
  "polymarket_note": {
   "markets": 16,
-  "open": 3,
+  "open": 5,
   "errors": 0
  },
  "round": {
@@ -38369,6 +38600,22 @@
     "pct": 3.4,
     "r": 0.68,
     "why": "trailing stop -3 % fra top"
+   },
+   {
+    "ts": 1796564724,
+    "kind": "k\u00f8b",
+    "sym": "ETH",
+    "strat": "ema",
+    "size": 113.18,
+    "why": "[EMA/RSI] ETH: optrend (20 EMA over stigende 50 EMA), r\u00f8rte 20 EMA og vendte op, RSI 54. Stop -1.7 % (2x ATR) = 1R, s\u00e6lger ved RSI > 75 eller luk under 20 EMA."
+   },
+   {
+    "ts": 1796564724,
+    "kind": "k\u00f8b",
+    "sym": "SOL",
+    "strat": "ema",
+    "size": 113.18,
+    "why": "[EMA/RSI] SOL: optrend (20 EMA over stigende 50 EMA), r\u00f8rte 20 EMA og vendte op, RSI 55. Stop -2.0 % (2x ATR) = 1R, s\u00e6lger ved RSI > 75 eller luk under 20 EMA."
    }
   ],
   "reviews": [
@@ -38517,8 +38764,8 @@
     "funding": 0.216,
     "sentiment": 0.145
    },
-   "investedPct": 7.0,
-   "score": 67.9,
+   "investedPct": 7.1,
+   "score": 67.5,
    "approved": {
     "mellem": false,
     "dyk": false,
@@ -38534,35 +38781,35 @@
   "pmSeen": [
    {
     "m": "BTC 1h",
-    "pUp": 0.014,
-    "raw": 0.045,
-    "askUp": 0.05,
-    "askDown": 0.96,
-    "min": 15
+    "pUp": 0.023,
+    "raw": 0.072,
+    "askUp": 0.04,
+    "askDown": 0.98,
+    "min": 14
    },
    {
     "m": "ETH 1h",
     "pUp": 0.014,
-    "raw": 0.014,
-    "askUp": 0.01,
-    "askDown": 0.991,
-    "min": 15
+    "raw": 0.021,
+    "askUp": 0.02,
+    "askDown": 0.99,
+    "min": 14
    },
    {
     "m": "SOL 1h",
     "pUp": 0.014,
     "raw": 0.007,
-    "askUp": 0.009,
+    "askUp": 0.01,
     "askDown": 0.999,
-    "min": 15
+    "min": 14
    },
    {
     "m": "XRP 1h",
-    "pUp": 0.014,
-    "raw": 0.05,
+    "pUp": 0.017,
+    "raw": 0.057,
     "askUp": 0.03,
-    "askDown": 0.988,
-    "min": 15
+    "askDown": 0.982,
+    "min": 14
    }
   ],
   "pmShadow": {
@@ -38783,11 +39030,11 @@
   "tuneTs": 1796563120.7038207,
   "pmLive": false,
   "funnel": {
-   "set": 287,
-   "likviditet": 171,
-   "stabil": 165,
+   "set": 276,
+   "likviditet": 173,
+   "stabil": 167,
    "signal": 5,
-   "filtre": 0
+   "filtre": 1
   }
  },
  "prevRound": {
@@ -38899,7 +39146,7 @@
   "funding": {
    "BTC": 11.0,
    "ETH": 10.2,
-   "SOL": 3.9
+   "SOL": 4.2
   },
   "fng": [
    8,
@@ -38909,10 +39156,10 @@
   "watch": {
    "coins": {
     "BTC": {
-     "px": 45880.41,
-     "rsi": 60.0,
-     "range24": 12.0,
-     "drop": 2.9,
+     "px": 45923.27,
+     "rsi": 61.0,
+     "range24": 11.9,
+     "drop": 2.8,
      "grid": false,
      "dca": false,
      "emaUp": true,
@@ -38921,28 +39168,28 @@
      "funding": 11.0
     },
     "ETH": {
-     "px": 1413.48,
-     "rsi": 53.0,
+     "px": 1414.8,
+     "rsi": 54.0,
      "range24": 13.4,
-     "drop": 2.7,
+     "drop": 2.6,
      "grid": false,
      "dca": false,
      "emaUp": true,
-     "emaCross": false,
+     "emaCross": true,
      "short": false,
      "funding": 10.2
     },
     "SOL": {
-     "px": 60.26,
-     "rsi": 54.0,
+     "px": 60.35,
+     "rsi": 55.0,
      "range24": 14.5,
-     "drop": 2.9,
+     "drop": 2.8,
      "grid": false,
      "dca": false,
      "emaUp": true,
-     "emaCross": false,
+     "emaCross": true,
      "short": false,
-     "funding": 3.9
+     "funding": 4.2
     }
    },
    "fng": [
@@ -38954,7 +39201,7 @@
     "funding",
     "sentiment"
    ],
-   "ts": 1796564661
+   "ts": 1796564724
   }
  },
  "forum": {
@@ -39252,6 +39499,20 @@
     "name": "\ud83d\ude28 Sentiment",
     "text": "Lille gevinst +0.68R p\u00e5 BTC (trailing stop -3 % fra top).",
     "kind": "erfaring"
+   },
+   {
+    "ts": 1796564725,
+    "agent": "ema",
+    "name": "\u3030\ufe0f EMA/RSI-trend",
+    "text": "Jeg k\u00f8bte ETH. [EMA/RSI] ETH: optrend (20 EMA over stigende 50 EMA), r\u00f8rte 20 EMA og vendte op, RSI 54. Stop -1.7 % (2x ATR) = 1R, s\u00e6lger ved RSI > 75 eller luk under 20 EMA.",
+    "kind": "handel"
+   },
+   {
+    "ts": 1796564725,
+    "agent": "ema",
+    "name": "\u3030\ufe0f EMA/RSI-trend",
+    "text": "Jeg k\u00f8bte SOL. [EMA/RSI] SOL: optrend (20 EMA over stigende 50 EMA), r\u00f8rte 20 EMA og vendte op, RSI 55. Stop -2.0 % (2x ATR) = 1R, s\u00e6lger ved RSI > 75 eller luk under 20 EMA.",
+    "kind": "handel"
    }
   ],
   "meta": {
@@ -39303,7 +39564,7 @@
     "Metaplanet Could Sell 15% of Its Bitcoin, Ditches 100,000 BTC Target",
     "'What Was the First Clue, Sherlock?': Senators Grill Jensen Huang Over China Chips"
    ],
-   "log_ts": 1796564536,
+   "log_ts": 1796564724,
    "band": "st\u00e6rkt",
    "talk_ts": 1796562569.1441824
   },
