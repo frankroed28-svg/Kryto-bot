@@ -52,7 +52,7 @@ def evidence(m, hot):
     h1, h24, m5 = m["ch_h1"], m["ch_h24"], m["ch_m5"]
     b, s = m.get("buys_h1") or 0, m.get("sells_h1") or 0
     vr = m.get("vol_ratio") or 0
-    if h1 < -2 or m5 < -1 or h24 < -10 or h1 > 40 or (s and b < 0.9 * s) or (m.get("age_min") or 0) < 45:
+    if h1 < -2 or m5 < -1 or m5 > 10 or h24 < -10 or h1 > 40 or (s and b < 0.9 * s) or (m.get("age_min") or 0) < 45:
         return 0, []
     pts, why = 0, []
     if hot:
