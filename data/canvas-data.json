@@ -1,20 +1,20 @@
 {
   "mode": "samlet",
-  "updated": "6. dec. 2026 kl. 06:04 (Europe/Copenhagen)",
-  "updatedTs": 1796533485.752993,
-  "lastTick": "6. dec. 2026 kl. 06:03 (Europe/Copenhagen)",
-  "lastTickTs": 1796533437.1640234,
-  "lastTickShort": "6/12 06:03",
+  "updated": "6. dec. 2026 kl. 06:05 (Europe/Copenhagen)",
+  "updatedTs": 1796533500.731312,
+  "lastTick": "6. dec. 2026 kl. 06:05 (Europe/Copenhagen)",
+  "lastTickTs": 1796533500.209604,
+  "lastTickShort": "6/12 06:05",
   "running": true,
   "paused": false,
   "pauseReason": "runde 3",
   "start": 1000.0,
   "samlet": {
-    "equity": 945.26,
+    "equity": 937.5,
     "start": 1000.0,
-    "pnlPct": -5.47,
-    "pnlUsd": -54.74,
-    "cash": 817.97,
+    "pnlPct": -6.25,
+    "pnlUsd": -62.5,
+    "cash": 841.09,
     "pm": {
       "n": 26,
       "wins": 8,
@@ -229,15 +229,15 @@
       "open": 0,
       "invested": 0
     },
-    "realized": -55.52,
-    "fees": 1.41,
-    "slip": 0.55,
+    "realized": -62.64,
+    "fees": 1.52,
+    "slip": 0.69,
     "wins": 9,
-    "losses": 27,
+    "losses": 28,
     "band": "køligt",
     "capPct": 30.0,
-    "investedPct": 13.4,
-    "score": 49.0,
+    "investedPct": 10.3,
+    "score": 45.4,
     "strategies": [
       {
         "id": "mellem",
@@ -246,7 +246,7 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.198,
+        "weight": 0.212,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 5,06 på 5 handler - 25 % størrelse",
@@ -275,7 +275,7 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.119,
+        "weight": 0.127,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,90 på 8 handler - 25 % størrelse",
@@ -302,14 +302,19 @@
         "label": "Trend-følger",
         "desc": "Længere hold i klare trends, få handler",
         "stats": {
-          "n": 0
+          "n": 1,
+          "winRate": 0.0,
+          "avgWinR": 0.0,
+          "avgLossR": -3.37,
+          "pf": 0.0,
+          "sumR": -3.37
         },
-        "weight": 0.107,
+        "weight": 0.043,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,81 på 60 handler - 25 % størrelse",
         "sizeMult": 0.25,
-        "open": 1,
+        "open": 0,
         "backtest": {
           "n": 60,
           "winRate": 40.0,
@@ -333,7 +338,7 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.066,
+        "weight": 0.071,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,35 på 76 handler - underkendt, 10 % størrelse",
@@ -362,7 +367,7 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.155,
+        "weight": 0.167,
         "active": true,
         "approved": true,
         "approvedWhy": "backtest PF 1,18 på 23 handler",
@@ -396,7 +401,7 @@
           "pf": 1.03,
           "sumR": 0.03
         },
-        "weight": 0.116,
+        "weight": 0.124,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,87 på 30 handler - 25 % størrelse",
@@ -425,7 +430,7 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.066,
+        "weight": 0.071,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,38 på 8 handler - 25 % størrelse",
@@ -454,7 +459,7 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.132,
+        "weight": 0.141,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,00 på 0 handler - 25 % størrelse",
@@ -481,7 +486,7 @@
           "pf": 0.0,
           "sumR": -2.72
         },
-        "weight": 0.042,
+        "weight": 0.045,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,76 på 91 handler - underkendt, 10 % størrelse",
@@ -506,9 +511,18 @@
     ],
     "halted": false,
     "peak": 1000.06,
-    "ddPct": 5.48,
+    "ddPct": 6.26,
     "ddStop": 10.0,
     "log": [
+      {
+        "ts": 1796533498,
+        "kind": "luk",
+        "sym": "BRUH",
+        "strat": "trend",
+        "pct": -23.6,
+        "r": -3.37,
+        "why": "LIKVIDITETSVAGT: pool faldt -13% på én tick → nødexit"
+      },
       {
         "ts": 1796533375,
         "kind": "køb",
@@ -1064,16 +1078,6 @@
         "strat": "ema",
         "size": 48.63,
         "why": "[EMA/RSI] SOL: 20 EMA krydsede over 50 EMA, RSI 62. Stop -1.8 % (2x ATR) = 1R, sælger ved RSI > 75 eller luk under 20 EMA."
-      },
-      {
-        "ts": 1796506490,
-        "kind": "køb",
-        "sym": "ETH 15m Up",
-        "strat": "polymarket",
-        "size": 4.01,
-        "usd": null,
-        "pct": null,
-        "why": "papir (samlet bot): ETH 15m Up til 0.710. Modellen siger 95 % (kalibreret, rå 78 %; kurs vs. vinduets start, 10 min tilbage), kant 24 point over prisen. Lille beløb: kun en test."
       }
     ],
     "reviews": [
@@ -1200,13 +1204,13 @@
       "symbol": "BTC",
       "chain": "cex",
       "size": 49.03,
-      "pnlPct": 0.6,
-      "r": 0.11,
-      "heldMin": 462,
+      "pnlPct": 0.7,
+      "r": 0.14,
+      "heldMin": 463,
       "tp1": false,
       "trailing": false,
       "entry": 43637.777985,
-      "last": 43879.52,
+      "last": 43944.19,
       "stop": 0,
       "slPct": 5.0,
       "url": "https://www.coinbase.com/advanced-trade/spot/BTC-USD",
@@ -1219,39 +1223,36 @@
       "symbol": "BTC",
       "chain": "cex",
       "size": 47.24,
-      "pnlPct": -0.4,
-      "r": -0.25,
-      "heldMin": 109,
+      "pnlPct": -0.2,
+      "r": -0.15,
+      "heldMin": 110,
       "tp1": false,
       "trailing": false,
       "entry": 44042.59029,
-      "last": 43879.52,
+      "last": 43944.19,
       "stop": 0,
       "slPct": 1.462114830316705,
       "url": "https://www.coinbase.com/advanced-trade/spot/BTC-USD",
       "reason": "[EMA/RSI] BTC: 20 EMA krydsede over 50 EMA, RSI 64. Stop -1.5 % (2x ATR) = 1R, sælger ved RSI > 75 eller luk under 20 EMA."
-    },
+    }
+  ],
+  "trades": [
     {
+      "time": "6/12 06:04",
+      "ts": 1796533498.0007684,
       "acctId": "samlet",
       "strat": "trend",
       "stratLabel": "Trend-følger",
       "symbol": "BRUH",
-      "chain": "solana",
+      "pnlPct": -23.6,
+      "pnlUsd": -7.12,
+      "r": -3.37,
       "size": 30.24,
-      "pnlPct": 3.1,
-      "r": 0.44,
       "heldMin": 2,
-      "tp1": false,
-      "trailing": false,
-      "entry": 0.0016928717144863244,
-      "last": 0.001745,
-      "stop": 0.0015743706944722816,
-      "slPct": 7.0,
-      "url": "https://dexscreener.com/solana/ehpzesdxtymvwz1iy5nt3lrnjy1xbc1kgqspl1kqnyiv",
-      "reason": "[Trend-følger] klar trend 1t +17.6% 24t +16%, 5m +1.0% | humør køligt 50 (loft 30%) | stop -7% = 1R, mål +14% = 2R, trailing efter +1R | risiko 1% → $30 (strategi-budget 11%) · backtest PF 0,81 på 60 handler - 25 % størrelse | omkostning ~1.7% | rug-tjek OK: top10 3%, 38185 holdere"
-    }
-  ],
-  "trades": [
+      "exit": "LIKVIDITETSVAGT: pool faldt -13% på én tick → nødexit",
+      "entry": "[Trend-følger] klar trend 1t +17.6% 24t +16%, 5m +1.0% | humør køligt 50 (loft 30%) | stop -7% = 1R, mål +14% = 2R, trailing efter +1R | risiko 1% → $30 (strategi-budget 11%) · backtest PF 0,81 på 60 handler - 25 % størrelse | omkostning ~1.7% | rug-tjek OK: top10 3%, 38185 holdere",
+      "url": "https://dexscreener.com/solana/ehpzesdxtymvwz1iy5nt3lrnjy1xbc1kgqspl1kqnyiv"
+    },
     {
       "time": "6/12 04:10",
       "ts": 1796526608.6432889,
@@ -1991,7 +1992,7 @@
       "05:55",
       "05:58",
       "06:01",
-      "06:03"
+      "06:05"
     ],
     "values": [
       1000.0,
@@ -2154,15 +2155,15 @@
       945.19,
       944.72,
       944.52,
-      945.26
+      937.5
     ]
   },
   "regime": {
-    "score": 49.0,
+    "score": 45.4,
     "label": "neutral",
     "sol": 2.82,
     "eth": -0.79,
-    "text": "neutral 49/100 · SOL +2.8% ETH -0.8% (24t) · bredde 37% grønne (1t) · 90 aktive"
+    "text": "neutral 45/100 · SOL +2.8% ETH -0.8% (24t) · bredde 31% grønne (1t) · 104 aktive"
   },
   "round": {
     "n": 3,
@@ -2186,8 +2187,6 @@
     }
   ],
   "tail": [
-    "[12-06 05:51:36] [TICK    ] #463 263 markeder, 1 kandidater, humør neutralt 54 (loft 45.0%, investeret 10.2%) | samlet=$945 (12s)",
-    "[12-06 05:52:39] [TICK    ] #464 260 markeder, 0 kandidater, humør neutralt 55 (loft 45.0%, investeret 10.2%) | samlet=$945 (11s)",
     "[12-06 05:53:39] [TICK    ] #465 263 markeder, 0 kandidater, humør neutralt 56 (loft 45.0%, investeret 10.2%) | samlet=$945 (11s)",
     "[12-06 05:54:42] [TICK    ] #466 249 markeder, 0 kandidater, humør neutralt 57 (loft 45.0%, investeret 10.2%) | samlet=$945 (11s)",
     "[12-06 05:55:44] [TICK    ] #467 263 markeder, 0 kandidater, humør neutralt 56 (loft 45.0%, investeret 10.2%) | samlet=$945 (12s)",
@@ -2199,16 +2198,18 @@
     "[12-06 06:01:53] [TICK    ] #473 256 markeder, 0 kandidater, humør køligt 50 (loft 30.0%, investeret 10.2%) | samlet=$945 (11s)",
     "[12-06 06:02:54] [SAMLET  ] KØB BRUH $30.24 [Trend-følger] | [Trend-følger] klar trend 1t +17.6% 24t +16%, 5m +1.0% | humør køligt 50 (loft 30%) | stop -7% = 1R, mål +14% = 2R, trailing efter +1R | risiko 1% → $30 (strategi-budget 11%) · backtest PF 0,81 på 60 handler - 25 % størrelse | omkostning ~1.7% | rug-tjek OK: top10 3%, 38185 holdere",
     "[12-06 06:02:56] [TICK    ] #474 257 markeder, 1 kandidater, humør køligt 50 (loft 30.0%, investeret 10.2%) | samlet=$944 (10s)",
-    "[12-06 06:03:57] [TICK    ] #475 249 markeder, 0 kandidater, humør køligt 49 (loft 30.0%, investeret 13.4%) | samlet=$945 (11s)"
+    "[12-06 06:03:57] [TICK    ] #475 249 markeder, 0 kandidater, humør køligt 49 (loft 30.0%, investeret 13.4%) | samlet=$945 (11s)",
+    "[12-06 06:04:58] [SAMLET  ] LUK BRUH [Trend-følger] -23.6% = -3.37R ($-7.12) | LIKVIDITETSVAGT: pool faldt -13% på én tick → nødexit",
+    "[12-06 06:05:00] [TICK    ] #476 258 markeder, 0 kandidater, humør køligt 45 (loft 30.0%, investeret 10.3%) | samlet=$938 (11s)"
   ],
   "agents": {
     "scanner": {
-      "markets": 249,
-      "new": 48,
+      "markets": 258,
+      "new": 66,
       "errors": 0,
       "sources": {
-        "newpool": 118,
-        "trending": 83,
+        "newpool": 127,
+        "trending": 84,
         "search": 52,
         "pumpfun": 41,
         "profile": 20,
@@ -2220,7 +2221,7 @@
     },
     "regime": {
       "band": "køligt",
-      "score": 49.0,
+      "score": 45.4,
       "cap": 30.0,
       "allowed": [
         "short",
@@ -2242,15 +2243,15 @@
       "fails": [
         [
           "likviditet under $25k",
-          85
+          77
         ],
         [
           "ustabil likviditet",
-          5
+          6
         ],
         [
           "for",
-          1
+          2
         ]
       ],
       "list": []
@@ -2263,15 +2264,26 @@
     "sizer": null,
     "executor": {
       "opens": [],
-      "closes": []
+      "closes": [
+        {
+          "acct": "samlet",
+          "sym": "BRUH",
+          "pnl": -7.12,
+          "pct": -23.6,
+          "why": "LIKVIDITETSVAGT: pool faldt -13% på én tick → nødexit",
+          "side": "long",
+          "r": -3.37,
+          "strat": "trend"
+        }
+      ]
     },
     "majors": {
       "coins": {
         "BTC": {
-          "px": 43879.52,
-          "rsi": 54.0,
+          "px": 43944.19,
+          "rsi": 55.0,
           "range24": 10.5,
-          "drop": 3.2,
+          "drop": 3.1,
           "grid": false,
           "dca": false,
           "emaUp": true,
@@ -2280,10 +2292,10 @@
           "funding": 11.0
         },
         "ETH": {
-          "px": 1385.68,
-          "rsi": 63.0,
+          "px": 1387,
+          "rsi": 64.0,
           "range24": 13.5,
-          "drop": 2.5,
+          "drop": 2.4,
           "grid": false,
           "dca": false,
           "emaUp": true,
@@ -2292,16 +2304,16 @@
           "funding": 11.0
         },
         "SOL": {
-          "px": 58.51,
-          "rsi": 55.0,
+          "px": 58.53,
+          "rsi": 56.0,
           "range24": 12.0,
-          "drop": 2.1,
+          "drop": 2.0,
           "grid": false,
           "dca": false,
           "emaUp": true,
           "emaCross": false,
           "short": false,
-          "funding": -8.0
+          "funding": -7.9
         }
       },
       "fng": [
@@ -2316,50 +2328,60 @@
         "funding",
         "sentiment"
       ],
-      "ts": 1796533436
+      "ts": 1796533499
     },
     "pm": [
       {
         "m": "BTC 15m",
-        "pUp": 0.179,
-        "raw": 0.346,
-        "askUp": null,
-        "askDown": 0.74,
-        "min": 11
+        "pUp": 0.24,
+        "raw": 0.371,
+        "askUp": 0.41,
+        "askDown": 0.6,
+        "min": 10
       },
       {
         "m": "ETH 15m",
-        "pUp": 0.106,
-        "raw": 0.278,
+        "pUp": 0.183,
+        "raw": 0.35,
         "askUp": null,
-        "askDown": 0.79,
-        "min": 11
+        "askDown": 0.74,
+        "min": 10
       },
       {
         "m": "SOL 15m",
-        "pUp": 0.18,
-        "raw": 0.347,
-        "askUp": 0.32,
-        "askDown": 0.7,
-        "min": 11
+        "pUp": 0.131,
+        "raw": 0.301,
+        "askUp": 0.31,
+        "askDown": 0.72,
+        "min": 10
       },
       {
         "m": "XRP 15m",
-        "pUp": 0.17,
-        "raw": 0.338,
-        "askUp": null,
-        "askDown": 0.66,
-        "min": 11
+        "pUp": 0.261,
+        "raw": 0.379,
+        "askUp": 0.42,
+        "askDown": 0.59,
+        "min": 9
       }
     ],
     "risk": {
       "dd": null,
-      "invested": 13.4,
+      "invested": 10.3,
       "cap": 30.0
     },
-    "tickS": 11.3
+    "tickS": 11.4
   },
   "feed": [
+    {
+      "t": "06:05",
+      "agent": "TICK",
+      "text": "#476 258 markeder, 0 kandidater, humør køligt 45 (loft 30.0%, investeret 10.3%) | samlet=$938 (11s)"
+    },
+    {
+      "t": "06:04",
+      "agent": "SAMLET",
+      "text": "LUK BRUH [Trend-følger] -23.6% = -3.37R ($-7.12) | LIKVIDITETSVAGT: pool faldt -13% på én tick → nødexit"
+    },
     {
       "t": "06:03",
       "agent": "TICK",
@@ -2499,16 +2521,6 @@
       "t": "05:37",
       "agent": "TICK",
       "text": "#449 267 markeder, 0 kandidater, humør neutralt 53 (loft 45.0%, investeret 10.2%) | samlet=$945 (12s)"
-    },
-    {
-      "t": "05:36",
-      "agent": "TICK",
-      "text": "#448 261 markeder, 0 kandidater, humør neutralt 53 (loft 45.0%, investeret 10.2%) | samlet=$945 (13s)"
-    },
-    {
-      "t": "05:35",
-      "agent": "TICK",
-      "text": "#447 270 markeder, 0 kandidater, humør neutralt 54 (loft 45.0%, investeret 10.2%) | samlet=$945 (12s)"
     }
   ],
   "prev": {
@@ -2624,20 +2636,20 @@
       }
     ]
   },
-  "markets": 249,
+  "markets": 258,
   "candidates": [],
   "marketFails": [
     [
       "likviditet under $25k",
-      85
+      77
     ],
     [
       "ustabil likviditet",
-      5
+      6
     ],
     [
       "for",
-      1
+      2
     ]
   ]
 }
