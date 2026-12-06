@@ -438,6 +438,11 @@ def approve_trade(st, proposal):
     return {"risk_pct": final["risk_pct"], "reason": text}
 
 
+def chef_due(st):
+    """Skal Chefen læse medierne (og GeckoTerminal) i dette tick?"""
+    return now() - box(st)["meta"].get("news_ts", 0) >= NEWS_EVERY
+
+
 def chef_tick(st, cfg):
     """Hvert 15. minut: læs medierne, opdatér Chefens billede og skriv i forummet."""
     b = box(st)
