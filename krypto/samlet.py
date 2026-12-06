@@ -27,7 +27,7 @@ from types import SimpleNamespace
 
 from . import config as C
 from . import engine as E
-from . import logger, majors, security, tuning
+from . import logger, majors, security, strateg, tuning
 from .config import ROOT, DATA_DIR
 from .state import now
 
@@ -236,6 +236,8 @@ OWNER_FLOOR = {"sentiment": 0.75, "ema": 0.6}
 
 def size_mult(st, sid, bt):
     """1,0 når godkendt, 0,10 når backtesten har underkendt strategien, ellers 0,25."""
+    if sid.startswith("lab_"):
+        return 0.5, "Strategens metode: bestod skyggetesten, halv størrelse"
     ok, why = approved(st, sid, bt)
     if ok:
         return 1.0, why
@@ -289,6 +291,8 @@ def record_close(st, pos, pct, reason):
         log(st, "luk", sym=pos.get("symbol"), strat=PM, pct=round(pct, 1), why=str(reason)[:140])
         return 0.0
     r = pct / max(float(pos.get("sl_used") or ALL.get(sid, {}).get("sl_pct") or 5.0), 0.1)
+    if str(sid).startswith("lab_"):
+        strateg.note_live_close(st, sid, r)
     b = box(st)
     b["results"].setdefault(sid, []).append(round(r, 2))
     del b["results"][sid][:-200]
@@ -406,6 +410,7 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
     b = box(st)
     a = st["accounts"][NAME]
     arms = cfg.arms
+    strateg.register(st, cfg)   # Strategens live-metoder
     for sid in STRATS:   # agentens eget likviditetskrav (selvjustering)
         if sid in arms:
             arms[sid].min_liq = float(STRATS[sid]["min_liq"]) * tuning.get(st, sid, "liq")
@@ -441,6 +446,9 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
         if not halted:
             _o, mc, _u = majors.tick(st, cfg, a, [], budget_of=lambda sid: 0.0, size_mult_of=lambda sid: 0.0,
                                      cap_left=0.0, samlet_mod=sys.modules[__name__], entries_ok=False)
+            _so, sc, _su = strateg.tick(st, cfg, a, markets, 0.0, 0.0, sys.modules[__name__], False,
+                                        {k: v["label"] for k, v in ALL.items()})
+            mc = mc + sc
             closes += [{"acct": NAME, "sym": c["sym"], "pnl": c["pnl"], "pct": c["pct"], "why": c["why"],
                         "strat": c["strat"]} for c in mc]
         return {"closes": closes, "opens": [], "rug": rug, "sizes": sizes, "cand": {}, "mfail": mfail,
@@ -475,6 +483,13 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
                 continue
             cand.setdefault(k, []).append((sid, flags))
             break           # én strategi pr. mønt: den første tilladte i humørets rækkefølge
+        if k not in cand and allowed:
+            for lid in strateg.live_meme(st):      # Strategens godkendte meme-metoder
+                if lid in arms and strateg.meme_hit(lid, m):
+                    sig_hit = True
+                    if not security.market_rules(m, arms[lid], hist[:-1]):
+                        cand[k] = [(lid, strateg.meme_flags(lid, m))]
+                        break
         fun["signal"] += 1 if sig_hit else 0
         fun["filtre"] += 1 if k in cand else 0
     b["funnel"] = fun
@@ -513,10 +528,11 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
         mult, bt_why = size_mult(st, sid, bt)
         ok_bt = mult >= 1.0
         mult *= tuning.get(st, sid, "size")
-        budget = eq * cap_pct / 100 * w.get(sid, 0) - invested(a, sid)
+        w_sid = w.get(sid, strateg.LAB_W if sid.startswith("lab_") else 0)
+        budget = eq * cap_pct / 100 * w_sid - invested(a, sid)
         risk_size = eq_c * RISK_PCT / 100 / (arm.sl_pct / 100) * mult
         caps = {"risiko 1%": risk_size, "max 20% pr. handel": eq_c * MAX_POS_PCT / 100,
-                f"humør-loft {cap_pct:.0f}%": cap_left, f"strategi-budget {w.get(sid, 0) * 100:.0f}%": budget,
+                f"humør-loft {cap_pct:.0f}%": cap_left, f"strategi-budget {w_sid * 100:.0f}%": budget,
                 "0,5% af poolen": m["liq"] * POOL_PCT / 100, "kontanter": a["cash"]}
         bind = min(caps, key=caps.get)
         size = caps[bind]
@@ -557,6 +573,15 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
         opens.append({"acct": NAME, "sym": o["sym"], "size": o["size"], "side": "long", "strat": o["strat"]})
         log(st, "køb", sym=o["sym"], strat=o["strat"], size=round(o["size"], 2), why=str(o.get("why") or "")[:300])
     for c in mc:
+        closes.append({"acct": NAME, "sym": c["sym"], "pnl": c["pnl"], "pct": c["pct"], "why": c["why"], "strat": c["strat"]})
+    # Strategens laboratorium: skyggetest, søgning på nettet, live-metoder på store mønter
+    so, sc, _su = strateg.tick(st, cfg, a, markets, eq, max(0.0, cap_left - _used), me, True,
+                               {k: v["label"] for k, v in ALL.items()})
+    for o in so:
+        opens.append({"acct": NAME, "sym": o["sym"], "size": o["size"], "side": "long", "strat": o["strat"]})
+        log(st, "køb", sym=o["sym"], strat=o["strat"], size=round(o["size"], 2), why=str(o.get("why") or "")[:300])
+        logger.event("SAMLET", f"KØB {o['sym']} ${o['size']:.2f} [{strateg.LABELS.get(o['strat'], o['strat'])}] | {o['why']}")
+    for c in sc:
         closes.append({"acct": NAME, "sym": c["sym"], "pnl": c["pnl"], "pct": c["pct"], "why": c["why"], "strat": c["strat"]})
     tuning.review(st, {k: v["label"] for k, v in ALL.items()}, _load_trades,
                   lambda sid: ALL.get(sid, {}).get("sl_pct"),

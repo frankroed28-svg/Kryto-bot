@@ -33,7 +33,7 @@ BEAR = ("crash", "plunge", "tumble", "slump", "drop", "fall", "sell-off", "sello
         "sue", "ban", "bear", "outflow", "liquidat", "fear", "collapse", "fraud", "scam", "dump", "warn")
 
 AGENTS = {
-    "chef": "👔 Chefen", "scanner": "🔭 Scanner", "signal": "📡 Memecoin-signal", "rug": "🛡️ Rug-tjek",
+    "chef": "👔 Chefen", "strateg": "🧪 Strategen", "scanner": "🔭 Scanner", "signal": "📡 Memecoin-signal", "rug": "🛡️ Rug-tjek",
     "regime": "🌡️ Markedshumør", "risk": "⚖️ Risiko", "tuning": "🔧 Selvjustering", "pm": "🎯 Polymarket",
     "mellem": "🌊 Mellem-pool-trend", "dyk": "🤿 Dyk i optrend", "trend": "📈 Trend-følger", "grid": "🧱 Grid",
     "dca": "🪜 Smart DCA", "ema": "〰️ EMA/RSI-trend", "sentiment": "😨 Sentiment", "funding": "💱 Funding",
@@ -54,7 +54,11 @@ def box(st):
 
 def post(st, agent, text, kind="info", reply_to=None):
     b = box(st)
-    p = {"ts": round(now()), "agent": agent, "name": AGENTS.get(agent, agent), "text": str(text)[:400], "kind": kind}
+    name = AGENTS.get(agent)
+    if name is None:
+        from . import strateg
+        name = "🧪 " + strateg.LABELS.get(agent, agent)
+    p = {"ts": round(now()), "agent": agent, "name": name, "text": str(text)[:400], "kind": kind}
     if reply_to:
         p["re"] = reply_to
     b["posts"].append(p)

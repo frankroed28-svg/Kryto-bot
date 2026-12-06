@@ -52,6 +52,7 @@ DCA_STEPS = [(3.0, 1.0), (6.0, 1.5), (9.0, 2.0)]   # (% under første køb, stø
 DCA_TP = 2.0               # % over gennemsnit (efter omkostninger)
 DCA_STOP = 15.0            # % under første køb: sælg alt
 FUND_IN = 15.0             # % om året for at åbne
+LAST_ROWS = {}
 FUND_OUT = 5.0             # % om året for at lukke
 FNG_FEAR = 20
 
@@ -303,7 +304,7 @@ def _close(st, acct, pos, px, reason, samlet_mod):
                         "url": pos.get("url"), "side": pos.get("side", "long")})
     r = samlet_mod.record_close(st, pos, pct, reason)
     tuning.mark_exit(st, pos["arm"], pos["token"])
-    logger.event("SAMLET", f"LUK {pos['symbol']} [{STRATS[pos['arm']]['label']}] {pct:+.2f}% (${pnl:+.2f}) = {r:+.2f}R | {reason}")
+    logger.event("SAMLET", f"LUK {pos['symbol']} [{STRATS.get(pos['arm'], {}).get('label', pos['arm'])}] {pct:+.2f}% (${pnl:+.2f}) = {r:+.2f}R | {reason}")
     return pnl, pct
 
 
@@ -328,6 +329,8 @@ def tick(st, cfg, acct, allowed, budget_of, size_mult_of, cap_left, samlet_mod, 
         logger.event("SAMLET", f"Hyperliquid funding: {str(exc)[:80]}")
     st.setdefault("mx", {})["funding"] = {k: round(funding_ann(v), 1) for k, v in fund.items()}
     px = {s: r[-1][4] for s, r in rows.items() if r}
+    global LAST_ROWS
+    LAST_ROWS = rows       # Strategens laboratorium bruger de samme lys
     # marks
     for p in acct["positions"]:
         if p.get("chain") != "cex":

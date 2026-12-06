@@ -157,6 +157,14 @@ def trade_plan(p, arms, st=None):
             add(f"Trailing efter -{_g(round(sl, 1))} %: luk {_g(round(sl / 2, 1))} % over bunden", e * (1 - sl / 100))
             add("Luk, når kursen lukker over 20 EMA (nedtrend brudt)", None, "next")
             add(f"Luk senest efter 24 timer (om {max(0, 24 * 60 - held) / 60:.0f} t)")
+        elif str(sid).startswith("lab_"):
+            sl = float(p.get("sl_used") or 1)
+            tp = float(p.get("tp_pct") or 2 * sl)
+            short = p.get("side") == "short"
+            add(f"{'Short' if short else 'Købt'} (Strategens metode, godkendt af Chefen)", e, "done")
+            add(f"Stop {'+' if short else '-'}{_g(round(sl, 1))} % = 1R", e * (1 + sl / 100) if short else e * (1 - sl / 100), "next")
+            add(f"Mål {'-' if short else '+'}{_g(round(tp, 1))} %: sælg alt", e * (1 - tp / 100) if short else e * (1 + tp / 100), "next")
+            add(f"Sælg senest efter 24 timer (om {max(0, 24 * 60 - held) / 60:.0f} t)")
         elif sid == "funding":
             add(f"Spot long + perp short fra {e:,.2f}: kursen er ligegyldig, renten tjenes", e, "done")
             add(f"Tjent indtil nu ${float(p.get('funding_usd') or 0):.2f}", None, "done")
@@ -194,13 +202,16 @@ def _px(x):
 def snapshot_samlet(cfg, st, preview=False):
     """Runde 2+: dashboard-data for ÉN samlet bot."""
     samlet.install(cfg)
+    from . import strateg as _st0
+    _st0.register(st, cfg)
     accts = st["accounts"]
     rg = st.get("regime", {})
     lt = st.get("last_tick")
     ctrl = st.get("control") or {}
     rnd = st.get("round") or {}
     view = samlet.view(st, cfg)
-    names = {s: samlet.ALL[s]["label"] for s in samlet.ALL}
+    from . import strateg as _strateg
+    names = {**{s: samlet.ALL[s]["label"] for s in samlet.ALL}, **_strateg.LABELS}
     positions = []
     for n in (samlet.NAME, samlet.PM):
         for p in (accts.get(n) or {}).get("positions", []):
@@ -306,7 +317,8 @@ def snapshot_samlet(cfg, st, preview=False):
                              "text": p["text"], "kind": p.get("kind")}
                             for p in ((st.get("forum") or {}).get("posts") or [])[-80:]][::-1],
                   "chef": {k: v for k, v in ((st.get("forum") or {}).get("chef") or {}).items() if k != "hot"},
-                  "hot": len(((st.get("forum") or {}).get("chef") or {}).get("hot") or {})},
+                  "hot": len(((st.get("forum") or {}).get("chef") or {}).get("hot") or {}),
+                  "lab": _strateg.view(st)},
         "prev": _prev_summary(prev_n) if prev_n >= 1 else None,
         "markets": (st.get("agents") or {}).get("scanner", {}).get("markets") or 0,
         "candidates": (st.get("flow") or {}).get("candidates") or [],
