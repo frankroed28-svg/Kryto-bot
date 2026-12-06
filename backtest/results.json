@@ -1,58 +1,58 @@
 {
- "ts": 1796548425,
- "pools": 81,
+ "ts": 1796569427,
+ "pools": 85,
  "candles": "5m, op til 1000 pr. pulje (~3,5 døgn)",
  "costs": "gebyr 0.5% hver vej + slippage 0.3% + størrelse/likviditet ($100 pr. handel)",
  "note": "Memecoins: kun puljer, der findes i dag (overlevelses-skævhed), likviditet er dagens tal. Store mønter: Coinbase 15 min (~15 døgn), Fear & Greed dagligt, Hyperliquid funding 30 døgn. Køb/salg-flow og rug-tjek kan ikke backtestes. Godkendt = PF >= 1,1 på mindst 20 handler.",
  "strategies": {
   "mellem": {
-   "n": 19,
-   "winRate": 36.8,
-   "avgWinR": 0.67,
-   "avgLossR": -0.63,
-   "pf": 0.62,
-   "sumR": -2.85,
-   "avgR": -0.15,
-   "avgPct": -0.9,
-   "pools": 4,
+   "n": 45,
+   "winRate": 33.3,
+   "avgWinR": 0.54,
+   "avgLossR": -0.58,
+   "pf": 0.46,
+   "sumR": -9.33,
+   "avgR": -0.207,
+   "avgPct": -1.25,
+   "pools": 12,
    "label": "Mellem-pool-trend",
    "approved": false
   },
   "dyk": {
-   "n": 26,
-   "winRate": 30.8,
-   "avgWinR": 1.53,
-   "avgLossR": -0.92,
-   "pf": 0.74,
-   "sumR": -4.24,
-   "avgR": -0.163,
-   "avgPct": -0.81,
-   "pools": 6,
+   "n": 53,
+   "winRate": 30.2,
+   "avgWinR": 1.09,
+   "avgLossR": -0.87,
+   "pf": 0.54,
+   "sumR": -14.63,
+   "avgR": -0.276,
+   "avgPct": -1.38,
+   "pools": 14,
    "label": "Dyk i optrend",
    "approved": false
   },
   "trend": {
-   "n": 88,
-   "winRate": 33.0,
-   "avgWinR": 0.79,
-   "avgLossR": -0.66,
-   "pf": 0.59,
-   "sumR": -15.93,
-   "avgR": -0.181,
-   "avgPct": -1.27,
-   "pools": 20,
+   "n": 101,
+   "winRate": 28.7,
+   "avgWinR": 0.7,
+   "avgLossR": -0.61,
+   "pf": 0.46,
+   "sumR": -23.79,
+   "avgR": -0.236,
+   "avgPct": -1.65,
+   "pools": 26,
    "label": "Trend-følger",
    "approved": false
   },
   "grid": {
-   "n": 97,
-   "winRate": 80.4,
+   "n": 86,
+   "winRate": 72.1,
    "avgWinR": 0.09,
-   "avgLossR": -0.62,
-   "pf": 0.56,
-   "sumR": -5.17,
-   "avgR": -0.053,
-   "avgPct": -0.43,
+   "avgLossR": -0.6,
+   "pf": 0.37,
+   "sumR": -9.15,
+   "avgR": -0.106,
+   "avgPct": -0.85,
    "pools": 3,
    "label": "Grid trading",
    "approved": false
@@ -71,14 +71,14 @@
    "approved": false
   },
   "ema": {
-   "n": 32,
-   "winRate": 37.5,
-   "avgWinR": 1.08,
-   "avgLossR": -0.71,
-   "pf": 0.92,
-   "sumR": -1.19,
-   "avgR": -0.037,
-   "avgPct": -0.05,
+   "n": 109,
+   "winRate": 19.3,
+   "avgWinR": 1.44,
+   "avgLossR": -0.52,
+   "pf": 0.66,
+   "sumR": -15.52,
+   "avgR": -0.142,
+   "avgPct": -0.16,
    "pools": 3,
    "label": "EMA/RSI-trend",
    "approved": false
@@ -118,27 +118,27 @@
  },
  "polymarket": {
   "windows": 456,
-  "brier": 0.1084,
+  "brier": 0.108,
   "buckets": {
    "0.5": {
     "n": 72,
-    "hitRate": 54.2
+    "hitRate": 55.6
    },
    "0.6": {
-    "n": 68,
-    "hitRate": 73.5
+    "n": 74,
+    "hitRate": 70.3
    },
    "0.7": {
-    "n": 79,
-    "hitRate": 86.1
+    "n": 68,
+    "hitRate": 85.3
    },
    "0.8": {
-    "n": 93,
-    "hitRate": 94.6
+    "n": 89,
+    "hitRate": 95.5
    },
    "0.9": {
-    "n": 144,
-    "hitRate": 98.6
+    "n": 153,
+    "hitRate": 98.7
    }
   },
   "assets": {
@@ -148,10 +148,10 @@
    "xrp": 114
   },
   "strong": {
-   "n": 237,
-   "avgModel": 92.1,
-   "hitRate": 97.0
+   "n": 242,
+   "avgModel": 92.3,
+   "hitRate": 97.5
   }
  },
- "seconds": 1256
+ "seconds": 1294
 }
