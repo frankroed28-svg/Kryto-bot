@@ -1,26 +1,73 @@
 {
- "ts": 1796503827,
+ "ts": 1796585640,
  "final": true,
  "round": 3,
- "equity": 1000.0,
- "pnlPct": 0.0,
+ "equity": 896.33,
+ "pnlPct": -10.37,
  "total": {
-  "n": 0
+  "n": 22,
+  "winRate": 31.8,
+  "avgWinR": 1.04,
+  "avgLossR": -1.27,
+  "pf": 0.38,
+  "sumR": -11.71
  },
  "strategies": {
   "mellem": {
-   "n": 0
+   "n": 4,
+   "winRate": 0.0,
+   "avgWinR": 0.0,
+   "avgLossR": -1.3,
+   "pf": 0.0,
+   "sumR": -5.21
   },
   "dyk": {
-   "n": 0
+   "n": 2,
+   "winRate": 0.0,
+   "avgWinR": 0.0,
+   "avgLossR": -1.54,
+   "pf": 0.0,
+   "sumR": -3.07
   },
   "trend": {
+   "n": 5,
+   "winRate": 20.0,
+   "avgWinR": 0.33,
+   "avgLossR": -1.95,
+   "pf": 0.04,
+   "sumR": -7.45
+  },
+  "grid": {
+   "n": 0
+  },
+  "dca": {
+   "n": 0
+  },
+  "ema": {
+   "n": 10,
+   "winRate": 50.0,
+   "avgWinR": 1.25,
+   "avgLossR": -0.59,
+   "pf": 2.14,
+   "sumR": 3.34
+  },
+  "sentiment": {
+   "n": 1,
+   "winRate": 100.0,
+   "avgWinR": 0.68,
+   "avgLossR": 0.0,
+   "pf": 10.67,
+   "sumR": 0.68
+  },
+  "funding": {
    "n": 0
   }
  },
  "lessons": [
-  "Mellem-pool-trend: for få handler (0) til en konklusion.",
-  "Dyk i optrend: for få handler (0) til en konklusion.",
-  "Trend-følger: for få handler (0) til en konklusion."
+  "Mellem-pool-trend: taber (PF 0,00). Mindre kapital, indtil den vender.",
+  "Dyk i optrend: for få handler (2) til en konklusion.",
+  "Trend-følger: tab større end 1R (gns. -1,95R) - stop fyldes for dårligt. Mindre kapital.",
+  "EMA/RSI-trend: virker (PF 2,14, 50 % vundet). Får mere kapital.",
+  "Sentiment: for få handler (1) til en konklusion."
  ]
 }
