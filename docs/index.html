@@ -469,7 +469,8 @@ function logRow(r, i) {
   const key = "log:" + r.ts + ":" + (r.sym || "") + ":" + i;
   const open = openRows.has(key);
   const good = num(r.r != null ? r.r : r.usd != null ? r.usd : r.pct, 0) > 0;
-  const k = r.kind === "køb" ? `<span class="k buy">KØB</span>` : r.kind === "luk" ? `<span class="k ${good ? "win" : "loss"}">LUK</span>` : `<span class="k">SPRING</span>`;
+  const k = r.kind === "køb" ? `<span class="k buy">KØB</span>` : r.kind === "luk" ? `<span class="k ${good ? "win" : "loss"}">LUK</span>`
+    : r.kind === "juster" ? `<span class="k" style="background:var(--amber-bg);color:var(--amber)">JUSTER</span>` : `<span class="k">SPRING</span>`;
   const right = r.kind === "luk" ? (r.r != null ? `<b class="${cls(num(r.r, 0))}">${esc(rTxt(r.r))}</b>` : r.usd != null ? `<b class="${cls(num(r.usd, 0))}">${esc(moneySigned(r.usd))}</b>` : `<b class="${cls(num(r.pct, 0))}">${esc(pct(r.pct))}</b>`) : r.kind === "køb" ? `<b>${esc(money(r.size))}</b>` : "";
   const t = new Date(num(r.ts, 0) * 1000).toLocaleTimeString("da-DK", { hour: "2-digit", minute: "2-digit" });
   const strat = STRAT_NAME[r.strat] || r.strat || "";
@@ -648,6 +649,10 @@ function renderSamlet(S) {
       return `<div class="lrow2">
         <div class="l1"><b>${esc(x.label)}</b>${size}${x.active ? `<span class="tg ok">aktiv</span>` : `<span class="tg">hviler</span>`}<span class="r">${esc(fmt(num(x.weight, 0) * 100, 0))} %</span></div>
         <div class="l2 mute">${esc(x.desc || "")}</div>
+        ${x.tune && (num(x.tune.size, 1) !== 1 || num(x.tune.cool, 0) || num(x.tune.confirm, 1) !== 1 || num(x.tune.liq, 1) !== 1)
+          ? `<div class="l2" style="color:var(--amber)">selvjusteret: ${[num(x.tune.size, 1) !== 1 ? "størrelse ×" + fmt(num(x.tune.size, 1), 2) : "",
+              num(x.tune.cool, 0) ? "pause " + x.tune.cool + " min efter salg" : "", num(x.tune.confirm, 1) !== 1 ? "exit kræver " + x.tune.confirm + " lys" : "",
+              num(x.tune.liq, 1) !== 1 ? "likviditet ×" + fmt(num(x.tune.liq, 1), 2) : ""].filter(Boolean).map(esc).join(" · ")}</div>` : ""}
         <div class="l2 mute">egne ${esc(st.n || 0)}${st.n ? ` · PF ${esc(fmt(num(st.pf, 0), 2))} · ${esc(rTxt(st.sumR))}` : ""} · backtest ${esc(bt.n || 0)}${bt.n ? ` · PF ${esc(fmt(num(bt.pf, 0), 2))}` : ""}</div>
       </div>`;
     };
@@ -660,7 +665,7 @@ function renderSamlet(S) {
         ${rows}
         <div class="lbl" style="margin-top:12px">Forudsigelser</div>
         <div class="lrow2">
-          <div class="l1"><b>Polymarket</b><span class="tg bad">skygge · ingen penge</span><span class="r ${cls(num(pm.usd, 0))}">${esc(moneySigned(pm.usd))}</span></div>
+          <div class="l1"><b>Polymarket</b>${pm.live ? `<span class="tg ok">live · agenten valgte</span>` : `<span class="tg bad">skygge · ingen penge</span>`}<span class="r ${cls(num(pm.usd, 0))}">${esc(moneySigned(pm.usd))}</span></div>
           <div class="l2 mute">før skyggen: ${esc(pm.n || 0)} afgjort · ${esc(pm.wins || 0)} vundet · ${esc(pm.open || 0)} åbne</div>
           <div class="l2 mute">skygge: ${esc((pm.shadow || {}).n || 0)} forudsigelser · ${(pm.shadow || {}).n ? esc(fmt(num(pm.shadow.hits, 0) / num(pm.shadow.n, 1) * 100, 0)) + " % rigtige · som om $4 hver: " + esc(moneySigned(pm.shadow.pnl)) : "venter på de første afgørelser"}</div>
         </div>

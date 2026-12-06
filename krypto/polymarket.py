@@ -639,7 +639,9 @@ def _tick(st, cfg):
     from . import lab, rounds
     stake = rounds.clip_pct(st)
     if st.get("mode") == "samlet":
+        from . import tuning
         limits = dict(MODEL_LIMITS)
+        limits["shadow"] = not tuning.pm_live(st)   # agentens egen beslutning
     else:
         limits = rounds.pm_limits(st)
         limits.update(lab.pm_overlay(st))
