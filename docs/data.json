@@ -1,20 +1,20 @@
 {
   "mode": "samlet",
-  "updated": "6. dec. 2026 kl. 21:45 (Europe/Copenhagen)",
-  "updatedTs": 1796589941.6497903,
-  "lastTick": "6. dec. 2026 kl. 21:45 (Europe/Copenhagen)",
-  "lastTickTs": 1796589938.9979436,
-  "lastTickShort": "6/12 21:45",
+  "updated": "6. dec. 2026 kl. 21:47 (Europe/Copenhagen)",
+  "updatedTs": 1796590048.3609624,
+  "lastTick": "6. dec. 2026 kl. 21:46 (Europe/Copenhagen)",
+  "lastTickTs": 1796589996.8834164,
+  "lastTickShort": "6/12 21:46",
   "running": true,
   "paused": false,
   "pauseReason": "runde 5",
   "start": 1000.0,
   "samlet": {
-    "equity": 1008.37,
+    "equity": 1000.08,
     "start": 1000.0,
-    "pnlPct": 0.84,
-    "pnlUsd": 8.37,
-    "cash": 679.0,
+    "pnlPct": 0.01,
+    "pnlUsd": 0.08,
+    "cash": 758.91,
     "pm": {
       "n": 0,
       "wins": 0,
@@ -28,15 +28,15 @@
       "open": 0,
       "invested": 0
     },
-    "realized": 0.0,
-    "fees": 0.65,
-    "slip": 0.71,
+    "realized": -1.15,
+    "fees": 1.05,
+    "slip": 1.2,
     "wins": 0,
-    "losses": 0,
+    "losses": 1,
     "band": "stærkt",
     "capPct": 60.0,
-    "investedPct": 31.8,
-    "score": 83.0,
+    "investedPct": 24.0,
+    "score": 82.5,
     "strategies": [
       {
         "id": "mellem",
@@ -45,7 +45,7 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.135,
+        "weight": 0.137,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,46 på 45 handler - underkendt, 10 % størrelse",
@@ -80,7 +80,7 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.146,
+        "weight": 0.148,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,54 på 53 handler - underkendt, 10 % størrelse",
@@ -113,14 +113,19 @@
         "label": "Trend-følger",
         "desc": "Længere hold i klare trends, få handler",
         "stats": {
-          "n": 0
+          "n": 1,
+          "winRate": 0.0,
+          "avgWinR": 0.0,
+          "avgLossR": -0.2,
+          "pf": 0.0,
+          "sumR": -0.2
         },
-        "weight": 0.135,
+        "weight": 0.124,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,46 på 101 handler - underkendt, 10 % størrelse",
         "sizeMult": 0.1,
-        "open": 1,
+        "open": 0,
         "backtest": {
           "n": 101,
           "winRate": 28.7,
@@ -220,7 +225,7 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.178,
+        "weight": 0.181,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,66 på 109 handler - ejeren tror på BTC: 60 % størrelse",
@@ -255,7 +260,7 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.135,
+        "weight": 0.137,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,38 på 8 handler - ejeren tror på BTC: 75 % størrelse",
@@ -290,7 +295,7 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.27,
+        "weight": 0.274,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,00 på 0 handler - 25 % størrelse",
@@ -314,9 +319,18 @@
     ],
     "halted": false,
     "peak": 1008.33,
-    "ddPct": -0.0,
+    "ddPct": 0.82,
     "ddStop": 10.0,
     "log": [
+      {
+        "ts": 1796589996,
+        "kind": "luk",
+        "sym": "QI",
+        "strat": "trend",
+        "pct": -1.4,
+        "r": -0.2,
+        "why": "trailing-stop -4.5% fra top (top +9%)"
+      },
       {
         "ts": 1796586631,
         "kind": "køb",
@@ -409,13 +423,13 @@
       "symbol": "SOL",
       "chain": "cex",
       "size": 120.0,
-      "pnlPct": 0.5,
-      "r": 0.4,
-      "heldMin": 71,
+      "pnlPct": 0.4,
+      "r": 0.32,
+      "heldMin": 73,
       "tp1": false,
       "trailing": false,
       "entry": 61.83089999999999,
-      "last": 62.14,
+      "last": 62.08,
       "stop": 0,
       "slPct": 1.252889505316692,
       "url": "https://www.coinbase.com/advanced-trade/spot/SOL-USD",
@@ -452,13 +466,13 @@
       "symbol": "BTC",
       "chain": "cex",
       "size": 119.94,
-      "pnlPct": 0.9,
-      "r": 0.79,
-      "heldMin": 59,
+      "pnlPct": 0.8,
+      "r": 0.72,
+      "heldMin": 61,
       "tp1": false,
       "trailing": false,
       "entry": 46362.849839999995,
-      "last": 46779.2,
+      "last": 46744.32,
       "stop": 0,
       "slPct": 1.1399671790075852,
       "url": "https://www.coinbase.com/advanced-trade/spot/BTC-USD",
@@ -487,72 +501,26 @@
       ],
       "side": "long",
       "maxPct": 0.9
-    },
+    }
+  ],
+  "trades": [
     {
+      "time": "6/12 21:46",
+      "ts": 1796589995.940224,
       "acctId": "samlet",
       "strat": "trend",
       "stratLabel": "Trend-følger",
       "symbol": "QI",
-      "chain": "solana",
+      "pnlPct": -1.4,
+      "pnlUsd": -1.15,
+      "r": -0.2,
       "size": 81.05,
-      "pnlPct": 9.1,
-      "r": 1.3,
-      "heldMin": 55,
-      "tp1": false,
-      "trailing": true,
-      "entry": 0.0009623655723245073,
-      "last": 0.00105,
-      "stop": 0.00100275,
-      "slPct": 7.0,
-      "url": "https://dexscreener.com/solana/cb4gfrgeitfu5qtxfrmiqzsavpwgbd3heor4cs2jfpn",
-      "reason": "[Trend-følger] LONG klar trend 1t +1.9% 24t +82%, 5m -0.1%, varm hos Chefen | humør stærkt 76 (loft 60%) | stop 7% = 1R, mål 14% = 2R | risiko 1% → $81 (strategi-budget) · backtest PF 0,46 på 101 handler - underkendt, 10 % størrelse | omkostning ~2.1% | long | rug-tjek OK: insidere 996 ok (spredt: 38087 holdere), top10 20%",
-      "plan": [
-        {
-          "t": "Købt",
-          "px": 0.0009623655723245073,
-          "state": "done"
-        },
-        {
-          "t": "Stop -7 % = 1R",
-          "px": 0.00100275,
-          "state": "done"
-        },
-        {
-          "t": "Trailing fra +7 % (1R): stop følger 4,5 % under toppen",
-          "px": 0.001029731162387223,
-          "state": "done"
-        },
-        {
-          "t": "Sælg halvdelen ved +14 % (2R), stop til breakeven",
-          "px": 0.0010970967524499384,
-          "state": "wait"
-        },
-        {
-          "t": "Resten løber med trailing-stoppet; alt sælges ved +100 %",
-          "px": 0.0019247311446490146,
-          "state": "wait"
-        },
-        {
-          "t": "Tids-exit: ikke +2 % inden 120 min (om 65 min)",
-          "px": null,
-          "state": "wait"
-        },
-        {
-          "t": "Tids-stop efter 5 t",
-          "px": null,
-          "state": "wait"
-        },
-        {
-          "t": "Nødexit, hvis puljens likviditet styrtdykker (rug-vagt)",
-          "px": null,
-          "state": "wait"
-        }
-      ],
-      "side": "long",
-      "maxPct": 9.1
+      "heldMin": 56,
+      "exit": "trailing-stop -4.5% fra top (top +9%)",
+      "entry": "[Trend-følger] LONG klar trend 1t +1.9% 24t +82%, 5m -0.1%, varm hos Chefen | humør stærkt 76 (loft 60%) | stop 7% = 1R, mål 14% = 2R | risiko 1% → $81 (strategi-budget) · backtest PF 0,46 på 101 handler - underkendt, 10 % størrelse | omkostning ~2.1% | long | rug-tjek OK: insidere 996 ok (spredt: 38087 holdere), top10 20%",
+      "url": "https://dexscreener.com/solana/cb4gfrgeitfu5qtxfrmiqzsavpwgbd3heor4cs2jfpn"
     }
   ],
-  "trades": [],
   "curve": {
     "t": [
       "20:35",
@@ -624,7 +592,8 @@
       "21:42",
       "21:43",
       "21:44",
-      "21:45"
+      "21:45",
+      "21:46"
     ],
     "values": [
       999.82,
@@ -696,15 +665,16 @@
       1007.24,
       1007.9,
       1006.16,
-      1008.37
+      1008.37,
+      1000.08
     ]
   },
   "regime": {
-    "score": 83.0,
+    "score": 82.5,
     "label": "hed",
     "sol": 10.52,
     "eth": 10.44,
-    "text": "hed 83/100 · SOL +10.5% ETH +10.4% (24t) · bredde 62% grønne (1t) · 78 aktive"
+    "text": "hed 82/100 · SOL +10.5% ETH +10.4% (24t) · bredde 62% grønne (1t) · 78 aktive"
   },
   "round": {
     "n": 5,
@@ -724,8 +694,6 @@
     }
   ],
   "tail": [
-    "[12-06 21:32:20] [TICK    ] #57 302 markeder, 0 kandidater, humør stærkt 81 (loft 60.0%, investeret 32.1%) | samlet=$1000 (11s)",
-    "[12-06 21:33:20] [TICK    ] #58 304 markeder, 0 kandidater, humør stærkt 83 (loft 60.0%, investeret 32.1%) | samlet=$1002 (10s)",
     "[12-06 21:34:22] [TICK    ] #59 304 markeder, 0 kandidater, humør stærkt 82 (loft 60.0%, investeret 32.1%) | samlet=$1001 (9s)",
     "[12-06 21:35:26] [TICK    ] #60 297 markeder, 1 kandidater, humør stærkt 82 (loft 60.0%, investeret 32.0%) | samlet=$1002 (12s)",
     "[12-06 21:36:29] [TICK    ] #61 271 markeder, 0 kandidater, humør stærkt 83 (loft 60.0%, investeret 32.0%) | samlet=$1005 (14s)",
@@ -737,15 +705,17 @@
     "[12-06 21:42:33] [TICK    ] #67 298 markeder, 1 kandidater, humør stærkt 84 (loft 60.0%, investeret 31.9%) | samlet=$1007 (10s)",
     "[12-06 21:43:33] [TICK    ] #68 298 markeder, 1 kandidater, humør stærkt 84 (loft 60.0%, investeret 31.9%) | samlet=$1008 (10s)",
     "[12-06 21:44:36] [TICK    ] #69 297 markeder, 1 kandidater, humør stærkt 84 (loft 60.0%, investeret 31.9%) | samlet=$1006 (9s)",
-    "[12-06 21:45:39] [TICK    ] #70 286 markeder, 1 kandidater, humør stærkt 83 (loft 60.0%, investeret 31.8%) | samlet=$1008 (11s)"
+    "[12-06 21:45:39] [TICK    ] #70 286 markeder, 1 kandidater, humør stærkt 83 (loft 60.0%, investeret 31.8%) | samlet=$1008 (11s)",
+    "[12-06 21:46:35] [SAMLET  ] LUK QI [Trend-følger] -1.4% = -0.20R ($-1.15) | trailing-stop -4.5% fra top (top +9%)",
+    "[12-06 21:46:36] [TICK    ] #71 284 markeder, 0 kandidater, humør stærkt 82 (loft 60.0%, investeret 24.0%) | samlet=$1000 (9s)"
   ],
   "agents": {
     "scanner": {
-      "markets": 286,
-      "new": 52,
+      "markets": 284,
+      "new": 51,
       "errors": 0,
       "sources": {
-        "newpool": 98,
+        "newpool": 101,
         "trending": 88,
         "search": 61,
         "pumpfun": 56,
@@ -758,7 +728,7 @@
     },
     "regime": {
       "band": "stærkt",
-      "score": 83.0,
+      "score": 82.5,
       "cap": 60.0,
       "allowed": [
         "mellem",
@@ -773,38 +743,33 @@
       "eth": 10.44
     },
     "signal": {
-      "candidates": 1,
+      "candidates": 0,
       "funnel": {
-        "set": 277,
-        "likviditet": 142,
-        "stabil": 137,
-        "signal": 7,
-        "filtre": 1
+        "set": 275,
+        "likviditet": 143,
+        "stabil": 139,
+        "signal": 11,
+        "filtre": 0
       },
       "fails": [
         [
           "likviditet under $40k",
-          135
-        ],
-        [
-          "ustabil likviditet",
-          5
+          132
         ],
         [
           "for",
-          4
+          9
         ],
         [
           "likviditet",
-          3
+          4
+        ],
+        [
+          "ustabil likviditet",
+          4
         ]
       ],
-      "list": [
-        {
-          "sym": "QI",
-          "strat": "trend"
-        }
-      ]
+      "list": []
     },
     "rug": {
       "fetched": 0,
@@ -814,15 +779,26 @@
     "sizer": null,
     "executor": {
       "opens": [],
-      "closes": []
+      "closes": [
+        {
+          "acct": "samlet",
+          "sym": "QI",
+          "pnl": -1.15,
+          "pct": -1.4,
+          "why": "trailing-stop -4.5% fra top (top +9%)",
+          "side": "long",
+          "r": -0.2,
+          "strat": "trend"
+        }
+      ]
     },
     "majors": {
       "coins": {
         "BTC": {
-          "px": 46779.2,
-          "rsi": 62.0,
+          "px": 46744.32,
+          "rsi": 61.0,
           "range24": 10.7,
-          "drop": 1.0,
+          "drop": 1.1,
           "grid": false,
           "dca": false,
           "emaUp": true,
@@ -831,8 +807,8 @@
           "funding": 11.0
         },
         "ETH": {
-          "px": 1453.31,
-          "rsi": 62.0,
+          "px": 1452.85,
+          "rsi": 61.0,
           "range24": 11.0,
           "drop": 0.7,
           "grid": false,
@@ -840,19 +816,19 @@
           "emaUp": true,
           "emaCross": false,
           "short": false,
-          "funding": -4.3
+          "funding": -4.4
         },
         "SOL": {
-          "px": 62.14,
-          "rsi": 61.0,
+          "px": 62.08,
+          "rsi": 59.0,
           "range24": 12.0,
-          "drop": 1.3,
+          "drop": 1.4,
           "grid": false,
           "dca": false,
           "emaUp": true,
           "emaCross": false,
           "short": false,
-          "funding": 7.3
+          "funding": 7.1
         }
       },
       "fng": [
@@ -864,50 +840,60 @@
         "funding",
         "sentiment"
       ],
-      "ts": 1796589938
+      "ts": 1796589996
     },
     "pm": [
       {
         "m": "BTC 1h",
-        "pUp": 0.785,
-        "raw": 0.704,
-        "askUp": 0.84,
+        "pUp": 0.795,
+        "raw": 0.712,
+        "askUp": null,
         "askDown": null,
-        "min": 14
+        "min": 13
       },
       {
         "m": "ETH 1h",
-        "pUp": 0.77,
-        "raw": 0.695,
-        "askUp": 0.85,
+        "pUp": 0.867,
+        "raw": 0.763,
+        "askUp": null,
         "askDown": null,
-        "min": 14
+        "min": 13
       },
       {
         "m": "SOL 1h",
-        "pUp": 0.94,
-        "raw": 0.835,
-        "askUp": 0.91,
-        "askDown": 0.1,
-        "min": 14
+        "pUp": 0.944,
+        "raw": 0.839,
+        "askUp": null,
+        "askDown": null,
+        "min": 13
       },
       {
         "m": "XRP 1h",
         "pUp": 0.987,
-        "raw": 0.985,
-        "askUp": 0.994,
-        "askDown": 0.02,
-        "min": 14
+        "raw": 0.987,
+        "askUp": null,
+        "askDown": null,
+        "min": 13
       }
     ],
     "risk": {
       "dd": null,
-      "invested": 31.8,
+      "invested": 24.0,
       "cap": 60.0
     },
-    "tickS": 11.4
+    "tickS": 9.1
   },
   "feed": [
+    {
+      "t": "21:46",
+      "agent": "TICK",
+      "text": "#71 284 markeder, 0 kandidater, humør stærkt 82 (loft 60.0%, investeret 24.0%) | samlet=$1000 (9s)"
+    },
+    {
+      "t": "21:46",
+      "agent": "SAMLET",
+      "text": "LUK QI [Trend-følger] -1.4% = -0.20R ($-1.15) | trailing-stop -4.5% fra top (top +9%)"
+    },
     {
       "t": "21:45",
       "agent": "TICK",
@@ -1047,20 +1033,17 @@
       "t": "21:24",
       "agent": "POLYMARK",
       "text": "] tick sprunget over: 'n'"
-    },
-    {
-      "t": "21:23",
-      "agent": "TICK",
-      "text": "#48 301 markeder, 0 kandidater, humør stærkt 82 (loft 60.0%, investeret 32.1%) | samlet=$1000 (11s)"
-    },
-    {
-      "t": "21:23",
-      "agent": "POLYMARK",
-      "text": "] tick sprunget over: 'n'"
     }
   ],
   "forum": {
     "posts": [
+      {
+        "t": "21:46",
+        "agent": "trend",
+        "name": "📈 Trend-følger",
+        "text": "Stoppet ud på QI (-0.20R). Lærdom: for tidligt ind, eller markedet vendte.",
+        "kind": "erfaring"
+      },
       {
         "t": "21:36",
         "agent": "chef",
@@ -1719,29 +1702,24 @@
     }
   },
   "prev": null,
-  "markets": 286,
-  "candidates": [
-    {
-      "sym": "QI",
-      "strat": "trend"
-    }
-  ],
+  "markets": 284,
+  "candidates": [],
   "marketFails": [
     [
       "likviditet under $40k",
-      135
-    ],
-    [
-      "ustabil likviditet",
-      5
+      132
     ],
     [
       "for",
-      4
+      9
     ],
     [
       "likviditet",
-      3
+      4
+    ],
+    [
+      "ustabil likviditet",
+      4
     ]
   ]
 }
