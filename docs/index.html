@@ -525,7 +525,17 @@ function renderForum(S) {
       <div class="l2 mute">${m.n ? `${esc(m.n)} skyggehandler · ${esc(m.hit)} % vundet · PF ${esc(fmt(num(m.pf, 0), 2))}` : "ingen handler endnu"}${m.open ? ` · ${esc(m.open)} åbne` : ""}${num(m.interest, 0) >= 1 ? ` · omtalt på nettet ${esc(fmt(num(m.interest, 0), 0))}` : ""}${m.state === "live" ? ` · live ${esc((m.live || {}).n || 0)} h ${esc(rTxt((m.live || {}).sumR || 0))}` : ""}</div>
       <div class="l2 mute">${esc(m.desc)}</div></div>`).join("");
   const wish = arr(L.wish).map((w) => `${esc(w.name.toUpperCase())} (${esc(w.n)})`).join(" · ");
-  const kindTag = { research: ["", "research"], forslag: ["warn", "forslag"], status: ["", "status"], ordre: ["warn", "ordre"], nyhed: ["", "nyhed"], erfaring: ["ok", "erfaring"], juster: ["warn", "justering"], handel: ["ok", "handel"], fejl: ["bad", "fejl"] };
+  const O = F.optimist || {};
+  const optCard = `<section class="card" style="margin-top:10px">
+      <div class="lbl">🚀 Optimisten · presser på for flere handler</div>
+      <div class="l2 mute" style="margin-top:4px">Finder mønter uden signal, men med mange gode tegn (varm hos Chefen, volumen, købspres, stigning). Køber med halv størrelse; rug-tjek og stop gælder.</div>
+      ${O.ts ? `<div class="l1" style="margin-top:6px">${O.ok ? '<span class="tg ok">presser</span>' : `<span class="tg warn">holder igen</span> <span class="mute">${esc(O.why || "")}</span>`}
+        <span class="r ${cls(num(F.optimistR, 0))}">${F.optimistN ? esc(rTxt(F.optimistR)) + ` på ${esc(F.optimistN)}` : "ingen handler endnu"}</span></div>
+        <div class="l2 mute">${esc(O.good || 0)} mønter med nok gode tegn af ${esc(O.near || 0)} kandidater</div>
+        ${arr(O.top).map((t) => `<div class="l2"><b>${esc(t.sym)}</b> <span class="mute">${esc(t.pts)} tegn: ${esc(arr(t.why).join(", "))}</span></div>`).join("")}`
+        : `<div class="empty">starter ved næste tick</div>`}
+    </section>`;
+  const kindTag = { pres: ["ok", "pres"], svar: ["", "svar"], research: ["", "research"], forslag: ["warn", "forslag"], status: ["", "status"], ordre: ["warn", "ordre"], nyhed: ["", "nyhed"], erfaring: ["ok", "erfaring"], juster: ["warn", "justering"], handel: ["ok", "handel"], fejl: ["bad", "fejl"] };
   const posts = arr(F.posts).map((p) => {
     const k = kindTag[p.kind];
     return `<div class="lrow2"${p.agent === "chef" ? ' style="border-left:3px solid var(--amber);padding-left:8px"' : ""}>
@@ -540,6 +550,7 @@ function renderForum(S) {
         ${arr(ch.errors).length ? `<div class="l2 mute" style="margin-top:4px">kunne ikke nå: ${esc(arr(ch.errors).map((e) => e.split(":")[0]).join(", "))}</div>` : ""}`
         : `<div class="empty">Chefen læser medierne hvert 15. minut · første runde kommer snart</div>`}
     </section>
+    ${optCard}
     <section class="card" style="margin-top:10px">
       <div class="lbl">🧪 Strategen · laboratoriet</div>
       <div class="l2 mute" style="margin-top:4px">Afprøver metoder i skyggehandel (ingen penge). ${esc(L.pass || "")}, så spørger han Chefen.${L.titles ? ` Seneste søgning: ${esc(L.titles)} artikler.` : ""}</div>
@@ -595,7 +606,7 @@ function renderAgents(S) {
         + (sc.sources ? `<div style="display:flex;flex-wrap:wrap;gap:4px">${Object.entries(sc.sources).map(([k, v]) => `<span class="tg">${esc({ pumpfun: "pump.fun", search: "DexScreener-søgning", trending: "GeckoTerminal trending", newpool: "nye puljer", profile: "DexScreener-profil", boost: "boost", topboost: "top-boost", takeover: "takeover", ad: "annonce" }[k] || k)} ${esc(v)}</span>`).join("")}</div>` : ""))}
       ${agentCard("🌡️", "Markedshumør", true, `<b>${esc(rg.band || "—")}</b> ${esc(fmt(num(rg.score, 0), 0))}/100 → højst <b>${esc(fmt(num(rg.cap, 0), 0))} %</b> investeret`, allowed)}
       ${agentCard("📡", "Memecoin-signal", num(sg.candidates, 0) > 0, `<b>${esc(sg.candidates || 0)}</b> kandidater`,
-        (sg.funnel && sg.funnel.set ? `<div class="mute">tragt: ${[["set", "set"], ["likviditet", "likviditet ok"], ["stabil", "stabil"], ["signal", "signal"], ["filtre", "filtre ok"], ["rug", "rug ok"], ["købt", "købt"]]
+        (sg.funnel && sg.funnel.set ? `<div class="mute">tragt: ${[["set", "set"], ["likviditet", "likviditet ok"], ["stabil", "stabil"], ["signal", "signal"], ["filtre", "filtre ok"], ["optimist", "+ optimist"], ["rug", "rug ok"], ["købt", "købt"]]
           .map(([k, l]) => `${esc(l)} <b>${esc(num(sg.funnel[k], 0))}</b>`).join(" → ")}</div>` : "") + (fails ? "sorteret fra: " + fails : ""))}
       ${agentCard("🛡️", "Rug-tjek", num(rug.fetched, 0) > 0, `${esc(rug.fetched || 0)} tjekket i dette tick`, rug.last ? `${esc(rug.last.sym)}: ${rug.last.ok ? "godkendt" : "afvist"} · ${esc(rug.last.note || "")}` : "")}
       ${agentCard("📈", "Store mønter", true, mx.fng ? `Fear &amp; Greed <b>${esc(mx.fng[0])}</b> (i går ${esc(mx.fng[1])})` : "BTC · ETH · SOL", coinRows)}
