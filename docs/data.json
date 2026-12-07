@@ -1,20 +1,20 @@
 {
   "mode": "samlet",
-  "updated": "7. dec. 2026 kl. 17:02 (Europe/Copenhagen)",
-  "updatedTs": 1796659377.69788,
-  "lastTick": "7. dec. 2026 kl. 17:02 (Europe/Copenhagen)",
-  "lastTickTs": 1796659376.9587688,
-  "lastTickShort": "7/12 17:02",
+  "updated": "7. dec. 2026 kl. 17:04 (Europe/Copenhagen)",
+  "updatedTs": 1796659483.0259824,
+  "lastTick": "7. dec. 2026 kl. 17:03 (Europe/Copenhagen)",
+  "lastTickTs": 1796659438.275849,
+  "lastTickShort": "7/12 17:03",
   "running": true,
   "paused": false,
   "pauseReason": "runde 5",
   "start": 1000.0,
   "samlet": {
-    "equity": 961.13,
+    "equity": 960.63,
     "start": 1000.0,
-    "pnlPct": -3.89,
-    "pnlUsd": -38.87,
-    "cash": 845.52,
+    "pnlPct": -3.94,
+    "pnlUsd": -39.37,
+    "cash": 849.63,
     "pm": {
       "n": 0,
       "wins": 0,
@@ -70,15 +70,15 @@
       "open": 0,
       "invested": 0
     },
-    "realized": -39.11,
-    "fees": 8.28,
-    "slip": 8.96,
+    "realized": -40.47,
+    "fees": 8.4,
+    "slip": 9.06,
     "wins": 3,
-    "losses": 21,
+    "losses": 22,
     "band": "stærkt",
     "capPct": 60.0,
-    "investedPct": 10.0,
-    "score": 70.1,
+    "investedPct": 10.4,
+    "score": 68.4,
     "strategies": [
       {
         "id": "mellem",
@@ -165,14 +165,14 @@
         "label": "Trend-følger",
         "desc": "Længere hold i klare trends, få handler",
         "stats": {
-          "n": 7,
-          "winRate": 28.6,
+          "n": 8,
+          "winRate": 25.0,
           "avgWinR": 0.45,
-          "avgLossR": -0.86,
-          "pf": 0.21,
-          "sumR": -3.42
+          "avgLossR": -0.93,
+          "pf": 0.16,
+          "sumR": -4.67
         },
-        "weight": 0.06,
+        "weight": 0.051,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,46 på 101 handler - underkendt, 10 % størrelse",
@@ -282,7 +282,7 @@
           "pf": 0.1,
           "sumR": -3.4
         },
-        "weight": 0.071,
+        "weight": 0.072,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,66 på 109 handler - ejeren tror på BTC: 60 % størrelse",
@@ -317,7 +317,7 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.131,
+        "weight": 0.133,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,38 på 8 handler - ejeren tror på BTC: 75 % størrelse",
@@ -352,7 +352,7 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.263,
+        "weight": 0.265,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,00 på 0 handler - 25 % størrelse",
@@ -380,7 +380,7 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.263,
+        "weight": 0.265,
         "active": true,
         "approved": false,
         "approvedWhy": "ingen backtest endnu - 25 % størrelse",
@@ -408,7 +408,7 @@
           "pf": 0.0,
           "sumR": -3.35
         },
-        "weight": 0.098,
+        "weight": 0.099,
         "active": true,
         "approved": false,
         "approvedWhy": "ingen backtest endnu - 25 % størrelse",
@@ -427,9 +427,26 @@
     ],
     "halted": false,
     "peak": 1008.33,
-    "ddPct": 4.68,
+    "ddPct": 4.73,
     "ddStop": 10.0,
     "log": [
+      {
+        "ts": 1796659432,
+        "kind": "køb",
+        "sym": "ANTc",
+        "strat": "trend",
+        "size": 10.02,
+        "why": "[Trend-følger] SHORT PAPIR-SHORT, klar trend 1t +1.8% 24t +8%, 5m +0.5% | humør stærkt 68 (loft 60%) | stop 7% = 1R, mål 14% = 2R | risiko 1% → $10 (strategi-budget) · backtest PF 0,46 på 101 handler - underkendt, 10 % størrelse | omkostning ~2.3% inkl. lånegebyr | papir-short | uden rug-tjek"
+      },
+      {
+        "ts": 1796659432,
+        "kind": "luk",
+        "sym": "NIO",
+        "strat": "trend",
+        "pct": -8.8,
+        "r": -1.25,
+        "why": "stop-loss -7% (fyldt -7%)"
+      },
       {
         "ts": 1796659372,
         "kind": "køb",
@@ -861,23 +878,6 @@
         "strat": "trend",
         "size": 22.69,
         "why": "[Trend-følger] LONG klar trend 1t +2.8% 24t +57%, 5m +0.7%, varm hos Chefen | humør stærkt 82 (loft 60%) | stop 7% = 1R, mål 14% = 2R | risiko 1% → $23 (strategi-budget) · backtest PF 0,46 på 101 handler - underkendt, 10 % størrelse | omkostning ~2.1% | long | rug-tjek OK: insidere 1008 ok (spredt: "
-      },
-      {
-        "ts": 1796606243,
-        "kind": "køb",
-        "sym": "JOB",
-        "strat": "trend",
-        "size": 40.97,
-        "why": "[Trend-følger] SHORT PAPIR-SHORT, klar trend 1t +1.8% 24t +28%, 5m -0.2% | humør neutralt 51 (loft 45%) | stop 7% = 1R, mål 14% = 2R | risiko 1% → $41 (strategi-budget) · backtest PF 0,46 på 101 handler - underkendt, 10 % størrelse | omkostning ~2.1% inkl. lånegebyr | papir-short | rug-tjek OK: insi"
-      },
-      {
-        "ts": 1796603479,
-        "kind": "luk",
-        "sym": "Suzy",
-        "strat": "dyk",
-        "pct": -8.0,
-        "r": -1.6,
-        "why": "stop-loss -5% (fyldt -6%)"
       }
     ],
     "reviews": [
@@ -1153,12 +1153,12 @@
       "chain": "cex",
       "size": 80.61,
       "pnlPct": 1.8,
-      "r": 0.59,
-      "heldMin": 119,
+      "r": 0.61,
+      "heldMin": 121,
       "tp1": false,
       "trailing": false,
       "entry": 184.84237499999998,
-      "last": 188.1,
+      "last": 188.21,
       "stop": 0,
       "slPct": 2.984530403885245,
       "url": "https://www.coinbase.com/advanced-trade/spot/BCH-USD",
@@ -1197,79 +1197,16 @@
       "acctId": "samlet",
       "strat": "trend",
       "stratLabel": "Trend-følger",
-      "symbol": "NIO",
-      "chain": "solana",
-      "size": 15.49,
-      "pnlPct": -5.3,
-      "r": -0.75,
-      "heldMin": 81,
-      "tp1": false,
-      "trailing": false,
-      "entry": 0.0009555911615094715,
-      "last": 0.0009053,
-      "stop": 0.0008886997802038084,
-      "slPct": 7.0,
-      "url": "https://dexscreener.com/solana/b4wmjc6pvjctu3qsvs3ett9mr4m5v5jbkrqctwantc71",
-      "reason": "[Trend-følger] LONG klar trend 1t +6.7% 24t +6%, 5m +2.0% | humør køligt 44 (loft 30%) | stop 7% = 1R, mål 14% = 2R | risiko 1% → $15 (strategi-budget) · backtest PF 0,46 på 101 handler - underkendt, 10 % størrelse | omkostning ~2.1% | long | rug-tjek OK: insidere 159 ok (spredt: 39019 holdere), top10 22%",
-      "plan": [
-        {
-          "t": "Købt",
-          "px": 0.0009555911615094715,
-          "state": "done"
-        },
-        {
-          "t": "Stop -7 % = 1R",
-          "px": 0.0008886997802038084,
-          "state": "next"
-        },
-        {
-          "t": "Trailing fra +4,2 %: stop følger toppen, højst 35 % af gevinsten gives tilbage",
-          "px": 0.0009957259902928692,
-          "state": "wait"
-        },
-        {
-          "t": "Sælg halvdelen ved +7 % (1R), stop til breakeven",
-          "px": 0.0010224825428151345,
-          "state": "wait"
-        },
-        {
-          "t": "Resten løber med trailing-stoppet; alt sælges ved +100 %",
-          "px": 0.001911182323018943,
-          "state": "wait"
-        },
-        {
-          "t": "Tids-exit: ikke +2 % inden 120 min (om 39 min)",
-          "px": null,
-          "state": "wait"
-        },
-        {
-          "t": "Tids-stop efter 5 t",
-          "px": null,
-          "state": "wait"
-        },
-        {
-          "t": "Nødexit, hvis puljens likviditet styrtdykker (rug-vagt)",
-          "px": null,
-          "state": "wait"
-        }
-      ],
-      "side": "long",
-      "maxPct": 2.2
-    },
-    {
-      "acctId": "samlet",
-      "strat": "trend",
-      "stratLabel": "Trend-følger",
       "symbol": "ANTc",
       "chain": "base",
       "size": 19.28,
       "pnlPct": -0.6,
-      "r": -0.09,
-      "heldMin": 0,
+      "r": -0.08,
+      "heldMin": 2,
       "tp1": false,
       "trailing": false,
       "entry": 115.97362137591533,
-      "last": 116.68,
+      "last": 116.64,
       "stop": 124.09177487222941,
       "slPct": 7.0,
       "url": "https://dexscreener.com/base/0x90054b8465f201fa4e1d462c5205359b2e978eb3e71fb248094fc0f812546027",
@@ -1301,7 +1238,7 @@
           "state": "wait"
         },
         {
-          "t": "Tids-exit: ikke +2 % inden 120 min (om 120 min)",
+          "t": "Tids-exit: ikke +2 % inden 120 min (om 118 min)",
           "px": null,
           "state": "wait"
         },
@@ -1318,9 +1255,88 @@
       ],
       "side": "short",
       "maxPct": -0.6
+    },
+    {
+      "acctId": "samlet",
+      "strat": "trend",
+      "stratLabel": "Trend-følger",
+      "symbol": "ANTc",
+      "chain": "base",
+      "size": 10.02,
+      "pnlPct": -0.4,
+      "r": -0.05,
+      "heldMin": 1,
+      "tp1": false,
+      "trailing": false,
+      "entry": 116.21774181002317,
+      "last": 116.64,
+      "stop": 124.3529837367248,
+      "slPct": 7.0,
+      "url": "https://dexscreener.com/base/0x90054b8465f201fa4e1d462c5205359b2e978eb3e71fb248094fc0f812546027",
+      "reason": "[Trend-følger] SHORT PAPIR-SHORT, klar trend 1t +1.8% 24t +8%, 5m +0.5% | humør stærkt 68 (loft 60%) | stop 7% = 1R, mål 14% = 2R | risiko 1% → $10 (strategi-budget) · backtest PF 0,46 på 101 handler - underkendt, 10 % størrelse | omkostning ~2.3% inkl. lånegebyr | papir-short | uden rug-tjek",
+      "plan": [
+        {
+          "t": "Købt",
+          "px": 116.21774181002317,
+          "state": "done"
+        },
+        {
+          "t": "Stop -7 % = 1R",
+          "px": 124.3529837367248,
+          "state": "next"
+        },
+        {
+          "t": "Trailing fra +4,2 %: stop følger toppen, højst 35 % af gevinsten gives tilbage",
+          "px": 121.09888696604415,
+          "state": "wait"
+        },
+        {
+          "t": "Sælg halvdelen ved +7 % (1R), stop til breakeven",
+          "px": 124.3529837367248,
+          "state": "wait"
+        },
+        {
+          "t": "Resten løber med trailing-stoppet; alt sælges ved +100 %",
+          "px": 232.43548362004634,
+          "state": "wait"
+        },
+        {
+          "t": "Tids-exit: ikke +2 % inden 120 min (om 119 min)",
+          "px": null,
+          "state": "wait"
+        },
+        {
+          "t": "Tids-stop efter 5 t",
+          "px": null,
+          "state": "wait"
+        },
+        {
+          "t": "Nødexit, hvis puljens likviditet styrtdykker (rug-vagt)",
+          "px": null,
+          "state": "wait"
+        }
+      ],
+      "side": "short",
+      "maxPct": -0.4
     }
   ],
   "trades": [
+    {
+      "time": "7/12 17:03",
+      "ts": 1796659432.4423065,
+      "acctId": "samlet",
+      "strat": "trend",
+      "stratLabel": "Trend-følger",
+      "symbol": "NIO",
+      "pnlPct": -8.8,
+      "pnlUsd": -1.36,
+      "r": -1.25,
+      "size": 15.49,
+      "heldMin": 82,
+      "exit": "stop-loss -7% (fyldt -7%)",
+      "entry": "[Trend-følger] LONG klar trend 1t +6.7% 24t +6%, 5m +2.0% | humør køligt 44 (loft 30%) | stop 7% = 1R, mål 14% = 2R | risiko 1% → $15 (strategi-budget) · backtest PF 0,46 på 101 handler - underkendt, 10 % størrelse | omkostning ~2.1% | long | rug-tjek OK: insidere 159 ok (spredt: 39019 holdere), top10 22%",
+      "url": "https://dexscreener.com/solana/b4wmjc6pvjctu3qsvs3ett9mr4m5v5jbkrqctwantc71"
+    },
     {
       "time": "7/12 15:31",
       "ts": 1796653903.4278421,
@@ -1749,126 +1765,126 @@
       "01:25",
       "01:33",
       "01:40",
-      "01:47",
+      "01:48",
       "01:55",
-      "02:03",
+      "02:04",
       "02:11",
-      "02:18",
+      "02:19",
       "02:26",
-      "02:33",
+      "02:34",
       "02:42",
-      "02:49",
+      "02:50",
       "02:57",
-      "03:04",
+      "03:05",
       "03:12",
-      "03:20",
+      "03:21",
       "03:28",
-      "03:35",
+      "03:36",
       "03:43",
-      "03:50",
+      "03:51",
       "03:58",
-      "04:06",
+      "04:07",
       "04:14",
-      "04:21",
+      "04:22",
       "04:29",
-      "04:36",
+      "04:37",
       "04:45",
-      "04:52",
+      "04:53",
       "05:00",
-      "05:07",
+      "05:08",
       "05:15",
-      "05:22",
+      "05:23",
       "05:31",
-      "05:38",
+      "05:39",
       "05:46",
-      "05:53",
+      "05:54",
       "06:01",
-      "06:09",
+      "06:10",
       "06:16",
-      "06:24",
+      "06:25",
       "06:32",
-      "06:39",
+      "06:40",
       "06:47",
       "06:54",
-      "07:02",
+      "07:03",
       "07:10",
-      "07:17",
+      "07:18",
       "07:25",
-      "07:32",
+      "07:33",
       "07:40",
-      "07:48",
+      "07:49",
       "07:56",
-      "08:03",
+      "08:04",
       "08:11",
-      "08:18",
+      "08:19",
       "08:27",
-      "08:34",
+      "08:35",
       "08:42",
-      "08:49",
+      "08:50",
       "08:57",
-      "09:05",
+      "09:06",
       "09:13",
-      "09:20",
+      "09:21",
       "09:28",
-      "09:35",
+      "09:36",
       "09:43",
-      "09:51",
+      "09:52",
       "09:59",
-      "10:06",
+      "10:07",
       "10:14",
-      "10:21",
+      "10:22",
       "10:30",
-      "10:37",
+      "10:38",
       "10:45",
-      "10:52",
+      "10:53",
       "11:00",
-      "11:07",
+      "11:08",
       "11:16",
-      "11:23",
+      "11:24",
       "11:31",
-      "11:38",
+      "11:39",
       "11:46",
-      "11:54",
-      "12:01",
-      "12:09",
-      "12:16",
-      "12:24",
-      "12:31",
-      "12:40",
-      "12:47",
-      "12:55",
-      "13:02",
-      "13:11",
-      "13:18",
-      "13:26",
-      "13:33",
-      "13:42",
-      "13:49",
-      "13:57",
-      "14:04",
-      "14:13",
-      "14:20",
-      "14:28",
-      "14:35",
-      "14:44",
-      "14:51",
-      "14:59",
-      "15:06",
-      "15:15",
-      "15:22",
-      "15:30",
-      "15:38",
-      "15:46",
-      "15:53",
-      "16:01",
-      "16:09",
-      "16:17",
-      "16:24",
-      "16:32",
-      "16:40",
-      "16:48",
-      "16:55",
-      "17:02"
+      "11:55",
+      "12:02",
+      "12:10",
+      "12:17",
+      "12:25",
+      "12:32",
+      "12:41",
+      "12:48",
+      "12:56",
+      "13:03",
+      "13:12",
+      "13:19",
+      "13:27",
+      "13:34",
+      "13:43",
+      "13:50",
+      "13:58",
+      "14:06",
+      "14:14",
+      "14:21",
+      "14:29",
+      "14:36",
+      "14:45",
+      "14:52",
+      "15:00",
+      "15:07",
+      "15:16",
+      "15:23",
+      "15:31",
+      "15:39",
+      "15:47",
+      "15:54",
+      "16:02",
+      "16:10",
+      "16:18",
+      "16:25",
+      "16:33",
+      "16:41",
+      "16:49",
+      "16:56",
+      "17:03"
     ],
     "values": [
       999.82,
@@ -1916,44 +1932,44 @@
       985.45,
       985.45,
       985.45,
-      985.05,
+      984.89,
       985.01,
-      984.44,
+      984.77,
       984.52,
-      985.16,
+      984.82,
       984.99,
-      984.9,
+      985.14,
       985.55,
-      985.75,
+      985.31,
       984.63,
-      984.95,
+      985.22,
       985.34,
-      984.81,
+      982.31,
       983.7,
-      975.23,
+      975.42,
       976.02,
-      975.81,
+      975.35,
       976.33,
-      976.26,
+      976.68,
       975.47,
-      975.7,
-      975.44,
-      975.55,
-      976.26,
-      975.92,
-      975.5,
-      974.98,
-      974.83,
-      975.37,
-      975.39,
       975.31,
-      975.12,
-      974.85,
-      974.43,
+      975.44,
+      975.16,
+      976.26,
+      976.25,
+      975.5,
+      975.11,
       974.83,
+      975.17,
+      975.39,
+      975.11,
+      975.12,
+      975.01,
+      974.43,
+      974.86,
       974.8,
       975.17,
-      974.82,
+      974.66,
       974.94,
       973.59,
       973.59,
@@ -1969,77 +1985,77 @@
       973.59,
       973.59,
       973.59,
-      973.42,
+      973.44,
       973.79,
-      973.71,
+      973.72,
       973.53,
-      974.91,
+      975.35,
       975.08,
-      975.0,
+      975.15,
       972.55,
-      971.8,
+      972.17,
       972.06,
       972.35,
       976.13,
-      973.33,
+      974.78,
       972.62,
-      973.03,
+      972.91,
       972.41,
-      971.95,
+      972.08,
       972.23,
-      972.05,
+      972.01,
       971.68,
-      971.21,
+      971.39,
       971.44,
-      971.34,
-      970.72,
-      970.42,
-      970.32,
-      970.75,
-      969.88,
-      969.48,
-      968.32,
-      967.08,
-      966.09,
-      965.14,
-      964.94,
-      965.02,
-      964.56,
-      964.84,
-      963.3,
-      962.46,
-      963.07,
-      963.29,
-      963.39,
-      963.28,
-      962.95,
-      963.04,
-      962.79,
-      962.42,
-      962.07,
-      962.06,
-      962.12,
-      960.51,
-      960.05,
-      960.91,
-      960.16,
-      960.31,
-      960.38,
-      960.46,
-      960.86,
-      961.12,
-      962.37,
-      961.78,
+      971.16,
+      970.65,
+      970.4,
+      970.43,
+      970.56,
+      969.89,
+      969.43,
+      966.75,
+      967.03,
+      965.67,
+      964.95,
+      964.97,
+      965.22,
+      964.81,
+      964.5,
+      963.51,
+      962.59,
+      963.25,
+      963.01,
+      963.44,
+      963.37,
+      963.0,
+      963.12,
+      963.22,
+      963.56,
       961.97,
-      961.13
+      962.0,
+      962.2,
+      959.86,
+      960.18,
+      960.79,
+      960.17,
+      960.2,
+      960.39,
+      960.56,
+      961.16,
+      961.22,
+      961.93,
+      961.86,
+      961.76,
+      960.63
     ]
   },
   "regime": {
-    "score": 70.1,
+    "score": 68.4,
     "label": "varm",
     "sol": -0.48,
     "eth": 2.67,
-    "text": "varm 70/100 · SOL -0.5% ETH +2.7% (24t) · bredde 70% grønne (1t) · 92 aktive"
+    "text": "varm 68/100 · SOL -0.5% ETH +2.7% (24t) · bredde 67% grønne (1t) · 91 aktive"
   },
   "round": {
     "n": 5,
@@ -2135,9 +2151,6 @@
     }
   ],
   "tail": [
-    "[12-07 16:50:38] [TICK    ] #1186 265 markeder, 0 kandidater, humør stærkt 68 (loft 60.0%, investeret 10.0%) | samlet=$962 (25s)",
-    "[12-07 16:51:35] [TICK    ] #1187 280 markeder, 0 kandidater, humør stærkt 68 (loft 60.0%, investeret 10.0%) | samlet=$962 (22s)",
-    "[12-07 16:52:36] [TICK    ] #1188 285 markeder, 0 kandidater, humør stærkt 69 (loft 60.0%, investeret 10.0%) | samlet=$962 (19s)",
     "[12-07 16:53:36] [TICK    ] #1189 290 markeder, 0 kandidater, humør stærkt 69 (loft 60.0%, investeret 10.0%) | samlet=$962 (18s)",
     "[12-07 16:54:39] [TICK    ] #1190 293 markeder, 0 kandidater, humør stærkt 70 (loft 60.0%, investeret 10.0%) | samlet=$962 (17s)",
     "[12-07 16:55:41] [TICK    ] #1191 281 markeder, 0 kandidater, humør stærkt 71 (loft 60.0%, investeret 10.0%) | samlet=$962 (17s)",
@@ -2148,15 +2161,18 @@
     "[12-07 17:01:00] [TICK    ] #1196 281 markeder, 0 kandidater, humør stærkt 74 (loft 60.0%, investeret 10.0%) | samlet=$962 (23s)",
     "[12-07 17:01:53] [TICK    ] #1197 288 markeder, 0 kandidater, humør stærkt 73 (loft 60.0%, investeret 10.0%) | samlet=$962 (16s)",
     "[12-07 17:02:51] [SAMLET  ] KØB ANTc $19.28 [Trend-følger] | [Trend-følger] SHORT PAPIR-SHORT, klar trend 1t +1.8% 24t +8%, 5m +0.5% | humør stærkt 70 (loft 60%) | stop 7% = 1R, mål 14% = 2R | risiko 1% → $19 (strategi-budget) · backtest PF 0,46 på 101 handler - underkendt, 10 % størrelse | omkostning ~2.3% inkl. lånegebyr | papir-short | uden rug-tjek",
-    "[12-07 17:02:56] [TICK    ] #1198 291 markeder, 1 kandidater, humør stærkt 70 (loft 60.0%, investeret 10.0%) | samlet=$961 (15s)"
+    "[12-07 17:02:56] [TICK    ] #1198 291 markeder, 1 kandidater, humør stærkt 70 (loft 60.0%, investeret 10.0%) | samlet=$961 (15s)",
+    "[12-07 17:03:52] [SAMLET  ] LUK NIO [Trend-følger] -8.8% = -1.25R ($-1.36) | stop-loss -7% (fyldt -7%)",
+    "[12-07 17:03:52] [SAMLET  ] KØB ANTc $10.02 [Trend-følger] | [Trend-følger] SHORT PAPIR-SHORT, klar trend 1t +1.8% 24t +8%, 5m +0.5% | humør stærkt 68 (loft 60%) | stop 7% = 1R, mål 14% = 2R | risiko 1% → $10 (strategi-budget) · backtest PF 0,46 på 101 handler - underkendt, 10 % størrelse | omkostning ~2.3% inkl. lånegebyr | papir-short | uden rug-tjek",
+    "[12-07 17:03:58] [TICK    ] #1199 287 markeder, 2 kandidater, humør stærkt 68 (loft 60.0%, investeret 10.4%) | samlet=$961 (15s)"
   ],
   "agents": {
     "scanner": {
-      "markets": 291,
-      "new": 59,
+      "markets": 287,
+      "new": 56,
       "errors": 0,
       "sources": {
-        "newpool": 125,
+        "newpool": 133,
         "trending": 99,
         "search": 50,
         "pumpfun": 43,
@@ -2169,7 +2185,7 @@
     },
     "regime": {
       "band": "stærkt",
-      "score": 70.1,
+      "score": 68.4,
       "cap": 60.0,
       "allowed": [
         "mellem",
@@ -2186,20 +2202,20 @@
       "eth": 2.67
     },
     "signal": {
-      "candidates": 1,
+      "candidates": 2,
       "funnel": {
-        "set": 284,
-        "likviditet": 166,
-        "stabil": 160,
-        "signal": 18,
-        "filtre": 1,
+        "set": 280,
+        "likviditet": 170,
+        "stabil": 163,
+        "signal": 17,
+        "filtre": 2,
         "rug": 1,
         "købt": 1
       },
       "fails": [
         [
           "likviditet under $40k",
-          118
+          110
         ],
         [
           "for",
@@ -2207,14 +2223,18 @@
         ],
         [
           "likviditet",
-          9
+          8
         ],
         [
           "ustabil likviditet",
-          6
+          7
         ]
       ],
       "list": [
+        {
+          "sym": "ANTc",
+          "strat": "trend"
+        },
         {
           "sym": "ANTc",
           "strat": "trend"
@@ -2234,28 +2254,39 @@
     "sizer": {
       "sym": "ANTc",
       "ok": true,
-      "note": "$19 (strategi-budget)",
+      "note": "$10 (strategi-budget)",
       "acct": "samlet",
-      "pct": 2.0
+      "pct": 1.0
     },
     "executor": {
       "opens": [
         {
           "acct": "samlet",
           "sym": "ANTc",
-          "size": 19.276345893582732,
-          "slip": 0.6053982037064402,
-          "reason": "[Trend-følger] SHORT PAPIR-SHORT, klar trend 1t +1.8% 24t +8%, 5m +0.5% | humør stærkt 70 (loft 60%) | stop 7% = 1R, mål 14% = 2R | risiko 1% → $19 (strategi-budget) · backtest PF 0,46 på 101 handler - underkendt, 10 % størrelse | omkostning ~2.3% inkl. lånegebyr | papir-short | uden rug-tjek",
+          "size": 10.01649374138702,
+          "slip": 0.36201833845750103,
+          "reason": "[Trend-følger] SHORT PAPIR-SHORT, klar trend 1t +1.8% 24t +8%, 5m +0.5% | humør stærkt 68 (loft 60%) | stop 7% = 1R, mål 14% = 2R | risiko 1% → $10 (strategi-budget) · backtest PF 0,46 på 101 handler - underkendt, 10 % størrelse | omkostning ~2.3% inkl. lånegebyr | papir-short | uden rug-tjek",
           "side": "short",
           "strat": "trend"
         }
       ],
-      "closes": []
+      "closes": [
+        {
+          "acct": "samlet",
+          "sym": "NIO",
+          "pnl": -1.36,
+          "pct": -8.8,
+          "why": "stop-loss -7% (fyldt -7%)",
+          "side": "long",
+          "r": -1.25,
+          "strat": "trend"
+        }
+      ]
     },
     "majors": {
       "coins": {
         "BTC": {
-          "px": 47803.85,
+          "px": 47793.37,
           "rsi": 61.0,
           "range24": 6.8,
           "drop": 1.9,
@@ -2267,22 +2298,22 @@
           "funding": 11.0
         },
         "ETH": {
-          "px": 1476.15,
-          "rsi": 56.0,
+          "px": 1474.91,
+          "rsi": 55.0,
           "range24": 7.0,
-          "drop": 2.7,
+          "drop": 2.8,
           "grid": true,
           "dca": false,
           "emaUp": false,
           "emaCross": false,
           "short": false,
-          "funding": 11.0
+          "funding": 10.9
         },
         "SOL": {
-          "px": 61.35,
-          "rsi": 48.0,
+          "px": 61.3,
+          "rsi": 47.0,
           "range24": 4.6,
-          "drop": 2.5,
+          "drop": 2.6,
           "grid": true,
           "dca": false,
           "emaUp": false,
@@ -2302,50 +2333,65 @@
         "sentiment",
         "hive"
       ],
-      "ts": 1796659373
+      "ts": 1796659433
     },
     "pm": [
       {
         "m": "BTC 15m",
-        "pUp": 0.804,
-        "raw": 0.804,
-        "askUp": 0.99,
+        "pUp": 0.662,
+        "raw": 0.662,
+        "askUp": 0.76,
         "askDown": null,
-        "min": 2
+        "min": 11
       },
       {
         "m": "ETH 15m",
-        "pUp": 0.788,
-        "raw": 0.788,
-        "askUp": 0.97,
+        "pUp": 0.634,
+        "raw": 0.634,
+        "askUp": 0.66,
         "askDown": null,
-        "min": 2
+        "min": 11
       },
       {
         "m": "SOL 15m",
-        "pUp": 0.252,
-        "raw": 0.252,
-        "askUp": null,
-        "askDown": 0.75,
-        "min": 2
+        "pUp": 0.494,
+        "raw": 0.494,
+        "askUp": 0.49,
+        "askDown": 0.52,
+        "min": 11
       },
       {
         "m": "XRP 15m",
-        "pUp": 0.421,
-        "raw": 0.421,
-        "askUp": 0.67,
+        "pUp": 0.533,
+        "raw": 0.533,
+        "askUp": 0.6,
         "askDown": null,
-        "min": 2
+        "min": 11
       }
     ],
     "risk": {
       "dd": null,
-      "invested": 10.0,
+      "invested": 10.4,
       "cap": 60.0
     },
-    "tickS": 14.7
+    "tickS": 15.2
   },
   "feed": [
+    {
+      "t": "17:03",
+      "agent": "TICK",
+      "text": "#1199 287 markeder, 2 kandidater, humør stærkt 68 (loft 60.0%, investeret 10.4%) | samlet=$961 (15s)"
+    },
+    {
+      "t": "17:03",
+      "agent": "SAMLET",
+      "text": "KØB ANTc $10.02 [Trend-følger] | [Trend-følger] SHORT PAPIR-SHORT, klar trend 1t +1.8% 24t +8%, 5m +0.5% | humør stærkt 68 (loft 60%) | stop 7% = 1R, mål 14% = 2R | risiko 1% → $10 (strategi-budget) · backtest PF 0,46 p…"
+    },
+    {
+      "t": "17:03",
+      "agent": "SAMLET",
+      "text": "LUK NIO [Trend-følger] -8.8% = -1.25R ($-1.36) | stop-loss -7% (fyldt -7%)"
+    },
     {
       "t": "17:02",
       "agent": "TICK",
@@ -2480,25 +2526,31 @@
       "t": "16:37",
       "agent": "TICK",
       "text": "#1173 284 markeder, 0 kandidater, humør stærkt 72 (loft 60.0%, investeret 10.0%) | samlet=$961 (17s)"
-    },
-    {
-      "t": "16:35",
-      "agent": "TICK",
-      "text": "#1172 278 markeder, 0 kandidater, humør stærkt 71 (loft 60.0%, investeret 10.0%) | samlet=$962 (17s)"
-    },
-    {
-      "t": "16:35",
-      "agent": "TICK",
-      "text": "#1171 262 markeder, 0 kandidater, humør stærkt 69 (loft 60.0%, investeret 10.0%) | samlet=$961 (33s)"
-    },
-    {
-      "t": "16:33",
-      "agent": "TICK",
-      "text": "#1170 280 markeder, 0 kandidater, humør stærkt 68 (loft 60.0%, investeret 10.0%) | samlet=$961 (16s)"
     }
   ],
   "forum": {
     "posts": [
+      {
+        "t": "17:03",
+        "agent": "trend",
+        "name": "📈 Trend-følger",
+        "text": "Jeg købte ANTc. [Trend-følger] SHORT PAPIR-SHORT, klar trend 1t +1.8% 24t +8%, 5m +0.5% | humør stærkt 68 (loft 60%) | stop 7% = 1R, mål 14% = 2R | risiko 1% → $10 (strategi-bu",
+        "kind": "handel"
+      },
+      {
+        "t": "17:03",
+        "agent": "trend",
+        "name": "📈 Trend-følger",
+        "text": "Stoppet ud på NIO (-1.25R). Lærdom: for tidligt ind, eller markedet vendte.",
+        "kind": "erfaring"
+      },
+      {
+        "t": "17:03",
+        "agent": "obduktion",
+        "name": "🔬 Obduktionen",
+        "text": "NIO (Trend-følger) -1.25R. Forkert antagelse: at signalet holdt - markedet vendte (ingen enkelt fejl i dataene). Stop det næste gang: ingen regel - intet mønster i dataene.",
+        "kind": "obduktion"
+      },
       {
         "t": "17:02",
         "agent": "trend",
@@ -3037,32 +3089,10 @@
         "name": "🧪 Strategen",
         "text": "Søgte på nettet: 112 artikler om trading. Mest omtalt: Meme volumen-eksplosion (18), RSI-2 dyk (13), Bollinger-rebound (11) - dem tester jeg med lidt lavere krav.",
         "kind": "research"
-      },
-      {
-        "t": "14:42",
-        "agent": "strateg",
-        "name": "🧪 Strategen",
-        "text": "EMA/RSI-trend har -3.4R på de seneste 10 handler. Forslag: mindre størrelse - Selvjustering, tag den.",
-        "kind": "forslag"
-      },
-      {
-        "t": "14:42",
-        "agent": "strateg",
-        "name": "🧪 Strategen",
-        "text": "Laboratoriet: Donchian-breakout 5 h, PF 0.89, -0.5R; Volumen-udbrud 1 h, PF 0.00, -1.4R; MACD-kryds 7 h, PF 0.54, -3.1R; Bollinger-rebound 3 h, PF 0.00, -4.4R.",
-        "kind": "status"
-      },
-      {
-        "t": "14:30",
-        "agent": "tuning",
-        "name": "🔧 Selvjustering",
-        "text": "EMA/RSI-trend: 4 af 5 handler lukket inden 30 min med tab → venter 360 min efter et salg",
-        "kind": "juster"
       }
     ],
     "chef": {
       "decisionKeys": [
-        "ema|SOL|long|afvist|1.0",
         "ema|SOL|long|afvist|1.0",
         "ema|SOL|long|afvist|1.0",
         "ema|SOL|long|afvist|1.0",
@@ -3141,18 +3171,10 @@
         "trend|JOB|short|godkendt|1.0",
         "alts|BCH|long|godkendt|1.0",
         "trend|NIO|long|godkendt|1.0",
+        "trend|ANTc|short|godkendt|1.0",
         "trend|ANTc|short|godkendt|1.0"
       ],
       "decisions": [
-        {
-          "ts": 1796628484,
-          "agent": "ema",
-          "side": "long",
-          "decision": "afvist",
-          "risk_pct": 1.0,
-          "reason": "long SOL · Chefen nej 1% (snit -0.34R i runden; nyheder -0.27; F&G 6 · globalt 24t +2.6% · BTC 48019 1t -0.1% 24t +9.3% flad (43914-48429) · ETH 1490 1t +0.1% 24t +6.8% op (1396-1499) · SOL 62 1t +0.5% 2) · Strategen nej 1% (egne handler -0.34R; F&G 6 · globalt 24t +2.6% · BTC 48019 1t -0.1% 24t +9.3% flad (43914-48429) · ETH 1490 1t +0.1% 24t +6.8% op (1396-1499) · SOL 62 1t +0.5% 2)",
-          "by": "enig"
-        },
         {
           "ts": 1796628548,
           "agent": "ema",
@@ -3503,6 +3525,15 @@
           "risk_pct": 1.0,
           "reason": "short ANTc · Skeptikeren ja (data holder) · Chefen nej 1% (humør 70 for stærkt til short; F&G 6 · globalt 24t +1.4% · BTC 47610 1t +2.4% 24t +2.0% op (45770-48737) · ETH 1472 1t +1.5% 24t +1.4% op (1425-1518) · SOL 62 1t +1.1% 24t) · Strategen ja 1% (ingen dårlig historik de seneste 6 t, 1 %; F&G 6 · globalt 24t +1.4% · BTC 47610 1t +2.4% 24t +2.0% op (45770-48737) · ETH 1472 1t +1.5% 24t +1.4% op (1425-1518) · SOL 62 1t +1.1% 24t) · Dommeren ja 1% (uenighed. drawdown 0.0 %; pulje lige over gulvet; kun standard 1 %; F&G 6 · globalt 24t +1.4% · BTC 47610 1t +2.4% 24t +2.0% op (45770-48737) · ETH 1472 1t +1.5% 24t +1.4% op (1425-1518) · SOL 62 1t +1.1% 24t)",
           "by": "dommer"
+        },
+        {
+          "ts": 1796659432,
+          "agent": "trend",
+          "side": "short",
+          "decision": "godkendt",
+          "risk_pct": 1.0,
+          "reason": "short ANTc · Skeptikeren ja (data holder) · Chefen ja 1% (humør 68, standard 1 %; F&G 6 · globalt 24t +1.4% · BTC 47610 1t +2.4% 24t +2.0% op (45770-48737) · ETH 1472 1t +1.5% 24t +1.4% op (1425-1518) · SOL 62 1t +1.1% 24t) · Strategen ja 1% (ingen dårlig historik de seneste 6 t, 1 %; F&G 6 · globalt 24t +1.4% · BTC 47610 1t +2.4% 24t +2.0% op (45770-48737) · ETH 1472 1t +1.5% 24t +1.4% op (1425-1518) · SOL 62 1t +1.1% 24t)",
+          "by": "enig"
         }
       ],
       "errors": [],
@@ -3888,16 +3919,16 @@
           "type": "meme",
           "desc": "Memecoin i rolig optrend: 1t +2-8 %, 24t +10-60 %, 5m 0-1,5 %; stop 5 %, mål 10 %, 4 t",
           "state": "test",
-          "n": 51,
-          "hit": 20,
-          "pf": 0.25,
-          "sumR": -34.34,
+          "n": 52,
+          "hit": 21,
+          "pf": 0.29,
+          "sumR": -32.71,
           "live": {
             "n": 0,
             "sumR": 0.0
           },
           "interest": 0.0,
-          "open": 4
+          "open": 3
         },
         {
           "id": "lab_meme_launch",
@@ -3924,11 +3955,19 @@
     },
     "skeptiker": {
       "today": {
-        "godkendt": 1,
+        "godkendt": 2,
         "udfordret": 0,
         "afvist": 0
       },
       "last": [
+        {
+          "ts": 1796659432,
+          "agent": "trend",
+          "sym": "ANTc",
+          "side": "short",
+          "verdict": "godkendt",
+          "why": "data holder"
+        },
         {
           "ts": 1796659372,
           "agent": "trend",
@@ -3939,7 +3978,23 @@
         }
       ],
       "waiting": [],
-      "post": [],
+      "post": [
+        {
+          "ts": 1796659432,
+          "sym": "NIO",
+          "agent": "trend",
+          "label": "Trend-følger",
+          "side": "long",
+          "r": -1.25,
+          "pct": -8.77,
+          "held_min": 82,
+          "peak": 2.17,
+          "exit": "stop-loss -7% (fyldt -7%)",
+          "entry": {},
+          "failed": "at signalet holdt - markedet vendte (ingen enkelt fejl i dataene)",
+          "block": "ingen regel - intet mønster i dataene"
+        }
+      ],
       "rules": []
     },
     "hive": {
@@ -3960,8 +4015,12 @@
     }
   },
   "prev": null,
-  "markets": 291,
+  "markets": 287,
   "candidates": [
+    {
+      "sym": "ANTc",
+      "strat": "trend"
+    },
     {
       "sym": "ANTc",
       "strat": "trend"
@@ -3970,7 +4029,7 @@
   "marketFails": [
     [
       "likviditet under $40k",
-      118
+      110
     ],
     [
       "for",
@@ -3978,11 +4037,11 @@
     ],
     [
       "likviditet",
-      9
+      8
     ],
     [
       "ustabil likviditet",
-      6
+      7
     ]
   ]
 }
