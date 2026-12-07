@@ -563,7 +563,7 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
         if not verdict:
             continue
         risk = float(verdict["risk_pct"])
-        risk_size = eq_c * risk / 100 / (arm.sl_pct / 100)
+        risk_size = eq_c * risk / 100 / (arm.sl_pct / 100) * tuning.get(st, sid, "size")   # Selvjustering
         caps = {f"aftalt risiko {risk:g}%": risk_size,
                 f"humør-loft {cap_pct:.0f}%": cap_left, f"strategi-budget": max(budget, 0),
                 "0,5% af poolen": m["liq"] * POOL_PCT / 100, "kontanter": a["cash"]}

@@ -15,7 +15,7 @@ import time
 import xml.etree.ElementTree as ET
 from types import SimpleNamespace
 
-from . import forum, logger, majors as MJ
+from . import forum, logger, majors as MJ, tuning
 
 PASS_N, PASS_PF = 15, 1.3
 DROP_N, DROP_R = 8, -3.0
@@ -420,9 +420,17 @@ def report(st, labels):
         s = sum(rs[-15:])
         if s <= -2:
             forum.post(st, "strateg", f"{labels.get(sid, sid)} har {s:+.1f}R på de seneste {min(15, len(rs))} handler. "
-                       "Forslag: mindre størrelse og strammere indgang - Selvjustering, tag den.", "forslag")
+                       "Forslag: mindre størrelse - Selvjustering, tag den.", "forslag")
+            old = tuning.get(st, sid, "size")
+            new = tuning._set(st, sid, "size", old * 0.7)
+            if new != old:
+                forum.post(st, "tuning", f"Følger Strategen: {labels.get(sid, sid)} størrelse {old:g} → {new:g}.", "juster")
         elif s >= 3:
             forum.post(st, "strateg", f"{labels.get(sid, sid)} kører godt ({s:+.1f}R). Forslag: giv den mere af kapitalen.", "forslag")
+            old = tuning.get(st, sid, "size")
+            new = tuning._set(st, sid, "size", old * 1.2)
+            if new != old:
+                forum.post(st, "tuning", f"Følger Strategen: {labels.get(sid, sid)} størrelse {old:g} → {new:g}.", "juster")
 
 
 def tick(st, cfg, acct, markets, eq, cap_left, samlet_mod, entries_ok, labels):
