@@ -540,17 +540,9 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
             continue
         if sum(1 for p in a["positions"] if p.get("arm") == sid) >= arm.max_open:
             continue
-        cached = (st.get("seccache", {}).get(k) or {})
-        if fetched >= cfg.max_security_checks_per_tick and not cached:
-            continue
-        f, err, did = security.facts(m, st, cfg)
-        fetched += 1 if did else 0
-        fails, notes = security.security_rules(f, arm, m["chain"]) if not err else ([err], [])
-        if fails:
-            rejected[fails[0].split(" ")[0]] += 1
-            rug.append({"sym": m["symbol"], "ok": False, "note": "; ".join(fails[:2]), "acct": NAME})
-            continue
-        rug.append({"sym": m["symbol"], "ok": True, "note": ", ".join(notes[:3]), "acct": NAME})
+        # Rug-tjekket er fjernet (ejeren 7/12 16:34). Likviditetskrav og Skeptikeren gælder stadig.
+        notes = ["rug-tjek slået fra"]
+        rug.append({"sym": m["symbol"], "ok": True, "note": "rug-tjek slået fra", "acct": NAME})
         fun["rug"] = fun.get("rug", 0) + 1
         mult, bt_why = size_mult(st, sid, bt)
         ok_bt = mult >= 1.0
@@ -591,7 +583,7 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
                   f"stop {arm.sl_pct:g}% = 1R, mål {target:g}% = 2R | "
                   f"risiko {risk:g}% → ${size:.0f} ({bind}){'' if ok_bt else ' · ' + bt_why} | "
                   f"omkostning ~{cost:.1f}%{' inkl. lånegebyr' if side == 'short' else ''} | "
-                  f"{'papir-short' if side == 'short' else 'long'} | rug-tjek OK: {', '.join(notes[:2])}")
+                  f"{'papir-short' if side == 'short' else 'long'} | uden rug-tjek")
         pos = E.open_pos(a, m, size, arm, cfg, reason, {"strat": sid, "regime": score}, side=side)
         if not pos:
             continue
@@ -709,7 +701,7 @@ def view(st, cfg):
 
 
 RULES_TEXT = [
-    "Rug-tjek som i runde 1 (uændret).",
+    "Rug-tjek slået fra (ejeren 7/12); likviditetskrav, stabil pulje og Skeptikeren gælder stadig.",
     "Stop -1R, halvt salg ved +1R (stop til breakeven), trailing fra +0,6R: højst 35 % af toppen gives tilbage (mindst 2 % luft).",
     "Målet (+2R) skal være mindst 1,5x gebyr + slippage (~2 % pr. tur).",
     "Standardrisiko 1 % af kontoen hvis stoppet rammes. Større kun når Chefen og Strategen er enige; uenighed afgør Dommeren. Intet fast loft. Stadig begrænset af kontanter og 0,5 % af puljen.",
