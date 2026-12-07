@@ -433,24 +433,16 @@ def approve_trade(st, proposal):
                        "side": side0, "skeptiker": sv, "reason": swhy, "decision": "afvist" if sv == "afvist" else "udfordret",
                        "feat": proposal.get("feat")})
         return None
-    chef = chef_vote(st, proposal)
+    # Chefen og Dommeren er fjernet (ejeren 7/12 18:21): Skeptikeren og derefter Strategen afgør.
     strateg = strateg_vote(st, proposal)
-    same = chef["ok"] == strateg["ok"] and abs(chef["risk_pct"] - strateg["risk_pct"]) < 0.2
+    final = strateg
+    who = "strateg"
     judge = None
-    if same:
-        final = chef
-        who = "enig"
-    else:
-        judge = dommer_vote(st, proposal, chef, strateg)
-        final = judge
-        who = "dommer"
     side = proposal.get("side") or "long"
-    text = (f"{side} {proposal.get('symbol') or ''} · Skeptikeren ja ({swhy}) · Chefen {'ja' if chef['ok'] else 'nej'} {chef['risk_pct']:g}% ({chef['reason']}) · "
+    text = (f"{side} {proposal.get('symbol') or ''} · Skeptikeren ja ({swhy}) · "
             f"Strategen {'ja' if strateg['ok'] else 'nej'} {strateg['risk_pct']:g}% ({strateg['reason']})")
-    if judge:
-        text += f" · Dommeren {'ja' if judge['ok'] else 'nej'} {judge['risk_pct']:g}% ({judge['reason']})"
     row = {"ts": round(now()), "agent": proposal.get("agent"), "proposal": (proposal.get("summary") or "")[:180],
-           "side": side, "chef": chef, "strateg": strateg, "dommer": judge,
+           "side": side, "strateg": strateg,
            "decision": "godkendt" if final["ok"] else "afvist", "risk_pct": final["risk_pct"], "reason": text, "by": who}
     ch = box(st).setdefault("chef", {})
     key = f"{row['agent']}|{proposal.get('symbol')}|{side}|{row['decision']}|{final['risk_pct']}"
@@ -462,7 +454,7 @@ def approve_trade(st, proposal):
     del ch["decisions"][:-40]
     _log_decision(row)
     if fresh:
-        post(st, "dommer" if judge else "chef",
+        post(st, "strateg",
              f"{'Godkendt' if final['ok'] else 'Afvist'} {side} {proposal.get('symbol')} · {final['risk_pct']:g}% risiko. {text[:300]}",
              "beslutning")
     if not final["ok"]:
@@ -585,7 +577,7 @@ def talk(st, fl, rg, labels):
     if fun:
         post(st, "signal", f"Seneste tick: {fun.get('set', 0)} mønter set, {fun.get('signal', 0)} gav signal, "
                            f"{fun.get('filtre', 0)} klarede filtrene. "
-                           + ("Chef, flere varme puljer hjælper mig." if fun.get("signal", 0) < 3 else "Der er liv i markedet."), "status")
+                           + ("Stille marked." if fun.get("signal", 0) < 3 else "Der er liv i markedet."), "status")
     rej = ((st.get("agents") or {}).get("rugcheck") or {}).get("rejected_top") or []
     if rej:
         post(st, "rug", "Jeg afviste mest pga. " + ", ".join(f"{k} ({v})" for k, v in rej[:3]) + ". Det beskytter kassen.", "status")
@@ -601,7 +593,4 @@ def talk(st, fl, rg, labels):
         post(st, "risk", f"Bedst lige nu: {labels.get(top[0], top[0])} ({top[1]:+.1f}R på {top[2]})."
                          + (f" Svagest: {labels.get(bad[0], bad[0])} ({bad[1]:+.1f}R)." if bad[0] != top[0] else "")
                          + " Kapitalen flytter mod de bedste.", "status")
-    ch = b.get("chef") or {}
-    if ch.get("moodLabel"):
-        post(st, "chef", f"Opsummering: nyhedsstemningen er {ch['moodLabel']}, markedet er {band}. "
-                         + ("Fokus på trend og varme puljer." if band in ("stærkt", "neutralt") else "Pas på kassen, korte stop."), "ordre")
+
