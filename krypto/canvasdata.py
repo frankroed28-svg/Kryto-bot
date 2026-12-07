@@ -178,9 +178,10 @@ def trade_plan(p, arms, st=None):
     add("Købt", e, "done")
     add(f"Stop -{_g(sl)} % = 1R" + (" (flyttet til breakeven)" if tp_done and not trailing else ""),
         float(p.get("sl") or e * (1 - sl / 100)), "done" if trailing else "next")
-    add(f"Trailing fra +{_g(ta)} % (1R): stop følger {_g(tr)} % under toppen", e * (1 + ta / 100),
-        "done" if trailing else "wait")
-    add(f"Sælg halvdelen ved +{_g(tp1)} % (2R), stop til breakeven", e * (1 + tp1 / 100), "done" if tp_done else "wait")
+    dyn = getattr(a, "trail_dyn", False)
+    add(f"Trailing fra +{_g(ta)} %: stop følger " + ("toppen, højst 35 % af gevinsten gives tilbage" if dyn else f"{_g(tr)} % under toppen"),
+        e * (1 + ta / 100), "done" if trailing else "wait")
+    add(f"Sælg halvdelen ved +{_g(tp1)} % ({_g(round(tp1 / sl, 1))}R), stop til breakeven", e * (1 + tp1 / 100), "done" if tp_done else "wait")
     add("Resten løber med trailing-stoppet; alt sælges ved +100 %", e * 2, "wait")
     if not tp_done:
         add(f"Tids-exit: ikke +{_g(float(a.stale_gain_pct))} % inden {_g(float(a.stale_min))} min"

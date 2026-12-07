@@ -403,8 +403,12 @@ def tick(st, cfg, acct, allowed, budget_of, size_mult_of, cap_left, samlet_mod, 
         elif sid == "ema":
             why = ema_exit(closes_, tuning.get(st, "ema", "confirm"))
             stop = p["entry_price"] * (1 - p["sl_used"] / 100)
+            top = (p["max_price"] / p["entry_price"] - 1) * 100
+            now_g = (price / p["entry_price"] - 1) * 100
             if price <= stop:
                 close(p, price, f"stop -{p['sl_used']:.1f} % (2x ATR)")
+            elif top >= p["sl_used"] and now_g <= top * 0.5 and now_g > COST_RT:
+                close(p, price, f"profit-lås: toppen var +{top:.2f} %, halvdelen givet tilbage - sælger i plus")
             elif why:
                 close(p, price, why)
         elif sid == "sentiment":

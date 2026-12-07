@@ -9,7 +9,7 @@ Bygget på erfaringerne fra runde 1 (4.-5. dec. 2026):
 
 Faste regler (kan ikke slås fra af botten selv):
 - Rug-tjekket er det samme som i runde 1.
-- Hver handel: stop -1R, halvt salg ved +2R (stop til breakeven), trailing efter +1R.
+- Hver handel: stop -1R, halvt salg ved +1R (stop til breakeven), trailing fra +0,6R der strammes jo højere toppen er.
 - Målet (+2R) skal være mindst 1,5x de anslåede omkostninger (gebyr + slippage).
 - Størrelse ud fra risiko: rammes stoppet, tabes højst 1 % af kontoen.
 - Pool mindst $50k, stabil likviditet de seneste ticks, og handlen højst 0,5 % af poolen.
@@ -104,9 +104,10 @@ def build_arms():
             "min_age_min": s["min_age_min"], "max_age_h": s["max_age_h"],
             # stop -1R, præcist: ingen volatilitets-udvidelse
             "sl_pct": sl, "sl_cap": sl, "sl_vol_k": 0.0,
-            # halvt salg ved +2R, stop til breakeven, trailing efter +1R
-            "tp1_pct": 2 * sl, "tp1_frac": 0.5, "be_after_tp1": True,
-            "trail_act_pct": sl, "trail_pct": s["trail_pct"],
+            # 7/12 (ejeren: for lidt profit): halvt salg allerede ved +1R, stop til breakeven,
+            # trailing fra +0,6R og strammere jo højere toppen er (profit-lås)
+            "tp1_pct": sl, "tp1_frac": 0.5, "be_after_tp1": True,
+            "trail_act_pct": round(0.6 * sl, 2), "trail_pct": s["trail_pct"], "trail_dyn": True,
             "time_stop_min": s["time_stop_min"], "stale_min": s["stale_min"], "stale_gain_pct": s["stale_gain_pct"],
             "max_open": s["max_open"], "cooldown_min": s["cooldown_min"],
             "risk_pct": RISK_PCT, "assumed_stop_loss_pct": sl,
@@ -667,7 +668,7 @@ def view(st, cfg):
 
 RULES_TEXT = [
     "Rug-tjek som i runde 1 (uændret).",
-    "Stop -1R, halvt salg ved +2R (stop til breakeven), trailing efter +1R.",
+    "Stop -1R, halvt salg ved +1R (stop til breakeven), trailing fra +0,6R: højst 35 % af toppen gives tilbage (mindst 2 % luft).",
     "Målet (+2R) skal være mindst 1,5x gebyr + slippage (~2 % pr. tur).",
     "Standardrisiko 1 % af kontoen hvis stoppet rammes. Større kun når Chefen og Strategen er enige; uenighed afgør Dommeren. Intet fast loft. Stadig begrænset af kontanter og 0,5 % af puljen.",
     "Pulje mindst $40k (Mellem-pool og Dyk) / $75k (Trend), højst 8 % likviditetsfald, handlen højst 0,5 % af puljen.",
