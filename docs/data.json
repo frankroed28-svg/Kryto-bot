@@ -1,19 +1,19 @@
 {
   "mode": "samlet",
-  "updated": "7. dec. 2026 kl. 12:56 (Europe/Copenhagen)",
-  "updatedTs": 1796644604.5619183,
-  "lastTick": "7. dec. 2026 kl. 12:56 (Europe/Copenhagen)",
-  "lastTickTs": 1796644603.8771913,
-  "lastTickShort": "7/12 12:56",
+  "updated": "7. dec. 2026 kl. 12:57 (Europe/Copenhagen)",
+  "updatedTs": 1796644668.4802644,
+  "lastTick": "7. dec. 2026 kl. 12:57 (Europe/Copenhagen)",
+  "lastTickTs": 1796644667.6829104,
+  "lastTickShort": "7/12 12:57",
   "running": true,
   "paused": false,
   "pauseReason": "runde 5",
   "start": 1000.0,
   "samlet": {
-    "equity": 967.03,
+    "equity": 967.1,
     "start": 1000.0,
-    "pnlPct": -3.3,
-    "pnlUsd": -32.97,
+    "pnlPct": -3.29,
+    "pnlUsd": -32.9,
     "cash": 789.65,
     "pm": {
       "n": 0,
@@ -36,7 +36,7 @@
     "band": "neutralt",
     "capPct": 45.0,
     "investedPct": 18.5,
-    "score": 52.3,
+    "score": 55.0,
     "strategies": [
       {
         "id": "mellem",
@@ -112,10 +112,10 @@
         "slPct": 5.0,
         "group": "meme",
         "tune": {
-          "size": 1.0,
+          "size": 0.8,
           "cool": 0,
           "confirm": 1,
-          "liq": 1.0
+          "liq": 1.25
         }
       },
       {
@@ -152,7 +152,7 @@
         "slPct": 7.0,
         "group": "meme",
         "tune": {
-          "size": 0.41,
+          "size": 0.33,
           "cool": 0,
           "confirm": 1,
           "liq": 1.0
@@ -262,9 +262,9 @@
         "slPct": 3.0,
         "group": "major",
         "tune": {
-          "size": 0.45,
-          "cool": 0,
-          "confirm": 1,
+          "size": 0.36,
+          "cool": 60,
+          "confirm": 2,
           "liq": 1.0
         }
       },
@@ -357,9 +357,33 @@
     ],
     "halted": false,
     "peak": 1008.33,
-    "ddPct": 4.1,
+    "ddPct": 4.09,
     "ddStop": 10.0,
     "log": [
+      {
+        "ts": 1796644667,
+        "kind": "juster",
+        "strat": "ema",
+        "why": "taber (PF 0,13 på 9) → størrelse x0,36"
+      },
+      {
+        "ts": 1796644667,
+        "kind": "juster",
+        "strat": "ema",
+        "why": "3 af 5 handler lukket inden 30 min med tab → venter 60 min efter et salg og kræver 2 lys over/under 20 EMA før exit"
+      },
+      {
+        "ts": 1796644667,
+        "kind": "juster",
+        "strat": "trend",
+        "why": "taber (PF 0,26 på 6) → størrelse x0,33"
+      },
+      {
+        "ts": 1796644667,
+        "kind": "juster",
+        "strat": "dyk",
+        "why": "gns. tab -1,68R (værre end -1,3R) → størrelse x0,80, likviditetskrav x1,25"
+      },
       {
         "ts": 1796644104,
         "kind": "luk",
@@ -942,7 +966,7 @@
       "size": 48.6,
       "pnlPct": 0.2,
       "r": 0.06,
-      "heldMin": 103,
+      "heldMin": 104,
       "tp1": false,
       "trailing": false,
       "entry": 4.808403,
@@ -988,13 +1012,13 @@
       "symbol": "XRP",
       "chain": "cex",
       "size": 45.27,
-      "pnlPct": -1.3,
-      "r": -0.49,
-      "heldMin": 87,
+      "pnlPct": -1.1,
+      "r": -0.43,
+      "heldMin": 88,
       "tp1": false,
       "trailing": false,
       "entry": 0.80950455,
-      "last": 0.7989,
+      "last": 0.8002,
       "stop": 0,
       "slPct": 2.6833095326246026,
       "url": "https://www.coinbase.com/advanced-trade/spot/XRP-USD",
@@ -1038,7 +1062,7 @@
       "size": 84.67,
       "pnlPct": -0.6,
       "r": -0.2,
-      "heldMin": 51,
+      "heldMin": 52,
       "tp1": false,
       "trailing": false,
       "entry": 85.48271999999999,
@@ -1546,7 +1570,7 @@
       "12:39",
       "12:45",
       "12:51",
-      "12:56"
+      "12:57"
     ],
     "values": [
       999.82,
@@ -1709,15 +1733,15 @@
       969.58,
       969.45,
       966.9,
-      967.03
+      967.1
     ]
   },
   "regime": {
-    "score": 52.3,
+    "score": 55.0,
     "label": "neutral",
-    "sol": 3.33,
-    "eth": 4.8,
-    "text": "neutral 52/100 · SOL +3.3% ETH +4.8% (24t) · bredde 32% grønne (1t) · 77 aktive"
+    "sol": 3.71,
+    "eth": 5.2,
+    "text": "neutral 55/100 · SOL +3.7% ETH +5.2% (24t) · bredde 35% grønne (1t) · 73 aktive"
   },
   "round": {
     "n": 5,
@@ -1731,6 +1755,22 @@
     "winding": false
   },
   "talk": [
+    {
+      "t": "12:57",
+      "text": "EMA/RSI-trend-agenten justerer sig selv: taber (PF 0,13 på 9) → størrelse x0,36."
+    },
+    {
+      "t": "12:57",
+      "text": "EMA/RSI-trend-agenten justerer sig selv: 3 af 5 handler lukket inden 30 min med tab → venter 60 min efter et salg og kræver 2 lys over/under 20 EMA før exit."
+    },
+    {
+      "t": "12:57",
+      "text": "Trend-følger-agenten justerer sig selv: taber (PF 0,26 på 6) → størrelse x0,33."
+    },
+    {
+      "t": "12:57",
+      "text": "Dyk i optrend-agenten justerer sig selv: gns. tab -1,68R (værre end -1,3R) → størrelse x0,80, likviditetskrav x1,25."
+    },
     {
       "t": "12:26",
       "text": "EMA/RSI-trend-agenten justerer sig selv: taber (PF 0,17 på 8) → størrelse x0,64."
@@ -1769,8 +1809,6 @@
     }
   ],
   "tail": [
-    "[12-07 12:50:28] [POLYMARKET] tick sprunget over: 'n'",
-    "[12-07 12:50:28] [TICK    ] #954 299 markeder, 0 kandidater, humør neutralt 58 (loft 45.0%, investeret 18.5%) | samlet=$967 (13s)",
     "[12-07 12:51:30] [POLYMARKET] tick sprunget over: 'n'",
     "[12-07 12:51:30] [TICK    ] #955 287 markeder, 0 kandidater, humør neutralt 53 (loft 45.0%, investeret 18.5%) | samlet=$967 (14s)",
     "[12-07 12:52:35] [POLYMARKET] tick sprunget over: 'n'",
@@ -1782,12 +1820,14 @@
     "[12-07 12:55:37] [POLYMARKET] tick sprunget over: 'n'",
     "[12-07 12:55:37] [TICK    ] #959 294 markeder, 0 kandidater, humør neutralt 52 (loft 45.0%, investeret 18.5%) | samlet=$967 (12s)",
     "[12-07 12:56:43] [POLYMARKET] tick sprunget over: 'n'",
-    "[12-07 12:56:43] [TICK    ] #960 280 markeder, 0 kandidater, humør neutralt 52 (loft 45.0%, investeret 18.5%) | samlet=$967 (13s)"
+    "[12-07 12:56:43] [TICK    ] #960 280 markeder, 0 kandidater, humør neutralt 52 (loft 45.0%, investeret 18.5%) | samlet=$967 (13s)",
+    "[12-07 12:57:47] [POLYMARKET] tick sprunget over: 'n'",
+    "[12-07 12:57:47] [TICK    ] #961 263 markeder, 0 kandidater, humør neutralt 55 (loft 45.0%, investeret 18.5%) | samlet=$967 (17s)"
   ],
   "agents": {
     "scanner": {
-      "markets": 280,
-      "new": 46,
+      "markets": 263,
+      "new": 30,
       "errors": 0,
       "sources": {
         "newpool": 121,
@@ -1803,7 +1843,7 @@
     },
     "regime": {
       "band": "neutralt",
-      "score": 52.3,
+      "score": 55.0,
       "cap": 45.0,
       "allowed": [
         "mellem",
@@ -1816,34 +1856,34 @@
         "sentiment"
       ],
       "label": "neutral",
-      "sol": 3.33,
-      "eth": 4.8
+      "sol": 3.71,
+      "eth": 5.2
     },
     "signal": {
       "candidates": 0,
       "funnel": {
-        "set": 272,
+        "set": 255,
         "likviditet": 171,
-        "stabil": 167,
-        "signal": 8,
+        "stabil": 166,
+        "signal": 6,
         "filtre": 0
       },
       "fails": [
         [
           "likviditet under $40k",
-          101
+          84
         ],
         [
           "for",
-          7
+          8
         ],
         [
           "ustabil likviditet",
-          4
+          5
         ],
         [
           "likviditet",
-          3
+          1
         ]
       ],
       "list": []
@@ -1861,40 +1901,40 @@
     "majors": {
       "coins": {
         "BTC": {
-          "px": 47540.04,
-          "rsi": 44.0,
+          "px": 47617.65,
+          "rsi": 45.0,
           "range24": 8.4,
+          "drop": 2.3,
+          "grid": false,
+          "dca": false,
+          "emaUp": true,
+          "emaCross": false,
+          "short": false,
+          "funding": -2.4
+        },
+        "ETH": {
+          "px": 1480.18,
+          "rsi": 43.0,
+          "range24": 8.0,
           "drop": 2.5,
           "grid": false,
           "dca": false,
           "emaUp": true,
           "emaCross": false,
           "short": false,
-          "funding": -2.5
-        },
-        "ETH": {
-          "px": 1478.59,
-          "rsi": 42.0,
-          "range24": 8.0,
-          "drop": 2.6,
-          "grid": false,
-          "dca": false,
-          "emaUp": true,
-          "emaCross": false,
-          "short": false,
-          "funding": 3.7
+          "funding": 3.6
         },
         "SOL": {
-          "px": 62.19,
-          "rsi": 51.0,
+          "px": 62.3,
+          "rsi": 53.0,
           "range24": 5.0,
-          "drop": 1.2,
+          "drop": 1.0,
           "grid": true,
           "dca": false,
           "emaUp": true,
           "emaCross": false,
           "short": false,
-          "funding": -8.4
+          "funding": -8.2
         }
       },
       "fng": [
@@ -1908,7 +1948,7 @@
         "funding",
         "sentiment"
       ],
-      "ts": 1796644603
+      "ts": 1796644667
     },
     "pm": [
       {
@@ -1949,9 +1989,19 @@
       "invested": 18.5,
       "cap": 45.0
     },
-    "tickS": 13.2
+    "tickS": 16.8
   },
   "feed": [
+    {
+      "t": "12:57",
+      "agent": "TICK",
+      "text": "#961 263 markeder, 0 kandidater, humør neutralt 55 (loft 45.0%, investeret 18.5%) | samlet=$967 (17s)"
+    },
+    {
+      "t": "12:57",
+      "agent": "POLYMARK",
+      "text": "] tick sprunget over: 'n'"
+    },
     {
       "t": "12:56",
       "agent": "TICK",
@@ -2091,20 +2141,73 @@
       "t": "12:43",
       "agent": "SCANNER",
       "text": "datakilde-fejl: gecko base/trending: 429 (rate limit, skipped rest)"
-    },
-    {
-      "t": "12:42",
-      "agent": "TICK",
-      "text": "#946 274 markeder, 0 kandidater, humør neutralt 58 (loft 45.0%, investeret 25.5%) | samlet=$969 (23s)"
-    },
-    {
-      "t": "12:41",
-      "agent": "TICK",
-      "text": "#945 292 markeder, 0 kandidater, humør neutralt 58 (loft 45.0%, investeret 25.5%) | samlet=$969 (13s)"
     }
   ],
   "forum": {
     "posts": [
+      {
+        "t": "12:57",
+        "agent": "tuning",
+        "name": "🔧 Selvjustering",
+        "text": "EMA/RSI-trend: taber (PF 0,13 på 9) → størrelse x0,36",
+        "kind": "juster"
+      },
+      {
+        "t": "12:57",
+        "agent": "tuning",
+        "name": "🔧 Selvjustering",
+        "text": "EMA/RSI-trend: 3 af 5 handler lukket inden 30 min med tab → venter 60 min efter et salg og kræver 2 lys over/under 20 EMA før exit",
+        "kind": "juster"
+      },
+      {
+        "t": "12:57",
+        "agent": "tuning",
+        "name": "🔧 Selvjustering",
+        "text": "Trend-følger: taber (PF 0,26 på 6) → størrelse x0,33",
+        "kind": "juster"
+      },
+      {
+        "t": "12:57",
+        "agent": "tuning",
+        "name": "🔧 Selvjustering",
+        "text": "Dyk i optrend: gns. tab -1,68R (værre end -1,3R) → størrelse x0,80, likviditetskrav x1,25",
+        "kind": "juster"
+      },
+      {
+        "t": "12:57",
+        "agent": "chef",
+        "name": "👔 Chefen",
+        "text": "Markedsbrief: F&G 6 · globalt 24t +1.1% · BTC 47508 1t -0.1% 24t +2.3% flad (44936-48737) · ETH 1476 1t -0.5% 24t +3.0% flad (1404-1518) · SOL 62 1t +0.1% 24t +1.3% op (60-63) · overskrifter negative",
+        "kind": "nyhed"
+      },
+      {
+        "t": "12:57",
+        "agent": "chef",
+        "name": "👔 Chefen",
+        "text": "Medierne er negative. Short og forsigtige memecoin-køb, hold stop stramme.",
+        "kind": "ordre"
+      },
+      {
+        "t": "12:57",
+        "agent": "chef",
+        "name": "👔 Chefen",
+        "text": "📈 CoinDesk: “Live news: bitcoin recovers from weekend rout as tech futures slip”",
+        "kind": "nyhed"
+      },
+      {
+        "t": "12:57",
+        "agent": "chef",
+        "name": "👔 Chefen",
+        "text": "📉 Cointelegraph: “Quantum-exposed Bitcoin supply falls 3.7% as early miner moves $714M”",
+        "kind": "nyhed"
+      },
+      {
+        "t": "12:57",
+        "agent": "chef",
+        "name": "👔 Chefen",
+        "text": "Nyhedsstemningen er negativ (45 overskrifter fra CoinDesk, Cointelegraph, Decrypt). trending på CoinGecko: PENGU, BTC, TRUMP, AZTEC, SOL, ALGO.",
+        "kind": "nyhed"
+      },
       {
         "t": "12:48",
         "agent": "dyk",
@@ -2601,69 +2704,6 @@
         "name": "📈 Trend-følger",
         "text": "Lille gevinst +0.69R på mihao (trailing-stop fra top (top +10.4%, solgt +2.2%)).",
         "kind": "erfaring"
-      },
-      {
-        "t": "10:23",
-        "agent": "chef",
-        "name": "👔 Chefen",
-        "text": "Markedsbrief: F&G 6 · globalt 24t +4.4% · BTC 48482 1t -0.1% 24t +8.0% flad (44573-48737) · ETH 1511 1t +0.5% 24t +7.1% op (1404-1517) · SOL 63 1t +0.2% 24t +4.8% op (59-63) · overskrifter negative",
-        "kind": "nyhed"
-      },
-      {
-        "t": "10:23",
-        "agent": "chef",
-        "name": "👔 Chefen",
-        "text": "Medierne er negative. Short og forsigtige memecoin-køb, hold stop stramme.",
-        "kind": "ordre"
-      },
-      {
-        "t": "10:23",
-        "agent": "chef",
-        "name": "👔 Chefen",
-        "text": "Nyhedsstemningen er negativ (45 overskrifter fra CoinDesk, Cointelegraph, Decrypt). trending på CoinGecko: BTC, STRK, QTC, PENGU, AZTEC, HYPE. 1 nye varme memecoin-puljer sendt til scanneren: RAIL.",
-        "kind": "nyhed"
-      },
-      {
-        "t": "10:08",
-        "agent": "chef",
-        "name": "👔 Chefen",
-        "text": "Markedsbrief: F&G 6 · globalt 24t +4.3% · BTC 48526 1t -0.1% 24t +8.1% flad (44573-48691) · ETH 1507 1t +0.2% 24t +6.8% op (1404-1509) · SOL 62 1t -0.2% 24t +4.5% flad (59-63) · overskrifter negative",
-        "kind": "nyhed"
-      },
-      {
-        "t": "10:08",
-        "agent": "chef",
-        "name": "👔 Chefen",
-        "text": "Medierne er negative. Short og forsigtige memecoin-køb, hold stop stramme.",
-        "kind": "ordre"
-      },
-      {
-        "t": "10:08",
-        "agent": "chef",
-        "name": "👔 Chefen",
-        "text": "Nyhedsstemningen er negativ (45 overskrifter fra CoinDesk, Cointelegraph, Decrypt). trending på CoinGecko: BTC, STRK, QTC, PENGU, AZTEC, HYPE. 1 nye varme memecoin-puljer sendt til scanneren: Pois.",
-        "kind": "nyhed"
-      },
-      {
-        "t": "09:58",
-        "agent": "mellem",
-        "name": "🌊 Mellem-pool-trend",
-        "text": "Jeg købte Suzy. [Mellem-pool-trend] LONG optrend 1t +4.6% 24t +51%, 5m +0.3%, vol 1.5x | humør stærkt 83 (loft 60%) | stop 6% = 1R, mål 12% = 2R | risiko 1% → $66 (strategi-bud",
-        "kind": "handel"
-      },
-      {
-        "t": "09:58",
-        "agent": "dommer",
-        "name": "⚖️ Dommeren",
-        "text": "Godkendt long Suzy · 1% risiko. long Suzy · Chefen ja 0.5% (nyheder -0.27, men markedet er stærkt: halv risiko; F&G 6 · globalt 24t +4.0% · BTC 48423 1t +1.2% 24t +8.6% op (43914-48633) · ETH 1503 1t +1.0% 24t +6.8% op (1396-1509) · SOL 63 1t +1.7% 24t) · Strategen ja 1% (ingen dårlig historik de seneste 6 t, 1 %; F&G 6 · globalt ",
-        "kind": "beslutning"
-      },
-      {
-        "t": "09:53",
-        "agent": "chef",
-        "name": "👔 Chefen",
-        "text": "Markedsbrief: F&G 6 · globalt 24t +4.0% · BTC 48423 1t +1.2% 24t +8.6% op (43914-48633) · ETH 1503 1t +1.0% 24t +6.8% op (1396-1509) · SOL 63 1t +1.7% 24t +5.6% op (59-63) · overskrifter negative",
-        "kind": "nyhed"
       }
     ],
     "chef": {
@@ -3112,9 +3152,14 @@
         }
       ],
       "errors": [],
-      "mood": -0.24,
+      "mood": -0.22,
       "moodLabel": "negativ",
       "headlines": [
+        {
+          "src": "Cointelegraph",
+          "title": "Quantum-exposed Bitcoin supply falls 3.7% as early miner moves $714M",
+          "mood": -1
+        },
         {
           "src": "Cointelegraph",
           "title": "BTC price rebounds 19% from $40.8K low: Three things to know in Bitcoin this week",
@@ -3169,11 +3214,6 @@
           "src": "Cointelegraph",
           "title": "Meta has cut 1.5M teen accounts following Australia social media ban: Reuters",
           "mood": -1
-        },
-        {
-          "src": "Cointelegraph",
-          "title": "OpenAI, Anthropic say cryptography has weaknesses but faces no immediate threat",
-          "mood": 0
         }
       ],
       "sources": [
@@ -3185,77 +3225,83 @@
         {
           "sym": "PENGU",
           "name": "Pudgy Penguins",
-          "rank": 135,
-          "h24": 1.9
+          "rank": 136,
+          "h24": 1.1
         },
         {
           "sym": "BTC",
           "name": "Bitcoin",
           "rank": 1,
-          "h24": 6.1
+          "h24": 5.1
         },
         {
           "sym": "TRUMP",
           "name": "Official Trump",
           "rank": 131,
-          "h24": 0.9
+          "h24": 0.7
         },
         {
           "sym": "AZTEC",
           "name": "Aztec",
-          "rank": 420,
-          "h24": 38.3
-        },
-        {
-          "sym": "ALGO",
-          "name": "Algorand",
-          "rank": 63,
-          "h24": -1.5
-        },
-        {
-          "sym": "ZEC",
-          "name": "Zcash",
-          "rank": 11,
-          "h24": -0.9
+          "rank": 425,
+          "h24": 38.7
         },
         {
           "sym": "SOL",
           "name": "Solana",
           "rank": 7,
-          "h24": 3.8
+          "h24": 3.2
         },
         {
-          "sym": "QTC",
-          "name": "Quantus",
-          "rank": 874,
-          "h24": -31.2
-        },
-        {
-          "sym": "PIEVERSE",
-          "name": "Pieverse",
-          "rank": 55,
-          "h24": 47.6
+          "sym": "ALGO",
+          "name": "Algorand",
+          "rank": 63,
+          "h24": -2.0
         },
         {
           "sym": "STRK",
           "name": "Starknet",
           "rank": 99,
-          "h24": -13.8
+          "h24": -15.1
+        },
+        {
+          "sym": "ZEC",
+          "name": "Zcash",
+          "rank": 11,
+          "h24": -2.1
+        },
+        {
+          "sym": "QTC",
+          "name": "Quantus",
+          "rank": 872,
+          "h24": -30.5
+        },
+        {
+          "sym": "HYPE",
+          "name": "Hyperliquid",
+          "rank": 10,
+          "h24": -1.3
         }
       ],
-      "ts": 1796643737,
+      "ts": 1796644665,
       "social": [
-        {
-          "source": "dexscreener",
-          "token": "he doesn't know how to q",
-          "signal": "boost solana",
-          "score": 1.5
-        },
         {
           "source": "dexscreener",
           "token": "the chart dumped so hard",
           "signal": "boost solana",
           "score": 1.5
+        },
+        {
+          "source": "dexscreener",
+          "token": "TTP is the token of Tren",
+          "signal": "boost solana",
+          "score": 1.5
+        },
+        {
+          "source": "nyhed",
+          "token": "",
+          "signal": "Cointelegraph: Quantum-exposed Bitcoin supply falls 3.7% as early miner moves $714M",
+          "score": -1.0
         },
         {
           "source": "nyhed",
@@ -3286,15 +3332,9 @@
           "token": "",
           "signal": "Cointelegraph: NSA mulls restrictions on AI-powered cryptography research: Reuters",
           "score": 0.0
-        },
-        {
-          "source": "nyhed",
-          "token": "",
-          "signal": "Cointelegraph: Cryptography behind Tornado Cash can ‘no longer be trusted,’ EF says",
-          "score": 0.0
         }
       ],
-      "socialMood": 1.07,
+      "socialMood": 0.98,
       "socialSources": [
         "coingecko",
         "dexscreener",
@@ -3302,8 +3342,13 @@
         "nyhed"
       ],
       "brief": {
-        "ts": 1796643737,
+        "ts": 1796644665,
         "headlines": [
+          {
+            "src": "Cointelegraph",
+            "title": "Quantum-exposed Bitcoin supply falls 3.7% as early miner moves $714M",
+            "mood": -1
+          },
           {
             "src": "Cointelegraph",
             "title": "BTC price rebounds 19% from $40.8K low: Three things to know in Bitcoin this week",
@@ -3328,45 +3373,40 @@
             "src": "Cointelegraph",
             "title": "NSA mulls restrictions on AI-powered cryptography research: Reuters",
             "mood": 0
-          },
-          {
-            "src": "Cointelegraph",
-            "title": "Cryptography behind Tornado Cash can ‘no longer be trusted,’ EF says",
-            "mood": 0
           }
         ],
         "fearGreed": 6,
-        "globalChg": 1.55,
+        "globalChg": 1.15,
         "coins": {
           "BTC": {
-            "px": 47715.62,
-            "h1": 0.28,
-            "h24": 2.74,
+            "px": 47507.97,
+            "h1": -0.15,
+            "h24": 2.3,
             "high": 48736.65,
             "low": 44936.1,
-            "trend": "op"
+            "trend": "flad"
           },
           "ETH": {
-            "px": 1483.73,
-            "h1": 0.05,
-            "h24": 3.49,
+            "px": 1476.27,
+            "h1": -0.45,
+            "h24": 2.97,
             "high": 1517.85,
             "low": 1403.85,
-            "trend": "op"
+            "trend": "flad"
           },
           "SOL": {
-            "px": 62.32,
-            "h1": 0.31,
-            "h24": 1.47,
+            "px": 62.22,
+            "h1": 0.14,
+            "h24": 1.3,
             "high": 62.95,
             "low": 59.94,
             "trend": "op"
           }
         },
-        "line": "F&G 6 · globalt 24t +1.6% · BTC 47716 1t +0.3% 24t +2.7% op (44936-48737) · ETH 1484 1t +0.1% 24t +3.5% op (1404-1518) · SOL 62 1t +0.3% 24t +1.5% op (60-63) · overskrifter negative"
+        "line": "F&G 6 · globalt 24t +1.1% · BTC 47508 1t -0.1% 24t +2.3% flad (44936-48737) · ETH 1476 1t -0.5% 24t +3.0% flad (1404-1518) · SOL 62 1t +0.1% 24t +1.3% op (60-63) · overskrifter negative"
       }
     },
-    "hot": 32,
+    "hot": 31,
     "lab": {
       "methods": [
         {
@@ -3530,24 +3570,24 @@
     }
   },
   "prev": null,
-  "markets": 280,
+  "markets": 263,
   "candidates": [],
   "marketFails": [
     [
       "likviditet under $40k",
-      101
+      84
     ],
     [
       "for",
-      7
+      8
     ],
     [
       "ustabil likviditet",
-      4
+      5
     ],
     [
       "likviditet",
-      3
+      1
     ]
   ]
 }
