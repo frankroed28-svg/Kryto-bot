@@ -1,24 +1,24 @@
 {
   "mode": "samlet",
-  "updated": "7. dec. 2026 kl. 21:39 (Europe/Copenhagen)",
-  "updatedTs": 1796675990.202281,
-  "lastTick": "7. dec. 2026 kl. 21:39 (Europe/Copenhagen)",
-  "lastTickTs": 1796675945.65254,
-  "lastTickShort": "7/12 21:39",
+  "updated": "7. dec. 2026 kl. 21:40 (Europe/Copenhagen)",
+  "updatedTs": 1796676006.5278912,
+  "lastTick": "7. dec. 2026 kl. 21:40 (Europe/Copenhagen)",
+  "lastTickTs": 1796676005.9886992,
+  "lastTickShort": "7/12 21:40",
   "running": true,
   "paused": false,
   "pauseReason": "runde 5",
   "start": 1000.0,
   "samlet": {
-    "equity": 929.67,
+    "equity": 922.14,
     "start": 1000.0,
-    "pnlPct": -7.03,
-    "pnlUsd": -70.33,
-    "cash": 846.77,
+    "pnlPct": -7.79,
+    "pnlUsd": -77.86,
+    "cash": 853.2,
     "pm": {
-      "n": 4,
+      "n": 6,
       "wins": 2,
-      "usd": -6.57,
+      "usd": -38.56,
       "shadow": {
         "n": 41,
         "hits": 28,
@@ -288,18 +288,18 @@
         "model": "hale"
       },
       "live": true,
-      "open": 2,
-      "invested": 38.43
+      "open": 0,
+      "invested": 0
     },
-    "realized": -46.72,
-    "fees": 10.3,
+    "realized": -78.71,
+    "fees": 10.33,
     "slip": 10.02,
     "wins": 7,
-    "losses": 26,
+    "losses": 28,
     "band": "køligt",
     "capPct": 30.0,
-    "investedPct": 11.3,
-    "score": 48.1,
+    "investedPct": 11.5,
+    "score": 48.6,
     "strategies": [
       {
         "id": "mellem",
@@ -648,9 +648,29 @@
     ],
     "halted": false,
     "peak": 1008.33,
-    "ddPct": 7.8,
+    "ddPct": 8.55,
     "ddStop": 10.0,
     "log": [
+      {
+        "ts": 1796676005,
+        "kind": "luk",
+        "sym": "BTC 15m Down",
+        "strat": "polymarket",
+        "size": 19.29,
+        "usd": -14.7,
+        "pct": -76.21,
+        "why": "modellen skiftede side: fair 0.40 - sælger til bud 0.18 (købt 0.71)"
+      },
+      {
+        "ts": 1796676005,
+        "kind": "luk",
+        "sym": "XRP 15m Down",
+        "strat": "polymarket",
+        "size": 19.13,
+        "usd": -17.29,
+        "pct": -90.36,
+        "why": "modellen skiftede side: fair 0.24 - sælger til bud 0.05 (købt 0.52)"
+      },
       {
         "ts": 1796675761,
         "kind": "køb",
@@ -1092,20 +1112,6 @@
         "pct": -0.8,
         "r": -0.68,
         "why": "lukkede under 20 EMA"
-      },
-      {
-        "ts": 1796643483,
-        "kind": "køb",
-        "sym": "SOL",
-        "strat": "ema",
-        "size": 74.45,
-        "why": "[EMA/RSI] SOL: optrend (20 EMA over stigende 50 EMA), rørte 20 EMA og vendte op, RSI 52. Stop -1.2 % (2x ATR) = 1R, sælger ved RSI > 75 eller luk under 20 EMA."
-      },
-      {
-        "ts": 1796642805,
-        "kind": "juster",
-        "strat": "ema",
-        "why": "taber (PF 0,17 på 8) → størrelse x0,64"
       }
     ],
     "reviews": [
@@ -1460,12 +1466,12 @@
       "chain": "cex",
       "size": 14.4,
       "pnlPct": -0.4,
-      "r": -0.2,
+      "r": -0.19,
       "heldMin": 265,
       "tp1": false,
       "trailing": false,
       "entry": 47879.347709999995,
-      "last": 47694.93,
+      "last": 47704.06,
       "stop": 0,
       "slPct": 1.9159465860174003,
       "url": "https://www.coinbase.com/advanced-trade/spot/BTC-USD",
@@ -1502,13 +1508,13 @@
       "symbol": "SOL",
       "chain": "cex",
       "size": 53.69,
-      "pnlPct": 2.0,
-      "r": 1.09,
-      "heldMin": 258,
+      "pnlPct": 1.8,
+      "r": 0.98,
+      "heldMin": 259,
       "tp1": false,
       "trailing": false,
       "entry": 60.63966500000001,
-      "last": 59.42,
+      "last": 59.54,
       "stop": 0,
       "slPct": 1.850761732086932,
       "url": "https://www.coinbase.com/advanced-trade/spot/SOL-USD",
@@ -1537,85 +1543,41 @@
       ],
       "side": "short",
       "maxPct": 2.3
-    },
+    }
+  ],
+  "trades": [
     {
-      "acctId": "samlet",
-      "strat": "polymarket",
-      "stratLabel": "Polymarket",
-      "symbol": "XRP 15m Down",
-      "chain": "polymarket",
-      "size": 19.13,
-      "pnlPct": -66.2,
-      "r": null,
-      "heldMin": 5,
-      "tp1": false,
-      "trailing": false,
-      "entry": 0.5172897743838787,
-      "last": 0.175,
-      "stop": 0,
-      "slPct": null,
-      "url": "https://polymarket.com/event/xrp-updown-15m-1796675400",
-      "reason": "papir (Hale-modellen): XRP 15m Down til 0.510. Fair værdi 0.603 (302 vinduer, samme volatilitet, midte; kursen -0.05 % siden start, 10 min tilbage), kant 9.0 cent efter gebyr. 1/4 Kelly: $19.09. Sælges når bogen indhenter fair værdi, eller når modellen skifter side.",
-      "plan": [
-        {
-          "t": "Købt Down til 0.52 pr. andel",
-          "px": 0.5172897743838787,
-          "state": "done"
-        },
-        {
-          "t": "Sælg før tid, hvis buddet når 0.95 eller +30 % (0.67)",
-          "px": 0.6724767066990424,
-          "state": "next"
-        },
-        {
-          "t": "Ellers afgøres den ved vinduets slut: $1 pr. andel ved rigtigt, $0 ved forkert",
-          "px": null,
-          "state": "wait"
-        }
-      ],
-      "side": "long",
-      "maxPct": 0.0
-    },
-    {
+      "time": "7/12 21:40",
+      "ts": 1796676005.4967518,
       "acctId": "samlet",
       "strat": "polymarket",
       "stratLabel": "Polymarket",
       "symbol": "BTC 15m Down",
-      "chain": "polymarket",
-      "size": 19.29,
-      "pnlPct": -61.3,
+      "pnlPct": -76.2,
+      "pnlUsd": -14.7,
       "r": null,
+      "size": 19.29,
       "heldMin": 4,
-      "tp1": false,
-      "trailing": false,
-      "entry": 0.71,
-      "last": 0.275,
-      "stop": 0,
-      "slPct": null,
-      "url": "https://polymarket.com/event/btc-updown-15m-1796675400",
-      "reason": "papir (Hale-modellen): BTC 15m Down til 0.710. Fair værdi 0.807 (528 vinduer, samme volatilitet, midte; kursen -0.28 % siden start, 8 min tilbage), kant 8.7 cent efter gebyr. 1/4 Kelly: $19.09. Sælges når bogen indhenter fair værdi, eller når modellen skifter side.",
-      "plan": [
-        {
-          "t": "Købt Down til 0.71 pr. andel",
-          "px": 0.71,
-          "state": "done"
-        },
-        {
-          "t": "Sælg før tid, hvis buddet når 0.95 eller +30 % (0.92)",
-          "px": 0.9229999999999999,
-          "state": "next"
-        },
-        {
-          "t": "Ellers afgøres den ved vinduets slut: $1 pr. andel ved rigtigt, $0 ved forkert",
-          "px": null,
-          "state": "wait"
-        }
-      ],
-      "side": "long",
-      "maxPct": 0.0
-    }
-  ],
-  "trades": [
+      "exit": "modellen skiftede side: fair 0.40 - sælger til bud 0.18 (købt 0.71)",
+      "entry": "",
+      "url": "https://polymarket.com/event/btc-updown-15m-1796675400"
+    },
+    {
+      "time": "7/12 21:40",
+      "ts": 1796676005.4108424,
+      "acctId": "samlet",
+      "strat": "polymarket",
+      "stratLabel": "Polymarket",
+      "symbol": "XRP 15m Down",
+      "pnlPct": -90.4,
+      "pnlUsd": -17.29,
+      "r": null,
+      "size": 19.13,
+      "heldMin": 5,
+      "exit": "modellen skiftede side: fair 0.24 - sælger til bud 0.05 (købt 0.52)",
+      "entry": "",
+      "url": "https://polymarket.com/event/xrp-updown-15m-1796675400"
+    },
     {
       "time": "7/12 21:26",
       "ts": 1796675200.1558547,
@@ -2153,161 +2115,161 @@
       "21:02",
       "21:11",
       "21:21",
-      "21:30",
+      "21:31",
       "21:40",
       "21:49",
       "21:58",
       "22:08",
       "22:17",
-      "22:26",
+      "22:27",
       "22:36",
       "22:45",
       "22:55",
       "23:04",
       "23:13",
-      "23:22",
+      "23:23",
       "23:32",
       "23:42",
       "23:51",
       "00:00",
       "00:09",
-      "00:18",
+      "00:19",
       "00:28",
       "00:38",
       "00:47",
       "00:56",
       "01:05",
-      "01:14",
+      "01:16",
       "01:25",
       "01:34",
       "01:43",
       "01:52",
       "02:02",
-      "02:11",
+      "02:12",
       "02:21",
       "02:30",
       "02:39",
       "02:49",
       "02:58",
-      "03:07",
-      "03:16",
+      "03:08",
+      "03:17",
       "03:27",
       "03:36",
       "03:45",
       "03:54",
-      "04:03",
-      "04:13",
+      "04:04",
+      "04:14",
       "04:23",
       "04:32",
       "04:41",
       "04:51",
-      "05:00",
-      "05:09",
+      "05:01",
+      "05:10",
       "05:19",
       "05:28",
       "05:38",
       "05:47",
-      "05:56",
-      "06:05",
+      "05:57",
+      "06:06",
       "06:15",
       "06:25",
       "06:34",
       "06:43",
-      "06:52",
-      "07:02",
+      "06:53",
+      "07:03",
       "07:12",
       "07:21",
       "07:30",
       "07:39",
-      "07:49",
-      "07:58",
+      "07:50",
+      "07:59",
       "08:08",
       "08:17",
       "08:27",
       "08:36",
-      "08:45",
-      "08:54",
+      "08:46",
+      "08:55",
       "09:05",
       "09:14",
       "09:23",
-      "09:32",
-      "09:41",
-      "09:51",
-      "10:00",
+      "09:33",
+      "09:42",
+      "09:52",
+      "10:01",
       "10:10",
       "10:19",
-      "10:28",
-      "10:38",
-      "10:47",
-      "10:56",
+      "10:30",
+      "10:39",
+      "10:48",
+      "10:57",
       "11:06",
       "11:16",
-      "11:25",
-      "11:34",
-      "11:43",
-      "11:53",
+      "11:26",
+      "11:35",
+      "11:44",
+      "11:54",
       "12:03",
       "12:12",
-      "12:21",
-      "12:30",
-      "12:40",
-      "12:49",
+      "12:22",
+      "12:31",
+      "12:41",
+      "12:50",
       "12:59",
       "13:09",
-      "13:18",
-      "13:27",
-      "13:36",
-      "13:46",
+      "13:19",
+      "13:28",
+      "13:37",
+      "13:47",
       "13:56",
       "14:06",
-      "14:15",
-      "14:24",
-      "14:33",
-      "14:43",
+      "14:16",
+      "14:25",
+      "14:34",
+      "14:44",
       "14:53",
       "15:02",
-      "15:12",
-      "15:21",
-      "15:30",
-      "15:40",
-      "15:49",
+      "15:13",
+      "15:22",
+      "15:31",
+      "15:41",
+      "15:50",
       "15:59",
-      "16:09",
-      "16:18",
-      "16:27",
-      "16:37",
-      "16:46",
+      "16:10",
+      "16:19",
+      "16:28",
+      "16:38",
+      "16:47",
       "16:56",
-      "17:06",
-      "17:15",
-      "17:24",
-      "17:34",
-      "17:43",
+      "17:07",
+      "17:16",
+      "17:25",
+      "17:35",
+      "17:44",
       "17:53",
-      "18:02",
-      "18:11",
-      "18:21",
-      "18:30",
-      "18:39",
+      "18:03",
+      "18:13",
+      "18:22",
+      "18:31",
+      "18:40",
       "18:50",
-      "18:59",
-      "19:08",
-      "19:18",
-      "19:27",
-      "19:36",
+      "19:00",
+      "19:09",
+      "19:19",
+      "19:28",
+      "19:37",
       "19:47",
-      "19:56",
-      "20:05",
-      "20:14",
-      "20:23",
-      "20:33",
+      "19:57",
+      "20:06",
+      "20:15",
+      "20:24",
+      "20:34",
       "20:43",
-      "20:52",
-      "21:02",
-      "21:11",
-      "21:20",
-      "21:29",
-      "21:39"
+      "20:53",
+      "21:03",
+      "21:12",
+      "21:21",
+      "21:30",
+      "21:40"
     ],
     "values": [
       999.82,
@@ -2316,7 +2278,7 @@
       999.5,
       996.82,
       1000.1,
-      1001.67,
+      1001.63,
       1004.62,
       999.88,
       1000.5,
@@ -2328,7 +2290,7 @@
       997.93,
       996.95,
       995.96,
-      994.74,
+      994.34,
       995.52,
       994.58,
       994.17,
@@ -2352,32 +2314,32 @@
       984.53,
       985.16,
       985.78,
-      985.34,
-      985.21,
+      985.7,
+      985.38,
       985.23,
       985.22,
       985.74,
       981.43,
-      975.36,
-      975.39,
+      975.23,
+      976.02,
       975.73,
       976.78,
       975.66,
       975.68,
+      975.28,
       975.44,
-      975.51,
       976.18,
       976.34,
       974.98,
       975.4,
-      975.4,
-      975.4,
+      975.38,
+      975.03,
       975.24,
       975.01,
       974.35,
       974.58,
-      975.34,
-      974.82,
+      975.65,
+      974.66,
       975.34,
       973.59,
       973.59,
@@ -2393,92 +2355,92 @@
       973.42,
       973.9,
       973.77,
-      974.64,
-      975.26,
-      975.0,
-      971.99,
+      974.76,
+      974.86,
+      975.15,
+      972.39,
       973.71,
       973.13,
-      976.11,
-      974.78,
-      972.73,
-      974.02,
+      976.13,
+      973.47,
+      973.32,
+      974.11,
       971.96,
       972.23,
-      971.9,
-      971.36,
-      971.6,
-      971.47,
+      971.87,
+      971.25,
+      971.59,
+      971.34,
       970.74,
       970.3,
-      970.55,
-      970.56,
-      969.48,
-      966.87,
+      970.48,
+      969.88,
+      969.43,
+      966.94,
       966.94,
       964.65,
-      964.94,
-      965.22,
-      965.14,
-      963.95,
+      964.97,
+      964.8,
+      965.07,
+      963.91,
       962.41,
       963.25,
-      962.84,
-      963.08,
-      963.31,
-      962.93,
+      963.17,
+      963.19,
+      962.89,
+      963.04,
       963.17,
       961.95,
-      962.58,
-      961.83,
-      960.51,
-      960.1,
+      962.34,
+      962.12,
+      959.86,
+      960.02,
+      960.01,
       959.97,
-      959.97,
-      960.38,
-      960.56,
-      960.66,
-      961.49,
-      962.16,
+      960.39,
+      960.42,
+      960.43,
+      961.57,
+      961.67,
       961.76,
       960.84,
-      959.7,
-      959.65,
-      960.69,
       959.35,
-      960.44,
-      960.76,
-      960.27,
-      960.3,
-      960.33,
-      960.79,
-      960.34,
-      960.44,
-      959.97,
-      959.85,
-      959.83,
-      960.04,
-      960.08,
-      960.37,
-      960.48,
-      960.64,
-      960.61,
-      960.75,
+      959.77,
       960.56,
-      960.55,
-      960.67,
-      960.59,
-      969.79,
-      954.16,
-      929.67
+      959.32,
+      960.44,
+      960.72,
+      960.23,
+      960.33,
+      960.4,
+      960.8,
+      960.34,
+      960.49,
+      959.95,
+      959.78,
+      959.82,
+      959.96,
+      960.08,
+      960.46,
+      960.53,
+      960.68,
+      960.6,
+      960.76,
+      960.56,
+      960.57,
+      960.69,
+      960.63,
+      968.97,
+      954.29,
+      922.14
     ]
   },
   "regime": {
-    "score": 48.1,
+    "score": 48.6,
     "label": "neutral",
     "sol": -4.76,
     "eth": 0.02,
-    "text": "neutral 48/100 · SOL -4.8% ETH +0.0% (24t) · bredde 46% grønne (1t) · 77 aktive"
+    "text": "neutral 49/100 · SOL -4.8% ETH +0.0% (24t) · bredde 47% grønne (1t) · 81 aktive"
   },
   "round": {
     "n": 5,
@@ -2574,9 +2536,6 @@
     }
   ],
   "tail": [
-    "[12-07 21:27:42] [TICK    ] #1455 282 markeder, 0 kandidater, humør neutralt 53 (loft 45.0%, investeret 7.1%) | samlet=$954 (14s)",
-    "[12-07 21:28:46] [TICK    ] #1456 276 markeder, 0 kandidater, humør neutralt 51 (loft 45.0%, investeret 7.1%) | samlet=$954 (14s)",
-    "[12-07 21:29:47] [TICK    ] #1457 268 markeder, 0 kandidater, humør neutralt 51 (loft 45.0%, investeret 7.1%) | samlet=$954 (14s)",
     "[12-07 21:30:50] [TICK    ] #1458 286 markeder, 0 kandidater, humør neutralt 50 (loft 45.0%, investeret 7.1%) | samlet=$954 (14s)",
     "[12-07 21:31:52] [TICK    ] #1459 287 markeder, 0 kandidater, humør neutralt 50 (loft 45.0%, investeret 7.1%) | samlet=$954 (14s)",
     "[12-07 21:32:58] [TICK    ] #1460 292 markeder, 0 kandidater, humør køligt 50 (loft 30.0%, investeret 7.1%) | samlet=$954 (17s)",
@@ -2587,15 +2546,18 @@
     "[12-07 21:36:00] [TICK    ] #1463 289 markeder, 0 kandidater, humør køligt 48 (loft 30.0%, investeret 9.1%) | samlet=$954 (15s)",
     "[12-07 21:37:01] [TICK    ] #1464 292 markeder, 0 kandidater, humør køligt 49 (loft 30.0%, investeret 11.2%) | samlet=$955 (14s)",
     "[12-07 21:38:04] [TICK    ] #1465 277 markeder, 0 kandidater, humør køligt 49 (loft 30.0%, investeret 11.2%) | samlet=$945 (14s)",
-    "[12-07 21:39:05] [TICK    ] #1466 278 markeder, 0 kandidater, humør køligt 48 (loft 30.0%, investeret 11.3%) | samlet=$930 (16s)"
+    "[12-07 21:39:05] [TICK    ] #1466 278 markeder, 0 kandidater, humør køligt 48 (loft 30.0%, investeret 11.3%) | samlet=$930 (16s)",
+    "[12-07 21:40:05] [POLYMARKET] LUK XRP 15m Down $-17.29 (-90.4%) | modellen skiftede side: fair 0.24 - sælger til bud 0.05 (købt 0.52)",
+    "[12-07 21:40:05] [POLYMARKET] LUK BTC 15m Down $-14.70 (-76.2%) | modellen skiftede side: fair 0.40 - sælger til bud 0.18 (købt 0.71)",
+    "[12-07 21:40:06] [TICK    ] #1467 285 markeder, 1 kandidater, humør køligt 49 (loft 30.0%, investeret 11.5%) | samlet=$922 (13s)"
   ],
   "agents": {
     "scanner": {
-      "markets": 278,
-      "new": 49,
+      "markets": 285,
+      "new": 61,
       "errors": 0,
       "sources": {
-        "newpool": 120,
+        "newpool": 114,
         "trending": 99,
         "search": 54,
         "pumpfun": 45,
@@ -2608,7 +2570,7 @@
     },
     "regime": {
       "band": "køligt",
-      "score": 48.1,
+      "score": 48.6,
       "cap": 30.0,
       "allowed": [
         "trend",
@@ -2627,38 +2589,49 @@
       "eth": 0.02
     },
     "signal": {
-      "candidates": 0,
+      "candidates": 1,
       "funnel": {
-        "set": 271,
-        "likviditet": 142,
+        "set": 278,
+        "likviditet": 141,
         "stabil": 138,
-        "signal": 9,
-        "filtre": 0
+        "signal": 6,
+        "filtre": 1,
+        "rug": 1
       },
       "fails": [
         [
           "likviditet under $40k",
-          129
+          137
         ],
         [
           "for",
           5
         ],
         [
-          "likviditet",
-          5
+          "ustabil likviditet",
+          3
         ],
         [
-          "ustabil likviditet",
-          4
+          "likviditet",
+          1
         ]
       ],
-      "list": []
+      "list": [
+        {
+          "sym": "mihao",
+          "strat": "trend"
+        }
+      ]
     },
     "rug": {
       "fetched": 0,
       "rejected": [],
-      "last": null
+      "last": {
+        "sym": "mihao",
+        "ok": true,
+        "note": "rug-tjek slået fra",
+        "acct": "samlet"
+      }
     },
     "sizer": null,
     "executor": {
@@ -2668,7 +2641,7 @@
     "majors": {
       "coins": {
         "BTC": {
-          "px": 47694.93,
+          "px": 47704.06,
           "rsi": 54.0,
           "range24": 6.8,
           "drop": 2.1,
@@ -2680,27 +2653,27 @@
           "funding": 11.0
         },
         "ETH": {
-          "px": 1458.72,
-          "rsi": 49.0,
+          "px": 1460.28,
+          "rsi": 50.0,
           "range24": 7.0,
-          "drop": 3.9,
+          "drop": 3.8,
           "grid": true,
           "dca": false,
           "emaUp": false,
           "emaCross": false,
           "short": false,
-          "funding": 5.0
+          "funding": 5.1
         },
         "SOL": {
-          "px": 59.42,
-          "rsi": 35.0,
+          "px": 59.54,
+          "rsi": 37.0,
           "range24": 6.1,
-          "drop": 5.6,
+          "drop": 5.4,
           "grid": false,
-          "dca": true,
+          "dca": false,
           "emaUp": false,
           "emaCross": false,
-          "short": false,
+          "short": true,
           "funding": 11.0
         }
       },
@@ -2717,66 +2690,81 @@
         "sentiment",
         "hive"
       ],
-      "ts": 1796675943
+      "ts": 1796676003
     },
     "pm": [
       {
-        "m": "ETH 15m",
-        "pUp": 0.436,
-        "raw": 0.436,
-        "askUp": 0.78,
+        "m": "SOL 15m",
+        "pUp": 0.245,
+        "raw": 0.245,
+        "askUp": 0.65,
         "askDown": null,
-        "min": 5
+        "min": 4
       },
       {
-        "m": "SOL 15m",
-        "pUp": 0.218,
-        "raw": 0.218,
-        "askUp": 0.27,
+        "m": "XRP 15m",
+        "pUp": 0.761,
+        "raw": 0.761,
+        "askUp": 0.95,
         "askDown": null,
-        "min": 5
+        "min": 4
       },
       {
         "m": "BTC 1h",
-        "pUp": 0.475,
-        "raw": 0.475,
+        "pUp": 0.574,
+        "raw": 0.574,
         "askUp": null,
         "askDown": null,
-        "min": 20
+        "min": 19
       },
       {
         "m": "ETH 1h",
-        "pUp": 0.556,
-        "raw": 0.556,
+        "pUp": 0.654,
+        "raw": 0.654,
         "askUp": null,
         "askDown": null,
-        "min": 20
+        "min": 19
       },
       {
         "m": "SOL 1h",
-        "pUp": 0.299,
-        "raw": 0.299,
+        "pUp": 0.25,
+        "raw": 0.25,
         "askUp": null,
         "askDown": null,
-        "min": 20
+        "min": 19
       },
       {
         "m": "XRP 1h",
-        "pUp": 0.387,
-        "raw": 0.387,
+        "pUp": 0.541,
+        "raw": 0.541,
         "askUp": null,
         "askDown": null,
-        "min": 20
+        "min": 19
       }
     ],
     "risk": {
       "dd": null,
-      "invested": 11.3,
+      "invested": 11.5,
       "cap": 30.0
     },
-    "tickS": 15.8
+    "tickS": 13.2
   },
   "feed": [
+    {
+      "t": "21:40",
+      "agent": "TICK",
+      "text": "#1467 285 markeder, 1 kandidater, humør køligt 49 (loft 30.0%, investeret 11.5%) | samlet=$922 (13s)"
+    },
+    {
+      "t": "21:40",
+      "agent": "POLYMARK",
+      "text": "] LUK BTC 15m Down $-14.70 (-76.2%) | modellen skiftede side: fair 0.40 - sælger til bud 0.18 (købt 0.71)"
+    },
+    {
+      "t": "21:40",
+      "agent": "POLYMARK",
+      "text": "] LUK XRP 15m Down $-17.29 (-90.4%) | modellen skiftede side: fair 0.24 - sælger til bud 0.05 (købt 0.52)"
+    },
     {
       "t": "21:39",
       "agent": "TICK",
@@ -2911,25 +2899,24 @@
       "t": "21:20",
       "agent": "POLYMARK",
       "text": "] LUK BTC 15m Down $+4.97 (+25.5%) | bogen har indhentet modellen: bud 0.74 >= fair 0.61 (købt 0.57)"
-    },
-    {
-      "t": "21:19",
-      "agent": "TICK",
-      "text": "#1447 278 markeder, 0 kandidater, humør neutralt 50 (loft 45.0%, investeret 11.1%) | samlet=$954 (13s)"
-    },
-    {
-      "t": "21:18",
-      "agent": "TICK",
-      "text": "#1446 291 markeder, 0 kandidater, humør neutralt 50 (loft 45.0%, investeret 7.1%) | samlet=$960 (12s)"
-    },
-    {
-      "t": "21:18",
-      "agent": "POLYMARK",
-      "text": "] KØB ETH 15m Down $19.25 @ 0.500 slip 0.00% | papir (Hale-modellen): ETH 15m Down til 0.500. Fair værdi 0.706 (686 vinduer, samme volatilitet, midte; kursen -0.17 % siden start, 11 min tilbage), kant 20.3 cent efter ge…"
     }
   ],
   "forum": {
     "posts": [
+      {
+        "t": "21:40",
+        "agent": "polymarket",
+        "name": "🧪 polymarket",
+        "text": "Lukkede BTC 15m Down +0.00R (modellen skiftede side: fair 0.40 - sælger til bud 0.18 (købt 0.71)).",
+        "kind": "erfaring"
+      },
+      {
+        "t": "21:40",
+        "agent": "polymarket",
+        "name": "🧪 polymarket",
+        "text": "Lukkede XRP 15m Down +0.00R (modellen skiftede side: fair 0.24 - sælger til bud 0.05 (købt 0.52)).",
+        "kind": "erfaring"
+      },
       {
         "t": "21:36",
         "agent": "polymarket",
@@ -3475,20 +3462,6 @@
         "name": "🎯 Polymarket",
         "text": "Skyggehandel: 7 forudsigelser, 43 % rigtige, som-om -59.07 $. Jeg handler ikke for alvor endnu.",
         "kind": "status"
-      },
-      {
-        "t": "17:45",
-        "agent": "signal",
-        "name": "📡 Memecoin-signal",
-        "text": "Seneste tick: 282 mønter set, 6 gav signal, 0 klarede filtrene. Der er liv i markedet.",
-        "kind": "status"
-      },
-      {
-        "t": "17:45",
-        "agent": "chef",
-        "name": "👔 Chefen",
-        "text": "Afvist long XRP · 1% risiko. long XRP · Skeptikeren ja (data holder) · Chefen nej 1% (snit -0.76R de seneste 6 t; F&G 6 · globalt 24t -0.0% · BTC 47561 1t -0.1% 24t +2.5% flad (45770-48737) · ETH 1455 1t -1.2% 24t +1.0% flad (1425-1518) · SOL 60 1t -1.8%) · Strategen nej 1% (egne handler -0.76R de seneste 6 t; F&G 6 · globalt 2",
-        "kind": "beslutning"
       }
     ],
     "chef": {
@@ -3801,16 +3774,16 @@
           "type": "meme",
           "desc": "Memecoin i rolig optrend: 1t +2-8 %, 24t +10-60 %, 5m 0-1,5 %; stop 5 %, mål 10 %, 4 t",
           "state": "test",
-          "n": 61,
-          "hit": 25,
-          "pf": 0.38,
-          "sumR": -31.63,
+          "n": 62,
+          "hit": 26,
+          "pf": 0.42,
+          "sumR": -29.65,
           "live": {
             "n": 0,
             "sumR": 0.0
           },
           "interest": 0.0,
-          "open": 4
+          "open": 3
         },
         {
           "id": "lab_meme_vol",
@@ -3855,10 +3828,18 @@
     "skeptiker": {
       "today": {
         "godkendt": 20,
-        "udfordret": 4,
+        "udfordret": 5,
         "afvist": 0
       },
       "last": [
+        {
+          "ts": 1796676003,
+          "agent": "trend",
+          "sym": "mihao",
+          "side": "long",
+          "verdict": "udfordret",
+          "why": "5 min +3.3 %: hopper vi på toppen? - venter på bekræftelse"
+        },
         {
           "ts": 1796674826,
           "agent": "trend",
@@ -3946,22 +3927,14 @@
           "side": "long",
           "verdict": "godkendt",
           "why": "data holder"
-        },
-        {
-          "ts": 1796667726,
-          "agent": "trend",
-          "sym": "NIO",
-          "side": "short",
-          "verdict": "godkendt",
-          "why": "data holder"
         }
       ],
       "waiting": [
         {
-          "key": "trend|mihao|short",
-          "ts": 1796672916,
-          "px": 0.002687,
-          "why": "5 min -3.4 %: hopper vi på toppen?"
+          "key": "trend|mihao|long",
+          "ts": 1796676003,
+          "px": 0.003289,
+          "why": "5 min +3.3 %: hopper vi på toppen?"
         }
       ],
       "post": [
@@ -4040,29 +4013,34 @@
         "last": []
       },
       "signals": [],
-      "events": 7,
+      "events": 8,
       "rule": "live efter 20 skyggehandler, plus i alt og PF 1.2+"
     }
   },
   "prev": null,
-  "markets": 278,
-  "candidates": [],
+  "markets": 285,
+  "candidates": [
+    {
+      "sym": "mihao",
+      "strat": "trend"
+    }
+  ],
   "marketFails": [
     [
       "likviditet under $40k",
-      129
+      137
     ],
     [
       "for",
       5
     ],
     [
-      "likviditet",
-      5
+      "ustabil likviditet",
+      3
     ],
     [
-      "ustabil likviditet",
-      4
+      "likviditet",
+      1
     ]
   ]
 }
