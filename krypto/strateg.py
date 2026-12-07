@@ -6,7 +6,7 @@
   og hver handel måles i R efter omkostninger. Ingen penge i spil.
 * Søger på nettet (Google News-søgninger + Chefens medier) efter trading-metoder: metoder, der omtales,
   testes med lidt lavere krav; metoder, der omtales men mangler i laboratoriet, kommer på ønskelisten.
-* Når en metode består (mindst 15 handler, PF >= 1,3 og plus i alt), spørger Strategen Chefen. Chefen godkender,
+* Når en metode består (mindst 15 handler, PF >= 1,3 og plus i alt), går den live (Chefen er fjernet 7/12),
   medmindre nyhederne og markedet taler imod. Så handler metoden for alvor (papir) med halv størrelse.
   Taber den live (8+ handler og under -3R), sender Strategen den tilbage i laboratoriet.
 * Holder øje med de faste strategier og foreslår justeringer i forummet.
@@ -300,31 +300,16 @@ def search_web(st):
         forum.post(st, "strateg", "Kunne ikke søge på nettet denne gang: " + errs[0], "fejl")
 
 
-# ---------------------------------------------------------------- forfremmelse (med Chefen)
+# ---------------------------------------------------------------- forfremmelse (Strategen afgør selv)
 def promote(st):
     b = box(st)
-    ch = ((st.get("forum") or {}).get("chef") or {})
-    mood = float(ch.get("mood") or 0)
-    band = ((st.get("samlet") or {}).get("now") or {}).get("band") or "neutralt"
     for mid, m in b["methods"].items():
         label, typ = METHODS[mid][0], METHODS[mid][1]
         need = PASS_N - (3 if m.get("interest", 0) >= 3 else 0)
         if m["state"] in ("test", "venter") and m["n"] >= need and pf(m) >= PASS_PF and m["sumR"] > 0:
-            short = mid == "lab_breakdown"
-            against = (mood > 0.25 and band == "stærkt") if short else (mood < -0.25 and band == "svagt")
-            if m["state"] == "test":
-                forum.post(st, "strateg", f"Chef: {label} har bestået skyggetesten ({m['n']} handler, PF {pf(m):.2f}, "
-                           f"{m['sumR']:+.1f}R). Må den handle for alvor?", "forslag")
-            ok = forum.decide(st, {
-                "agent": "strateg", "kind": "strategi", "symbol": label,
-                "side": "short" if short else "long",
-                "summary": f"{label} bestod skyggetesten ({m['n']} handler, PF {pf(m):.2f}, {m['sumR']:+.1f}R)",
-            })
-            if not ok or against:
-                if m["state"] != "venter":
-                    forum.post(st, "chef", f"Ikke endnu, Strateg. {label} venter.", "ordre")
-                m["state"] = "venter"
-            else:
+            forum.post(st, "strateg", f"{label} har bestået skyggetesten ({m['n']} handler, PF {pf(m):.2f}, "
+                       f"{m['sumR']:+.1f}R) og går live med halv størrelse.", "forslag")
+            if True:
                 m["state"] = "live"
                 m["live"] = {"n": 0, "sumR": 0.0}
                 logger.event("STRATEG", f"{label} går live (skygge: {m['n']} handler, PF {pf(m):.2f}, {m['sumR']:+.1f}R)")

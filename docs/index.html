@@ -518,7 +518,7 @@ function renderForum(S) {
   const heads = arr(ch.headlines).slice(0, 6).map((h) => `<div class="l2"><span class="${cls(h.mood)}">${h.mood > 0 ? "▲" : h.mood < 0 ? "▼" : "•"}</span> ${esc(h.title)} <span class="mute">· ${esc(h.src)}</span></div>`).join("");
   const coins = arr(ch.coins).slice(0, 8).map((c) => `${esc(c.sym)}${c.h24 != null ? ` <span class="${cls(c.h24)}">${esc(pct(c.h24))}</span>` : ""}`).join(" · ");
   const L = F.lab || {};
-  const ST = { live: ["ok", "LIVE"], venter: ["warn", "venter på Chefen"], test: ["", "test"] };
+  const ST = { live: ["ok", "LIVE"], venter: ["", "test"], test: ["", "test"] };
   const lab = arr(L.methods).map((m) => `<div class="lrow2">
       <div class="l1"><b>${esc(m.label)}</b><span class="tg ${ST[m.state] ? ST[m.state][0] : ""}">${esc(ST[m.state] ? ST[m.state][1] : m.state)}</span>${m.type === "meme" ? '<span class="tg">meme</span>' : ""}
         <span class="r ${cls(num(m.sumR, 0))}">${m.n ? esc(rTxt(m.sumR)) : "—"}</span></div>
@@ -562,23 +562,13 @@ function renderForum(S) {
       <div class="l1"><b>${esc(p.name)}</b>${k ? `<span class="tg ${k[0]}">${esc(k[1])}</span>` : ""}<span class="r mute">${esc(p.t)}</span></div>
       <div class="l2">${esc(p.text)}</div></div>`;
   }).join("");
-  return `<section class="card">
-      <div class="lbl">👔 Chefen · trends og nyheder</div>
-      ${ch.brief && ch.brief.line ? `<div class="l2" style="margin-top:6px"><span class="mute">Marked:</span> ${esc(ch.brief.line)}</div>` : ""}
-      ${arr(ch.decisions).length ? `<div class="lbl" style="margin-top:8px">Beslutninger</div>${arr(ch.decisions).slice(-6).reverse().map((d) => `<div class="l2"><b class="${d.decision === "godkendt" ? "win" : "loss"}">${esc(d.decision)}</b> ${esc(d.side || "")} ${esc(d.agent)} ${esc(d.risk_pct)}% · ${esc(d.reason)}</div>`).join("")}` : ""}
-      ${arr(ch.social).length ? `<div class="lbl" style="margin-top:8px">Sociale signaler · kun input</div>${arr(ch.social).slice(-6).reverse().map((s) => `<div class="l2">${esc(s.source)} ${s.token ? esc(s.token) + " · " : ""}${esc(s.signal)} <span class="mute">${esc(s.score)}</span></div>`).join("")}` : ""}
-      ${ch.ts ? `<div class="l1" style="margin-top:4px">Nyhedsstemning ${moodTag} <span class="mute">· ${esc(arr(ch.sources).join(", ") || "ingen kilder")} · ${esc(num(F.hot, 0))} varme puljer følges</span></div>
-        ${coins ? `<div class="l2" style="margin-top:4px"><span class="mute">Trending:</span> ${coins}</div>` : ""}
-        <div style="margin-top:6px">${heads}</div>
-        ${arr(ch.errors).length ? `<div class="l2 mute" style="margin-top:4px">kunne ikke nå: ${esc(arr(ch.errors).map((e) => e.split(":")[0]).join(", "))}</div>` : ""}`
-        : `<div class="empty">Chefen læser medierne hvert 15. minut · første runde kommer snart</div>`}
-    </section>
+  return `
     ${hvCard}
     ${skCard}
     ${obCard}
     <section class="card" style="margin-top:10px">
       <div class="lbl">🧪 Strategen · laboratoriet</div>
-      <div class="l2 mute" style="margin-top:4px">Afprøver metoder i skyggehandel (ingen penge). ${esc(L.pass || "")}, så spørger han Chefen.${L.titles ? ` Seneste søgning: ${esc(L.titles)} artikler.` : ""}</div>
+      <div class="l2 mute" style="margin-top:4px">Afprøver metoder i skyggehandel (ingen penge). ${esc(L.pass || "")}, så går den live med halv størrelse.${L.titles ? ` Seneste søgning: ${esc(L.titles)} artikler.` : ""}</div>
       ${lab || `<div class="empty">starter snart</div>`}
       ${wish ? `<div class="l2" style="margin-top:6px"><span class="mute">Ønskeliste (fundet på nettet, mangler):</span> ${wish}</div>` : ""}
     </section>
