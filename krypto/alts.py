@@ -49,13 +49,19 @@ def signal(rows, trending=False):
     vol3 = sum(v[-3:])
     base = sum(v[-51:-3]) / 16 if len(v) >= 51 else 0
     vr = vol3 / base if base else 0
-    ok = (e20[-1] > e50[-1] and e50[-1] > e50[-6] and c[-1] > e20[-1] and over <= 6
-          and ((4 <= ch24 <= 30) or (trending and 2 <= ch24 <= 30))
-          and 55 <= r14 <= 78 and c[-1] > rows[-1][3] and vr >= 1.3)
+    checks = (("ingen optrend (20/50 EMA)", e20[-1] > e50[-1] and e50[-1] > e50[-6]),
+              ("under 20 EMA", c[-1] > e20[-1]),
+              (f"{over:.1f} % over 20 EMA (for strakt)", over <= 6),
+              (f"24t {ch24:+.1f} %", (4 <= ch24 <= 30) or (trending and 2 <= ch24 <= 30)),
+              (f"RSI {r14:.0f}", 55 <= r14 <= 78),
+              ("rød time", c[-1] > rows[-1][3]),
+              (f"volumen {vr:.1f}x", vr >= 1.3))
+    fails = [n for n, good in checks if not good]
+    ok = not fails
     stop = min(8.0, max(2.5, 2 * MJ.atr_pct(rows)))
     txt = (f"optrend på 1 t (20 EMA over stigende 50 EMA), 24t {ch24:+.1f} %, RSI {r14:.0f}, "
            f"volumen {vr:.1f}x, {over:.1f} % over 20 EMA" + (", trending hos Chefen" if trending else ""))
-    return ok, stop, txt
+    return ok, stop, (txt if ok else "nej: " + ", ".join(fails))
 
 
 def exit_step(pos, px, t=None):
@@ -158,7 +164,7 @@ def tick(st, acct, eq, budget, size_mult, samlet_mod, entries_ok, trending):
             off[sym] = t + 6 * 3600
             continue
         ok, stop, txt = signal(rows, sym in trending)
-        watch[sym] = {"ts": round(t), "ok": ok, "px": rows[-1][4],
+        watch[sym] = {"ts": round(t), "ok": ok, "px": rows[-1][4], "why": txt[:120],
                       "ch24": round((rows[-1][4] / rows[-25][4] - 1) * 100, 1)}
         if not ok or not tuning.cooldown_ok(st, SID, sym):
             continue
