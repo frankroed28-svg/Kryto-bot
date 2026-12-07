@@ -1,10 +1,10 @@
 {
   "mode": "samlet",
-  "updated": "7. dec. 2026 kl. 02:01 (Europe/Copenhagen)",
-  "updatedTs": 1796605263.0069318,
-  "lastTick": "7. dec. 2026 kl. 02:01 (Europe/Copenhagen)",
-  "lastTickTs": 1796605262.4894385,
-  "lastTickShort": "7/12 02:01",
+  "updated": "7. dec. 2026 kl. 02:02 (Europe/Copenhagen)",
+  "updatedTs": 1796605373.4767015,
+  "lastTick": "7. dec. 2026 kl. 02:02 (Europe/Copenhagen)",
+  "lastTickTs": 1796605322.7808466,
+  "lastTickShort": "7/12 02:02",
   "running": true,
   "paused": false,
   "pauseReason": "runde 5",
@@ -36,7 +36,7 @@
     "band": "neutralt",
     "capPct": 45.0,
     "investedPct": 0.0,
-    "score": 64.8,
+    "score": 62.6,
     "strategies": [
       {
         "id": "mellem",
@@ -821,7 +821,7 @@
       "01:55",
       "01:57",
       "01:59",
-      "02:01"
+      "02:02"
     ],
     "values": [
       999.82,
@@ -988,11 +988,11 @@
     ]
   },
   "regime": {
-    "score": 64.8,
+    "score": 62.6,
     "label": "varm",
     "sol": 6.26,
     "eth": 7.5,
-    "text": "varm 65/100 · SOL +6.3% ETH +7.5% (24t) · bredde 43% grønne (1t) · 85 aktive"
+    "text": "varm 63/100 · SOL +6.3% ETH +7.5% (24t) · bredde 40% grønne (1t) · 83 aktive"
   },
   "round": {
     "n": 5,
@@ -1012,7 +1012,6 @@
     }
   ],
   "tail": [
-    "[12-07 01:53:50] [TICK    ] #313 278 markeder, 0 kandidater, humør stærkt 76 (loft 60.0%, investeret 0.0%) | samlet=$985 (10s)",
     "[12-07 01:54:50] [POLYMARKET] tick sprunget over: 'n'",
     "[12-07 01:54:50] [TICK    ] #314 277 markeder, 0 kandidater, humør stærkt 74 (loft 60.0%, investeret 0.0%) | samlet=$985 (10s)",
     "[12-07 01:55:53] [POLYMARKET] tick sprunget over: 'n'",
@@ -1025,12 +1024,13 @@
     "[12-07 01:58:58] [TICK    ] #318 280 markeder, 0 kandidater, humør stærkt 70 (loft 60.0%, investeret 0.0%) | samlet=$985 (10s)",
     "[12-07 01:59:59] [POLYMARKET] tick sprunget over: 'n'",
     "[12-07 01:59:59] [TICK    ] #319 281 markeder, 0 kandidater, humør stærkt 66 (loft 60.0%, investeret 0.0%) | samlet=$985 (11s)",
-    "[12-07 02:01:02] [TICK    ] #320 287 markeder, 0 kandidater, humør neutralt 65 (loft 45.0%, investeret 0.0%) | samlet=$985 (11s)"
+    "[12-07 02:01:02] [TICK    ] #320 287 markeder, 0 kandidater, humør neutralt 65 (loft 45.0%, investeret 0.0%) | samlet=$985 (11s)",
+    "[12-07 02:02:02] [TICK    ] #321 279 markeder, 0 kandidater, humør neutralt 63 (loft 45.0%, investeret 0.0%) | samlet=$985 (10s)"
   ],
   "agents": {
     "scanner": {
-      "markets": 287,
-      "new": 69,
+      "markets": 279,
+      "new": 53,
       "errors": 0,
       "sources": {
         "newpool": 112,
@@ -1046,7 +1046,7 @@
     },
     "regime": {
       "band": "neutralt",
-      "score": 64.8,
+      "score": 62.6,
       "cap": 45.0,
       "allowed": [
         "mellem",
@@ -1064,16 +1064,16 @@
     "signal": {
       "candidates": 0,
       "funnel": {
-        "set": 279,
-        "likviditet": 138,
-        "stabil": 129,
-        "signal": 6,
+        "set": 271,
+        "likviditet": 137,
+        "stabil": 128,
+        "signal": 9,
         "filtre": 0
       },
       "fails": [
         [
           "likviditet under $40k",
-          141
+          134
         ],
         [
           "ustabil likviditet",
@@ -1081,11 +1081,11 @@
         ],
         [
           "for",
-          4
+          6
         ],
         [
           "likviditet",
-          3
+          4
         ]
       ],
       "list": []
@@ -1103,40 +1103,40 @@
     "majors": {
       "coins": {
         "BTC": {
-          "px": 46131.88,
-          "rsi": 46.0,
+          "px": 46044.57,
+          "rsi": 44.0,
           "range24": 9.1,
-          "drop": 2.4,
+          "drop": 2.6,
           "grid": false,
           "dca": false,
           "emaUp": true,
           "emaCross": false,
           "short": false,
-          "funding": 7.3
+          "funding": 1.3
         },
         "ETH": {
-          "px": 1427.67,
-          "rsi": 43.0,
+          "px": 1425.85,
+          "rsi": 42.0,
           "range24": 9.1,
-          "drop": 2.5,
+          "drop": 2.6,
           "grid": false,
           "dca": false,
           "emaUp": true,
           "emaCross": false,
           "short": false,
-          "funding": 0.8
+          "funding": -1.2
         },
         "SOL": {
-          "px": 60.59,
-          "rsi": 39.0,
+          "px": 60.57,
+          "rsi": 38.0,
           "range24": 8.9,
-          "drop": 3.7,
+          "drop": 3.8,
           "grid": false,
           "dca": false,
           "emaUp": true,
           "emaCross": false,
           "short": false,
-          "funding": -8.9
+          "funding": -10.7
         }
       },
       "fng": [
@@ -1149,7 +1149,7 @@
         "funding",
         "sentiment"
       ],
-      "ts": 1796605262
+      "ts": 1796605322
     },
     "pm": [
       {
@@ -1190,9 +1190,14 @@
       "invested": 0.0,
       "cap": 45.0
     },
-    "tickS": 11.3
+    "tickS": 10.4
   },
   "feed": [
+    {
+      "t": "02:02",
+      "agent": "TICK",
+      "text": "#321 279 markeder, 0 kandidater, humør neutralt 63 (loft 45.0%, investeret 0.0%) | samlet=$985 (10s)"
+    },
     {
       "t": "02:01",
       "agent": "TICK",
@@ -1337,11 +1342,6 @@
       "t": "01:46",
       "agent": "POLYMARK",
       "text": "] tick sprunget over: 'n'"
-    },
-    {
-      "t": "01:45",
-      "agent": "TICK",
-      "text": "#305 287 markeder, 0 kandidater, humør stærkt 76 (loft 60.0%, investeret 0.0%) | samlet=$985 (10s)"
     }
   ],
   "forum": {
@@ -2666,16 +2666,16 @@
           "type": "cex",
           "desc": "Køb når MACD krydser over signallinjen over 50 EMA; stop 1,5x ATR, mål 2R",
           "state": "test",
-          "n": 1,
+          "n": 2,
           "hit": 0,
           "pf": 0.0,
-          "sumR": -1.35,
+          "sumR": -2.63,
           "live": {
             "n": 0,
             "sumR": 0.0
           },
           "interest": 13.8,
-          "open": 1
+          "open": 0
         },
         {
           "id": "lab_rsi2",
@@ -2717,16 +2717,16 @@
           "type": "meme",
           "desc": "Memecoin: 5m-volumen 3x normalen, 5m +0,5-5 %, flere køb end salg; stop 7 %, mål 14 %, 90 min",
           "state": "test",
-          "n": 23,
-          "hit": 9,
-          "pf": 0.03,
-          "sumR": -15.28,
+          "n": 24,
+          "hit": 12,
+          "pf": 0.07,
+          "sumR": -14.55,
           "live": {
             "n": 0,
             "sumR": 0.0
           },
           "interest": 36.4,
-          "open": 8
+          "open": 7
         },
         {
           "id": "lab_meme_launch",
@@ -2753,12 +2753,12 @@
     }
   },
   "prev": null,
-  "markets": 287,
+  "markets": 279,
   "candidates": [],
   "marketFails": [
     [
       "likviditet under $40k",
-      141
+      134
     ],
     [
       "ustabil likviditet",
@@ -2766,11 +2766,11 @@
     ],
     [
       "for",
-      4
+      6
     ],
     [
       "likviditet",
-      3
+      4
     ]
   ]
 }
