@@ -123,7 +123,7 @@ def trade_plan(p, arms, st=None):
             min(PMM.TP_BID, avg * (1 + PMM.TP_GAIN)), "next")
         add("Ellers afgøres den ved vinduets slut: $1 pr. andel ved rigtigt, $0 ved forkert")
         return steps
-    if p.get("chain") == "cex":
+    if p.get("chain") in ("cex", "hl"):
         if sid == "dca":
             first = float(p.get("first_px") or e)
             add(f"Første køb {first:,.2f}", first, "done")
@@ -157,6 +157,16 @@ def trade_plan(p, arms, st=None):
             add(f"Trailing efter -{_g(round(sl, 1))} %: luk {_g(round(sl / 2, 1))} % over bunden", e * (1 - sl / 100))
             add("Luk, når kursen lukker over 20 EMA (nedtrend brudt)", None, "next")
             add(f"Luk senest efter 24 timer (om {max(0, 24 * 60 - held) / 60:.0f} t)")
+        elif sid == "hive":
+            sl = float(p.get("sl_used") or 3)
+            short = p.get("side") == "short"
+            sg = -1 if short else 1
+            add(f"{'Short' if short else 'Long'} sammen med {len(p.get('addrs') or [])} hvaler (Hyperliquid)", e, "done")
+            add(f"Stop {'+' if short else '-'}{_g(sl)} % = 1R", e * (1 - sg * sl / 100), "done" if p.get("tp1_done") else "next")
+            add(f"Halvt salg ved {'-' if short else '+'}{_g(sl)} % (1R)", e * (1 + sg * sl / 100), "done" if p.get("tp1_done") else "wait")
+            add("Trailing fra +0,6R: højst 35 % af toppen gives tilbage", None, "next" if p.get("trail_on") else "wait")
+            add("Ud når halvdelen af hvalerne har lukket", None, "next")
+            add(f"Senest efter 24 timer (om {max(0, 24 * 60 - held) / 60:.0f} t)")
         elif sid == "alts":
             sl = float(p.get("sl_used") or 4)
             add("Købt (Store altcoins, Coinbase)", e, "done")
@@ -328,7 +338,8 @@ def snapshot_samlet(cfg, st, preview=False):
                             for p in ((st.get("forum") or {}).get("posts") or [])[-80:]][::-1],
                   "chef": {k: v for k, v in ((st.get("forum") or {}).get("chef") or {}).items() if k != "hot"},
                   "hot": len(((st.get("forum") or {}).get("chef") or {}).get("hot") or {}),
-                  "lab": _strateg.view(st), "skeptiker": __import__("krypto.skeptiker", fromlist=["view"]).view(st)},
+                  "lab": _strateg.view(st), "skeptiker": __import__("krypto.skeptiker", fromlist=["view"]).view(st),
+                  "hive": __import__("krypto.hive", fromlist=["view"]).view(st)},
         "prev": _prev_summary(prev_n) if prev_n >= 1 else None,
         "markets": (st.get("agents") or {}).get("scanner", {}).get("markets") or 0,
         "candidates": (st.get("flow") or {}).get("candidates") or [],

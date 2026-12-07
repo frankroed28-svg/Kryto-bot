@@ -40,6 +40,7 @@ STRATS = {
     "ema": {"label": "EMA/RSI-trend", "desc": "20 EMA over 50 EMA og RSI 50-70 på 15 min", "risk": 3.0},
     "sentiment": {"label": "Sentiment", "desc": "Fear & Greed: køb BTC, når ekstrem frygt vender", "risk": 5.0},
     "funding": {"label": "Funding-arbitrage", "desc": "Spot long + perp short: tjen fundingrenten, prisneutral", "risk": 2.0},
+    "hive": {"label": "The Hive", "desc": "Følger de 20 bedste Hyperliquid-wallets, når 3+ åbner samme vej inden for 2 min", "risk": 3.0},
     "alts": {"label": "Store altcoins", "desc": "Kendte altcoins på Coinbase (PEPE, DOGE, XRP, SUI ...) i klar optrend på 1 t", "risk": 4.0},
 }
 SHORT_BORROW_H = 0.01      # % pr. time (som en perp-short: lån/funding)
