@@ -544,6 +544,17 @@ function renderForum(S) {
       ${pmRows || '<div class="empty">ingen tab siden start</div>'}
       ${rules ? `<div class="lbl" style="margin-top:8px">Lærte regler (aktive efter 2 tab, udløber efter 48 t)</div>${rules}` : ""}
     </section>`;
+  const HV = F.hive || {}, HS = HV.shadow || {};
+  const hvSig = arr(HV.signals).slice(0, 4).map((x) => `<div class="l2"><span class="tg ${x.side === "short" ? "bad" : "ok"}">${esc(x.side)}</span> <b>${esc(x.coin)}</b> <span class="mute">${esc(x.K)} hvaler · styrke ${esc(fmt(num(x.S, 0), 2))}</span></div>`).join("");
+  const hvLast = arr(HS.last).slice(0, 4).map((x) => `<div class="l2">${esc(x.side)} <b>${esc(x.coin)}</b> <span class="${cls(x.r)}">${esc(rTxt(x.r))}</span> <span class="mute">${esc(x.why)}</span></div>`).join("");
+  const hvCard = `<section class="card" style="margin-top:10px">
+      <div class="lbl">🐝 The Hive · følger de bedste Hyperliquid-wallets</div>
+      <div class="l1" style="margin-top:4px">${HV.live ? '<span class="tg ok">LIVE</span>' : '<span class="tg warn">skygge</span>'} <span class="mute">${esc(HV.whales || 0)} hvaler · ${esc(HV.events || 0)} åbninger/lukninger sidste time</span>
+        <span class="r ${cls(num(HS.sumR, 0))}">${HS.n ? esc(rTxt(HS.sumR)) + ` på ${esc(HS.n)}` : "ingen skyggehandler endnu"}</span></div>
+      <div class="l2 mute">${esc(HV.rule || "")}${arr(HV.errors).length ? " · fejl: " + esc(HV.errors[0]) : ""}</div>
+      ${hvSig ? `<div class="lbl" style="margin-top:6px">Seneste enighed</div>${hvSig}` : ""}
+      ${hvLast ? `<div class="lbl" style="margin-top:6px">Skyggehandler</div>${hvLast}` : ""}
+    </section>`;
   const kindTag = { skeptiker: ["warn", "skeptiker"], obduktion: ["bad", "obduktion"], pres: ["ok", "pres"], svar: ["", "svar"], research: ["", "research"], forslag: ["warn", "forslag"], status: ["", "status"], ordre: ["warn", "ordre"], nyhed: ["", "nyhed"], erfaring: ["ok", "erfaring"], juster: ["warn", "justering"], handel: ["ok", "handel"], fejl: ["bad", "fejl"], beslutning: ["warn", "beslutning"] };
   const posts = arr(F.posts).map((p) => {
     const k = kindTag[p.kind];
@@ -562,6 +573,7 @@ function renderForum(S) {
         ${arr(ch.errors).length ? `<div class="l2 mute" style="margin-top:4px">kunne ikke nå: ${esc(arr(ch.errors).map((e) => e.split(":")[0]).join(", "))}</div>` : ""}`
         : `<div class="empty">Chefen læser medierne hvert 15. minut · første runde kommer snart</div>`}
     </section>
+    ${hvCard}
     ${skCard}
     ${obCard}
     <section class="card" style="margin-top:10px">

@@ -37,7 +37,7 @@ BEAR = ("crash", "plunge", "tumble", "slump", "drop", "fall", "sell-off", "sello
 
 AGENTS = {
     "chef": "👔 Chefen", "strateg": "🧪 Strategen", "dommer": "⚖️ Dommeren", "skeptiker": "🧐 Skeptikeren",
-    "obduktion": "🔬 Obduktionen", "scanner": "🔭 Scanner", "signal": "📡 Memecoin-signal", "rug": "🛡️ Rug-tjek",
+    "obduktion": "🔬 Obduktionen", "hive": "🐝 The Hive", "scanner": "🔭 Scanner", "signal": "📡 Memecoin-signal", "rug": "🛡️ Rug-tjek",
     "regime": "🌡️ Markedshumør", "risk": "⚖️ Risiko", "tuning": "🔧 Selvjustering", "pm": "🎯 Polymarket",
     "mellem": "🌊 Mellem-pool-trend", "dyk": "🤿 Dyk i optrend", "trend": "📈 Trend-følger", "grid": "🧱 Grid",
     "dca": "🪜 Smart DCA", "ema": "〰️ EMA/RSI-trend", "sentiment": "😨 Sentiment", "funding": "💱 Funding",

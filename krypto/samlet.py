@@ -27,7 +27,7 @@ from types import SimpleNamespace
 
 from . import config as C
 from . import engine as E
-from . import alts, logger, majors, security, strateg, tuning
+from . import alts, hive, logger, majors, security, strateg, tuning
 from .config import ROOT, DATA_DIR
 from .state import now
 
@@ -54,10 +54,10 @@ BT_FAIL_PF = 0.8                # PF under dette på mindst BT_MIN_N handler = u
 # Markedshumør -> (navn, højst investeret %, strategier der må foreslå).
 # Chefen afgør hvert forslag. De hårde regler er allerede tjekket inden.
 BANDS = [
-    (35, "svagt", 15.0, ("trend", "dyk", "mellem", "dca", "grid", "funding", "sentiment")),
-    (50, "køligt", 30.0, ("trend", "dyk", "mellem", "dca", "grid", "ema", "alts", "funding", "sentiment")),
-    (65, "neutralt", 45.0, ("mellem", "dyk", "trend", "ema", "alts", "grid", "funding", "sentiment")),
-    (101, "stærkt", 60.0, ("mellem", "dyk", "trend", "ema", "alts", "funding", "sentiment")),
+    (35, "svagt", 15.0, ("trend", "dyk", "mellem", "dca", "grid", "funding", "sentiment", "hive")),
+    (50, "køligt", 30.0, ("trend", "dyk", "mellem", "dca", "grid", "ema", "alts", "funding", "sentiment", "hive")),
+    (65, "neutralt", 45.0, ("mellem", "dyk", "trend", "ema", "alts", "grid", "funding", "sentiment", "hive")),
+    (101, "stærkt", 60.0, ("mellem", "dyk", "trend", "ema", "alts", "funding", "sentiment", "hive")),
 ]
 
 STRATS = {
@@ -465,7 +465,8 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
             _so, sc, _su = strateg.tick(st, cfg, a, markets, 0.0, 0.0, sys.modules[__name__], False,
                                         {k: v["label"] for k, v in ALL.items()})
             _ao, ac, _au = alts.tick(st, a, total_equity(st), 0.0, 0.0, sys.modules[__name__], False, set())
-            mc = mc + sc + ac
+            _ho, hc, _hu = hive.tick(st, a, total_equity(st), 0.0, sys.modules[__name__], False)
+            mc = mc + sc + ac + hc
             closes += [{"acct": NAME, "sym": c["sym"], "pnl": c["pnl"], "pct": c["pct"], "why": c["why"],
                         "strat": c["strat"]} for c in mc]
         return {"closes": closes, "opens": [], "rug": rug, "sizes": sizes, "cand": {}, "mfail": mfail,
@@ -638,6 +639,18 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
         log(st, "køb", sym=o["sym"], strat=o["strat"], size=round(o["size"], 2), why=str(o.get("why") or "")[:300])
         logger.event("SAMLET", f"KØB {o['sym']} ${o['size']:.2f} [Store altcoins] | {o['why']}")
     for c in ac:
+        closes.append({"acct": NAME, "sym": c["sym"], "pnl": c["pnl"], "pct": c["pct"], "why": c["why"], "strat": c["strat"]})
+    # The Hive: følg de bedste Hyperliquid-wallets, når 3+ er enige (skygge indtil den har bevist sig)
+    h_budget = 0.0
+    if "hive" in allowed:
+        h_budget = eq * cap_pct / 100 * max(0.25, min(1.0, w.get("hive", 0.0) * len(w) / 2)) - invested(a, "hive")
+        h_budget = max(0.0, min(h_budget, cap_left - _used - _su - _au))
+    ho, hc, _hu = hive.tick(st, a, eq, h_budget, me, True)
+    for o in ho:
+        opens.append({"acct": NAME, "sym": o["sym"], "size": o["size"], "side": o["side"], "strat": o["strat"]})
+        log(st, "køb", sym=o["sym"], strat=o["strat"], size=round(o["size"], 2), why=str(o.get("why") or "")[:300])
+        logger.event("SAMLET", f"KØB {o['side']} {o['sym']} ${o['size']:.2f} [The Hive] | {o['why']}")
+    for c in hc:
         closes.append({"acct": NAME, "sym": c["sym"], "pnl": c["pnl"], "pct": c["pct"], "why": c["why"], "strat": c["strat"]})
     tuning.review(st, {k: v["label"] for k, v in ALL.items()}, _load_trades,
                   lambda sid: ALL.get(sid, {}).get("sl_pct"),
