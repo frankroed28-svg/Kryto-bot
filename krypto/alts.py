@@ -5,7 +5,7 @@ Kurser: Coinbase offentlige 1-times lys. Mønter, Coinbase ikke har, slås autom
 
 Signal (1 t-lys): 20 EMA over en stigende 50 EMA og kursen over 20 EMA, højst 6 % over den (ikke jagte),
 +4 til +30 % på 24 t (+2 % er nok, hvis Chefen melder mønten trending på CoinGecko), RSI 55-78,
-sidste time grøn og volumen de seneste 3 timer mindst 1,3x normalen.
+seneste kvarter grønt og volumen de seneste 2 kvarterer mindst 1,5x snittet af de 8 timer før (15-min lys).
 Risiko: stop 2x ATR (2,5-8 %) = 1R. Halvt salg ved +1R, stop til breakeven, trailing fra +0,6R
 (højst 35 % af toppen gives tilbage), sælg alt efter 72 t. Godkendelse via Chefen/Strategen som alle andre.
 Reglerne er rene funktioner, så backtesten bruger præcis de samme.
@@ -20,7 +20,7 @@ LABEL = "Store altcoins"
 UNIVERSE = ("DOGE", "SHIB", "PEPE", "BONK", "WIF", "FLOKI", "PENGU", "TRUMP", "XRP", "ADA", "AVAX", "LINK", "DOT",
             "LTC", "BCH", "NEAR", "APT", "SUI", "ARB", "OP", "INJ", "SEI", "TIA", "FET", "RENDER", "HBAR", "XLM",
             "FIL", "ATOM", "AAVE", "UNI", "ZEC", "ALGO", "CRO", "POL", "ONDO", "JUP", "HYPE", "ETC", "XTZ")
-PER_TICK = 6               # mønter der tjekkes for signal pr. minut (alle på ca. 7 min)
+PER_TICK = 5               # mønter der tjekkes for signal pr. minut (alle 40 på 8 min); 2 kald hver
 MAX_OPEN = 3
 GRAN = 3600
 TIME_H = 72
@@ -36,8 +36,18 @@ def prod(sym):
 
 
 # ---------------- signal og exit (rene funktioner) ----------------
-def signal(rows, trending=False):
-    """rows = lukkede 1 t-lys + evt. det løbende sidst. -> (ok, stop %, tekst)."""
+def vol15(rows15):
+    """Volumen på de seneste 2 lukkede 15-min lys mod snittet af de 32 før (8 timer). -> (ratio, grøn)."""
+    if not rows15 or len(rows15) < 40:
+        return None, None
+    v = [r[5] for r in rows15]
+    base = sum(v[-34:-2]) / 32
+    ratio = (v[-1] + v[-2]) / 2 / base if base else 0
+    return ratio, rows15[-1][4] > rows15[-1][3]
+
+
+def signal(rows, trending=False, rows15=None):
+    """rows = lukkede 1 t-lys, rows15 = lukkede 15-min lys (volumen og retning). -> (ok, stop %, tekst)."""
     if len(rows) < 80:
         return False, 0, ""
     c = [r[4] for r in rows]
@@ -46,21 +56,23 @@ def signal(rows, trending=False):
     r14 = MJ.rsi(c)[-1]
     ch24 = (c[-1] / c[-25] - 1) * 100
     over = (c[-1] / e20[-1] - 1) * 100
-    vol3 = sum(v[-3:])
-    base = sum(v[-51:-3]) / 16 if len(v) >= 51 else 0
-    vr = vol3 / base if base else 0
+    vr, green = vol15(rows15)
+    if vr is None:      # ingen 15-min lys: brug de seneste 3 timer
+        vol3 = sum(v[-3:])
+        base = sum(v[-51:-3]) / 16 if len(v) >= 51 else 0
+        vr, green = (vol3 / base if base else 0), c[-1] > rows[-1][3]
     checks = (("ingen optrend (20/50 EMA)", e20[-1] > e50[-1] and e50[-1] > e50[-6]),
               ("under 20 EMA", c[-1] > e20[-1]),
               (f"{over:.1f} % over 20 EMA (for strakt)", over <= 6),
               (f"24t {ch24:+.1f} %", (4 <= ch24 <= 30) or (trending and 2 <= ch24 <= 30)),
               (f"RSI {r14:.0f}", 55 <= r14 <= 78),
-              ("rød time", c[-1] > rows[-1][3]),
-              (f"volumen {vr:.1f}x", vr >= 1.3))
+              ("seneste kvarter rødt", green),
+              (f"volumen 15 min {vr:.1f}x", vr >= 1.5))
     fails = [n for n, good in checks if not good]
     ok = not fails
     stop = min(8.0, max(2.5, 2 * MJ.atr_pct(rows)))
     txt = (f"optrend på 1 t (20 EMA over stigende 50 EMA), 24t {ch24:+.1f} %, RSI {r14:.0f}, "
-           f"volumen {vr:.1f}x, {over:.1f} % over 20 EMA" + (", trending hos Chefen" if trending else ""))
+           f"volumen de seneste 15 min {vr:.1f}x normalen, {over:.1f} % over 20 EMA" + (", trending hos Chefen" if trending else ""))
     return ok, stop, (txt if ok else "nej: " + ", ".join(fails))
 
 
@@ -164,7 +176,11 @@ def tick(st, acct, eq, budget, size_mult, samlet_mod, entries_ok, trending):
             off[sym] = t + 6 * 3600
             continue
         # Kun lukkede timer (det løbende lys har halv volumen og er ofte "rødt"); købet sker til kursen nu.
-        ok, stop, txt = signal(rows[:-1], sym in trending)
+        try:
+            r15 = MJ.candles(prod(sym), gran=900, n=60)[:-1]
+        except Exception:  # noqa
+            r15 = None
+        ok, stop, txt = signal(rows[:-1], sym in trending, r15)
         watch[sym] = {"ts": round(t), "ok": ok, "px": rows[-1][4], "why": txt[:120],
                       "ch24": round((rows[-1][4] / rows[-25][4] - 1) * 100, 1)}
         if not ok or not tuning.cooldown_ok(st, SID, sym):

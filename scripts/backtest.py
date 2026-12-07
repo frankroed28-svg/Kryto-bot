@@ -368,12 +368,19 @@ def bt_alts():
     out = []
     for sym in AL.UNIVERSE:
         rows = cb_rows(AL.prod(sym), AL.GRAN, 3)
-        if len(rows) < 200:
+        r15 = cb_rows(AL.prod(sym), 900, 3)          # ~9 døgn 15-min lys til volumen
+        if len(rows) < 200 or len(r15) < 100:
             continue
+        t15 = [x[0] for x in r15]
+        import bisect
         pos = None
         for i in range(80, len(rows)):
             if pos is None:
-                ok, stop, _t2 = AL.signal(rows[:i + 1])
+                end = rows[i][0] + AL.GRAN          # timen er lukket: 15-min lys til og med dens sidste kvarter
+                j = bisect.bisect_left(t15, end)
+                if j < 40:
+                    continue
+                ok, stop, _t2 = AL.signal(rows[:i + 1], False, r15[:j])
                 if ok:
                     pos = {"entry_price": rows[i][4], "sl_used": stop, "max_price": rows[i][4], "opened": rows[i][0],
                            "sold": 0.0, "pnl": 0.0}
