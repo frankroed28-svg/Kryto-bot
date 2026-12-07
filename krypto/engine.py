@@ -275,7 +275,7 @@ def manage(acct, pos, m, a, cfg):
     # 2) stop (gap-realistic: fills at the tick price, which may be far below the stop)
     if (px >= pos["sl"]) if short else (px <= pos["sl"]):
         if pos["trailing"]:
-            return f"trailing-stop -{a.trail_pct:g}% fra top (top +{peak:.0f}%)"
+            return f"trailing-stop fra top (top +{peak:.1f}%, solgt {gain:+.1f}%)"
         if pos["tp1_done"]:
             return "breakeven-stop efter delvis gevinst"
         return f"stop-loss -{a.sl_pct:g}% (fyldt {gain:+.0f}%)" + (" [short: kursen steg]" if short else "")
@@ -286,14 +286,18 @@ def manage(acct, pos, m, a, cfg):
         if a.be_after_tp1:
             pos["sl"] = min(pos["sl"], e * 0.988) if short else max(pos["sl"], e * 1.012)
     # 4) trailing
+    trail = a.trail_pct
+    if getattr(a, "trail_dyn", False):
+        # profit-lås: jo højere toppen, jo mindre gives tilbage (højst 35 % af toppen, mindst 2 % luft)
+        trail = max(2.0, min(a.trail_pct, peak * 0.35))
     if peak >= a.trail_act_pct:
         if short:
-            t = pos["min_price"] * (1 + a.trail_pct / 100)
+            t = pos["min_price"] * (1 + trail / 100)
             if t < pos["sl"]:
                 pos["sl"] = t
                 pos["trailing"] = True
         else:
-            t = pos["max_price"] * (1 - a.trail_pct / 100)
+            t = pos["max_price"] * (1 - trail / 100)
             if t > pos["sl"]:
                 pos["sl"] = t
                 pos["trailing"] = True
