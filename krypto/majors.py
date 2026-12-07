@@ -233,13 +233,26 @@ def fng(st):
 
 
 # ---------------- papir-handler ----------------
-def _open(acct, sym, px, usd, sid, reason, tag="", risk=None, side="long", st=None, target_pct=None):
+def _feat_of(sym, px):
+    """Skeptikerens data for BTC/ETH/SOL ud fra de seneste 15-min lys (m5 = seneste kvarter)."""
+    rows = (LAST_ROWS or {}).get(sym) or []
+    c = [r[4] for r in rows]
+    if len(c) < 6:
+        return {"px": px}
+    f = {"px": px, "m5": round((c[-1] / c[-2] - 1) * 100, 2), "h1": round((c[-1] / c[-5] - 1) * 100, 2)}
+    if len(c) > 96:
+        f["h24"] = round((c[-1] / c[-97] - 1) * 100, 2)
+    return f
+
+
+def _open(acct, sym, px, usd, sid, reason, tag="", risk=None, side="long", st=None, target_pct=None, feat=None):
+    feat = feat or _feat_of(sym, px)
     if st is not None:
         from . import forum
         stop = float(risk or STRATS.get(sid, {}).get("risk") or 0)
         target = float(target_pct if target_pct is not None else stop * 2)
         verdict = forum.approve_trade(st, {
-            "agent": sid, "kind": "handel", "symbol": sym, "side": side,
+            "agent": sid, "kind": "handel", "symbol": sym, "side": side, "feat": feat,
             "stop_pct": stop, "target_pct": target, "cost_pct": COST_RT,
             "risk_ask": 1.0, "pool": False, "summary": reason[:180],
         })
@@ -269,6 +282,7 @@ def _open(acct, sym, px, usd, sid, reason, tag="", risk=None, side="long", st=No
     E._trade_log(acct, {"type": "open", "reason": reason, "id": pid, "symbol": sym, "chain": "cex", "token": sym,
                         "arm": sid, "size_usd": usd, "entry_price": fill, "slippage_pct": SLIP, "fee_usd": fee,
                         "url": pos["url"], "side": side})
+    pos["feat"] = feat
     return pos
 
 
