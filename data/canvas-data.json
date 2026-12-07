@@ -1,20 +1,20 @@
 {
   "mode": "samlet",
-  "updated": "7. dec. 2026 kl. 15:30 (Europe/Copenhagen)",
-  "updatedTs": 1796653844.0982773,
-  "lastTick": "7. dec. 2026 kl. 15:30 (Europe/Copenhagen)",
-  "lastTickTs": 1796653843.326789,
-  "lastTickShort": "7/12 15:30",
+  "updated": "7. dec. 2026 kl. 15:32 (Europe/Copenhagen)",
+  "updatedTs": 1796653953.165385,
+  "lastTick": "7. dec. 2026 kl. 15:31 (Europe/Copenhagen)",
+  "lastTickTs": 1796653904.358916,
+  "lastTickShort": "7/12 15:31",
   "running": true,
   "paused": false,
   "pauseReason": "runde 5",
   "start": 1000.0,
   "samlet": {
-    "equity": 960.51,
+    "equity": 959.86,
     "start": 1000.0,
-    "pnlPct": -3.95,
-    "pnlUsd": -39.49,
-    "cash": 798.26,
+    "pnlPct": -4.01,
+    "pnlUsd": -40.14,
+    "cash": 880.28,
     "pm": {
       "n": 0,
       "wins": 0,
@@ -28,15 +28,15 @@
       "open": 0,
       "invested": 0
     },
-    "realized": -36.46,
-    "fees": 8.03,
-    "slip": 8.74,
+    "realized": -39.11,
+    "fees": 8.11,
+    "slip": 8.78,
     "wins": 3,
-    "losses": 20,
+    "losses": 21,
     "band": "køligt",
     "capPct": 30.0,
     "investedPct": 17.2,
-    "score": 48.3,
+    "score": 48.2,
     "strategies": [
       {
         "id": "mellem",
@@ -336,19 +336,19 @@
         "label": "Store altcoins",
         "desc": "Kendte altcoins på Coinbase (PEPE, DOGE, XRP, SUI ...) i klar optrend på 1 t",
         "stats": {
-          "n": 2,
+          "n": 3,
           "winRate": 0.0,
           "avgWinR": 0.0,
-          "avgLossR": -1.13,
+          "avgLossR": -1.12,
           "pf": 0.0,
-          "sumR": -2.26
+          "sumR": -3.35
         },
         "weight": 0.108,
         "active": true,
         "approved": false,
         "approvedWhy": "ingen backtest endnu - 25 % størrelse",
         "sizeMult": 0.25,
-        "open": 2,
+        "open": 1,
         "backtest": null,
         "slPct": 4.0,
         "group": "major",
@@ -362,9 +362,18 @@
     ],
     "halted": false,
     "peak": 1008.33,
-    "ddPct": 4.74,
+    "ddPct": 4.81,
     "ddStop": 10.0,
     "log": [
+      {
+        "ts": 1796653903,
+        "kind": "luk",
+        "sym": "AAVE",
+        "strat": "alts",
+        "pct": -3.1,
+        "r": -1.09,
+        "why": "stop -2.9 % = 1R"
+      },
       {
         "ts": 1796653656,
         "kind": "luk",
@@ -812,15 +821,6 @@
         "strat": "trend",
         "size": 52.46,
         "why": "[Trend-følger] LONG klar trend 1t +2.0% 24t +15%, 5m +0.5% | humør neutralt 57 (loft 45%) | stop 7% = 1R, mål 14% = 2R | risiko 1% → $52 (strategi-budget) · backtest PF 0,46 på 101 handler - underkendt, 10 % størrelse | omkostning ~1.9% | long | rug-tjek OK: insidere 37 ok (spredt: 79466 holdere), t"
-      },
-      {
-        "ts": 1796594476,
-        "kind": "luk",
-        "sym": "BTC",
-        "strat": "ema",
-        "pct": -0.4,
-        "r": -0.39,
-        "why": "lukkede under 20 EMA"
       }
     ],
     "reviews": [
@@ -1092,64 +1092,16 @@
       "acctId": "samlet",
       "strat": "alts",
       "stratLabel": "Store altcoins",
-      "symbol": "AAVE",
-      "chain": "cex",
-      "size": 84.67,
-      "pnlPct": -2.7,
-      "r": -0.93,
-      "heldMin": 205,
-      "tp1": false,
-      "trailing": false,
-      "entry": 85.48271999999999,
-      "last": 83.21,
-      "stop": 0,
-      "slPct": 2.86617280647481,
-      "url": "https://www.coinbase.com/advanced-trade/spot/AAVE-USD",
-      "reason": "[Store altcoins] AAVE: optrend på 1 t (20 EMA over stigende 50 EMA), 24t +4.3 %, RSI 57, volumen de seneste 15 min 1.6x normalen, 0.7 % over 20 EMA. Stop -2.9 % (2x ATR) = 1R, halvt salg ved +2.9 %, trailing fra +1.7 %, højst 72 t. Coinbase AAVE-USD.",
-      "plan": [
-        {
-          "t": "Købt (Store altcoins, Coinbase)",
-          "px": 85.48271999999999,
-          "state": "done"
-        },
-        {
-          "t": "Stop -2,9 % (2x ATR) = 1R",
-          "px": 83.03263752512498,
-          "state": "next"
-        },
-        {
-          "t": "Sælg halvdelen ved +2,9 % (1R), stop til breakeven",
-          "px": 87.93280247487499,
-          "state": "wait"
-        },
-        {
-          "t": "Trailing fra +1,7 %: højst 35 % af toppen gives tilbage",
-          "px": 86.95276948492499,
-          "state": "wait"
-        },
-        {
-          "t": "Sælg resten senest efter 72 timer (om 69 t)",
-          "px": null,
-          "state": "wait"
-        }
-      ],
-      "side": "long",
-      "maxPct": 0.4
-    },
-    {
-      "acctId": "samlet",
-      "strat": "alts",
-      "stratLabel": "Store altcoins",
       "symbol": "BCH",
       "chain": "cex",
       "size": 80.61,
-      "pnlPct": -0.8,
-      "r": -0.25,
-      "heldMin": 27,
+      "pnlPct": -1.2,
+      "r": -0.4,
+      "heldMin": 29,
       "tp1": false,
       "trailing": false,
       "entry": 184.84237499999998,
-      "last": 183.45,
+      "last": 182.66,
       "stop": 0,
       "slPct": 2.984530403885245,
       "url": "https://www.coinbase.com/advanced-trade/spot/BCH-USD",
@@ -1186,6 +1138,22 @@
     }
   ],
   "trades": [
+    {
+      "time": "7/12 15:31",
+      "ts": 1796653903.4278421,
+      "acctId": "samlet",
+      "strat": "alts",
+      "stratLabel": "Store altcoins",
+      "symbol": "AAVE",
+      "pnlPct": -3.1,
+      "pnlUsd": -2.64,
+      "r": -0.78,
+      "size": 84.67,
+      "heldMin": 206,
+      "exit": "stop -2.9 % = 1R",
+      "entry": "[Store altcoins] AAVE: optrend på 1 t (20 EMA over stigende 50 EMA), 24t +4.3 %, RSI 57, volumen de seneste 15 min 1.6x normalen, 0.7 % over 20 EMA. Stop -2.9 % (2x ATR) = 1R, halvt salg ved +2.9 %, trailing fra +1.7 %, højst 72 t. Coinbase AAVE-USD.",
+      "url": "https://www.coinbase.com/advanced-trade/spot/AAVE-USD"
+    },
     {
       "time": "7/12 15:27",
       "ts": 1796653656.092733,
@@ -1572,8 +1540,8 @@
       "21:59",
       "22:07",
       "22:14",
-      "22:20",
-      "22:27",
+      "22:21",
+      "22:28",
       "22:34",
       "22:41",
       "22:48",
@@ -1587,9 +1555,9 @@
       "23:46",
       "23:53",
       "00:00",
-      "00:06",
-      "00:13",
-      "00:20",
+      "00:07",
+      "00:14",
+      "00:21",
       "00:27",
       "00:34",
       "00:42",
@@ -1601,11 +1569,11 @@
       "01:25",
       "01:32",
       "01:39",
-      "01:45",
-      "01:52",
-      "01:59",
-      "02:07",
-      "02:14",
+      "01:46",
+      "01:53",
+      "02:01",
+      "02:08",
+      "02:15",
       "02:21",
       "02:28",
       "02:35",
@@ -1616,12 +1584,12 @@
       "03:11",
       "03:18",
       "03:26",
-      "03:32",
-      "03:39",
-      "03:46",
-      "03:53",
-      "04:00",
-      "04:08",
+      "03:33",
+      "03:40",
+      "03:47",
+      "03:54",
+      "04:01",
+      "04:09",
       "04:15",
       "04:22",
       "04:29",
@@ -1630,14 +1598,14 @@
       "04:51",
       "04:58",
       "05:05",
-      "05:11",
-      "05:18",
-      "05:25",
-      "05:33",
-      "05:40",
-      "05:47",
-      "05:54",
-      "06:01",
+      "05:12",
+      "05:19",
+      "05:26",
+      "05:34",
+      "05:41",
+      "05:48",
+      "05:55",
+      "06:02",
       "06:09",
       "06:15",
       "06:23",
@@ -1645,79 +1613,79 @@
       "06:37",
       "06:44",
       "06:51",
-      "06:57",
-      "07:05",
-      "07:12",
-      "07:19",
-      "07:26",
-      "07:33",
-      "07:40",
-      "07:48",
-      "07:55",
+      "06:58",
+      "07:06",
+      "07:13",
+      "07:20",
+      "07:27",
+      "07:35",
+      "07:42",
+      "07:49",
+      "07:56",
       "08:02",
       "08:09",
       "08:16",
       "08:23",
       "08:31",
-      "08:37",
-      "08:44",
-      "08:51",
-      "08:58",
-      "09:06",
-      "09:13",
-      "09:20",
-      "09:27",
-      "09:34",
-      "09:41",
+      "08:38",
+      "08:45",
+      "08:52",
+      "08:59",
+      "09:07",
+      "09:14",
+      "09:21",
+      "09:28",
+      "09:35",
+      "09:42",
       "09:49",
       "09:56",
       "10:03",
       "10:10",
       "10:17",
-      "10:23",
-      "10:31",
-      "10:38",
-      "10:45",
-      "10:52",
-      "10:59",
-      "11:06",
-      "11:14",
-      "11:21",
-      "11:28",
-      "11:35",
-      "11:42",
+      "10:24",
+      "10:32",
+      "10:39",
+      "10:46",
+      "10:53",
+      "11:00",
+      "11:07",
+      "11:15",
+      "11:22",
+      "11:29",
+      "11:36",
+      "11:43",
       "11:49",
       "11:57",
-      "12:03",
-      "12:10",
-      "12:17",
-      "12:24",
-      "12:31",
-      "12:39",
-      "12:46",
-      "12:53",
-      "13:00",
-      "13:08",
-      "13:15",
-      "13:22",
-      "13:29",
-      "13:36",
+      "12:04",
+      "12:11",
+      "12:18",
+      "12:25",
+      "12:32",
+      "12:40",
+      "12:47",
+      "12:54",
+      "13:01",
+      "13:09",
+      "13:16",
+      "13:23",
+      "13:30",
+      "13:37",
       "13:44",
-      "13:50",
-      "13:57",
-      "14:04",
-      "14:12",
-      "14:19",
-      "14:26",
-      "14:33",
-      "14:41",
-      "14:48",
-      "14:55",
-      "15:02",
-      "15:10",
-      "15:17",
-      "15:24",
-      "15:30"
+      "13:51",
+      "13:58",
+      "14:06",
+      "14:13",
+      "14:20",
+      "14:27",
+      "14:34",
+      "14:42",
+      "14:49",
+      "14:56",
+      "15:03",
+      "15:11",
+      "15:18",
+      "15:25",
+      "15:31"
     ],
     "values": [
       999.82,
@@ -1735,8 +1703,8 @@
       1000.34,
       999.15,
       998.95,
-      998.73,
-      998.33,
+      998.88,
+      998.37,
       998.69,
       997.98,
       997.9,
@@ -1752,7 +1720,7 @@
       992.55,
       992.55,
       992.55,
-      991.99,
+      990.98,
       991.41,
       991.58,
       992.35,
@@ -1779,12 +1747,12 @@
       985.94,
       985.45,
       984.41,
-      984.57,
-      985.28,
-      985.65,
-      982.07,
-      981.13,
-      975.55,
+      984.54,
+      985.7,
+      985.91,
+      981.43,
+      975.09,
+      975.86,
       975.87,
       975.35,
       976.33,
@@ -1793,14 +1761,14 @@
       975.68,
       975.9,
       975.29,
-      975.77,
-      975.75,
-      976.77,
-      975.53,
-      975.32,
-      975.4,
-      975.17,
+      975.88,
+      976.18,
+      976.27,
+      975.04,
       975.39,
+      974.99,
+      974.95,
+      975.1,
       975.31,
       975.24,
       974.68,
@@ -1808,87 +1776,87 @@
       974.62,
       974.57,
       974.86,
-      975.28,
-      974.35,
-      975.34,
-      973.59,
-      973.59,
-      973.59,
-      973.59,
-      973.59,
-      973.59,
-      973.59,
-      973.59,
-      973.59,
-      973.59,
-      973.59,
-      973.59,
-      973.59,
-      973.59,
-      973.59,
-      973.44,
-      973.79,
-      973.71,
-      973.45,
+      975.52,
       974.77,
-      975.26,
-      975.0,
+      974.93,
+      973.59,
+      973.59,
+      973.59,
+      973.59,
+      973.59,
+      973.59,
+      973.59,
+      973.59,
+      973.59,
+      973.59,
+      973.59,
+      973.59,
+      973.59,
+      973.59,
+      973.59,
+      973.43,
+      973.9,
+      973.72,
+      973.53,
+      974.91,
+      974.86,
+      974.84,
       975.04,
       973.38,
       973.71,
       972.11,
-      972.28,
-      975.06,
-      974.78,
-      972.62,
-      973.03,
-      972.44,
-      971.96,
-      972.04,
       972.11,
-      971.85,
-      971.25,
+      975.08,
+      973.47,
+      972.74,
+      972.91,
+      972.41,
+      971.95,
+      972.16,
+      972.13,
+      971.63,
+      971.16,
       971.6,
       971.49,
       971.23,
-      970.74,
-      970.4,
-      970.43,
-      970.75,
-      969.88,
-      969.58,
-      969.75,
-      967.02,
-      966.81,
-      964.86,
-      965.37,
-      964.58,
-      964.93,
-      965.14,
+      970.72,
+      970.32,
+      970.59,
+      970.56,
+      969.89,
+      969.48,
+      968.32,
+      967.03,
+      966.83,
+      964.65,
+      965.5,
+      964.59,
+      964.95,
+      965.07,
       964.31,
-      963.51,
-      962.46,
-      963.07,
+      963.33,
+      962.59,
       963.25,
-      963.54,
-      963.25,
-      963.31,
+      963.29,
+      963.39,
       963.26,
-      963.09,
-      962.95,
-      961.95,
-      961.9,
-      962.05,
-      962.17,
-      960.51
+      962.89,
+      962.97,
+      962.74,
+      962.73,
+      962.03,
+      962.08,
+      962.22,
+      961.72,
+      959.86
     ]
   },
   "regime": {
-    "score": 48.3,
+    "score": 48.2,
     "label": "neutral",
     "sol": 0.31,
     "eth": 2.03,
-    "text": "neutral 48/100 · SOL +0.3% ETH +2.0% (24t) · bredde 35% grønne (1t) · 91 aktive"
+    "text": "neutral 48/100 · SOL +0.3% ETH +2.0% (24t) · bredde 35% grønne (1t) · 88 aktive"
   },
   "round": {
     "n": 5,
@@ -1984,9 +1952,6 @@
     }
   ],
   "tail": [
-    "[12-07 15:24:30] [TICK    ] #1103 291 markeder, 0 kandidater, humør neutralt 53 (loft 45.0%, investeret 22.2%) | samlet=$962 (13s)",
-    "[12-07 15:25:32] [POLYMARKET] tick sprunget over: 'n'",
-    "[12-07 15:25:32] [TICK    ] #1104 297 markeder, 0 kandidater, humør neutralt 52 (loft 45.0%, investeret 22.2%) | samlet=$962 (14s)",
     "[12-07 15:26:38] [POLYMARKET] tick sprunget over: 'n'",
     "[12-07 15:26:38] [TICK    ] #1105 288 markeder, 1 kandidater, humør neutralt 52 (loft 45.0%, investeret 22.2%) | samlet=$962 (15s)",
     "[12-07 15:27:36] [SAMLET  ] LUK ETC [Store altcoins] -2.83% ($-1.38) = -1.13R | stop -2.5 % = 1R",
@@ -1997,18 +1962,21 @@
     "[12-07 15:29:42] [POLYMARKET] tick sprunget over: 'n'",
     "[12-07 15:29:42] [TICK    ] #1108 295 markeder, 1 kandidater, humør neutralt 51 (loft 45.0%, investeret 17.2%) | samlet=$961 (15s)",
     "[12-07 15:30:43] [POLYMARKET] tick sprunget over: 'n'",
-    "[12-07 15:30:43] [TICK    ] #1109 295 markeder, 1 kandidater, humør køligt 48 (loft 30.0%, investeret 17.2%) | samlet=$961 (12s)"
+    "[12-07 15:30:43] [TICK    ] #1109 295 markeder, 1 kandidater, humør køligt 48 (loft 30.0%, investeret 17.2%) | samlet=$961 (12s)",
+    "[12-07 15:31:43] [SAMLET  ] LUK AAVE [Store altcoins] -3.12% ($-2.64) = -1.09R | stop -2.9 % = 1R",
+    "[12-07 15:31:44] [POLYMARKET] tick sprunget over: 'n'",
+    "[12-07 15:31:44] [TICK    ] #1110 283 markeder, 2 kandidater, humør køligt 48 (loft 30.0%, investeret 17.2%) | samlet=$960 (12s)"
   ],
   "agents": {
     "scanner": {
-      "markets": 295,
-      "new": 60,
+      "markets": 283,
+      "new": 51,
       "errors": 0,
       "sources": {
-        "newpool": 112,
+        "newpool": 114,
         "trending": 98,
         "search": 58,
-        "pumpfun": 52,
+        "pumpfun": 53,
         "profile": 19,
         "boost": 14,
         "topboost": 14,
@@ -2018,7 +1986,7 @@
     },
     "regime": {
       "band": "køligt",
-      "score": 48.3,
+      "score": 48.2,
       "cap": 30.0,
       "allowed": [
         "trend",
@@ -2036,86 +2004,109 @@
       "eth": 2.03
     },
     "signal": {
-      "candidates": 1,
+      "candidates": 2,
       "funnel": {
-        "set": 288,
+        "set": 276,
         "likviditet": 175,
         "stabil": 168,
-        "signal": 16,
-        "filtre": 1
+        "signal": 22,
+        "filtre": 2
       },
       "fails": [
         [
           "likviditet under $40k",
-          113
+          101
+        ],
+        [
+          "likviditet",
+          12
         ],
         [
           "for",
-          11
+          8
         ],
         [
           "ustabil likviditet",
           7
-        ],
-        [
-          "likviditet",
-          6
         ]
       ],
       "list": [
         {
           "sym": "mihao",
           "strat": "trend"
+        },
+        {
+          "sym": "ANTc",
+          "strat": "trend"
         }
       ]
     },
     "rug": {
-      "fetched": 0,
-      "rejected": [],
-      "last": null
+      "fetched": 1,
+      "rejected": [
+        [
+          "sikkerhedsdata",
+          1
+        ]
+      ],
+      "last": {
+        "sym": "ANTc",
+        "ok": false,
+        "note": "sikkerhedsdata fejlede (goplus code 3: OK)",
+        "acct": "samlet"
+      }
     },
     "sizer": null,
     "executor": {
       "opens": [],
-      "closes": []
+      "closes": [
+        {
+          "acct": "samlet",
+          "sym": "AAVE",
+          "pnl": -2.64,
+          "pct": -3.12,
+          "why": "stop -2.9 % = 1R",
+          "strat": "alts"
+        }
+      ]
     },
     "majors": {
       "coins": {
         "BTC": {
-          "px": 46247.09,
-          "rsi": 27.0,
+          "px": 46096.34,
+          "rsi": 25.0,
           "range24": 6.8,
-          "drop": 5.1,
+          "drop": 5.4,
           "grid": true,
           "dca": true,
           "emaUp": false,
           "emaCross": false,
           "short": false,
-          "funding": 3.1
+          "funding": 1.9
         },
         "ETH": {
-          "px": 1445.26,
-          "rsi": 26.0,
+          "px": 1438.86,
+          "rsi": 23.0,
           "range24": 7.0,
-          "drop": 4.8,
+          "drop": 5.2,
           "grid": true,
           "dca": true,
           "emaUp": false,
           "emaCross": false,
           "short": false,
-          "funding": -2.7
+          "funding": -4.3
         },
         "SOL": {
-          "px": 60.53,
-          "rsi": 28.0,
-          "range24": 4.3,
-          "drop": 3.8,
+          "px": 60.21,
+          "rsi": 25.0,
+          "range24": 4.5,
+          "drop": 4.4,
           "grid": true,
           "dca": true,
           "emaUp": false,
           "emaCross": false,
           "short": false,
-          "funding": -0.4
+          "funding": -1.0
         }
       },
       "fng": [
@@ -2130,7 +2121,7 @@
         "funding",
         "sentiment"
       ],
-      "ts": 1796653842
+      "ts": 1796653903
     },
     "pm": [
       {
@@ -2171,9 +2162,24 @@
       "invested": 17.2,
       "cap": 30.0
     },
-    "tickS": 11.9
+    "tickS": 11.8
   },
   "feed": [
+    {
+      "t": "15:31",
+      "agent": "TICK",
+      "text": "#1110 283 markeder, 2 kandidater, humør køligt 48 (loft 30.0%, investeret 17.2%) | samlet=$960 (12s)"
+    },
+    {
+      "t": "15:31",
+      "agent": "POLYMARK",
+      "text": "] tick sprunget over: 'n'"
+    },
+    {
+      "t": "15:31",
+      "agent": "SAMLET",
+      "text": "LUK AAVE [Store altcoins] -3.12% ($-2.64) = -1.09R | stop -2.9 % = 1R"
+    },
     {
       "t": "15:30",
       "agent": "TICK",
@@ -2308,25 +2314,17 @@
       "t": "15:18",
       "agent": "POLYMARK",
       "text": "] tick sprunget over: 'n'"
-    },
-    {
-      "t": "15:18",
-      "agent": "SCANNER",
-      "text": "datakilde-fejl: gecko base/trending: 429 (rate limit, skipped rest)"
-    },
-    {
-      "t": "15:17",
-      "agent": "TICK",
-      "text": "#1096 271 markeder, 0 kandidater, humør neutralt 55 (loft 45.0%, investeret 22.2%) | samlet=$962 (16s)"
-    },
-    {
-      "t": "15:17",
-      "agent": "POLYMARK",
-      "text": "] tick sprunget over: 'n'"
     }
   ],
   "forum": {
     "posts": [
+      {
+        "t": "15:31",
+        "agent": "alts",
+        "name": "🧪 alts",
+        "text": "Stoppet ud på AAVE (-1.09R). Lærdom: for tidligt ind, eller markedet vendte.",
+        "kind": "erfaring"
+      },
       {
         "t": "15:30",
         "agent": "regime",
@@ -2878,13 +2876,6 @@
         "agent": "tuning",
         "name": "🔧 Selvjustering",
         "text": "Trend-følger: taber (PF 0,26 på 6) → størrelse x0,33",
-        "kind": "juster"
-      },
-      {
-        "t": "12:57",
-        "agent": "tuning",
-        "name": "🔧 Selvjustering",
-        "text": "Dyk i optrend: gns. tab -1,68R (værre end -1,3R) → størrelse x0,80, likviditetskrav x1,25",
         "kind": "juster"
       }
     ],
@@ -3752,29 +3743,33 @@
     }
   },
   "prev": null,
-  "markets": 295,
+  "markets": 283,
   "candidates": [
     {
       "sym": "mihao",
+      "strat": "trend"
+    },
+    {
+      "sym": "ANTc",
       "strat": "trend"
     }
   ],
   "marketFails": [
     [
       "likviditet under $40k",
-      113
+      101
+    ],
+    [
+      "likviditet",
+      12
     ],
     [
       "for",
-      11
+      8
     ],
     [
       "ustabil likviditet",
       7
-    ],
-    [
-      "likviditet",
-      6
     ]
   ]
 }
