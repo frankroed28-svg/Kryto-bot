@@ -1,24 +1,24 @@
 {
   "mode": "samlet",
   "updated": "7. dec. 2026 kl. 21:20 (Europe/Copenhagen)",
-  "updatedTs": 1796674814.130113,
-  "lastTick": "7. dec. 2026 kl. 21:19 (Europe/Copenhagen)",
-  "lastTickTs": 1796674766.5649014,
-  "lastTickShort": "7/12 21:19",
+  "updatedTs": 1796674830.0987632,
+  "lastTick": "7. dec. 2026 kl. 21:20 (Europe/Copenhagen)",
+  "lastTickTs": 1796674829.5570269,
+  "lastTickShort": "7/12 21:20",
   "running": true,
   "paused": false,
   "pauseReason": "runde 5",
   "start": 1000.0,
   "samlet": {
-    "equity": 954.24,
+    "equity": 969.79,
     "start": 1000.0,
-    "pnlPct": -4.58,
-    "pnlUsd": -45.76,
-    "cash": 853.07,
+    "pnlPct": -3.02,
+    "pnlUsd": -30.21,
+    "cash": 900.86,
     "pm": {
-      "n": 0,
-      "wins": 0,
-      "usd": 0.0,
+      "n": 2,
+      "wins": 2,
+      "usd": 9.09,
       "shadow": {
         "n": 41,
         "hits": 28,
@@ -288,18 +288,18 @@
         "model": "hale"
       },
       "live": true,
-      "open": 2,
-      "invested": 38.7
+      "open": 0,
+      "invested": 0
     },
-    "realized": -40.14,
-    "fees": 9.37,
+    "realized": -31.06,
+    "fees": 9.66,
     "slip": 9.69,
-    "wins": 5,
+    "wins": 7,
     "losses": 24,
     "band": "neutralt",
     "capPct": 45.0,
-    "investedPct": 11.1,
-    "score": 50.3,
+    "investedPct": 11.2,
+    "score": 50.1,
     "strategies": [
       {
         "id": "mellem",
@@ -648,9 +648,29 @@
     ],
     "halted": false,
     "peak": 1008.33,
-    "ddPct": 5.36,
+    "ddPct": 3.82,
     "ddStop": 10.0,
     "log": [
+      {
+        "ts": 1796674829,
+        "kind": "luk",
+        "sym": "ETH 15m Down",
+        "strat": "polymarket",
+        "size": 19.25,
+        "usd": 4.12,
+        "pct": 21.41,
+        "why": "bogen har indhentet modellen: bud 0.61 >= fair 0.53 (købt 0.50)"
+      },
+      {
+        "ts": 1796674829,
+        "kind": "luk",
+        "sym": "BTC 15m Down",
+        "strat": "polymarket",
+        "size": 19.45,
+        "usd": 4.97,
+        "pct": 25.53,
+        "why": "bogen har indhentet modellen: bud 0.74 >= fair 0.61 (købt 0.57)"
+      },
       {
         "ts": 1796674705,
         "kind": "køb",
@@ -1071,21 +1091,6 @@
         "kind": "juster",
         "strat": "ema",
         "why": "taber (PF 0,20 på 7) → størrelse x0,80"
-      },
-      {
-        "ts": 1796640971,
-        "kind": "juster",
-        "strat": "trend",
-        "why": "taber (PF 0,26 på 6) → størrelse x0,51"
-      },
-      {
-        "ts": 1796640907,
-        "kind": "luk",
-        "sym": "SOL",
-        "strat": "ema",
-        "pct": -0.3,
-        "r": -0.27,
-        "why": "lukkede under 20 EMA"
       }
     ],
     "reviews": [
@@ -1439,13 +1444,13 @@
       "symbol": "BTC",
       "chain": "cex",
       "size": 14.4,
-      "pnlPct": -0.6,
-      "r": -0.34,
+      "pnlPct": -0.8,
+      "r": -0.41,
       "heldMin": 245,
       "tp1": false,
       "trailing": false,
       "entry": 47879.347709999995,
-      "last": 47570.67,
+      "last": 47504.68,
       "stop": 0,
       "slPct": 1.9159465860174003,
       "url": "https://www.coinbase.com/advanced-trade/spot/BTC-USD",
@@ -1482,13 +1487,13 @@
       "symbol": "SOL",
       "chain": "cex",
       "size": 53.69,
-      "pnlPct": 1.8,
-      "r": 0.96,
+      "pnlPct": 1.9,
+      "r": 1.03,
       "heldMin": 239,
       "tp1": false,
       "trailing": false,
       "entry": 60.63966500000001,
-      "last": 59.56,
+      "last": 59.48,
       "stop": 0,
       "slPct": 1.850761732086932,
       "url": "https://www.coinbase.com/advanced-trade/spot/SOL-USD",
@@ -1517,85 +1522,41 @@
       ],
       "side": "short",
       "maxPct": 2.0
-    },
+    }
+  ],
+  "trades": [
     {
-      "acctId": "samlet",
-      "strat": "polymarket",
-      "stratLabel": "Polymarket",
-      "symbol": "BTC 15m Down",
-      "chain": "polymarket",
-      "size": 19.45,
-      "pnlPct": -7.9,
-      "r": null,
-      "heldMin": 2,
-      "tp1": false,
-      "trailing": false,
-      "entry": 0.57,
-      "last": 0.525,
-      "stop": 0,
-      "slPct": null,
-      "url": "https://polymarket.com/event/btc-updown-15m-1796674500",
-      "reason": "papir (Hale-modellen): BTC 15m Down til 0.570. Fair værdi 0.781 (547 vinduer, samme volatilitet, midte; kursen -0.28 % siden start, 11 min tilbage), kant 19.8 cent efter gebyr. 1/4 Kelly: $19.21. Sælges når bogen indhenter fair værdi, eller når modellen skifter side.",
-      "plan": [
-        {
-          "t": "Købt Down til 0.57 pr. andel",
-          "px": 0.57,
-          "state": "done"
-        },
-        {
-          "t": "Sælg før tid, hvis buddet når 0.95 eller +30 % (0.74)",
-          "px": 0.741,
-          "state": "next"
-        },
-        {
-          "t": "Ellers afgøres den ved vinduets slut: $1 pr. andel ved rigtigt, $0 ved forkert",
-          "px": null,
-          "state": "wait"
-        }
-      ],
-      "side": "long",
-      "maxPct": 0.0
-    },
-    {
+      "time": "7/12 21:20",
+      "ts": 1796674829.2061527,
       "acctId": "samlet",
       "strat": "polymarket",
       "stratLabel": "Polymarket",
       "symbol": "ETH 15m Down",
-      "chain": "polymarket",
-      "size": 19.25,
-      "pnlPct": -24.0,
+      "pnlPct": 21.4,
+      "pnlUsd": 4.12,
       "r": null,
+      "size": 19.25,
       "heldMin": 2,
-      "tp1": false,
-      "trailing": false,
-      "entry": 0.5,
-      "last": 0.38,
-      "stop": 0,
-      "slPct": null,
-      "url": "https://polymarket.com/event/eth-updown-15m-1796674500",
-      "reason": "papir (Hale-modellen): ETH 15m Down til 0.500. Fair værdi 0.706 (686 vinduer, samme volatilitet, midte; kursen -0.17 % siden start, 11 min tilbage), kant 20.3 cent efter gebyr. 1/4 Kelly: $19.20. Sælges når bogen indhenter fair værdi, eller når modellen skifter side.",
-      "plan": [
-        {
-          "t": "Købt Down til 0.50 pr. andel",
-          "px": 0.5,
-          "state": "done"
-        },
-        {
-          "t": "Sælg før tid, hvis buddet når 0.95 eller +30 % (0.65)",
-          "px": 0.65,
-          "state": "next"
-        },
-        {
-          "t": "Ellers afgøres den ved vinduets slut: $1 pr. andel ved rigtigt, $0 ved forkert",
-          "px": null,
-          "state": "wait"
-        }
-      ],
-      "side": "long",
-      "maxPct": 0.0
-    }
-  ],
-  "trades": [
+      "exit": "bogen har indhentet modellen: bud 0.61 >= fair 0.53 (købt 0.50)",
+      "entry": "",
+      "url": "https://polymarket.com/event/eth-updown-15m-1796674500"
+    },
+    {
+      "time": "7/12 21:20",
+      "ts": 1796674829.1271675,
+      "acctId": "samlet",
+      "strat": "polymarket",
+      "stratLabel": "Polymarket",
+      "symbol": "BTC 15m Down",
+      "pnlPct": 25.5,
+      "pnlUsd": 4.97,
+      "r": null,
+      "size": 19.45,
+      "heldMin": 2,
+      "exit": "bogen har indhentet modellen: bud 0.74 >= fair 0.61 (købt 0.57)",
+      "entry": "",
+      "url": "https://polymarket.com/event/btc-updown-15m-1796674500"
+    },
     {
       "time": "7/12 19:04",
       "ts": 1796666674.4846995,
@@ -2083,9 +2044,9 @@
       "23:11",
       "23:20",
       "23:29",
-      "23:39",
-      "23:48",
-      "23:57",
+      "23:40",
+      "23:49",
+      "23:58",
       "00:07",
       "00:16",
       "00:25",
@@ -2103,12 +2064,12 @@
       "02:16",
       "02:25",
       "02:34",
-      "02:44",
-      "02:53",
-      "03:02",
-      "03:11",
-      "03:21",
-      "03:30",
+      "02:45",
+      "02:54",
+      "03:03",
+      "03:12",
+      "03:22",
+      "03:31",
       "03:40",
       "03:49",
       "03:58",
@@ -2123,15 +2084,15 @@
       "05:21",
       "05:31",
       "05:40",
-      "05:49",
-      "05:58",
-      "06:07",
-      "06:16",
-      "06:26",
-      "06:35",
-      "06:44",
-      "06:53",
-      "07:03",
+      "05:50",
+      "05:59",
+      "06:09",
+      "06:18",
+      "06:27",
+      "06:36",
+      "06:45",
+      "06:54",
+      "07:04",
       "07:13",
       "07:22",
       "07:31",
@@ -2143,18 +2104,18 @@
       "08:27",
       "08:36",
       "08:45",
-      "08:54",
-      "09:03",
-      "09:13",
-      "09:22",
-      "09:31",
-      "09:40",
-      "09:49",
-      "09:59",
-      "10:08",
-      "10:17",
-      "10:26",
-      "10:36",
+      "08:55",
+      "09:05",
+      "09:14",
+      "09:23",
+      "09:32",
+      "09:41",
+      "09:51",
+      "10:00",
+      "10:09",
+      "10:18",
+      "10:27",
+      "10:37",
       "10:46",
       "10:55",
       "11:04",
@@ -2163,67 +2124,67 @@
       "11:32",
       "11:41",
       "11:51",
-      "12:00",
-      "12:09",
-      "12:18",
-      "12:27",
-      "12:37",
-      "12:46",
-      "12:55",
-      "13:04",
-      "13:14",
-      "13:23",
-      "13:32",
-      "13:42",
-      "13:51",
-      "14:00",
-      "14:10",
+      "12:01",
+      "12:10",
+      "12:19",
+      "12:28",
+      "12:38",
+      "12:47",
+      "12:56",
+      "13:05",
+      "13:15",
+      "13:24",
+      "13:33",
+      "13:43",
+      "13:52",
+      "14:01",
+      "14:11",
       "14:20",
       "14:29",
       "14:39",
       "14:48",
       "14:57",
-      "15:06",
-      "15:16",
-      "15:25",
-      "15:34",
-      "15:44",
-      "15:53",
-      "16:02",
-      "16:12",
-      "16:21",
-      "16:30",
-      "16:40",
-      "16:49",
-      "16:58",
-      "17:08",
-      "17:17",
-      "17:26",
-      "17:36",
-      "17:45",
+      "15:07",
+      "15:17",
+      "15:26",
+      "15:35",
+      "15:45",
+      "15:54",
+      "16:04",
+      "16:13",
+      "16:22",
+      "16:31",
+      "16:41",
+      "16:50",
+      "16:59",
+      "17:09",
+      "17:18",
+      "17:27",
+      "17:37",
+      "17:46",
       "17:55",
       "18:04",
-      "18:14",
-      "18:23",
-      "18:32",
-      "18:41",
-      "18:51",
-      "19:00",
-      "19:09",
-      "19:19",
-      "19:28",
-      "19:37",
-      "19:47",
-      "19:56",
-      "20:05",
-      "20:14",
-      "20:23",
-      "20:33",
-      "20:42",
-      "20:51",
-      "21:00",
-      "21:10",
-      "21:19"
+      "18:15",
+      "18:24",
+      "18:33",
+      "18:42",
+      "18:52",
+      "19:01",
+      "19:10",
+      "19:20",
+      "19:29",
+      "19:38",
+      "19:48",
+      "19:57",
+      "20:06",
+      "20:15",
+      "20:24",
+      "20:34",
+      "20:43",
+      "20:52",
+      "21:02",
+      "21:11",
+      "21:20"
     ],
     "values": [
       999.82,
@@ -2246,8 +2207,8 @@
       995.54,
       993.73,
       995.29,
-      994.62,
-      994.23,
+      994.9,
+      994.15,
       992.55,
       992.55,
       992.55,
@@ -2266,12 +2227,12 @@
       985.45,
       985.04,
       984.77,
-      985.02,
-      985.5,
-      986.15,
-      985.94,
-      985.31,
-      984.6,
+      984.58,
+      985.51,
+      986.09,
+      985.55,
+      985.15,
+      984.59,
       985.7,
       986.27,
       983.7,
@@ -2286,15 +2247,15 @@
       976.12,
       975.5,
       975.32,
-      975.4,
-      975.3,
-      974.72,
-      975.12,
-      974.54,
-      974.56,
-      974.57,
-      975.65,
-      974.66,
+      974.85,
+      974.89,
+      975.31,
+      975.41,
+      974.97,
+      975.0,
+      975.06,
+      975.17,
+      974.97,
       974.93,
       973.59,
       973.59,
@@ -2307,17 +2268,17 @@
       973.59,
       973.59,
       973.59,
-      973.32,
-      973.79,
-      973.83,
-      973.88,
-      975.35,
-      974.84,
-      972.55,
-      972.71,
-      972.11,
-      971.94,
-      973.36,
+      973.42,
+      973.9,
+      973.77,
+      974.64,
+      975.26,
+      975.0,
+      971.99,
+      972.73,
+      973.19,
+      975.06,
+      973.33,
       972.74,
       972.85,
       971.94,
@@ -2326,75 +2287,75 @@
       971.71,
       971.5,
       971.54,
-      970.83,
-      970.42,
-      970.59,
-      970.63,
-      969.36,
-      969.75,
-      967.08,
-      965.47,
-      965.28,
-      964.59,
-      964.67,
-      964.84,
-      963.33,
-      962.97,
-      963.67,
+      970.72,
+      970.4,
+      970.67,
+      970.75,
+      969.56,
+      968.32,
+      967.03,
+      965.16,
+      965.37,
+      964.7,
+      964.56,
+      964.5,
+      963.35,
+      963.05,
+      963.47,
       963.39,
       963.37,
       963.26,
       963.09,
       962.85,
-      962.07,
-      962.0,
-      961.72,
-      959.99,
-      960.69,
-      960.16,
-      960.2,
-      960.72,
-      960.64,
-      960.72,
-      962.37,
-      961.86,
-      961.55,
-      960.68,
+      961.97,
+      962.05,
+      961.69,
+      960.51,
       960.99,
-      959.5,
-      960.63,
-      959.37,
+      960.17,
+      961.08,
+      960.79,
+      960.85,
+      960.82,
+      961.93,
+      961.54,
+      961.34,
+      960.51,
+      960.94,
+      960.23,
+      960.69,
+      959.14,
       960.36,
       960.66,
-      960.18,
-      960.38,
+      960.16,
+      960.41,
       960.46,
-      960.73,
-      960.37,
-      960.49,
-      959.95,
-      959.78,
-      959.82,
-      959.96,
-      960.08,
-      960.37,
-      960.48,
-      960.64,
-      960.61,
-      960.75,
-      960.54,
+      960.66,
+      960.33,
+      960.45,
+      959.92,
+      959.71,
+      959.81,
+      959.97,
+      960.13,
+      960.46,
       960.53,
-      960.7,
-      960.58,
-      954.24
+      960.68,
+      960.6,
+      960.76,
+      960.56,
+      960.55,
+      960.67,
+      960.59,
+      969.79
     ]
   },
   "regime": {
-    "score": 50.3,
+    "score": 50.1,
     "label": "neutral",
-    "sol": -3.99,
-    "eth": 0.27,
-    "text": "neutral 50/100 · SOL -4.0% ETH +0.3% (24t) · bredde 48% grønne (1t) · 71 aktive"
+    "sol": -4.03,
+    "eth": 0.37,
+    "text": "neutral 50/100 · SOL -4.0% ETH +0.4% (24t) · bredde 48% grønne (1t) · 77 aktive"
   },
   "round": {
     "n": 5,
@@ -2490,9 +2451,6 @@
     }
   ],
   "tail": [
-    "[12-07 21:08:14] [TICK    ] #1436 296 markeder, 0 kandidater, humør neutralt 54 (loft 45.0%, investeret 7.1%) | samlet=$961 (18s)",
-    "[12-07 21:09:13] [TICK    ] #1437 300 markeder, 0 kandidater, humør neutralt 53 (loft 45.0%, investeret 7.1%) | samlet=$961 (13s)",
-    "[12-07 21:10:17] [TICK    ] #1438 289 markeder, 0 kandidater, humør neutralt 58 (loft 45.0%, investeret 7.1%) | samlet=$961 (17s)",
     "[12-07 21:11:36] [TICK    ] #1439 289 markeder, 0 kandidater, humør neutralt 57 (loft 45.0%, investeret 7.1%) | samlet=$961 (36s)",
     "[12-07 21:12:15] [TICK    ] #1440 293 markeder, 0 kandidater, humør neutralt 57 (loft 45.0%, investeret 7.1%) | samlet=$961 (14s)",
     "[12-07 21:13:19] [TICK    ] #1441 293 markeder, 0 kandidater, humør neutralt 57 (loft 45.0%, investeret 7.1%) | samlet=$961 (15s)",
@@ -2503,15 +2461,18 @@
     "[12-07 21:18:25] [POLYMARKET] KØB BTC 15m Down $19.45 @ 0.570 slip 0.00% | papir (Hale-modellen): BTC 15m Down til 0.570. Fair værdi 0.781 (547 vinduer, samme volatilitet, midte; kursen -0.28 % siden start, 11 min tilbage), kant 19.8 cent efter gebyr. 1/4 Kelly: $19.21. Sælges når bogen indhenter fair værdi, eller når modellen skifter side.",
     "[12-07 21:18:25] [POLYMARKET] KØB ETH 15m Down $19.25 @ 0.500 slip 0.00% | papir (Hale-modellen): ETH 15m Down til 0.500. Fair værdi 0.706 (686 vinduer, samme volatilitet, midte; kursen -0.17 % siden start, 11 min tilbage), kant 20.3 cent efter gebyr. 1/4 Kelly: $19.20. Sælges når bogen indhenter fair værdi, eller når modellen skifter side.",
     "[12-07 21:18:25] [TICK    ] #1446 291 markeder, 0 kandidater, humør neutralt 50 (loft 45.0%, investeret 7.1%) | samlet=$960 (12s)",
-    "[12-07 21:19:26] [TICK    ] #1447 278 markeder, 0 kandidater, humør neutralt 50 (loft 45.0%, investeret 11.1%) | samlet=$954 (13s)"
+    "[12-07 21:19:26] [TICK    ] #1447 278 markeder, 0 kandidater, humør neutralt 50 (loft 45.0%, investeret 11.1%) | samlet=$954 (13s)",
+    "[12-07 21:20:29] [POLYMARKET] LUK BTC 15m Down $+4.97 (+25.5%) | bogen har indhentet modellen: bud 0.74 >= fair 0.61 (købt 0.57)",
+    "[12-07 21:20:29] [POLYMARKET] LUK ETH 15m Down $+4.12 (+21.4%) | bogen har indhentet modellen: bud 0.61 >= fair 0.53 (købt 0.50)",
+    "[12-07 21:20:29] [TICK    ] #1448 270 markeder, 1 kandidater, humør neutralt 50 (loft 45.0%, investeret 11.2%) | samlet=$970 (13s)"
   ],
   "agents": {
     "scanner": {
-      "markets": 278,
-      "new": 45,
+      "markets": 270,
+      "new": 42,
       "errors": 0,
       "sources": {
-        "newpool": 123,
+        "newpool": 129,
         "trending": 98,
         "search": 54,
         "pumpfun": 44,
@@ -2524,7 +2485,7 @@
     },
     "regime": {
       "band": "neutralt",
-      "score": 50.3,
+      "score": 50.1,
       "cap": 45.0,
       "allowed": [
         "mellem",
@@ -2538,42 +2499,53 @@
         "hive"
       ],
       "label": "neutral",
-      "sol": -3.99,
-      "eth": 0.27
+      "sol": -4.03,
+      "eth": 0.37
     },
     "signal": {
-      "candidates": 0,
+      "candidates": 1,
       "funnel": {
-        "set": 271,
+        "set": 263,
         "likviditet": 152,
-        "stabil": 149,
+        "stabil": 150,
         "signal": 5,
-        "filtre": 0
+        "filtre": 1,
+        "rug": 1
       },
       "fails": [
         [
           "likviditet under $40k",
-          119
+          111
         ],
         [
           "for",
-          4
-        ],
-        [
-          "ustabil likviditet",
           3
         ],
         [
           "likviditet",
+          3
+        ],
+        [
+          "ustabil likviditet",
           2
         ]
       ],
-      "list": []
+      "list": [
+        {
+          "sym": "mihao",
+          "strat": "trend"
+        }
+      ]
     },
     "rug": {
       "fetched": 0,
       "rejected": [],
-      "last": null
+      "last": {
+        "sym": "mihao",
+        "ok": true,
+        "note": "rug-tjek slået fra",
+        "acct": "samlet"
+      }
     },
     "sizer": null,
     "executor": {
@@ -2583,34 +2555,34 @@
     "majors": {
       "coins": {
         "BTC": {
-          "px": 47570.67,
-          "rsi": 51.0,
+          "px": 47504.68,
+          "rsi": 50.0,
           "range24": 6.8,
-          "drop": 2.4,
+          "drop": 2.5,
           "grid": true,
           "dca": false,
           "emaUp": true,
           "emaCross": false,
           "short": false,
-          "funding": 9.5
+          "funding": 8.8
         },
         "ETH": {
-          "px": 1456.57,
-          "rsi": 47.0,
+          "px": 1454.4,
+          "rsi": 46.0,
           "range24": 7.0,
-          "drop": 4.0,
+          "drop": 4.2,
           "grid": true,
           "dca": false,
           "emaUp": false,
           "emaCross": false,
           "short": false,
-          "funding": 10.7
+          "funding": 10.1
         },
         "SOL": {
-          "px": 59.56,
-          "rsi": 37.0,
+          "px": 59.48,
+          "rsi": 36.0,
           "range24": 5.8,
-          "drop": 5.4,
+          "drop": 5.5,
           "grid": false,
           "dca": false,
           "emaUp": false,
@@ -2631,66 +2603,81 @@
         "sentiment",
         "hive"
       ],
-      "ts": 1796674763
+      "ts": 1796674827
     },
     "pm": [
       {
         "m": "SOL 15m",
-        "pUp": 0.417,
-        "raw": 0.417,
-        "askUp": 0.54,
-        "askDown": 0.48,
-        "min": 10
+        "pUp": 0.462,
+        "raw": 0.462,
+        "askUp": 0.36,
+        "askDown": 0.66,
+        "min": 9
       },
       {
         "m": "XRP 15m",
-        "pUp": 0.415,
-        "raw": 0.415,
-        "askUp": 0.43,
-        "askDown": 0.62,
-        "min": 10
+        "pUp": 0.541,
+        "raw": 0.541,
+        "askUp": null,
+        "askDown": 0.79,
+        "min": 9
       },
       {
         "m": "BTC 1h",
-        "pUp": 0.342,
-        "raw": 0.342,
+        "pUp": 0.41,
+        "raw": 0.41,
         "askUp": null,
         "askDown": null,
-        "min": 40
+        "min": 39
       },
       {
         "m": "ETH 1h",
-        "pUp": 0.515,
-        "raw": 0.515,
+        "pUp": 0.589,
+        "raw": 0.589,
         "askUp": null,
         "askDown": null,
-        "min": 40
+        "min": 39
       },
       {
         "m": "SOL 1h",
-        "pUp": 0.529,
-        "raw": 0.529,
+        "pUp": 0.552,
+        "raw": 0.552,
         "askUp": null,
         "askDown": null,
-        "min": 40
+        "min": 39
       },
       {
         "m": "XRP 1h",
-        "pUp": 0.338,
-        "raw": 0.338,
+        "pUp": 0.389,
+        "raw": 0.389,
         "askUp": null,
         "askDown": null,
-        "min": 40
+        "min": 39
       }
     ],
     "risk": {
       "dd": null,
-      "invested": 11.1,
+      "invested": 11.2,
       "cap": 45.0
     },
     "tickS": 12.6
   },
   "feed": [
+    {
+      "t": "21:20",
+      "agent": "TICK",
+      "text": "#1448 270 markeder, 1 kandidater, humør neutralt 50 (loft 45.0%, investeret 11.2%) | samlet=$970 (13s)"
+    },
+    {
+      "t": "21:20",
+      "agent": "POLYMARK",
+      "text": "] LUK ETH 15m Down $+4.12 (+21.4%) | bogen har indhentet modellen: bud 0.61 >= fair 0.53 (købt 0.50)"
+    },
+    {
+      "t": "21:20",
+      "agent": "POLYMARK",
+      "text": "] LUK BTC 15m Down $+4.97 (+25.5%) | bogen har indhentet modellen: bud 0.74 >= fair 0.61 (købt 0.57)"
+    },
     {
       "t": "21:19",
       "agent": "TICK",
@@ -2825,25 +2812,24 @@
       "t": "20:54",
       "agent": "TICK",
       "text": "#1423 296 markeder, 0 kandidater, humør neutralt 52 (loft 45.0%, investeret 7.1%) | samlet=$961 (17s)"
-    },
-    {
-      "t": "20:53",
-      "agent": "TICK",
-      "text": "#1422 298 markeder, 0 kandidater, humør køligt 48 (loft 30.0%, investeret 7.1%) | samlet=$961 (11s)"
-    },
-    {
-      "t": "20:52",
-      "agent": "TICK",
-      "text": "#1421 276 markeder, 1 kandidater, humør køligt 46 (loft 30.0%, investeret 7.1%) | samlet=$961 (16s)"
-    },
-    {
-      "t": "20:51",
-      "agent": "TICK",
-      "text": "#1420 273 markeder, 0 kandidater, humør køligt 43 (loft 30.0%, investeret 7.1%) | samlet=$961 (13s)"
     }
   ],
   "forum": {
     "posts": [
+      {
+        "t": "21:20",
+        "agent": "polymarket",
+        "name": "🧪 polymarket",
+        "text": "Lukkede ETH 15m Down +0.00R (bogen har indhentet modellen: bud 0.61 >= fair 0.53 (købt 0.50)).",
+        "kind": "erfaring"
+      },
+      {
+        "t": "21:20",
+        "agent": "polymarket",
+        "name": "🧪 polymarket",
+        "text": "Lukkede BTC 15m Down +0.00R (bogen har indhentet modellen: bud 0.74 >= fair 0.61 (købt 0.57)).",
+        "kind": "erfaring"
+      },
       {
         "t": "21:18",
         "agent": "polymarket",
@@ -3389,20 +3375,6 @@
         "name": "⚖️ Dommeren",
         "text": "Godkendt short SOL · 0.5% risiko. short SOL · Skeptikeren ja (data holder) · Chefen ja 1% (humør 60, standard 1 %; F&G 6 · globalt 24t +0.7% · BTC 47891 1t +0.6% 24t +3.2% op (45770-48737) · ETH 1469 1t -0.2% 24t +2.1% flad (1425-1518) · SOL 61 1t -0.9% 2) · Strategen ja 0.5% (egne handler -0.33R: ja, men halv risiko; F&G 6 · global",
         "kind": "beslutning"
-      },
-      {
-        "t": "17:21",
-        "agent": "chef",
-        "name": "👔 Chefen",
-        "text": "Markedsbrief: F&G 6 · globalt 24t +0.7% · BTC 47891 1t +0.6% 24t +3.2% op (45770-48737) · ETH 1469 1t -0.2% 24t +2.1% flad (1425-1518) · SOL 61 1t -0.9% 24t -1.7% ned (61-63) · overskrifter negative",
-        "kind": "nyhed"
-      },
-      {
-        "t": "17:21",
-        "agent": "chef",
-        "name": "👔 Chefen",
-        "text": "Medierne er negative. Short og forsigtige memecoin-køb, hold stop stramme.",
-        "kind": "ordre"
       }
     ],
     "chef": {
@@ -3423,7 +3395,8 @@
         "trend|mihao|long|afvist|1.0",
         "trend|mihao|long|afvist|1.0",
         "polymarket|BTC 15m Down|short|godkendt|1.0",
-        "polymarket|ETH 15m Down|short|godkendt|1.0"
+        "polymarket|ETH 15m Down|short|godkendt|1.0",
+        "trend|mihao|long|afvist|1.0"
       ],
       "decisions": [
         {
@@ -3551,6 +3524,15 @@
           "risk_pct": 1.0,
           "reason": "short ETH 15m Down · Skeptikeren ja (ikke en kursbaseret handel) · Strategen ja 1% (ingen dårlig historik de seneste 6 t, 1 %)",
           "by": "strateg"
+        },
+        {
+          "ts": 1796674826,
+          "agent": "trend",
+          "side": "long",
+          "decision": "afvist",
+          "risk_pct": 1.0,
+          "reason": "long mihao · Skeptikeren ja (data holder) · Strategen nej 1% (egne handler -0.58R de seneste 6 t)",
+          "by": "strateg"
         }
       ]
     },
@@ -3665,16 +3647,16 @@
           "type": "meme",
           "desc": "Memecoin i rolig optrend: 1t +2-8 %, 24t +10-60 %, 5m 0-1,5 %; stop 5 %, mål 10 %, 4 t",
           "state": "test",
-          "n": 59,
-          "hit": 24,
-          "pf": 0.38,
-          "sumR": -30.52,
+          "n": 60,
+          "hit": 23,
+          "pf": 0.36,
+          "sumR": -32.45,
           "live": {
             "n": 0,
             "sumR": 0.0
           },
           "interest": 0.0,
-          "open": 5
+          "open": 4
         },
         {
           "id": "lab_meme_vol",
@@ -3718,11 +3700,19 @@
     },
     "skeptiker": {
       "today": {
-        "godkendt": 19,
+        "godkendt": 20,
         "udfordret": 4,
         "afvist": 0
       },
       "last": [
+        {
+          "ts": 1796674826,
+          "agent": "trend",
+          "sym": "mihao",
+          "side": "long",
+          "verdict": "godkendt",
+          "why": "data holder"
+        },
         {
           "ts": 1796674639,
           "agent": "trend",
@@ -3810,14 +3800,6 @@
           "side": "short",
           "verdict": "godkendt",
           "why": "data holder"
-        },
-        {
-          "ts": 1796667106,
-          "agent": "trend",
-          "sym": "NIO",
-          "side": "short",
-          "verdict": "udfordret",
-          "why": "5 min -3.5 %: hopper vi på toppen? - venter på bekræftelse"
         }
       ],
       "waiting": [
@@ -3909,23 +3891,28 @@
     }
   },
   "prev": null,
-  "markets": 278,
-  "candidates": [],
+  "markets": 270,
+  "candidates": [
+    {
+      "sym": "mihao",
+      "strat": "trend"
+    }
+  ],
   "marketFails": [
     [
       "likviditet under $40k",
-      119
+      111
     ],
     [
       "for",
-      4
-    ],
-    [
-      "ustabil likviditet",
       3
     ],
     [
       "likviditet",
+      3
+    ],
+    [
+      "ustabil likviditet",
       2
     ]
   ]
