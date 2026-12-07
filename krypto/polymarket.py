@@ -382,11 +382,12 @@ def _model_buy(acct, m, books, limits, st=None):
         return 0
     if _exposure(acct, m["condition"]) > 0:
         return 0
-    raw = pmodel.live_prob(m["asset"], start, end)
+    # 7/12: Hale-modellen (empiriske vinduer med samme energi + GPD-haler) erstatter normalfordelingen
+    from . import pm_evt
+    raw, info = pm_evt.prob_up(m["asset"], start, end)
     if raw is None:
         return 0
-    from .samlet import backtest
-    p_up = pmodel.calibrate(raw, ((backtest().get("polymarket") or {}).get("buckets")))
+    p_up = raw
     seen = acct.setdefault("_pm_seen", [])
     asks = {}
     for sd in m["sides"]:
@@ -400,28 +401,35 @@ def _model_buy(acct, m, books, limits, st=None):
         if not q or not q.get("ask") or not q.get("asks"):
             continue
         ask, bid = q["ask"], q.get("bid")
-        if bid is not None and ask - bid > 0.06:
+        # Automatisk afvisning: spread på 3 cent eller mere
+        if bid is None or ask - bid >= 0.03:
             continue
         if not (limits["ask_min"] <= ask <= limits["ask_max"]):
             continue
         p = p_up if str(side["name"]).lower().startswith("up") else 1 - p_up
-        # Kun den side, modellen selv tror på. Den billige side tabte 4 af 4 i runde 3's første time.
-        if p < 0.5 or p - ask < pmodel.EDGE:
+        fee_ps = _fee_usd(ask, 1.0, m.get("fee") or {}, m.get("fees_on"))
+        # Kun ind, hvis fair værdi >= købspris + 2,5 cent (efter gebyr)
+        if p < 0.5 or p - ask - fee_ps < 0.025:
+            continue
+        # 1/4 Kelly, højst 2 % af kassen
+        usd = min(eq * 0.25 * pm_evt.kelly(p, ask + fee_ps), eq * 0.02, acct["cash"])
+        # Tynd ordrebog: der skal ligge mindst 3x indsatsen inden for 2 cent af den bedste pris
+        depth = sum(pr * sz for pr, sz in (q.get("asks") or []) if pr <= ask + 0.02)
+        if usd < 1 or depth < 3 * usd:
             continue
         if limits.get("shadow"):
             sh = acct.setdefault("_pm_shadow", [])
             if not any(x["slug"] == m["slug"] and x["side"] == side["name"] for x in sh):
-                sh.append({"slug": m["slug"], "side": side["name"], "p": round(p, 3), "ask": ask,
-                           "m": f"{LABEL.get(m['asset'], m['asset'])} {m['kind']}", "ts": round(now()), "min": int(left // 60)})
+                sh.append({"slug": m["slug"], "side": side["name"], "p": round(p, 3), "ask": ask, "usd": round(usd, 2),
+                           "m": f"{LABEL.get(m['asset'], m['asset'])} {m['kind']}", "ts": round(now()), "min": int(left // 60),
+                           "model": "hale", "how": info.get("how")})
                 del sh[:-40]
             return 0
-        usd = min(limits["clip"], acct["cash"])
-        if usd < 1:
-            return 0
-        reason = (f"papir (samlet bot): {LABEL.get(m['asset'], m['asset'])} {m['kind']} {side['name']} til {ask:.3f}. "
-                  f"Modellen siger {p * 100:.0f} % (kalibreret, rå {(raw if str(side['name']).lower().startswith('up') else 1 - raw) * 100:.0f} %; "
-                  f"kurs vs. vinduets start, {int(left // 60)} min tilbage), "
-                  f"kant {(p - ask) * 100:.0f} point over prisen. Lille beløb: kun en test.")
+        reason = (f"papir (Hale-modellen): {LABEL.get(m['asset'], m['asset'])} {m['kind']} {side['name']} til {ask:.3f}. "
+                  f"Fair værdi {p:.3f} ({info.get('n')} vinduer, {info.get('how')}, {info.get('tail')}; "
+                  f"kursen {info.get('x'):+.2f} % siden start, {int(left // 60)} min tilbage), "
+                  f"kant {(p - ask - fee_ps) * 100:.1f} cent efter gebyr. 1/4 Kelly: ${usd:.2f}. "
+                  f"Sælges når bogen indhenter fair værdi, eller når modellen skifter side.")
         if st is not None:
             from . import forum
             if not forum.approve_trade(st, {
@@ -620,14 +628,30 @@ def _tick(st, cfg):
                 tok = next((s["token"] for s in m["sides"] if s["name"] == pos.get("outcome")), None)
                 q = books.get(tok) or {}
                 bid, avg = q.get("bid"), pos.get("avg_px") or pos["entry_price"]
+                why = None
                 if bid and (bid >= TP_BID or bid >= avg * (1 + TP_GAIN)):
                     why = (f"tog gevinst før afgørelsen: bud {bid:.2f} mod købt {avg:.2f} "
                            f"({(bid / avg - 1) * 100:+.0f} %), {int((_end_ts(m) - now()) // 60)} min tilbage")
+                elif bid:
+                    # Hale-modellen: sælg når bogen har indhentet fair værdi, eller når modellen skifter side
+                    from . import pm_evt
+                    end = _end_ts(m)
+                    pu, _i = pm_evt.prob_up(m["asset"], end - (900 if m["kind"] == "15m" else 3600), end)
+                    if pu is not None:
+                        fair = pu if str(pos.get("outcome")).lower().startswith("up") else 1 - pu
+                        if bid >= fair and bid > avg:
+                            why = f"bogen har indhentet modellen: bud {bid:.2f} >= fair {fair:.2f} (købt {avg:.2f})"
+                        elif fair < 0.5:
+                            why = f"modellen skiftede side: fair {fair:.2f} - sælger til bud {bid:.2f} (købt {avg:.2f})"
+                if why:
                     _sell_early(acct, pos, q, m, why)
     # Skygge-forudsigelser: blev de til noget? (Kun registrering, ingen penge.)
     sh = acct.get("_pm_shadow") or []
     if sh:
         box = st.setdefault("samlet", {}).setdefault("pmShadow", {"n": 0, "hits": 0, "pnl": 0.0, "last": []})
+        if box.get("model") != "hale":      # ny model (7/12): skyggen starter forfra
+            box.clear()
+            box.update({"n": 0, "hits": 0, "pnl": 0.0, "last": [], "model": "hale"})
         keep = []
         for x in sh:
             m = by_slug.get(x["slug"])
@@ -636,10 +660,13 @@ def _tick(st, cfg):
                 if now() - x["ts"] < 3 * 3600:
                     keep.append(x)
                 continue
+            if x.get("model") != "hale":
+                continue
             hit = m["sides"][win]["name"] == x["side"]
             box["n"] += 1
             box["hits"] += 1 if hit else 0
-            box["pnl"] = round(box["pnl"] + ((1 - x["ask"]) / x["ask"] if hit else -1.0) * 4.0, 2)  # som om $4 var sat
+            stake = float(x.get("usd") or 4.0)
+            box["pnl"] = round(box["pnl"] + ((1 - x["ask"]) / x["ask"] if hit else -1.0) * stake, 2)  # som om indsatsen var sat
             box["last"] = (box.get("last") or [])[-19:] + [{**x, "hit": hit}]
         acct["_pm_shadow"] = keep
     # entries, at most two clips, and never while the operator has paused buying

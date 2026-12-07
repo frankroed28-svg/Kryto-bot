@@ -124,7 +124,8 @@ def pm_live(st):
     """Polymarket-agentens egen beslutning: handle for penge eller blive i skyggen."""
     sh = (st.get("samlet") or {}).get("pmShadow") or {}
     n, hits, pnl = int(sh.get("n") or 0), int(sh.get("hits") or 0), float(sh.get("pnl") or 0)
-    ok = n >= PM_MIN_N and hits / max(n, 1) >= PM_MIN_HIT and pnl > 0
+    # Hale-modellen (7/12) satser med Kelly til forskellige priser: kravet er nok forudsigelser og plus 'som om'
+    ok = n >= max(PM_MIN_N, 40) and pnl > 0
     prev = (st.get("samlet") or {}).get("pmLive")
     if prev is None or bool(prev) != ok:
         st.setdefault("samlet", {})["pmLive"] = ok
