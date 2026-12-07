@@ -163,7 +163,8 @@ def tick(st, acct, eq, budget, size_mult, samlet_mod, entries_ok, trending):
         if len(rows) < 80:
             off[sym] = t + 6 * 3600
             continue
-        ok, stop, txt = signal(rows, sym in trending)
+        # Kun lukkede timer (det løbende lys har halv volumen og er ofte "rødt"); købet sker til kursen nu.
+        ok, stop, txt = signal(rows[:-1], sym in trending)
         watch[sym] = {"ts": round(t), "ok": ok, "px": rows[-1][4], "why": txt[:120],
                       "ch24": round((rows[-1][4] / rows[-25][4] - 1) * 100, 1)}
         if not ok or not tuning.cooldown_ok(st, SID, sym):
