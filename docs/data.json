@@ -1,19 +1,19 @@
 {
   "mode": "samlet",
-  "updated": "7. dec. 2026 kl. 14:29 (Europe/Copenhagen)",
-  "updatedTs": 1796650184.3947604,
-  "lastTick": "7. dec. 2026 kl. 14:29 (Europe/Copenhagen)",
-  "lastTickTs": 1796650183.6934826,
-  "lastTickShort": "7/12 14:29",
+  "updated": "7. dec. 2026 kl. 14:30 (Europe/Copenhagen)",
+  "updatedTs": 1796650256.668055,
+  "lastTick": "7. dec. 2026 kl. 14:30 (Europe/Copenhagen)",
+  "lastTickTs": 1796650255.8865454,
+  "lastTickShort": "7/12 14:30",
   "running": true,
   "paused": false,
   "pauseReason": "runde 5",
   "start": 1000.0,
   "samlet": {
-    "equity": 963.37,
+    "equity": 963.91,
     "start": 1000.0,
-    "pnlPct": -3.66,
-    "pnlUsd": -36.63,
+    "pnlPct": -3.61,
+    "pnlUsd": -36.09,
     "cash": 804.34,
     "pm": {
       "n": 0,
@@ -36,7 +36,7 @@
     "band": "køligt",
     "capPct": 30.0,
     "investedPct": 16.8,
-    "score": 40.2,
+    "score": 39.5,
     "strategies": [
       {
         "id": "mellem",
@@ -112,10 +112,10 @@
         "slPct": 5.0,
         "group": "meme",
         "tune": {
-          "size": 0.51,
+          "size": 0.41,
           "cool": 0,
           "confirm": 1,
-          "liq": 1.95
+          "liq": 2.44
         }
       },
       {
@@ -263,7 +263,7 @@
         "group": "major",
         "tune": {
           "size": 0.25,
-          "cool": 240,
+          "cool": 360,
           "confirm": 3,
           "liq": 1.0
         }
@@ -362,9 +362,21 @@
     ],
     "halted": false,
     "peak": 1008.33,
-    "ddPct": 4.46,
+    "ddPct": 4.41,
     "ddStop": 10.0,
     "log": [
+      {
+        "ts": 1796650255,
+        "kind": "juster",
+        "strat": "ema",
+        "why": "4 af 5 handler lukket inden 30 min med tab → venter 360 min efter et salg"
+      },
+      {
+        "ts": 1796650255,
+        "kind": "juster",
+        "strat": "dyk",
+        "why": "gns. tab -1,68R (værre end -1,3R) → størrelse x0,41, likviditetskrav x2,44"
+      },
       {
         "ts": 1796648388,
         "kind": "juster",
@@ -811,24 +823,6 @@
         "strat": "ema",
         "size": 119.85,
         "why": "[EMA/RSI] ETH: optrend (20 EMA over stigende 50 EMA), rørte 20 EMA og vendte op, RSI 53. Stop -1.1 % (2x ATR) = 1R, sælger ved RSI > 75 eller luk under 20 EMA."
-      },
-      {
-        "ts": 1796591715,
-        "kind": "luk",
-        "sym": "SOL",
-        "strat": "ema",
-        "pct": -0.4,
-        "r": -0.34,
-        "why": "lukkede under 20 EMA"
-      },
-      {
-        "ts": 1796589996,
-        "kind": "luk",
-        "sym": "QI",
-        "strat": "trend",
-        "pct": -1.4,
-        "r": -0.2,
-        "why": "trailing-stop -4.5% fra top (top +9%)"
       }
     ],
     "reviews": [
@@ -1029,7 +1023,7 @@
       "size": 48.6,
       "pnlPct": -1.7,
       "r": -0.69,
-      "heldMin": 196,
+      "heldMin": 197,
       "tp1": false,
       "trailing": false,
       "entry": 4.808403,
@@ -1075,13 +1069,13 @@
       "symbol": "AAVE",
       "chain": "cex",
       "size": 84.67,
-      "pnlPct": -1.8,
-      "r": -0.64,
-      "heldMin": 144,
+      "pnlPct": -1.7,
+      "r": -0.59,
+      "heldMin": 146,
       "tp1": false,
       "trailing": false,
       "entry": 85.48271999999999,
-      "last": 83.92,
+      "last": 84.03,
       "stop": 0,
       "slPct": 2.86617280647481,
       "url": "https://www.coinbase.com/advanced-trade/spot/AAVE-USD",
@@ -1123,13 +1117,13 @@
       "symbol": "mihao",
       "chain": "solana",
       "size": 29.04,
-      "pnlPct": -2.1,
-      "r": -0.3,
-      "heldMin": 86,
+      "pnlPct": -0.6,
+      "r": -0.09,
+      "heldMin": 87,
       "tp1": false,
       "trailing": false,
       "entry": 0.003116351865673047,
-      "last": 0.003051,
+      "last": 0.003097,
       "stop": 0.0028982072350759334,
       "slPct": 7.0,
       "url": "https://dexscreener.com/solana/ho1asg6wgh1ffxdehrk2f4ggt1hoxo9s5jclmdqeyebz",
@@ -1161,7 +1155,7 @@
           "state": "wait"
         },
         {
-          "t": "Tids-exit: ikke +2 % inden 120 min (om 34 min)",
+          "t": "Tids-exit: ikke +2 % inden 120 min (om 33 min)",
           "px": null,
           "state": "wait"
         },
@@ -1543,144 +1537,144 @@
       "22:48",
       "22:55",
       "23:02",
-      "23:08",
+      "23:09",
       "23:15",
       "23:22",
       "23:28",
       "23:36",
       "23:42",
       "23:49",
-      "23:55",
+      "23:56",
       "00:02",
       "00:09",
       "00:15",
       "00:23",
       "00:28",
       "00:35",
-      "00:42",
+      "00:43",
       "00:49",
-      "00:55",
+      "00:56",
       "01:02",
       "01:09",
       "01:16",
       "01:23",
-      "01:29",
+      "01:30",
       "01:36",
-      "01:42",
+      "01:43",
       "01:49",
       "01:56",
       "02:03",
       "02:10",
-      "02:16",
+      "02:17",
       "02:23",
-      "02:29",
+      "02:30",
       "02:36",
-      "02:43",
+      "02:44",
       "02:50",
       "02:57",
       "03:03",
       "03:10",
-      "03:16",
+      "03:17",
       "03:24",
-      "03:30",
+      "03:31",
       "03:37",
       "03:44",
       "03:50",
       "03:57",
-      "04:03",
+      "04:04",
       "04:11",
-      "04:17",
+      "04:18",
       "04:24",
-      "04:30",
+      "04:31",
       "04:37",
       "04:45",
-      "04:51",
+      "04:52",
       "04:58",
-      "05:04",
+      "05:05",
       "05:11",
-      "05:17",
+      "05:18",
       "05:24",
       "05:32",
-      "05:38",
+      "05:39",
       "05:45",
-      "05:51",
+      "05:52",
       "05:58",
-      "06:04",
+      "06:05",
       "06:12",
       "06:18",
-      "06:25",
+      "06:26",
       "06:32",
-      "06:38",
+      "06:39",
       "06:45",
-      "06:51",
+      "06:52",
       "06:58",
-      "07:05",
-      "07:12",
+      "07:06",
+      "07:13",
       "07:19",
-      "07:25",
+      "07:26",
       "07:32",
-      "07:38",
+      "07:39",
       "07:46",
-      "07:52",
-      "07:59",
-      "08:05",
-      "08:12",
+      "07:53",
+      "08:00",
+      "08:06",
+      "08:13",
       "08:19",
-      "08:26",
+      "08:27",
       "08:33",
-      "08:39",
+      "08:40",
       "08:46",
-      "08:52",
-      "08:59",
+      "08:53",
+      "09:00",
       "09:07",
-      "09:13",
+      "09:14",
       "09:20",
-      "09:26",
+      "09:27",
       "09:33",
-      "09:39",
-      "09:46",
-      "09:53",
-      "10:00",
+      "09:40",
+      "09:47",
+      "09:54",
+      "10:01",
       "10:07",
-      "10:13",
+      "10:14",
       "10:20",
-      "10:26",
-      "10:34",
-      "10:40",
-      "10:47",
+      "10:27",
+      "10:35",
+      "10:41",
+      "10:48",
       "10:54",
-      "11:00",
+      "11:01",
       "11:07",
-      "11:14",
-      "11:21",
-      "11:27",
-      "11:34",
-      "11:40",
-      "11:47",
+      "11:15",
+      "11:22",
+      "11:28",
+      "11:35",
+      "11:41",
+      "11:48",
       "11:55",
-      "12:01",
-      "12:08",
-      "12:14",
-      "12:21",
-      "12:27",
-      "12:34",
+      "12:02",
+      "12:09",
+      "12:15",
+      "12:22",
+      "12:28",
+      "12:36",
       "12:42",
-      "12:48",
-      "12:55",
-      "13:01",
-      "13:09",
-      "13:15",
-      "13:22",
-      "13:28",
-      "13:35",
-      "13:43",
-      "13:49",
-      "13:56",
-      "14:02",
-      "14:10",
-      "14:16",
-      "14:23",
-      "14:29"
+      "12:49",
+      "12:56",
+      "13:02",
+      "13:10",
+      "13:16",
+      "13:23",
+      "13:29",
+      "13:36",
+      "13:44",
+      "13:50",
+      "13:57",
+      "14:03",
+      "14:11",
+      "14:17",
+      "14:24",
+      "14:30"
     ],
     "values": [
       999.82,
@@ -1706,14 +1700,14 @@
       997.9,
       997.93,
       996.95,
-      995.24,
+      995.83,
       995.64,
       994.74,
       994.95,
       994.9,
       994.58,
       994.15,
-      993.61,
+      992.55,
       992.55,
       992.55,
       992.55,
@@ -1727,58 +1721,58 @@
       993.34,
       992.07,
       990.7,
-      989.47,
+      988.07,
       985.45,
       985.45,
       985.45,
       985.45,
       985.45,
       985.45,
-      985.45,
+      985.05,
       985.04,
+      984.51,
       984.52,
-      984.52,
-      984.63,
+      985.02,
       984.82,
       984.99,
       986.09,
       985.61,
-      985.21,
+      985.38,
       984.97,
-      984.6,
+      984.59,
       985.2,
       985.36,
       984.81,
       983.4,
-      975.36,
+      975.23,
       975.87,
-      975.53,
+      975.91,
       976.05,
-      976.15,
+      976.17,
       976.68,
       975.47,
-      975.68,
+      975.7,
       975.9,
-      975.31,
+      975.29,
       975.77,
-      975.94,
+      975.75,
       976.5,
       975.54,
-      974.98,
+      975.11,
       974.81,
-      975.42,
+      975.49,
       975.3,
-      975.53,
+      975.4,
       975.19,
-      975.41,
-      975.01,
+      975.53,
+      974.54,
       974.43,
-      974.57,
+      974.83,
       975.06,
-      974.86,
-      975.52,
-      974.35,
       975.34,
+      975.52,
+      974.77,
+      974.93,
       973.59,
       973.59,
       973.59,
@@ -1796,62 +1790,62 @@
       973.59,
       973.59,
       973.43,
-      973.79,
+      973.9,
       973.71,
-      973.3,
+      973.45,
       974.76,
-      975.14,
+      975.35,
       975.0,
-      974.89,
-      971.99,
+      975.37,
+      972.39,
       972.17,
-      972.4,
+      972.06,
       973.61,
-      971.94,
-      974.77,
+      975.06,
       973.46,
-      972.73,
+      973.27,
+      973.32,
       972.97,
-      972.41,
+      972.42,
       971.95,
-      972.04,
-      972.11,
-      971.84,
+      972.16,
+      972.13,
+      971.85,
+      971.25,
+      971.5,
       971.36,
-      971.49,
-      971.38,
       971.16,
-      970.72,
-      970.79,
-      970.5,
-      970.55,
-      970.63,
-      970.12,
+      970.65,
+      970.42,
+      970.43,
+      970.48,
+      970.75,
+      969.4,
       969.41,
-      966.75,
-      967.08,
-      966.83,
-      964.65,
-      965.37,
-      964.58,
-      964.8,
-      965.03,
-      964.5,
-      963.3,
-      962.41,
-      962.79,
-      963.67,
-      963.17,
-      963.06,
-      963.37
+      966.87,
+      967.03,
+      966.09,
+      964.91,
+      965.5,
+      964.59,
+      964.93,
+      965.14,
+      964.31,
+      963.51,
+      962.46,
+      962.62,
+      963.47,
+      963.19,
+      963.08,
+      963.91
     ]
   },
   "regime": {
-    "score": 40.2,
+    "score": 39.5,
     "label": "kølig",
     "sol": 0.13,
     "eth": 1.89,
-    "text": "kølig 40/100 · SOL +0.1% ETH +1.9% (24t) · bredde 23% grønne (1t) · 67 aktive"
+    "text": "kølig 40/100 · SOL +0.1% ETH +1.9% (24t) · bredde 22% grønne (1t) · 76 aktive"
   },
   "round": {
     "n": 5,
@@ -1865,6 +1859,14 @@
     "winding": false
   },
   "talk": [
+    {
+      "t": "14:30",
+      "text": "EMA/RSI-trend-agenten justerer sig selv: 4 af 5 handler lukket inden 30 min med tab → venter 360 min efter et salg."
+    },
+    {
+      "t": "14:30",
+      "text": "Dyk i optrend-agenten justerer sig selv: gns. tab -1,68R (værre end -1,3R) → størrelse x0,41, likviditetskrav x2,44."
+    },
     {
       "t": "13:59",
       "text": "EMA/RSI-trend-agenten justerer sig selv: taber (PF 0,11 på 10) → størrelse x0,25."
@@ -1936,18 +1938,9 @@
     {
       "t": "10:54",
       "text": "Trend-følger-agenten justerer sig selv: taber (PF 0,26 på 6) → størrelse x0,80."
-    },
-    {
-      "t": "08:35",
-      "text": "GENNEMGANG: $974 (-2,6 %), 11 handler, 9 % vundet, PF 0,03. Mellem-pool-trend: for få handler (1) til en konklusion. Dyk i optrend: for få handler (1) til en konklusion. Trend-følger: taber (PF 0,06). Mindre kapital, indtil den vender. EMA/RSI-trend: taber (PF 0,00). Mindre kapital, indtil den vender."
-    },
-    {
-      "t": "02:34",
-      "text": "GENNEMGANG: $985 (-1,5 %), 8 handler, 12 % vundet, PF 0,05. Dyk i optrend: for få handler (1) til en konklusion. Trend-følger: taber (PF 0,15). Mindre kapital, indtil den vender. EMA/RSI-trend: taber (PF 0,00). Mindre kapital, indtil den vender."
     }
   ],
   "tail": [
-    "[12-07 14:23:33] [POLYMARKET] tick sprunget over: 'n'",
     "[12-07 14:23:33] [TICK    ] #1044 300 markeder, 0 kandidater, humør køligt 40 (loft 30.0%, investeret 16.9%) | samlet=$963 (18s)",
     "[12-07 14:24:30] [POLYMARKET] tick sprunget over: 'n'",
     "[12-07 14:24:30] [TICK    ] #1045 291 markeder, 0 kandidater, humør køligt 39 (loft 30.0%, investeret 16.9%) | samlet=$963 (15s)",
@@ -1960,16 +1953,17 @@
     "[12-07 14:28:39] [POLYMARKET] tick sprunget over: 'n'",
     "[12-07 14:28:39] [TICK    ] #1049 291 markeder, 1 kandidater, humør køligt 40 (loft 30.0%, investeret 16.8%) | samlet=$963 (15s)",
     "[12-07 14:29:43] [POLYMARKET] tick sprunget over: 'n'",
-    "[12-07 14:29:43] [TICK    ] #1050 281 markeder, 1 kandidater, humør køligt 40 (loft 30.0%, investeret 16.8%) | samlet=$963 (15s)"
+    "[12-07 14:29:43] [TICK    ] #1050 281 markeder, 1 kandidater, humør køligt 40 (loft 30.0%, investeret 16.8%) | samlet=$963 (15s)",
+    "[12-07 14:30:55] [TICK    ] #1051 265 markeder, 1 kandidater, humør køligt 40 (loft 30.0%, investeret 16.8%) | samlet=$964 (26s)"
   ],
   "agents": {
     "scanner": {
-      "markets": 281,
-      "new": 50,
+      "markets": 265,
+      "new": 29,
       "errors": 0,
       "sources": {
         "trending": 97,
-        "newpool": 93,
+        "newpool": 92,
         "search": 68,
         "pumpfun": 65,
         "profile": 22,
@@ -1981,7 +1975,7 @@
     },
     "regime": {
       "band": "køligt",
-      "score": 40.2,
+      "score": 39.5,
       "cap": 30.0,
       "allowed": [
         "trend",
@@ -2001,28 +1995,28 @@
     "signal": {
       "candidates": 1,
       "funnel": {
-        "set": 274,
+        "set": 258,
         "likviditet": 178,
         "stabil": 165,
-        "signal": 13,
+        "signal": 14,
         "filtre": 1,
         "rug": 1
       },
       "fails": [
         [
           "likviditet under $40k",
-          96
+          80
         ],
         [
           "ustabil likviditet",
           13
         ],
         [
-          "likviditet",
-          6
+          "for",
+          7
         ],
         [
-          "for",
+          "likviditet",
           4
         ]
       ],
@@ -2051,40 +2045,40 @@
     "majors": {
       "coins": {
         "BTC": {
-          "px": 46651.97,
-          "rsi": 31.0,
+          "px": 46670.08,
+          "rsi": 32.0,
           "range24": 6.8,
-          "drop": 4.3,
+          "drop": 4.2,
           "grid": true,
           "dca": true,
           "emaUp": true,
           "emaCross": false,
           "short": false,
-          "funding": 5.3
+          "funding": 5.4
         },
         "ETH": {
-          "px": 1460.49,
+          "px": 1460.79,
           "rsi": 33.0,
-          "range24": 7.6,
+          "range24": 7.5,
           "drop": 3.8,
           "grid": true,
           "dca": true,
           "emaUp": true,
           "emaCross": false,
           "short": false,
-          "funding": -9.3
+          "funding": -9.1
         },
         "SOL": {
           "px": 61.2,
           "rsi": 35.0,
-          "range24": 4.6,
+          "range24": 4.5,
           "drop": 2.8,
           "grid": true,
           "dca": false,
           "emaUp": true,
           "emaCross": false,
           "short": false,
-          "funding": -9.7
+          "funding": -9.1
         }
       },
       "fng": [
@@ -2099,40 +2093,40 @@
         "funding",
         "sentiment"
       ],
-      "ts": 1796650180
+      "ts": 1796650252
     },
     "pm": [
       {
         "m": "BTC 1h",
-        "pUp": 0.21,
-        "raw": 0.292,
-        "askUp": 0.26,
-        "askDown": 0.75,
-        "min": 44
-      },
-      {
-        "m": "ETH 1h",
-        "pUp": 0.344,
-        "raw": 0.382,
-        "askUp": null,
-        "askDown": 0.65,
-        "min": 44
+        "pUp": 0.121,
+        "raw": 0.225,
+        "askUp": 0.37,
+        "askDown": null,
+        "min": 29
       },
       {
         "m": "SOL 1h",
-        "pUp": 0.368,
-        "raw": 0.398,
-        "askUp": null,
-        "askDown": 0.68,
-        "min": 44
+        "pUp": 0.135,
+        "raw": 0.239,
+        "askUp": 0.32,
+        "askDown": 0.74,
+        "min": 29
       },
       {
         "m": "XRP 1h",
-        "pUp": 0.362,
-        "raw": 0.394,
-        "askUp": null,
-        "askDown": 0.68,
-        "min": 44
+        "pUp": 0.238,
+        "raw": 0.311,
+        "askUp": 0.59,
+        "askDown": 0.6,
+        "min": 29
+      },
+      {
+        "m": "ETH 1h",
+        "pUp": 0.293,
+        "raw": 0.348,
+        "askUp": 0.52,
+        "askDown": 0.51,
+        "min": 29
       }
     ],
     "risk": {
@@ -2140,9 +2134,14 @@
       "invested": 16.8,
       "cap": 30.0
     },
-    "tickS": 14.7
+    "tickS": 26.3
   },
   "feed": [
+    {
+      "t": "14:30",
+      "agent": "TICK",
+      "text": "#1051 265 markeder, 1 kandidater, humør køligt 40 (loft 30.0%, investeret 16.8%) | samlet=$964 (26s)"
+    },
     {
       "t": "14:29",
       "agent": "TICK",
@@ -2287,15 +2286,45 @@
       "t": "14:16",
       "agent": "SCANNER",
       "text": "datakilde-fejl: gecko base/trending: 429 (rate limit, skipped rest)"
-    },
-    {
-      "t": "14:15",
-      "agent": "TICK",
-      "text": "#1036 257 markeder, 0 kandidater, humør køligt 46 (loft 30.0%, investeret 16.9%) | samlet=$963 (23s)"
     }
   ],
   "forum": {
     "posts": [
+      {
+        "t": "14:30",
+        "agent": "tuning",
+        "name": "🔧 Selvjustering",
+        "text": "EMA/RSI-trend: 4 af 5 handler lukket inden 30 min med tab → venter 360 min efter et salg",
+        "kind": "juster"
+      },
+      {
+        "t": "14:30",
+        "agent": "tuning",
+        "name": "🔧 Selvjustering",
+        "text": "Dyk i optrend: gns. tab -1,68R (værre end -1,3R) → størrelse x0,41, likviditetskrav x2,44",
+        "kind": "juster"
+      },
+      {
+        "t": "14:30",
+        "agent": "chef",
+        "name": "👔 Chefen",
+        "text": "Markedsbrief: F&G 6 · globalt 24t -4.3% · BTC 46511 1t -0.7% 24t +1.2% flad (45770-48737) · ETH 1461 1t -0.2% 24t +2.6% flad (1417-1518) · SOL 61 1t -0.6% 24t +0.2% flad (61-63) · overskrifter negative",
+        "kind": "nyhed"
+      },
+      {
+        "t": "14:30",
+        "agent": "chef",
+        "name": "👔 Chefen",
+        "text": "Medierne er negative. Short og forsigtige memecoin-køb, hold stop stramme.",
+        "kind": "ordre"
+      },
+      {
+        "t": "14:30",
+        "agent": "chef",
+        "name": "👔 Chefen",
+        "text": "Nyhedsstemningen er negativ (45 overskrifter fra CoinDesk, Cointelegraph, Decrypt). trending på CoinGecko: BTC, STRK, TRUMP, SOL, ETH, AZTEC.",
+        "kind": "nyhed"
+      },
       {
         "t": "14:19",
         "agent": "chef",
@@ -2820,46 +2849,10 @@
         "name": "⚖️ Dommeren",
         "text": "Godkendt long AAVE · 1% risiko. long AAVE · Chefen nej 1% (nyheder -0.27; F&G 6 · globalt 24t +2.0% · BTC 47658 1t -0.8% 24t +6.1% flad (44908-48737) · ETH 1487 1t -1.1% 24t +5.9% flad (1404-1518) · SOL 62 1t -0.8%) · Strategen ja 1% (ingen dårlig historik de seneste 6 t, 1 %; F&G 6 · globalt 24t +2.0% · BTC 47658 1t -0.8% 24t +6.",
         "kind": "beslutning"
-      },
-      {
-        "t": "11:56",
-        "agent": "tuning",
-        "name": "🔧 Selvjustering",
-        "text": "EMA/RSI-trend: taber (PF 0,20 på 7) → størrelse x0,80",
-        "kind": "juster"
-      },
-      {
-        "t": "11:56",
-        "agent": "tuning",
-        "name": "🔧 Selvjustering",
-        "text": "Trend-følger: taber (PF 0,26 på 6) → størrelse x0,51",
-        "kind": "juster"
-      },
-      {
-        "t": "11:56",
-        "agent": "chef",
-        "name": "👔 Chefen",
-        "text": "Markedsbrief: F&G 6 · globalt 24t +2.0% · BTC 47658 1t -0.8% 24t +6.1% flad (44908-48737) · ETH 1487 1t -1.1% 24t +5.9% flad (1404-1518) · SOL 62 1t -0.8% 24t +3.9% flad (60-63) · overskrifter negative",
-        "kind": "nyhed"
-      },
-      {
-        "t": "11:56",
-        "agent": "chef",
-        "name": "👔 Chefen",
-        "text": "Medierne er negative. Short og forsigtige memecoin-køb, hold stop stramme.",
-        "kind": "ordre"
-      },
-      {
-        "t": "11:56",
-        "agent": "chef",
-        "name": "👔 Chefen",
-        "text": "Nyhedsstemningen er negativ (45 overskrifter fra CoinDesk, Cointelegraph, Decrypt). trending på CoinGecko: BTC, PENGU, TRUMP, STRK, AZTEC, ALGO.",
-        "kind": "nyhed"
       }
     ],
     "chef": {
       "decisionKeys": [
-        "ema|SOL|long|afvist|1.0",
         "ema|SOL|long|afvist|1.0",
         "ema|SOL|long|afvist|1.0",
         "ema|SOL|long|afvist|1.0",
@@ -2938,18 +2931,10 @@
         "trend|JOB|short|godkendt|1.0",
         "trend|JOB|short|godkendt|1.0",
         "trend|JOB|short|godkendt|1.0",
+        "trend|JOB|short|godkendt|1.0",
         "trend|JOB|short|godkendt|1.0"
       ],
       "decisions": [
-        {
-          "ts": 1796628178,
-          "agent": "ema",
-          "side": "long",
-          "decision": "afvist",
-          "risk_pct": 1.0,
-          "reason": "long SOL · Chefen nej 1% (snit -0.34R i runden; nyheder -0.27; F&G 6 · globalt 24t +2.6% · BTC 48019 1t -0.1% 24t +9.3% flad (43914-48429) · ETH 1490 1t +0.1% 24t +6.8% op (1396-1499) · SOL 62 1t +0.5% 2) · Strategen nej 1% (egne handler -0.34R; F&G 6 · globalt 24t +2.6% · BTC 48019 1t -0.1% 24t +9.3% flad (43914-48429) · ETH 1490 1t +0.1% 24t +6.8% op (1396-1499) · SOL 62 1t +0.5% 2)",
-          "by": "enig"
-        },
         {
           "ts": 1796628238,
           "agent": "ema",
@@ -3300,12 +3285,26 @@
           "risk_pct": 1.0,
           "reason": "short JOB · Chefen ja 1% (humør 40, standard 1 %; F&G 6 · globalt 24t -4.2% · BTC 46689 1t -0.3% 24t +1.6% flad (45770-48737) · ETH 1456 1t -0.5% 24t +2.2% flad (1417-1518) · SOL 61 1t -0.1%) · Strategen ja 1% (ingen dårlig historik de seneste 6 t, 1 %; F&G 6 · globalt 24t -4.2% · BTC 46689 1t -0.3% 24t +1.6% flad (45770-48737) · ETH 1456 1t -0.5% 24t +2.2% flad (1417-1518) · SOL 61 1t -0.1%)",
           "by": "enig"
+        },
+        {
+          "ts": 1796650251,
+          "agent": "trend",
+          "side": "short",
+          "decision": "godkendt",
+          "risk_pct": 1.0,
+          "reason": "short JOB · Chefen ja 1% (humør 40, standard 1 %; F&G 6 · globalt 24t -4.3% · BTC 46511 1t -0.7% 24t +1.2% flad (45770-48737) · ETH 1461 1t -0.2% 24t +2.6% flad (1417-1518) · SOL 61 1t -0.6%) · Strategen ja 1% (ingen dårlig historik de seneste 6 t, 1 %; F&G 6 · globalt 24t -4.3% · BTC 46511 1t -0.7% 24t +1.2% flad (45770-48737) · ETH 1461 1t -0.2% 24t +2.6% flad (1417-1518) · SOL 61 1t -0.6%)",
+          "by": "enig"
         }
       ],
       "errors": [],
-      "mood": -0.27,
+      "mood": -0.24,
       "moodLabel": "negativ",
       "headlines": [
+        {
+          "src": "Cointelegraph",
+          "title": "Bitcoin’s AI security risks are harder to predict than quantum threats",
+          "mood": 0
+        },
         {
           "src": "Cointelegraph",
           "title": "Quantum-exposed Bitcoin supply falls 3.7% as early miner moves $714M",
@@ -3360,11 +3359,6 @@
           "src": "Cointelegraph",
           "title": "France’s DeFi liability proposal could leave platforms paying",
           "mood": 0
-        },
-        {
-          "src": "Cointelegraph",
-          "title": "Meta has cut 1.5M teen accounts following Australia social media ban: Reuters",
-          "mood": -1
         }
       ],
       "sources": [
@@ -3377,43 +3371,25 @@
           "sym": "BTC",
           "name": "Bitcoin",
           "rank": 1,
-          "h24": 0.3
+          "h24": 0.1
         },
         {
           "sym": "STRK",
           "name": "Starknet",
           "rank": 99,
-          "h24": -20.1
+          "h24": -22.2
         },
         {
           "sym": "TRUMP",
           "name": "Official Trump",
           "rank": 131,
-          "h24": -3.8
+          "h24": -2.9
         },
         {
           "sym": "SOL",
           "name": "Solana",
           "rank": 7,
-          "h24": -0.1
-        },
-        {
-          "sym": "QTC",
-          "name": "Quantus",
-          "rank": 866,
-          "h24": -15.2
-        },
-        {
-          "sym": "AZTEC",
-          "name": "Aztec",
-          "rank": 435,
-          "h24": 34.0
-        },
-        {
-          "sym": "ALGO",
-          "name": "Algorand",
-          "rank": 63,
-          "h24": -6.5
+          "h24": 0.3
         },
         {
           "sym": "ETH",
@@ -3422,19 +3398,37 @@
           "h24": 2.1
         },
         {
-          "sym": "WLFI",
-          "name": "World Liberty Financial",
-          "rank": 144,
-          "h24": -4.2
+          "sym": "AZTEC",
+          "name": "Aztec",
+          "rank": 432,
+          "h24": 38.3
+        },
+        {
+          "sym": "QTC",
+          "name": "Quantus",
+          "rank": 865,
+          "h24": -12.3
+        },
+        {
+          "sym": "XRP",
+          "name": "XRP",
+          "rank": 6,
+          "h24": 1.5
         },
         {
           "sym": "ZEC",
           "name": "Zcash",
           "rank": 11,
-          "h24": -2.9
+          "h24": -2.5
+        },
+        {
+          "sym": "WLFI",
+          "name": "World Liberty Financial",
+          "rank": 145,
+          "h24": -3.9
         }
       ],
-      "ts": 1796649315,
+      "ts": 1796650251,
       "social": [
         {
           "source": "dexscreener",
@@ -3447,6 +3441,12 @@
           "token": "Someone asked AI to buil",
           "signal": "boost solana",
           "score": 1.5
+        },
+        {
+          "source": "nyhed",
+          "token": "",
+          "signal": "Cointelegraph: Bitcoin’s AI security risks are harder to predict than quantum threats",
+          "score": 0.0
         },
         {
           "source": "nyhed",
@@ -3477,15 +3477,9 @@
           "token": "",
           "signal": "Cointelegraph: BN254 explained: What Ethereum’s warning means for crypto",
           "score": -1.0
-        },
-        {
-          "source": "nyhed",
-          "token": "",
-          "signal": "Cointelegraph: NSA mulls restrictions on AI-powered cryptography research: Reuters",
-          "score": 0.0
         }
       ],
-      "socialMood": 0.95,
+      "socialMood": 0.98,
       "socialSources": [
         "coingecko",
         "dexscreener",
@@ -3493,8 +3487,13 @@
         "nyhed"
       ],
       "brief": {
-        "ts": 1796649315,
+        "ts": 1796650251,
         "headlines": [
+          {
+            "src": "Cointelegraph",
+            "title": "Bitcoin’s AI security risks are harder to predict than quantum threats",
+            "mood": 0
+          },
           {
             "src": "Cointelegraph",
             "title": "Quantum-exposed Bitcoin supply falls 3.7% as early miner moves $714M",
@@ -3519,42 +3518,37 @@
             "src": "Cointelegraph",
             "title": "BN254 explained: What Ethereum’s warning means for crypto",
             "mood": -1
-          },
-          {
-            "src": "Cointelegraph",
-            "title": "NSA mulls restrictions on AI-powered cryptography research: Reuters",
-            "mood": 0
           }
         ],
         "fearGreed": 6,
-        "globalChg": -4.15,
+        "globalChg": -4.32,
         "coins": {
           "BTC": {
-            "px": 46688.75,
-            "h1": -0.34,
-            "h24": 1.6,
+            "px": 46511.27,
+            "h1": -0.72,
+            "h24": 1.22,
             "high": 48736.65,
             "low": 45769.67,
             "trend": "flad"
           },
           "ETH": {
-            "px": 1456.17,
-            "h1": -0.5,
-            "h24": 2.25,
+            "px": 1460.66,
+            "h1": -0.19,
+            "h24": 2.57,
             "high": 1517.85,
             "low": 1416.55,
             "trend": "flad"
           },
           "SOL": {
-            "px": 61.48,
-            "h1": -0.08,
-            "h24": 0.72,
+            "px": 61.15,
+            "h1": -0.62,
+            "h24": 0.18,
             "high": 62.95,
             "low": 60.56,
             "trend": "flad"
           }
         },
-        "line": "F&G 6 · globalt 24t -4.2% · BTC 46689 1t -0.3% 24t +1.6% flad (45770-48737) · ETH 1456 1t -0.5% 24t +2.2% flad (1417-1518) · SOL 61 1t -0.1% 24t +0.7% flad (61-63) · overskrifter negative"
+        "line": "F&G 6 · globalt 24t -4.3% · BTC 46511 1t -0.7% 24t +1.2% flad (45770-48737) · ETH 1461 1t -0.2% 24t +2.6% flad (1417-1518) · SOL 61 1t -0.6% 24t +0.2% flad (61-63) · overskrifter negative"
       }
     },
     "hot": 35,
@@ -3643,7 +3637,7 @@
             "sumR": 0.0
           },
           "interest": 21.9,
-          "open": 2
+          "open": 3
         },
         {
           "id": "lab_rsi2",
@@ -3663,23 +3657,6 @@
           "open": 2
         },
         {
-          "id": "lab_meme_vol",
-          "label": "Meme volumen-eksplosion",
-          "type": "meme",
-          "desc": "Memecoin: 5m-volumen 3x normalen, 5m +0,5-5 %, flere køb end salg; stop 7 %, mål 14 %, 90 min",
-          "state": "test",
-          "n": 90,
-          "hit": 22,
-          "pf": 0.21,
-          "sumR": -31.7,
-          "live": {
-            "n": 0,
-            "sumR": 0.0
-          },
-          "interest": 36.1,
-          "open": 4
-        },
-        {
           "id": "lab_meme_climb",
           "label": "Meme rolig klatrer",
           "type": "meme",
@@ -3695,6 +3672,23 @@
           },
           "interest": 0.0,
           "open": 2
+        },
+        {
+          "id": "lab_meme_vol",
+          "label": "Meme volumen-eksplosion",
+          "type": "meme",
+          "desc": "Memecoin: 5m-volumen 3x normalen, 5m +0,5-5 %, flere køb end salg; stop 7 %, mål 14 %, 90 min",
+          "state": "test",
+          "n": 91,
+          "hit": 22,
+          "pf": 0.21,
+          "sumR": -32.33,
+          "live": {
+            "n": 0,
+            "sumR": 0.0
+          },
+          "interest": 36.1,
+          "open": 3
         },
         {
           "id": "lab_meme_launch",
@@ -3721,7 +3715,7 @@
     }
   },
   "prev": null,
-  "markets": 281,
+  "markets": 265,
   "candidates": [
     {
       "sym": "JOB",
@@ -3731,18 +3725,18 @@
   "marketFails": [
     [
       "likviditet under $40k",
-      96
+      80
     ],
     [
       "ustabil likviditet",
       13
     ],
     [
-      "likviditet",
-      6
+      "for",
+      7
     ],
     [
-      "for",
+      "likviditet",
       4
     ]
   ]
