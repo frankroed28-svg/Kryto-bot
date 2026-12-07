@@ -362,6 +362,37 @@ def bt_funding():
     return out
 
 
+def bt_alts():
+    """Store altcoins: samme signal og exit som live (krypto/alts.py) på Coinbase 1 t-lys, ~37 døgn."""
+    from krypto import alts as AL
+    out = []
+    for sym in AL.UNIVERSE:
+        rows = cb_rows(AL.prod(sym), AL.GRAN, 3)
+        if len(rows) < 200:
+            continue
+        pos = None
+        for i in range(80, len(rows)):
+            if pos is None:
+                ok, stop, _t2 = AL.signal(rows[:i + 1])
+                if ok:
+                    pos = {"entry_price": rows[i][4], "sl_used": stop, "max_price": rows[i][4], "opened": rows[i][0],
+                           "sold": 0.0, "pnl": 0.0}
+                continue
+            # lav først (konservativt), så høj, så luk
+            for px in (rows[i][1], rows[i][2], rows[i][4]):
+                kind, _w = AL.exit_step(pos, px, rows[i][0])
+                if kind == "half":
+                    pos["pnl"] += 0.5 * ((px / pos["entry_price"] - 1) * 100)
+                    pos["sold"] = 0.5
+                elif kind == "close":
+                    fill = min(px, pos.get("stop_px") or px) if px == rows[i][1] else px
+                    pct = pos["pnl"] + (1 - pos["sold"]) * ((fill / pos["entry_price"] - 1) * 100) - MJ.COST_RT
+                    out.append(_t(pct, pos["sl_used"], sym))
+                    pos = None
+                    break
+    return out
+
+
 def majors_backtest():
     res = {}
     rows = {sym: cb_rows(prod, 900, 5) for sym, prod in MJ.COINS.items()}   # ~15 døgn x 15 min
@@ -371,6 +402,7 @@ def majors_backtest():
             if len(rr) > 300:
                 ts += fn(sym, rr)
         res[sid] = ts
+    res["alts"] = bt_alts()
     res["sentiment"] = bt_sentiment()
     res["funding"] = bt_funding()
     return res
