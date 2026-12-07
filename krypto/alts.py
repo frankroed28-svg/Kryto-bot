@@ -193,7 +193,11 @@ def tick(st, acct, eq, budget, size_mult, samlet_mod, entries_ok, trending):
         px = rows[-1][4]
         reason = (f"[{LABEL}] {sym}: {txt}. Stop -{stop:.1f} % (2x ATR) = 1R, halvt salg ved +{stop:.1f} %, "
                   f"trailing fra +{0.6 * stop:.1f} %, højst {TIME_H} t. Coinbase {prod(sym)}.")
-        pos = MJ._open(acct, sym, px, usd, SID, reason, risk=stop, st=st, target_pct=2 * stop)
+        feat = {"px": px, "h24": round((px / rows[-25][4] - 1) * 100, 2), "h1": round((px / rows[-2][4] - 1) * 100, 2)}
+        if r15 and len(r15) > 2:
+            feat["m5"] = round((px / r15[-1][4] - 1) * 100, 2)     # siden sidste lukkede kvarter
+            feat["vr"] = round(vol15(r15)[0] or 0, 2)
+        pos = MJ._open(acct, sym, px, usd, SID, reason, risk=stop, st=st, target_pct=2 * stop, feat=feat)
         if not pos:
             continue
         pos["url"] = f"https://www.coinbase.com/advanced-trade/spot/{prod(sym)}"

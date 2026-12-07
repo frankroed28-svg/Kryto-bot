@@ -300,6 +300,15 @@ def record_close(st, pos, pct, reason):
     b["results"].setdefault(sid, []).append(round(r, 2))
     del b["results"][sid][:-200]
     log(st, "luk", sym=pos.get("symbol"), strat=sid, pct=round(pct, 1), r=round(r, 2), why=str(reason)[:140])
+    if r < 0:
+        try:
+            from . import forum, skeptiker
+            label = (ALL.get(sid) or {}).get("label") or strateg.LABELS.get(sid, sid)
+            rep = skeptiker.postmortem(st, pos, pct, r, reason, label)
+            forum.post(st, "obduktion", f"{rep['sym']} ({label}) {r:+.2f}R. Forkert antagelse: {rep['failed']}. "
+                                        f"Stop det næste gang: {rep['block']}.", "obduktion")
+        except Exception as exc:  # noqa
+            logger.event("SAMLET", f"obduktion sprang over: {exc}")
     return r
 
 
@@ -555,8 +564,12 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
                           "note": f"mål +{target:.0f}% dækker ikke omkostninger {cost:.1f}%"})
             continue
         from . import forum
+        lq = [x[1] for x in (lh.get(k) or [])[-6:]]
+        feat = {"px": m["price"], "m5": m.get("ch_m5"), "h1": m.get("ch_h1"), "h24": m.get("ch_h24"),
+                "vr": m.get("vol_ratio"), "liq": m["liq"], "buys": m.get("buys_h1"), "sells": m.get("sells_h1"),
+                "liq_drop": round((max(lq) - m["liq"]) / max(lq) * 100, 1) if lq and max(lq) > 0 else None}
         verdict = forum.approve_trade(st, {
-            "agent": sid, "kind": "handel", "symbol": m["symbol"], "side": side,
+            "agent": sid, "kind": "handel", "symbol": m["symbol"], "side": side, "feat": feat,
             "stop_pct": arm.sl_pct, "target_pct": target, "cost_pct": cost,
             "risk_ask": risk_ask, "pool": True, "liq": m["liq"],
             "min_liq": arm.min_liq, "age_min": m.get("age_min"), "min_age": arm.min_age_min,
@@ -581,6 +594,7 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
         pos = E.open_pos(a, m, size, arm, cfg, reason, {"strat": sid, "regime": score}, side=side)
         if not pos:
             continue
+        pos["feat"] = feat
         cap_left -= size
         fun["købt"] = fun.get("købt", 0) + 1
         sizes.append({"sym": m["symbol"], "ok": True, "note": f"${size:.0f} ({bind})", "acct": NAME,

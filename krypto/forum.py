@@ -36,7 +36,8 @@ BEAR = ("crash", "plunge", "tumble", "slump", "drop", "fall", "sell-off", "sello
         "sue", "ban", "bear", "outflow", "liquidat", "fear", "collapse", "fraud", "scam", "dump", "warn")
 
 AGENTS = {
-    "chef": "👔 Chefen", "strateg": "🧪 Strategen", "dommer": "⚖️ Dommeren", "scanner": "🔭 Scanner", "signal": "📡 Memecoin-signal", "rug": "🛡️ Rug-tjek",
+    "chef": "👔 Chefen", "strateg": "🧪 Strategen", "dommer": "⚖️ Dommeren", "skeptiker": "🧐 Skeptikeren",
+    "obduktion": "🔬 Obduktionen", "scanner": "🔭 Scanner", "signal": "📡 Memecoin-signal", "rug": "🛡️ Rug-tjek",
     "regime": "🌡️ Markedshumør", "risk": "⚖️ Risiko", "tuning": "🔧 Selvjustering", "pm": "🎯 Polymarket",
     "mellem": "🌊 Mellem-pool-trend", "dyk": "🤿 Dyk i optrend", "trend": "📈 Trend-følger", "grid": "🧱 Grid",
     "dca": "🪜 Smart DCA", "ema": "〰️ EMA/RSI-trend", "sentiment": "😨 Sentiment", "funding": "💱 Funding",
@@ -416,6 +417,22 @@ def approve_trade(st, proposal):
     blocked = hard_block(proposal)
     if blocked:
         return None
+    # Skeptikeren først: godkendt / udfordret (vent på bekræftelse) / afvist
+    from . import skeptiker
+    sv, swhy = skeptiker.review(st, proposal)
+    if sv != "godkendt":
+        side0 = proposal.get("side") or "long"
+        k0 = f"skep|{proposal.get('agent')}|{proposal.get('symbol')}|{sv}"
+        seen0 = box(st).setdefault("chef", {}).setdefault("decisionKeys", [])
+        if k0 not in seen0:
+            seen0.append(k0)
+            del seen0[:-80]
+            post(st, "skeptiker", f"{'Udfordret' if sv == 'udfordret' else 'Afvist'}: {side0} {proposal.get('symbol')} "
+                                  f"({proposal.get('agent')}). {swhy}", "skeptiker")
+        _log_decision({"ts": round(now()), "agent": proposal.get("agent"), "proposal": (proposal.get("summary") or "")[:180],
+                       "side": side0, "skeptiker": sv, "reason": swhy, "decision": "afvist" if sv == "afvist" else "udfordret",
+                       "feat": proposal.get("feat")})
+        return None
     chef = chef_vote(st, proposal)
     strateg = strateg_vote(st, proposal)
     same = chef["ok"] == strateg["ok"] and abs(chef["risk_pct"] - strateg["risk_pct"]) < 0.2
@@ -428,7 +445,7 @@ def approve_trade(st, proposal):
         final = judge
         who = "dommer"
     side = proposal.get("side") or "long"
-    text = (f"{side} {proposal.get('symbol') or ''} · Chefen {'ja' if chef['ok'] else 'nej'} {chef['risk_pct']:g}% ({chef['reason']}) · "
+    text = (f"{side} {proposal.get('symbol') or ''} · Skeptikeren ja ({swhy}) · Chefen {'ja' if chef['ok'] else 'nej'} {chef['risk_pct']:g}% ({chef['reason']}) · "
             f"Strategen {'ja' if strateg['ok'] else 'nej'} {strateg['risk_pct']:g}% ({strateg['reason']})")
     if judge:
         text += f" · Dommeren {'ja' if judge['ok'] else 'nej'} {judge['risk_pct']:g}% ({judge['reason']})"
