@@ -294,9 +294,16 @@ def _ctx(st):
     return score, mood, social, brief, dd
 
 
+TRACK_H = 6        # 7/12: kun de seneste 6 timers handler tæller, så en strategi kan komme tilbage
+TRACK_N = 6
+
+
 def _track(st, agent):
-    rs = ((st.get("samlet") or {}).get("results") or {}).get(agent) or []
-    if len(rs) < 4:
+    """Snit-R for agentens seneste (højst 6) lukkede handler inden for de sidste 6 timer. None = for få."""
+    cut = now() - TRACK_H * 3600
+    rs = [float(r.get("r") or 0) for r in ((st.get("samlet") or {}).get("log") or [])
+          if r.get("kind") == "luk" and r.get("strat") == agent and r.get("ts", 0) >= cut][-TRACK_N:]
+    if len(rs) < 3:
         return None
     return sum(rs) / len(rs)
 
@@ -309,23 +316,28 @@ def chef_vote(st, proposal):
     mean = _track(st, agent)
     ask = float(proposal.get("risk_ask") or 1.0)
     ok, why = True, []
-    if mean is not None and mean < -0.25:
+    if mean is not None and mean < -0.5:
         ok = False
-        why.append(f"snit {mean:+.2f}R i runden")
+        why.append(f"snit {mean:+.2f}R de seneste {TRACK_H} t")
     if side == "long" and score < 35:
         ok = False
         why.append(f"humør {score:.0f} for koldt til long")
     if side == "short" and score >= 70:
         ok = False
         why.append(f"humør {score:.0f} for stærkt til short")
+    risk = 1.0
+    # Negative nyheder stopper kun long, når markedet ikke selv er stærkt; ellers halv risiko.
     if side == "long" and mood < -0.2:
-        ok = False
-        why.append(f"nyheder {mood:+.2f}")
+        if score < 60:
+            ok = False
+            why.append(f"nyheder {mood:+.2f}")
+        else:
+            risk = 0.5
+            why.append(f"nyheder {mood:+.2f}, men markedet er stærkt: halv risiko")
     if side == "short" and mood > 0.25:
         ok = False
         why.append(f"nyheder {mood:+.2f}")
-    risk = 1.0
-    if ok and score >= 60 and mood >= 0 and ask > 1:
+    if ok and risk >= 1 and score >= 60 and mood >= 0 and ask > 1:
         risk = ask
         why.append(f"større risiko {risk:g} % fordi humøret er stærkt")
     if ok and not why:
@@ -342,14 +354,17 @@ def strateg_vote(st, proposal):
     ask = float(proposal.get("risk_ask") or 1.0)
     score, _mood, _social, brief, _dd = _ctx(st)
     ok, risk, why = True, 1.0, []
-    if mean is not None and mean < 0:
+    if mean is not None and mean < -0.5:
         ok = False
-        why.append(f"egne handler {mean:+.2f}R")
+        why.append(f"egne handler {mean:+.2f}R de seneste {TRACK_H} t")
+    elif mean is not None and mean < 0:
+        risk = 0.5
+        why.append(f"egne handler {mean:+.2f}R: ja, men halv risiko")
     elif mean is not None and mean > 0.3 and ask > 1:
         risk = ask
         why.append(f"egne handler {mean:+.2f}R, enig i {risk:g} %")
     else:
-        why.append("ingen dårlig historik i runden, 1 %")
+        why.append(f"ingen dårlig historik de seneste {TRACK_H} t, 1 %")
     if score < 30 and (proposal.get("side") or "long") == "long":
         ok = False
         why.append(f"humør {score:.0f}")
