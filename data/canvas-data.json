@@ -1,20 +1,20 @@
 {
   "mode": "samlet",
-  "updated": "7. dec. 2026 kl. 21:41 (Europe/Copenhagen)",
-  "updatedTs": 1796676071.7028348,
-  "lastTick": "7. dec. 2026 kl. 21:41 (Europe/Copenhagen)",
-  "lastTickTs": 1796676068.2289755,
-  "lastTickShort": "7/12 21:41",
+  "updated": "7. dec. 2026 kl. 21:42 (Europe/Copenhagen)",
+  "updatedTs": 1796676175.1653712,
+  "lastTick": "7. dec. 2026 kl. 21:42 (Europe/Copenhagen)",
+  "lastTickTs": 1796676129.5455546,
+  "lastTickShort": "7/12 21:42",
   "running": true,
   "paused": false,
   "pauseReason": "runde 5",
   "start": 1000.0,
   "samlet": {
-    "equity": 922.09,
+    "equity": 921.94,
     "start": 1000.0,
-    "pnlPct": -7.79,
-    "pnlUsd": -77.91,
-    "cash": 853.2,
+    "pnlPct": -7.81,
+    "pnlUsd": -78.06,
+    "cash": 840.96,
     "pm": {
       "n": 6,
       "wins": 2,
@@ -292,14 +292,14 @@
       "invested": 0
     },
     "realized": -78.71,
-    "fees": 10.33,
-    "slip": 10.02,
+    "fees": 10.39,
+    "slip": 10.09,
     "wins": 7,
     "losses": 28,
     "band": "køligt",
     "capPct": 30.0,
     "investedPct": 7.4,
-    "score": 48.5,
+    "score": 49.3,
     "strategies": [
       {
         "id": "mellem",
@@ -318,7 +318,7 @@
         "approved": false,
         "approvedWhy": "backtest PF 0,46 på 45 handler - underkendt, 10 % størrelse",
         "sizeMult": 0.1,
-        "open": 0,
+        "open": 1,
         "backtest": {
           "n": 45,
           "winRate": 33.3,
@@ -648,9 +648,23 @@
     ],
     "halted": false,
     "peak": 1008.33,
-    "ddPct": 8.55,
+    "ddPct": 8.57,
     "ddStop": 10.0,
     "log": [
+      {
+        "ts": 1796676129,
+        "kind": "juster",
+        "strat": "dyk",
+        "why": "gns. tab -1,68R (værre end -1,3R) → størrelse x0,25, likviditetskrav x4,00"
+      },
+      {
+        "ts": 1796676126,
+        "kind": "køb",
+        "sym": "Suzy",
+        "strat": "mellem",
+        "size": 12.25,
+        "why": "[Mellem-pool-trend] SHORT PAPIR-SHORT, optrend 1t +1.8% 24t +7%, 5m +1.9%, vol 1.7x | humør køligt 49 (loft 30%) | stop 6% = 1R, mål 12% = 2R | risiko 1% → $12 (strategi-budget) · backtest PF 0,46 på 45 handler - underkendt, 10 % størrelse | omkostning ~3.1% inkl. lånegebyr | papir-short | uden rug-"
+      },
       {
         "ts": 1796676005,
         "kind": "luk",
@@ -1094,24 +1108,6 @@
         "kind": "juster",
         "strat": "dyk",
         "why": "gns. tab -1,68R (værre end -1,3R) → størrelse x0,80, likviditetskrav x1,25"
-      },
-      {
-        "ts": 1796644104,
-        "kind": "luk",
-        "sym": "Suzy",
-        "strat": "dyk",
-        "pct": -8.8,
-        "r": -1.77,
-        "why": "stop-loss -5% (fyldt -7%)"
-      },
-      {
-        "ts": 1796644040,
-        "kind": "luk",
-        "sym": "SOL",
-        "strat": "ema",
-        "pct": -0.8,
-        "r": -0.68,
-        "why": "lukkede under 20 EMA"
       }
     ],
     "reviews": [
@@ -1466,12 +1462,12 @@
       "chain": "cex",
       "size": 14.4,
       "pnlPct": -0.3,
-      "r": -0.16,
-      "heldMin": 266,
+      "r": -0.18,
+      "heldMin": 268,
       "tp1": false,
       "trailing": false,
       "entry": 47879.347709999995,
-      "last": 47734.88,
+      "last": 47715.31,
       "stop": 0,
       "slPct": 1.9159465860174003,
       "url": "https://www.coinbase.com/advanced-trade/spot/BTC-USD",
@@ -1509,12 +1505,12 @@
       "chain": "cex",
       "size": 53.69,
       "pnlPct": 1.7,
-      "r": 0.92,
-      "heldMin": 260,
+      "r": 0.91,
+      "heldMin": 261,
       "tp1": false,
       "trailing": false,
       "entry": 60.63966500000001,
-      "last": 59.61,
+      "last": 59.62,
       "stop": 0,
       "slPct": 1.850761732086932,
       "url": "https://www.coinbase.com/advanced-trade/spot/SOL-USD",
@@ -1543,6 +1539,69 @@
       ],
       "side": "short",
       "maxPct": 2.3
+    },
+    {
+      "acctId": "samlet",
+      "strat": "mellem",
+      "stratLabel": "Mellem-pool-trend",
+      "symbol": "Suzy",
+      "chain": "solana",
+      "size": 12.25,
+      "pnlPct": -0.6,
+      "r": -0.1,
+      "heldMin": 1,
+      "tp1": false,
+      "trailing": false,
+      "entry": 0.0003643396975036406,
+      "last": 0.0003666,
+      "stop": 0.00038620007935385905,
+      "slPct": 6.0,
+      "url": "https://dexscreener.com/solana/8j8pni7n269rfdxzywzkdqgdt24tfrz38lbu38oktwwq",
+      "reason": "[Mellem-pool-trend] SHORT PAPIR-SHORT, optrend 1t +1.8% 24t +7%, 5m +1.9%, vol 1.7x | humør køligt 49 (loft 30%) | stop 6% = 1R, mål 12% = 2R | risiko 1% → $12 (strategi-budget) · backtest PF 0,46 på 45 handler - underkendt, 10 % størrelse | omkostning ~3.1% inkl. lånegebyr | papir-short | uden rug-tjek",
+      "plan": [
+        {
+          "t": "Købt",
+          "px": 0.0003643396975036406,
+          "state": "done"
+        },
+        {
+          "t": "Stop -6 % = 1R",
+          "px": 0.00038620007935385905,
+          "state": "next"
+        },
+        {
+          "t": "Trailing fra +3,6 %: stop følger toppen, højst 35 % af gevinsten gives tilbage",
+          "px": 0.00037745592661377167,
+          "state": "wait"
+        },
+        {
+          "t": "Sælg halvdelen ved +6 % (1R), stop til breakeven",
+          "px": 0.00038620007935385905,
+          "state": "wait"
+        },
+        {
+          "t": "Resten løber med trailing-stoppet; alt sælges ved +100 %",
+          "px": 0.0007286793950072812,
+          "state": "wait"
+        },
+        {
+          "t": "Tids-exit: ikke +1,5 % inden 60 min (om 59 min)",
+          "px": null,
+          "state": "wait"
+        },
+        {
+          "t": "Tids-stop efter 2,5 t",
+          "px": null,
+          "state": "wait"
+        },
+        {
+          "t": "Nødexit, hvis puljens likviditet styrtdykker (rug-vagt)",
+          "px": null,
+          "state": "wait"
+        }
+      ],
+      "side": "short",
+      "maxPct": -0.6
     }
   ],
   "trades": [
@@ -2126,7 +2185,7 @@
       "22:45",
       "22:55",
       "23:04",
-      "23:13",
+      "23:14",
       "23:23",
       "23:32",
       "23:42",
@@ -2137,139 +2196,139 @@
       "00:28",
       "00:38",
       "00:47",
-      "00:56",
+      "00:57",
       "01:06",
       "01:16",
       "01:25",
       "01:34",
       "01:43",
-      "01:52",
+      "01:53",
       "02:03",
       "02:12",
       "02:21",
       "02:30",
-      "02:39",
+      "02:40",
       "02:50",
       "02:59",
       "03:08",
       "03:17",
       "03:27",
-      "03:36",
+      "03:37",
       "03:46",
       "03:55",
       "04:04",
       "04:14",
-      "04:23",
-      "04:32",
+      "04:24",
+      "04:33",
       "04:42",
       "04:52",
       "05:01",
       "05:10",
-      "05:19",
-      "05:28",
+      "05:20",
+      "05:30",
       "05:39",
       "05:48",
       "05:57",
-      "06:06",
-      "06:15",
+      "06:07",
+      "06:16",
       "06:26",
       "06:35",
       "06:44",
       "06:53",
-      "07:03",
-      "07:12",
+      "07:04",
+      "07:13",
       "07:22",
       "07:31",
       "07:40",
-      "07:50",
-      "07:59",
-      "08:08",
+      "07:51",
+      "08:00",
+      "08:09",
       "08:18",
       "08:28",
       "08:37",
-      "08:46",
-      "08:55",
+      "08:47",
+      "08:56",
       "09:06",
       "09:15",
       "09:24",
-      "09:33",
-      "09:42",
-      "09:52",
+      "09:34",
+      "09:43",
+      "09:53",
       "10:02",
       "10:11",
       "10:20",
-      "10:30",
-      "10:39",
-      "10:48",
+      "10:31",
+      "10:40",
+      "10:49",
       "10:58",
       "11:07",
-      "11:17",
-      "11:26",
-      "11:35",
-      "11:44",
+      "11:18",
+      "11:27",
+      "11:36",
+      "11:45",
       "11:55",
       "12:04",
-      "12:13",
-      "12:22",
-      "12:31",
+      "12:14",
+      "12:23",
+      "12:32",
       "12:42",
       "12:51",
-      "13:00",
-      "13:10",
-      "13:19",
-      "13:28",
+      "13:01",
+      "13:11",
+      "13:20",
+      "13:29",
       "13:38",
       "13:48",
-      "13:57",
-      "14:06",
-      "14:16",
-      "14:25",
+      "13:58",
+      "14:08",
+      "14:17",
+      "14:26",
       "14:35",
-      "14:45",
-      "14:54",
-      "15:03",
-      "15:13",
+      "14:46",
+      "14:55",
+      "15:04",
+      "15:14",
       "15:23",
       "15:32",
-      "15:42",
-      "15:51",
-      "16:00",
-      "16:10",
+      "15:43",
+      "15:52",
+      "16:01",
+      "16:11",
       "16:20",
-      "16:29",
-      "16:39",
-      "16:48",
-      "16:57",
-      "17:07",
+      "16:30",
+      "16:40",
+      "16:49",
+      "16:58",
+      "17:08",
       "17:17",
-      "17:26",
-      "17:36",
-      "17:45",
-      "17:54",
-      "18:03",
-      "18:14",
-      "18:23",
-      "18:32",
-      "18:41",
-      "18:51",
+      "17:27",
+      "17:37",
+      "17:46",
+      "17:55",
+      "18:04",
+      "18:15",
+      "18:24",
+      "18:33",
+      "18:42",
+      "18:52",
       "19:01",
-      "19:10",
-      "19:20",
-      "19:29",
-      "19:38",
+      "19:11",
+      "19:21",
+      "19:30",
+      "19:39",
       "19:48",
-      "19:58",
-      "20:07",
-      "20:16",
-      "20:25",
-      "20:35",
-      "20:44",
-      "20:54",
-      "21:04",
-      "21:13",
-      "21:22",
-      "21:31",
-      "21:41"
+      "19:59",
+      "20:08",
+      "20:17",
+      "20:26",
+      "20:36",
+      "20:45",
+      "20:55",
+      "21:05",
+      "21:14",
+      "21:23",
+      "21:32",
+      "21:42"
     ],
     "values": [
       999.82,
@@ -2289,7 +2348,7 @@
       997.95,
       997.93,
       996.95,
-      995.96,
+      995.83,
       994.34,
       995.52,
       994.58,
@@ -2311,36 +2370,36 @@
       985.45,
       985.2,
       984.51,
-      984.53,
+      984.59,
       984.82,
       984.62,
       985.7,
       985.38,
       985.23,
-      985.22,
+      985.2,
       985.65,
       983.3,
       975.23,
       976.02,
-      975.73,
-      976.78,
+      976.05,
+      976.08,
       975.9,
       975.7,
       975.28,
       975.44,
-      976.18,
-      976.34,
+      976.25,
+      976.0,
       975.11,
       974.99,
       975.38,
-      975.03,
-      975.24,
+      974.72,
+      975.12,
       974.54,
       974.56,
       974.57,
       975.65,
-      974.66,
-      975.34,
+      974.97,
+      974.93,
       973.59,
       973.59,
       973.59,
@@ -2355,92 +2414,92 @@
       973.44,
       973.75,
       973.68,
-      974.76,
-      974.86,
-      975.15,
+      974.77,
+      975.08,
+      974.89,
       973.49,
       974.11,
       973.61,
-      976.13,
-      973.47,
-      973.32,
+      975.06,
+      973.46,
+      973.36,
       972.42,
       971.95,
-      972.13,
-      971.87,
-      971.25,
-      971.59,
+      972.06,
+      971.84,
+      971.16,
+      971.46,
       971.16,
       970.72,
-      970.3,
-      970.48,
-      969.88,
+      970.5,
+      970.69,
+      969.89,
       969.41,
       966.9,
-      966.81,
-      964.91,
-      964.97,
-      964.8,
+      966.83,
+      965.14,
+      964.95,
+      964.93,
       964.97,
       963.45,
-      962.46,
-      963.37,
-      963.17,
+      962.59,
+      963.32,
       963.19,
+      963.25,
       962.95,
-      963.12,
-      962.98,
-      962.03,
-      962.34,
+      962.73,
+      962.95,
+      961.99,
+      962.06,
       962.2,
       960.14,
-      960.46,
-      959.93,
-      959.99,
-      960.39,
-      960.2,
-      960.42,
-      962.09,
-      961.78,
-      961.65,
-      960.84,
-      960.99,
-      959.5,
-      960.63,
-      959.37,
-      960.36,
-      960.72,
-      960.18,
-      960.38,
-      960.46,
-      960.73,
-      960.37,
-      960.45,
-      959.92,
-      959.71,
-      959.81,
-      959.97,
-      960.13,
-      960.46,
       960.51,
+      959.75,
+      960.31,
+      960.49,
+      960.2,
+      960.72,
+      962.37,
+      961.86,
+      961.55,
       960.68,
-      960.64,
-      960.74,
-      960.59,
+      960.99,
+      960.23,
+      960.69,
+      959.14,
+      960.36,
+      960.66,
+      960.16,
+      960.41,
+      960.46,
+      960.66,
+      960.33,
+      960.45,
+      959.99,
+      959.72,
+      959.84,
+      960.0,
+      960.09,
+      960.5,
       960.6,
-      960.63,
-      960.71,
-      963.07,
-      954.27,
-      922.09
+      960.67,
+      960.67,
+      960.66,
+      960.64,
+      960.59,
+      960.67,
+      960.64,
+      958.3,
+      954.31,
+      921.94
     ]
   },
   "regime": {
-    "score": 48.5,
+    "score": 49.3,
     "label": "neutral",
     "sol": -4.3,
     "eth": 0.48,
-    "text": "neutral 48/100 · SOL -4.3% ETH +0.5% (24t) · bredde 46% grønne (1t) · 83 aktive"
+    "text": "neutral 49/100 · SOL -4.3% ETH +0.5% (24t) · bredde 47% grønne (1t) · 88 aktive"
   },
   "round": {
     "n": 5,
@@ -2454,6 +2513,10 @@
     "winding": false
   },
   "talk": [
+    {
+      "t": "21:42",
+      "text": "Dyk i optrend-agenten justerer sig selv: gns. tab -1,68R (værre end -1,3R) → størrelse x0,25, likviditetskrav x4,00."
+    },
     {
       "t": "21:11",
       "text": "Dyk i optrend-agenten justerer sig selv: gns. tab -1,68R (værre end -1,3R) → størrelse x0,25, likviditetskrav x4,00."
@@ -2529,15 +2592,9 @@
     {
       "t": "13:59",
       "text": "EMA/RSI-trend-agenten justerer sig selv: taber (PF 0,11 på 10) → størrelse x0,25."
-    },
-    {
-      "t": "13:59",
-      "text": "EMA/RSI-trend-agenten justerer sig selv: 4 af 5 handler lukket inden 30 min med tab → venter 240 min efter et salg."
     }
   ],
   "tail": [
-    "[12-07 21:31:52] [TICK    ] #1459 287 markeder, 0 kandidater, humør neutralt 50 (loft 45.0%, investeret 7.1%) | samlet=$954 (14s)",
-    "[12-07 21:32:58] [TICK    ] #1460 292 markeder, 0 kandidater, humør køligt 50 (loft 30.0%, investeret 7.1%) | samlet=$954 (17s)",
     "[12-07 21:33:57] [TICK    ] #1461 278 markeder, 0 kandidater, humør køligt 50 (loft 30.0%, investeret 7.1%) | samlet=$954 (16s)",
     "[12-07 21:34:56] [POLYMARKET] KØB XRP 15m Down $19.13 @ 0.517 slip 1.43% | papir (Hale-modellen): XRP 15m Down til 0.510. Fair værdi 0.603 (302 vinduer, samme volatilitet, midte; kursen -0.05 % siden start, 10 min tilbage), kant 9.0 cent efter gebyr. 1/4 Kelly: $19.09. Sælges når bogen indhenter fair værdi, eller når modellen skifter side.",
     "[12-07 21:34:56] [TICK    ] #1462 290 markeder, 0 kandidater, humør køligt 49 (loft 30.0%, investeret 7.1%) | samlet=$954 (12s)",
@@ -2549,15 +2606,17 @@
     "[12-07 21:40:05] [POLYMARKET] LUK XRP 15m Down $-17.29 (-90.4%) | modellen skiftede side: fair 0.24 - sælger til bud 0.05 (købt 0.52)",
     "[12-07 21:40:05] [POLYMARKET] LUK BTC 15m Down $-14.70 (-76.2%) | modellen skiftede side: fair 0.40 - sælger til bud 0.18 (købt 0.71)",
     "[12-07 21:40:06] [TICK    ] #1467 285 markeder, 1 kandidater, humør køligt 49 (loft 30.0%, investeret 11.5%) | samlet=$922 (13s)",
-    "[12-07 21:41:08] [TICK    ] #1468 289 markeder, 1 kandidater, humør køligt 48 (loft 30.0%, investeret 7.4%) | samlet=$922 (15s)"
+    "[12-07 21:41:08] [TICK    ] #1468 289 markeder, 1 kandidater, humør køligt 48 (loft 30.0%, investeret 7.4%) | samlet=$922 (15s)",
+    "[12-07 21:42:06] [SAMLET  ] KØB Suzy $12.25 [Mellem-pool-trend] | [Mellem-pool-trend] SHORT PAPIR-SHORT, optrend 1t +1.8% 24t +7%, 5m +1.9%, vol 1.7x | humør køligt 49 (loft 30%) | stop 6% = 1R, mål 12% = 2R | risiko 1% → $12 (strategi-budget) · backtest PF 0,46 på 45 handler - underkendt, 10 % størrelse | omkostning ~3.1% inkl. lånegebyr | papir-short | uden rug-tjek",
+    "[12-07 21:42:09] [TICK    ] #1469 290 markeder, 1 kandidater, humør køligt 49 (loft 30.0%, investeret 7.4%) | samlet=$922 (15s)"
   ],
   "agents": {
     "scanner": {
-      "markets": 289,
+      "markets": 290,
       "new": 63,
       "errors": 0,
       "sources": {
-        "newpool": 109,
+        "newpool": 114,
         "trending": 99,
         "search": 54,
         "pumpfun": 45,
@@ -2570,7 +2629,7 @@
     },
     "regime": {
       "band": "køligt",
-      "score": 48.5,
+      "score": 49.3,
       "cap": 30.0,
       "allowed": [
         "trend",
@@ -2591,12 +2650,13 @@
     "signal": {
       "candidates": 1,
       "funnel": {
-        "set": 282,
-        "likviditet": 141,
-        "stabil": 138,
-        "signal": 8,
+        "set": 283,
+        "likviditet": 142,
+        "stabil": 140,
+        "signal": 9,
         "filtre": 1,
-        "rug": 1
+        "rug": 1,
+        "købt": 1
       },
       "fails": [
         [
@@ -2605,15 +2665,15 @@
         ],
         [
           "for",
-          6
-        ],
-        [
-          "ustabil likviditet",
-          3
+          8
         ],
         [
           "likviditet",
-          1
+          2
+        ],
+        [
+          "ustabil likviditet",
+          2
         ]
       ],
       "list": [
@@ -2633,16 +2693,32 @@
         "acct": "samlet"
       }
     },
-    "sizer": null,
+    "sizer": {
+      "sym": "Suzy",
+      "ok": true,
+      "note": "$12 (strategi-budget)",
+      "acct": "samlet",
+      "pct": 1.3
+    },
     "executor": {
-      "opens": [],
+      "opens": [
+        {
+          "acct": "samlet",
+          "sym": "Suzy",
+          "size": 12.245628686200577,
+          "slip": 0.616558236868359,
+          "reason": "[Mellem-pool-trend] SHORT PAPIR-SHORT, optrend 1t +1.8% 24t +7%, 5m +1.9%, vol 1.7x | humør køligt 49 (loft 30%) | stop 6% = 1R, mål 12% = 2R | risiko 1% → $12 (strategi-budget) · backtest PF 0,46 på 45 handler - underkendt, 10 % størrelse | omkostning ~3.1% inkl. lånegebyr | papir-short | uden rug-tjek",
+          "side": "short",
+          "strat": "mellem"
+        }
+      ],
       "closes": []
     },
     "majors": {
       "coins": {
         "BTC": {
-          "px": 47734.88,
-          "rsi": 55.0,
+          "px": 47715.31,
+          "rsi": 54.0,
           "range24": 6.8,
           "drop": 2.1,
           "grid": true,
@@ -2653,7 +2729,7 @@
           "funding": 11.0
         },
         "ETH": {
-          "px": 1460.09,
+          "px": 1459.64,
           "rsi": 50.0,
           "range24": 7.0,
           "drop": 3.8,
@@ -2662,10 +2738,10 @@
           "emaUp": false,
           "emaCross": false,
           "short": false,
-          "funding": 5.2
+          "funding": 4.9
         },
         "SOL": {
-          "px": 59.61,
+          "px": 59.62,
           "rsi": 38.0,
           "range24": 6.1,
           "drop": 5.3,
@@ -2690,32 +2766,32 @@
         "sentiment",
         "hive"
       ],
-      "ts": 1796676065
+      "ts": 1796676127
     },
     "pm": [
       {
         "m": "SOL 15m",
-        "pUp": 0.6,
-        "raw": 0.6,
-        "askUp": 0.9,
+        "pUp": 0.723,
+        "raw": 0.723,
+        "askUp": 0.87,
         "askDown": null,
-        "min": 3
+        "min": 2
       },
       {
         "m": "XRP 15m",
-        "pUp": 0.874,
-        "raw": 0.874,
-        "askUp": null,
-        "askDown": 0.01,
-        "min": 3
+        "pUp": 0.971,
+        "raw": 0.971,
+        "askUp": 0.996,
+        "askDown": 0.005,
+        "min": 2
       },
       {
         "m": "BTC 1h",
-        "pUp": 0.607,
-        "raw": 0.607,
+        "pUp": 0.659,
+        "raw": 0.659,
         "askUp": null,
         "askDown": null,
-        "min": 18
+        "min": 17
       },
       {
         "m": "ETH 1h",
@@ -2723,23 +2799,23 @@
         "raw": 0.753,
         "askUp": null,
         "askDown": null,
-        "min": 18
+        "min": 17
       },
       {
         "m": "SOL 1h",
-        "pUp": 0.414,
-        "raw": 0.414,
+        "pUp": 0.461,
+        "raw": 0.461,
         "askUp": null,
         "askDown": null,
-        "min": 18
+        "min": 17
       },
       {
         "m": "XRP 1h",
-        "pUp": 0.609,
-        "raw": 0.609,
+        "pUp": 0.718,
+        "raw": 0.718,
         "askUp": null,
         "askDown": null,
-        "min": 18
+        "min": 17
       }
     ],
     "risk": {
@@ -2747,9 +2823,19 @@
       "invested": 7.4,
       "cap": 30.0
     },
-    "tickS": 14.9
+    "tickS": 15.1
   },
   "feed": [
+    {
+      "t": "21:42",
+      "agent": "TICK",
+      "text": "#1469 290 markeder, 1 kandidater, humør køligt 49 (loft 30.0%, investeret 7.4%) | samlet=$922 (15s)"
+    },
+    {
+      "t": "21:42",
+      "agent": "SAMLET",
+      "text": "KØB Suzy $12.25 [Mellem-pool-trend] | [Mellem-pool-trend] SHORT PAPIR-SHORT, optrend 1t +1.8% 24t +7%, 5m +1.9%, vol 1.7x | humør køligt 49 (loft 30%) | stop 6% = 1R, mål 12% = 2R | risiko 1% → $12 (strategi-budget) · b…"
+    },
     {
       "t": "21:41",
       "agent": "TICK",
@@ -2889,20 +2975,31 @@
       "t": "21:21",
       "agent": "POLYMARK",
       "text": "] KØB ETH 15m Down $19.44 @ 0.542 slip 0.30% | papir (Hale-modellen): ETH 15m Down til 0.540. Fair værdi 0.643 (686 vinduer, samme volatilitet, midte; kursen -0.09 % siden start, 8 min tilbage), kant 10.0 cent efter geb…"
-    },
-    {
-      "t": "21:20",
-      "agent": "TICK",
-      "text": "#1448 270 markeder, 1 kandidater, humør neutralt 50 (loft 45.0%, investeret 11.2%) | samlet=$970 (13s)"
-    },
-    {
-      "t": "21:20",
-      "agent": "POLYMARK",
-      "text": "] LUK ETH 15m Down $+4.12 (+21.4%) | bogen har indhentet modellen: bud 0.61 >= fair 0.53 (købt 0.50)"
     }
   ],
   "forum": {
     "posts": [
+      {
+        "t": "21:42",
+        "agent": "tuning",
+        "name": "🔧 Selvjustering",
+        "text": "Dyk i optrend: gns. tab -1,68R (værre end -1,3R) → størrelse x0,25, likviditetskrav x4,00",
+        "kind": "juster"
+      },
+      {
+        "t": "21:42",
+        "agent": "mellem",
+        "name": "🌊 Mellem-pool-trend",
+        "text": "Jeg købte Suzy. [Mellem-pool-trend] SHORT PAPIR-SHORT, optrend 1t +1.8% 24t +7%, 5m +1.9%, vol 1.7x | humør køligt 49 (loft 30%) | stop 6% = 1R, mål 12% = 2R | risiko 1% → $12 ",
+        "kind": "handel"
+      },
+      {
+        "t": "21:42",
+        "agent": "strateg",
+        "name": "🧪 Strategen",
+        "text": "Godkendt short Suzy · 1% risiko. short Suzy · Skeptikeren ja (bekræftet efter 62 s: signalet holder (tynd pulje $45k)) · Strategen ja 1% (ingen dårlig historik de seneste 6 t, 1 %)",
+        "kind": "beslutning"
+      },
       {
         "t": "21:41",
         "agent": "skeptiker",
@@ -3441,27 +3538,6 @@
         "name": "👔 Chefen",
         "text": "📉 CoinDesk: “Bitcoin selloff triggers biggest liquidations since 2021 as losses hit records”",
         "kind": "nyhed"
-      },
-      {
-        "t": "17:52",
-        "agent": "chef",
-        "name": "👔 Chefen",
-        "text": "Nyhedsstemningen er negativ (45 overskrifter fra CoinDesk, Cointelegraph, Decrypt). trending på CoinGecko: BTC, TRUMP, NEAR, TAO, SOL, XRP.",
-        "kind": "nyhed"
-      },
-      {
-        "t": "17:45",
-        "agent": "chef",
-        "name": "👔 Chefen",
-        "text": "Opsummering: nyhedsstemningen er negativ, markedet er køligt. Pas på kassen, korte stop.",
-        "kind": "ordre"
-      },
-      {
-        "t": "17:45",
-        "agent": "risk",
-        "name": "⚖️ Risiko",
-        "text": "Bedst lige nu: Mellem-pool-trend (-2.3R på 2). Svagest: Trend-følger (-4.7R). Kapitalen flytter mod de bedste.",
-        "kind": "status"
       }
     ],
     "chef": {
@@ -3488,7 +3564,8 @@
         "polymarket|BTC 15m Down|short|godkendt|1.0",
         "polymarket|XRP 15m Down|short|godkendt|1.0",
         "polymarket|BTC 15m Down|short|godkendt|1.0",
-        "skep|mellem|Suzy|udfordret"
+        "skep|mellem|Suzy|udfordret",
+        "mellem|Suzy|short|godkendt|1.0"
       ],
       "decisions": [
         {
@@ -3661,6 +3738,15 @@
           "risk_pct": 1.0,
           "reason": "short BTC 15m Down · Skeptikeren ja (ikke en kursbaseret handel) · Strategen ja 1% (ingen dårlig historik de seneste 6 t, 1 %)",
           "by": "strateg"
+        },
+        {
+          "ts": 1796676126,
+          "agent": "mellem",
+          "side": "short",
+          "decision": "godkendt",
+          "risk_pct": 1.0,
+          "reason": "short Suzy · Skeptikeren ja (bekræftet efter 62 s: signalet holder (tynd pulje $45k)) · Strategen ja 1% (ingen dårlig historik de seneste 6 t, 1 %)",
+          "by": "strateg"
         }
       ]
     },
@@ -3792,16 +3878,16 @@
           "type": "meme",
           "desc": "Memecoin: 5m-volumen 3x normalen, 5m +0,5-5 %, flere køb end salg; stop 7 %, mål 14 %, 90 min",
           "state": "test",
-          "n": 124,
+          "n": 125,
           "hit": 21,
           "pf": 0.26,
-          "sumR": -45.21,
+          "sumR": -45.76,
           "live": {
             "n": 0,
             "sumR": 0.0
           },
           "interest": 36.0,
-          "open": 8
+          "open": 7
         },
         {
           "id": "lab_meme_launch",
@@ -3828,11 +3914,19 @@
     },
     "skeptiker": {
       "today": {
-        "godkendt": 20,
+        "godkendt": 21,
         "udfordret": 6,
         "afvist": 0
       },
       "last": [
+        {
+          "ts": 1796676126,
+          "agent": "mellem",
+          "sym": "Suzy",
+          "side": "short",
+          "verdict": "godkendt",
+          "why": "bekræftet efter 62 s: signalet holder (tynd pulje $45k)"
+        },
         {
           "ts": 1796676064,
           "agent": "mellem",
@@ -3920,14 +4014,6 @@
           "side": "short",
           "verdict": "godkendt",
           "why": "data holder"
-        },
-        {
-          "ts": 1796669396,
-          "agent": "trend",
-          "sym": "mihao",
-          "side": "long",
-          "verdict": "godkendt",
-          "why": "data holder"
         }
       ],
       "waiting": [
@@ -3936,12 +4022,6 @@
           "ts": 1796676003,
           "px": 0.003289,
           "why": "5 min +3.3 %: hopper vi på toppen?"
-        },
-        {
-          "key": "mellem|Suzy|short",
-          "ts": 1796676064,
-          "px": 0.0003701,
-          "why": "tynd pulje $45k"
         }
       ],
       "post": [
@@ -4025,7 +4105,7 @@
     }
   },
   "prev": null,
-  "markets": 289,
+  "markets": 290,
   "candidates": [
     {
       "sym": "Suzy",
@@ -4039,15 +4119,15 @@
     ],
     [
       "for",
-      6
-    ],
-    [
-      "ustabil likviditet",
-      3
+      8
     ],
     [
       "likviditet",
-      1
+      2
+    ],
+    [
+      "ustabil likviditet",
+      2
     ]
   ]
 }
