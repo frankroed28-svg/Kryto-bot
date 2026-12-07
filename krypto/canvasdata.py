@@ -157,6 +157,15 @@ def trade_plan(p, arms, st=None):
             add(f"Trailing efter -{_g(round(sl, 1))} %: luk {_g(round(sl / 2, 1))} % over bunden", e * (1 - sl / 100))
             add("Luk, når kursen lukker over 20 EMA (nedtrend brudt)", None, "next")
             add(f"Luk senest efter 24 timer (om {max(0, 24 * 60 - held) / 60:.0f} t)")
+        elif sid == "alts":
+            sl = float(p.get("sl_used") or 4)
+            add("Købt (Store altcoins, Coinbase)", e, "done")
+            add(f"Stop -{_g(round(sl, 1))} % (2x ATR) = 1R", e * (1 - sl / 100), "done" if p.get("tp1_done") else "next")
+            add(f"Sælg halvdelen ved +{_g(round(sl, 1))} % (1R), stop til breakeven", e * (1 + sl / 100),
+                "done" if p.get("tp1_done") else "wait")
+            add(f"Trailing fra +{_g(round(0.6 * sl, 1))} %: højst 35 % af toppen gives tilbage",
+                p.get("stop_px") if p.get("trail_on") else e * (1 + 0.6 * sl / 100), "next" if p.get("trail_on") else "wait")
+            add(f"Sælg resten senest efter 72 timer (om {max(0, 72 * 60 - held) / 60:.0f} t)")
         elif str(sid).startswith("lab_"):
             sl = float(p.get("sl_used") or 1)
             tp = float(p.get("tp_pct") or 2 * sl)

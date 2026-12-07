@@ -27,7 +27,7 @@ from types import SimpleNamespace
 
 from . import config as C
 from . import engine as E
-from . import logger, majors, security, strateg, tuning
+from . import alts, logger, majors, security, strateg, tuning
 from .config import ROOT, DATA_DIR
 from .state import now
 
@@ -55,9 +55,9 @@ BT_FAIL_PF = 0.8                # PF under dette på mindst BT_MIN_N handler = u
 # Chefen afgør hvert forslag. De hårde regler er allerede tjekket inden.
 BANDS = [
     (35, "svagt", 15.0, ("trend", "dyk", "mellem", "dca", "grid", "funding", "sentiment")),
-    (50, "køligt", 30.0, ("trend", "dyk", "mellem", "dca", "grid", "ema", "funding", "sentiment")),
-    (65, "neutralt", 45.0, ("mellem", "dyk", "trend", "ema", "grid", "funding", "sentiment")),
-    (101, "stærkt", 60.0, ("mellem", "dyk", "trend", "ema", "funding", "sentiment")),
+    (50, "køligt", 30.0, ("trend", "dyk", "mellem", "dca", "grid", "ema", "alts", "funding", "sentiment")),
+    (65, "neutralt", 45.0, ("mellem", "dyk", "trend", "ema", "alts", "grid", "funding", "sentiment")),
+    (101, "stærkt", 60.0, ("mellem", "dyk", "trend", "ema", "alts", "funding", "sentiment")),
 ]
 
 STRATS = {
@@ -455,7 +455,8 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
                                      cap_left=0.0, samlet_mod=sys.modules[__name__], entries_ok=False)
             _so, sc, _su = strateg.tick(st, cfg, a, markets, 0.0, 0.0, sys.modules[__name__], False,
                                         {k: v["label"] for k, v in ALL.items()})
-            mc = mc + sc
+            _ao, ac, _au = alts.tick(st, a, total_equity(st), 0.0, 0.0, sys.modules[__name__], False, set())
+            mc = mc + sc + ac
             closes += [{"acct": NAME, "sym": c["sym"], "pnl": c["pnl"], "pct": c["pct"], "why": c["why"],
                         "strat": c["strat"]} for c in mc]
         return {"closes": closes, "opens": [], "rug": rug, "sizes": sizes, "cand": {}, "mfail": mfail,
@@ -609,6 +610,20 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
         log(st, "køb", sym=o["sym"], strat=o["strat"], size=round(o["size"], 2), why=str(o.get("why") or "")[:300])
         logger.event("SAMLET", f"KØB {o['sym']} ${o['size']:.2f} [{strateg.LABELS.get(o['strat'], o['strat'])}] | {o['why']}")
     for c in sc:
+        closes.append({"acct": NAME, "sym": c["sym"], "pnl": c["pnl"], "pct": c["pct"], "why": c["why"], "strat": c["strat"]})
+    # Store altcoins på Coinbase (PEPE, DOGE, XRP, SUI ...)
+    a_budget = 0.0
+    if "alts" in allowed:
+        a_budget = eq * cap_pct / 100 * max(0.25, min(1.0, w.get("alts", 0.0) * len(w) / 2)) - invested(a, "alts")
+        a_budget = max(0.0, min(a_budget, cap_left - _used - _su))
+    trending = {c.get("sym") for c in (((st.get("forum") or {}).get("chef") or {}).get("coins") or [])}
+    ao, ac, _au = alts.tick(st, a, eq, a_budget, size_mult(st, "alts", bt)[0] * tuning.get(st, "alts", "size"),
+                            me, True, trending)
+    for o in ao:
+        opens.append({"acct": NAME, "sym": o["sym"], "size": o["size"], "side": "long", "strat": o["strat"]})
+        log(st, "køb", sym=o["sym"], strat=o["strat"], size=round(o["size"], 2), why=str(o.get("why") or "")[:300])
+        logger.event("SAMLET", f"KØB {o['sym']} ${o['size']:.2f} [Store altcoins] | {o['why']}")
+    for c in ac:
         closes.append({"acct": NAME, "sym": c["sym"], "pnl": c["pnl"], "pct": c["pct"], "why": c["why"], "strat": c["strat"]})
     tuning.review(st, {k: v["label"] for k, v in ALL.items()}, _load_trades,
                   lambda sid: ALL.get(sid, {}).get("sl_pct"),
