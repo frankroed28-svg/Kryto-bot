@@ -18,18 +18,24 @@ sys.path.insert(0, str(ROOT))
 from krypto.v1 import hl, rules as R  # noqa: E402
 
 LONG_FUND_APR = 10.0
+# Kun til information (påvirker ikke porten): robuste standard-varianter, ikke optimeret
+VARIANTS = {
+    "stop3.5": {"stop_atr": 3.5},
+    "langsom": {"pairs": ((16, 64), (32, 128), (64, 256)), "min_bars": 400},
+    "langsom_stop3.5": {"pairs": ((16, 64), (32, 128), (64, 256)), "min_bars": 400, "stop_atr": 3.5},
+}
 
 
-def bt_trend(rows):
+def bt_trend(rows, pairs=R.PAIRS, stop_atr=R.STOP_ATR, min_bars=R.MIN_BARS):
     """Samme regler som live, men med EMA og ATR regnet én gang (live bruger 600 lys, så starten er glemt)."""
     c = [r[4] for r in rows]
-    emas = [(R.ema(c, f), R.ema(c, sl)) for f, sl in R.PAIRS]
-    score = [sum((1 if a[i] > b[i] else -1 if a[i] < b[i] else 0) for a, b in emas) / len(R.PAIRS) for i in range(len(c))]
+    emas = [(R.ema(c, f), R.ema(c, sl)) for f, sl in pairs]
+    score = [sum((1 if a[i] > b[i] else -1 if a[i] < b[i] else 0) for a, b in emas) / len(pairs) for i in range(len(c))]
     tr = [0.0] + [max(rows[i][2] - rows[i][1], abs(rows[i][2] - c[i - 1]), abs(rows[i][1] - c[i - 1])) for i in range(1, len(rows))]
     atr = [sum(tr[max(1, i - R.ATR_N + 1):i + 1]) / max(1, min(R.ATR_N, i)) for i in range(len(rows))]
     out = []
     pos = None
-    for i in range(R.MIN_BARS, len(rows)):
+    for i in range(min_bars, len(rows)):
         bar = rows[i]
         if pos:
             lo, hi, op = bar[1], bar[2], bar[3]
@@ -41,7 +47,7 @@ def bt_trend(rows):
             else:
                 if (pos["side"] == "long" and c[i] > pos["best"]) or (pos["side"] == "short" and c[i] < pos["best"]):
                     pos["best"] = c[i]
-                ns = R.chandelier(pos["best"], atr[i], pos["side"])
+                ns = pos["best"] - stop_atr * atr[i] if pos["side"] == "long" else pos["best"] + stop_atr * atr[i]
                 pos["stop"] = max(pos["stop"], ns) if pos["side"] == "long" else min(pos["stop"], ns)
                 if (pos["side"] == "long" and score[i] < 0) or (pos["side"] == "short" and score[i] > 0):
                     fill, why = c[i], "signal"
@@ -57,7 +63,7 @@ def bt_trend(rows):
                 continue
         if not pos and abs(score[i]) >= 1 and atr[i] > 0:
             sig = "long" if score[i] > 0 else "short"
-            stop = R.chandelier(c[i], atr[i], sig)
+            stop = c[i] - stop_atr * atr[i] if sig == "long" else c[i] + stop_atr * atr[i]
             pos = {"side": sig, "entry": c[i], "stop": stop, "best": c[i], "t": bar[0],
                    "stop_pct": abs(c[i] - stop) / c[i] * 100}
     return out
@@ -103,6 +109,7 @@ def bt_carry(fund):
 def main():
     res = {"ts": time.time(), "trend": {}, "carry": {}, "coins": {}}
     all_trend, all_carry = [], []
+    var_tr = {}
     end = int(time.time() * 1000)
     for coin in R.COINS:
         try:
@@ -113,8 +120,10 @@ def main():
             continue
         tr = bt_trend(rows)
         all_trend += tr
+        for vk, kw in VARIANTS.items():
+            var_tr.setdefault(vk, []).extend(bt_trend(rows, **kw))
         res["coins"][coin] = {"bars": len(rows), **summarize(tr, R.RISK_PCT)}
-        time.sleep(0.5)
+        time.sleep(2.0)
         try:
             f = hl.funding_history(coin, end - 365 * 86400 * 1000, end)
             cr = bt_carry(f)
@@ -122,11 +131,12 @@ def main():
             res["coins"][coin]["carry"] = {"hours": len(f), "n": len(cr), "pct": round(sum(x["pct"] for x in cr), 2)}
         except Exception as exc:  # noqa
             res["coins"][coin]["carry"] = {"error": str(exc)[:100]}
-        time.sleep(1.0)
+        time.sleep(3.0)
         print(coin, res["coins"][coin], flush=True)
     res["trend"] = summarize(all_trend, R.RISK_PCT)
     res["trend"]["long"] = summarize([x for x in all_trend if x["side"] == "long"], R.RISK_PCT)
     res["trend"]["short"] = summarize([x for x in all_trend if x["side"] == "short"], R.RISK_PCT)
+    res["variants"] = {k: summarize(v, R.RISK_PCT) for k, v in var_tr.items()}
     res["carry"] = summarize(all_carry, R.CARRY_POS_PCT / 100)   # r er her % afkast af positionen
     out = ROOT / "backtest" / "v1.json"
     out.parent.mkdir(exist_ok=True)
