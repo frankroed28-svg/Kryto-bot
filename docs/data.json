@@ -1,20 +1,20 @@
 {
   "mode": "samlet",
-  "updated": "8. dec. 2026 kl. 08:05 (Europe/Copenhagen)",
-  "updatedTs": 1796713506.379622,
-  "lastTick": "8. dec. 2026 kl. 08:05 (Europe/Copenhagen)",
-  "lastTickTs": 1796713505.7874594,
-  "lastTickShort": "8/12 08:05",
+  "updated": "8. dec. 2026 kl. 08:06 (Europe/Copenhagen)",
+  "updatedTs": 1796713615.1226015,
+  "lastTick": "8. dec. 2026 kl. 08:06 (Europe/Copenhagen)",
+  "lastTickTs": 1796713567.4910297,
+  "lastTickShort": "8/12 08:06",
   "running": true,
   "paused": false,
   "pauseReason": "runde 6",
   "start": 1000.0,
   "samlet": {
-    "equity": 1000.85,
+    "equity": 999.39,
     "start": 1000.0,
-    "pnlPct": 0.09,
-    "pnlUsd": 0.85,
-    "cash": 859.06,
+    "pnlPct": -0.06,
+    "pnlUsd": -0.61,
+    "cash": 879.58,
     "pm": {
       "n": 0,
       "wins": 0,
@@ -252,15 +252,15 @@
       "open": 0,
       "invested": 0
     },
-    "realized": 0.0,
-    "fees": 0.22,
-    "slip": 0.16,
+    "realized": -0.42,
+    "fees": 0.33,
+    "slip": 0.26,
     "wins": 0,
-    "losses": 0,
-    "band": "køligt",
-    "capPct": 30.0,
-    "investedPct": 14.1,
-    "score": 49.2,
+    "losses": 1,
+    "band": "neutralt",
+    "capPct": 45.0,
+    "investedPct": 12.0,
+    "score": 50.2,
     "strategies": [
       {
         "id": "mellem",
@@ -269,7 +269,7 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.07,
+        "weight": 0.081,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,46 på 45 handler - underkendt, 10 % størrelse",
@@ -304,7 +304,7 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.075,
+        "weight": 0.088,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,54 på 53 handler - underkendt, 10 % størrelse",
@@ -337,14 +337,19 @@
         "label": "Trend-følger",
         "desc": "Længere hold i klare trends, få handler",
         "stats": {
-          "n": 0
+          "n": 1,
+          "winRate": 0.0,
+          "avgWinR": 0.0,
+          "avgLossR": -0.29,
+          "pf": 0.0,
+          "sumR": -0.29
         },
-        "weight": 0.07,
+        "weight": 0.071,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,46 på 101 handler - underkendt, 10 % størrelse",
         "sizeMult": 0.1,
-        "open": 1,
+        "open": 0,
         "backtest": {
           "n": 101,
           "winRate": 28.7,
@@ -374,7 +379,7 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.07,
+        "weight": 0.081,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,37 på 86 handler - underkendt, 10 % størrelse",
@@ -409,8 +414,8 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.134,
-        "active": true,
+        "weight": 0.0,
+        "active": false,
         "approved": false,
         "approvedWhy": "backtest PF 0,96 på 20 handler - 25 % størrelse",
         "sizeMult": 0.25,
@@ -444,7 +449,7 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.092,
+        "weight": 0.108,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,66 på 109 handler - ejeren tror på BTC: 60 % størrelse",
@@ -479,7 +484,7 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.07,
+        "weight": 0.081,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,38 på 8 handler - ejeren tror på BTC: 75 % størrelse",
@@ -514,7 +519,7 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.14,
+        "weight": 0.163,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,00 på 0 handler - 25 % størrelse",
@@ -542,7 +547,7 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.14,
+        "weight": 0.163,
         "active": true,
         "approved": false,
         "approvedWhy": "ingen backtest endnu - 25 % størrelse",
@@ -565,7 +570,7 @@
         "stats": {
           "n": 0
         },
-        "weight": 0.14,
+        "weight": 0.163,
         "active": true,
         "approved": false,
         "approvedWhy": "ingen backtest endnu - 25 % størrelse",
@@ -584,9 +589,18 @@
     ],
     "halted": false,
     "peak": 1001.02,
-    "ddPct": 0.02,
+    "ddPct": 0.16,
     "ddStop": 10.0,
     "log": [
+      {
+        "ts": 1796713564,
+        "kind": "luk",
+        "sym": "SATINU",
+        "strat": "trend",
+        "pct": -2.0,
+        "r": -0.29,
+        "why": "trailing-stop fra top (top +6.9%, solgt -0.5%)"
+      },
       {
         "ts": 1796712762,
         "kind": "køb",
@@ -671,13 +685,13 @@
       "symbol": "BTC",
       "chain": "cex",
       "size": 120.0,
-      "pnlPct": -0.0,
-      "r": -0.02,
-      "heldMin": 20,
+      "pnlPct": -0.1,
+      "r": -0.06,
+      "heldMin": 21,
       "tp1": false,
       "trailing": false,
       "entry": 47648.522354999994,
-      "last": 47641.26,
+      "last": 47621.17,
       "stop": 0,
       "slPct": 1.0,
       "url": "https://www.coinbase.com/advanced-trade/spot/BTC-USD",
@@ -706,72 +720,26 @@
       ],
       "side": "long",
       "maxPct": -0.0
-    },
+    }
+  ],
+  "trades": [
     {
+      "time": "8/12 08:06",
+      "ts": 1796713564.3571262,
       "acctId": "samlet",
       "strat": "trend",
       "stratLabel": "Trend-følger",
       "symbol": "SATINU",
-      "chain": "solana",
+      "pnlPct": -2.0,
+      "pnlUsd": -0.42,
+      "r": -0.29,
       "size": 20.94,
-      "pnlPct": 5.3,
-      "r": 0.75,
-      "heldMin": 12,
-      "tp1": false,
-      "trailing": true,
-      "entry": 0.0015020984212581409,
-      "last": 0.001581,
-      "stop": 0.0015665171941863687,
-      "slPct": 7.0,
-      "url": "https://dexscreener.com/solana/eqpdoxhyagtupspyuxngxwyignkh1zifcvqcdjvqjh9k",
-      "reason": "[Trend-følger] LONG klar trend 1t +2.9% 24t +177%, 5m +0.6% | humør køligt 49 (loft 30%) | stop 7% = 1R, mål 14% = 2R | risiko 1% → $21 (strategi-budget) · backtest PF 0,46 på 101 handler - underkendt, 10 % størrelse | omkostning ~2.3% | long | uden rug-tjek",
-      "plan": [
-        {
-          "t": "Købt",
-          "px": 0.0015020984212581409,
-          "state": "done"
-        },
-        {
-          "t": "Stop -7 % = 1R",
-          "px": 0.0015665171941863687,
-          "state": "done"
-        },
-        {
-          "t": "Trailing fra +4,2 %: stop følger toppen, højst 35 % af gevinsten gives tilbage",
-          "px": 0.0015651865549509828,
-          "state": "done"
-        },
-        {
-          "t": "Sælg halvdelen ved +7 % (1R), stop til breakeven",
-          "px": 0.0016072453107462109,
-          "state": "wait"
-        },
-        {
-          "t": "Resten løber med trailing-stoppet; alt sælges ved +100 %",
-          "px": 0.0030041968425162818,
-          "state": "wait"
-        },
-        {
-          "t": "Tids-exit: ikke +2 % inden 120 min (om 108 min)",
-          "px": null,
-          "state": "wait"
-        },
-        {
-          "t": "Tids-stop efter 5 t",
-          "px": null,
-          "state": "wait"
-        },
-        {
-          "t": "Nødexit, hvis puljens likviditet styrtdykker (rug-vagt)",
-          "px": null,
-          "state": "wait"
-        }
-      ],
-      "side": "long",
-      "maxPct": 6.9
+      "heldMin": 13,
+      "exit": "trailing-stop fra top (top +6.9%, solgt -0.5%)",
+      "entry": "[Trend-følger] LONG klar trend 1t +2.9% 24t +177%, 5m +0.6% | humør køligt 49 (loft 30%) | stop 7% = 1R, mål 14% = 2R | risiko 1% → $21 (strategi-budget) · backtest PF 0,46 på 101 handler - underkendt, 10 % størrelse | omkostning ~2.3% | long | uden rug-tjek",
+      "url": "https://dexscreener.com/solana/eqpdoxhyagtupspyuxngxwyignkh1zifcvqcdjvqjh9k"
     }
   ],
-  "trades": [],
   "curve": {
     "t": [
       "06:41",
@@ -855,7 +823,8 @@
       "08:01",
       "08:03",
       "08:04",
-      "08:05"
+      "08:05",
+      "08:06"
     ],
     "values": [
       1000.0,
@@ -939,15 +908,16 @@
       1000.59,
       1001.03,
       1001.08,
-      1000.85
+      1000.85,
+      999.39
     ]
   },
   "regime": {
-    "score": 49.2,
+    "score": 50.2,
     "label": "neutral",
     "sol": -3.51,
     "eth": -2.83,
-    "text": "neutral 49/100 · SOL -3.5% ETH -2.8% (24t) · bredde 51% grønne (1t) · 86 aktive"
+    "text": "neutral 50/100 · SOL -3.5% ETH -2.8% (24t) · bredde 52% grønne (1t) · 83 aktive"
   },
   "round": {
     "n": 6,
@@ -971,8 +941,6 @@
     }
   ],
   "tail": [
-    "[12-08 07:52:41] [SAMLET  ] KØB SATINU $20.94 [Trend-følger] | [Trend-følger] LONG klar trend 1t +2.9% 24t +177%, 5m +0.6% | humør køligt 49 (loft 30%) | stop 7% = 1R, mål 14% = 2R | risiko 1% → $21 (strategi-budget) · backtest PF 0,46 på 101 handler - underkendt, 10 % størrelse | omkostning ~2.3% | long | uden rug-tjek",
-    "[12-08 07:52:44] [TICK    ] #70 289 markeder, 1 kandidater, humør køligt 49 (loft 30.0%, investeret 12.0%) | samlet=$1000 (11s)",
     "[12-08 07:53:45] [TICK    ] #71 290 markeder, 1 kandidater, humør køligt 50 (loft 30.0%, investeret 14.1%) | samlet=$1000 (12s)",
     "[12-08 07:54:48] [TICK    ] #72 300 markeder, 0 kandidater, humør neutralt 53 (loft 45.0%, investeret 14.1%) | samlet=$1000 (12s)",
     "[12-08 07:55:47] [TICK    ] #73 306 markeder, 1 kandidater, humør neutralt 53 (loft 45.0%, investeret 14.1%) | samlet=$1000 (11s)",
@@ -984,15 +952,17 @@
     "[12-08 08:01:57] [TICK    ] #79 290 markeder, 0 kandidater, humør køligt 49 (loft 30.0%, investeret 14.1%) | samlet=$1001 (10s)",
     "[12-08 08:03:04] [TICK    ] #80 300 markeder, 0 kandidater, humør køligt 50 (loft 30.0%, investeret 14.1%) | samlet=$1001 (14s)",
     "[12-08 08:04:03] [TICK    ] #81 301 markeder, 0 kandidater, humør køligt 48 (loft 30.0%, investeret 14.1%) | samlet=$1001 (12s)",
-    "[12-08 08:05:05] [TICK    ] #82 302 markeder, 0 kandidater, humør køligt 49 (loft 30.0%, investeret 14.1%) | samlet=$1001 (12s)"
+    "[12-08 08:05:05] [TICK    ] #82 302 markeder, 0 kandidater, humør køligt 49 (loft 30.0%, investeret 14.1%) | samlet=$1001 (12s)",
+    "[12-08 08:06:04] [SAMLET  ] LUK SATINU [Trend-følger] -2.0% = -0.29R ($-0.42) | trailing-stop fra top (top +6.9%, solgt -0.5%)",
+    "[12-08 08:06:07] [TICK    ] #83 288 markeder, 0 kandidater, humør neutralt 50 (loft 45.0%, investeret 12.0%) | samlet=$999 (13s)"
   ],
   "agents": {
     "scanner": {
-      "markets": 302,
-      "new": 71,
+      "markets": 288,
+      "new": 55,
       "errors": 0,
       "sources": {
-        "newpool": 115,
+        "newpool": 114,
         "trending": 97,
         "search": 55,
         "pumpfun": 43,
@@ -1004,17 +974,16 @@
       }
     },
     "regime": {
-      "band": "køligt",
-      "score": 49.2,
-      "cap": 30.0,
+      "band": "neutralt",
+      "score": 50.2,
+      "cap": 45.0,
       "allowed": [
-        "trend",
-        "dyk",
         "mellem",
-        "dca",
-        "grid",
+        "dyk",
+        "trend",
         "ema",
         "alts",
+        "grid",
         "funding",
         "sentiment",
         "hive"
@@ -1026,16 +995,16 @@
     "signal": {
       "candidates": 0,
       "funnel": {
-        "set": 295,
+        "set": 281,
         "likviditet": 165,
-        "stabil": 159,
-        "signal": 10,
+        "stabil": 158,
+        "signal": 13,
         "filtre": 0
       },
       "fails": [
         [
           "likviditet under $40k",
-          130
+          116
         ],
         [
           "for",
@@ -1043,11 +1012,11 @@
         ],
         [
           "likviditet",
-          6
+          7
         ],
         [
           "ustabil likviditet",
-          6
+          7
         ]
       ],
       "list": []
@@ -1060,15 +1029,26 @@
     "sizer": null,
     "executor": {
       "opens": [],
-      "closes": []
+      "closes": [
+        {
+          "acct": "samlet",
+          "sym": "SATINU",
+          "pnl": -0.42,
+          "pct": -2.0,
+          "why": "trailing-stop fra top (top +6.9%, solgt -0.5%)",
+          "side": "long",
+          "r": -0.29,
+          "strat": "trend"
+        }
+      ]
     },
     "majors": {
       "coins": {
         "BTC": {
-          "px": 47641.26,
-          "rsi": 63.0,
+          "px": 47621.17,
+          "rsi": 62.0,
           "range24": 5.7,
-          "drop": 2.2,
+          "drop": 2.3,
           "grid": true,
           "dca": false,
           "emaUp": true,
@@ -1077,10 +1057,10 @@
           "funding": 11.0
         },
         "ETH": {
-          "px": 1451.05,
-          "rsi": 59.0,
+          "px": 1449.91,
+          "rsi": 57.0,
           "range24": 6.5,
-          "drop": 4.4,
+          "drop": 4.5,
           "grid": true,
           "dca": false,
           "emaUp": false,
@@ -1089,8 +1069,8 @@
           "funding": 11.0
         },
         "SOL": {
-          "px": 59.82,
-          "rsi": 56.0,
+          "px": 59.77,
+          "rsi": 55.0,
           "range24": 7.1,
           "drop": 5.0,
           "grid": true,
@@ -1098,7 +1078,7 @@
           "emaUp": false,
           "emaCross": false,
           "short": false,
-          "funding": 4.3
+          "funding": 4.4
         }
       },
       "fng": [
@@ -1106,58 +1086,67 @@
         6
       ],
       "allowed": [
-        "dca",
-        "grid",
         "ema",
         "alts",
+        "grid",
         "funding",
         "sentiment",
         "hive"
       ],
-      "ts": 1796713503
+      "ts": 1796713565
     },
     "pm": [
       {
-        "m": "ETH 15m",
-        "pUp": 0.432,
-        "raw": 0.432,
-        "askUp": 0.37,
-        "askDown": 0.66,
-        "min": 9
+        "m": "BTC 15m",
+        "pUp": 0.617,
+        "raw": 0.617,
+        "askUp": 0.72,
+        "askDown": null,
+        "min": 8
       },
       {
-        "m": "BTC 15m",
-        "pUp": 0.599,
-        "raw": 0.599,
-        "askUp": 0.69,
-        "askDown": null,
-        "min": 9
+        "m": "ETH 15m",
+        "pUp": 0.404,
+        "raw": 0.404,
+        "askUp": null,
+        "askDown": 0.75,
+        "min": 8
       },
       {
         "m": "SOL 15m",
-        "pUp": 0.566,
-        "raw": 0.566,
-        "askUp": 0.35,
-        "askDown": 0.69,
-        "min": 9
+        "pUp": 0.456,
+        "raw": 0.456,
+        "askUp": null,
+        "askDown": 0.79,
+        "min": 8
       },
       {
         "m": "XRP 15m",
-        "pUp": 0.59,
-        "raw": 0.59,
-        "askUp": 0.62,
+        "pUp": 0.598,
+        "raw": 0.598,
+        "askUp": 0.47,
         "askDown": null,
-        "min": 9
+        "min": 8
       }
     ],
     "risk": {
       "dd": null,
-      "invested": 14.1,
-      "cap": 30.0
+      "invested": 12.0,
+      "cap": 45.0
     },
-    "tickS": 12.0
+    "tickS": 13.4
   },
   "feed": [
+    {
+      "t": "08:06",
+      "agent": "TICK",
+      "text": "#83 288 markeder, 0 kandidater, humør neutralt 50 (loft 45.0%, investeret 12.0%) | samlet=$999 (13s)"
+    },
+    {
+      "t": "08:06",
+      "agent": "SAMLET",
+      "text": "LUK SATINU [Trend-følger] -2.0% = -0.29R ($-0.42) | trailing-stop fra top (top +6.9%, solgt -0.5%)"
+    },
     {
       "t": "08:05",
       "agent": "TICK",
@@ -1297,20 +1286,31 @@
       "t": "07:38",
       "agent": "TICK",
       "text": "#56 272 markeder, 0 kandidater, humør neutralt 56 (loft 45.0%, investeret 0.0%) | samlet=$1000 (12s)"
-    },
-    {
-      "t": "07:37",
-      "agent": "TICK",
-      "text": "#55 289 markeder, 0 kandidater, humør neutralt 57 (loft 45.0%, investeret 0.0%) | samlet=$1000 (12s)"
-    },
-    {
-      "t": "07:36",
-      "agent": "TICK",
-      "text": "#54 280 markeder, 0 kandidater, humør neutralt 56 (loft 45.0%, investeret 0.0%) | samlet=$1000 (13s)"
     }
   ],
   "forum": {
     "posts": [
+      {
+        "t": "08:06",
+        "agent": "regime",
+        "name": "🌡️ Markedshumør",
+        "text": "Markedet skifter fra køligt til neutralt (50). Tilladt nu: Mellem-pool-trend, Dyk i optrend, Trend-følger, EMA/RSI-trend, Store altcoins, Grid trading, Funding-arbitrage, Sentiment, The Hive.",
+        "kind": "info"
+      },
+      {
+        "t": "08:06",
+        "agent": "trend",
+        "name": "📈 Trend-følger",
+        "text": "Stoppet ud på SATINU (-0.29R). Lærdom: for tidligt ind, eller markedet vendte.",
+        "kind": "erfaring"
+      },
+      {
+        "t": "08:06",
+        "agent": "obduktion",
+        "name": "🔬 Obduktionen",
+        "text": "SATINU (Trend-følger) -0.29R. Forkert antagelse: at signalet holdt - markedet vendte (ingen enkelt fejl i dataene). Stop det næste gang: ingen regel - intet mønster i dataene.",
+        "kind": "obduktion"
+      },
       {
         "t": "08:01",
         "agent": "regime",
@@ -1692,6 +1692,28 @@
       "waiting": [],
       "post": [
         {
+          "ts": 1796713564,
+          "sym": "SATINU",
+          "agent": "trend",
+          "label": "Trend-følger",
+          "side": "long",
+          "r": -0.29,
+          "pct": -2.0,
+          "held_min": 13,
+          "peak": 6.85,
+          "exit": "trailing-stop fra top (top +6.9%, solgt -0.5%)",
+          "entry": {
+            "px": 0.001495,
+            "m5": 0.64,
+            "h1": 2.88,
+            "h24": 177.0,
+            "vr": 0.5916119575276448,
+            "liq": 87209.93
+          },
+          "failed": "at signalet holdt - markedet vendte (ingen enkelt fejl i dataene)",
+          "block": "ingen regel - intet mønster i dataene"
+        },
+        {
           "ts": 1796682172,
           "sym": "BTC",
           "agent": "ema",
@@ -1809,12 +1831,12 @@
       }
     ]
   },
-  "markets": 302,
+  "markets": 288,
   "candidates": [],
   "marketFails": [
     [
       "likviditet under $40k",
-      130
+      116
     ],
     [
       "for",
@@ -1822,11 +1844,11 @@
     ],
     [
       "likviditet",
-      6
+      7
     ],
     [
       "ustabil likviditet",
-      6
+      7
     ]
   ]
 }
