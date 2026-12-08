@@ -9,10 +9,15 @@ _s.headers.update({"User-Agent": "krypto-papirbot/1.0", "Content-Type": "applica
 IV_MS = {"15m": 900_000, "1h": 3_600_000, "4h": 14_400_000, "1d": 86_400_000}
 
 
-def post(body, timeout=10):
-    r = _s.post(INFO, json=body, timeout=timeout)
-    r.raise_for_status()
-    return r.json()
+def post(body, timeout=10, tries=4):
+    """POST til Hyperliquid; ved 429 (for mange kald) ventes 2, 4, 8 sekunder og prøves igen."""
+    for i in range(tries):
+        r = _s.post(INFO, json=body, timeout=timeout)
+        if r.status_code == 429 and i < tries - 1:
+            time.sleep(2 ** (i + 1))
+            continue
+        r.raise_for_status()
+        return r.json()
 
 
 def candles(coin, interval="4h", n=300, end_ms=None, start_ms=None):
@@ -52,6 +57,7 @@ def funding_history(coin, start_ms, end_ms=None):
             break
         out += [(x["time"] // 1000, float(x["fundingRate"])) for x in d]
         nxt = d[-1]["time"] + 1
+        time.sleep(0.4)
         if nxt <= cur or len(d) < 500:
             break
         cur = nxt
