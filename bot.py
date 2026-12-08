@@ -628,8 +628,14 @@ def check():
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "help"
     if cmd == "tick":
-        with state.lock():
-            tick()
+        try:
+            with state.lock():
+                tick()
+        except Exception:
+            import traceback
+            tb = traceback.format_exc()
+            logger.event("FEJL", "tick fejlede: " + tb.replace("\n", " | ")[-1500:])
+            raise
         print(status_text())
         if os.environ.get("KRYPTO_NO_PNG") == "1":
             print("dashboard skipped: KRYPTO_NO_PNG=1")
