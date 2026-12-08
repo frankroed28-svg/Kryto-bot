@@ -134,7 +134,9 @@ def start_v1(st):
     st["mode"] = "v1"
     st["v1"] = v1.new_box(n_old + 1)
     st["round"] = {"n": n_old + 1, "start": now(), "end": None, "status": "running", "mode": "v1"}
-    st["control"] = {"paused": False, "reason": f"runde {n_old + 1}: Kryptobot v1"}
+    # "since" og resetGen skal være nyere end main's, ellers overskriver merge_control sessionens state
+    st["control"] = {"paused": False, "since": now(), "reason": f"runde {n_old + 1}: Kryptobot v1"}
+    st["resetGen"] = st["control"]["since"]
     v1.say(st, "Risiko", f"Runde {n_old + 1} starter med Kryptobot v1: ${v1.START:,.0f} papirpenge, Trend og Carry på Hyperliquid.", "start")
 
 
@@ -560,7 +562,8 @@ def start_trading():
                 st["v1"] = v1.new_box(n_old + 1)
                 st["round"] = {"n": n_old + 1, "start": now(), "end": None, "status": "running", "mode": "v1"}
                 v1.say(st, "Risiko", f"Runde {n_old + 1} starter: ${v1.START:,.0f} papirpenge.", "start")
-            st["control"] = {"paused": False, "reason": f"runde {st['round']['n']}: Kryptobot v1"}
+            st["control"] = {"paused": False, "since": now(), "reason": f"runde {st['round']['n']}: Kryptobot v1"}
+            st["resetGen"] = st["control"]["since"]
             state.save(st)
             logger.event("CONTROL", f"START: runde {st['round']['n']} (Kryptobot v1)")
             return
