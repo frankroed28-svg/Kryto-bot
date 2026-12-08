@@ -523,6 +523,9 @@ def _pad_tiles(tiles, positions):
 
 def snapshot(cfg):
     st = load(cfg)
+    if st.get("mode") == "v1":
+        from .v1 import view as v1view
+        return v1view.snapshot(cfg, st)
     if st.get("mode") == "samlet":
         return snapshot_samlet(cfg, st)
     if getattr(cfg, "mode", "") == "samlet" and (st.get("round") or {}).get("status") == "finished":

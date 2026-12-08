@@ -18,7 +18,7 @@ from . import hl, rules as R
 
 ROOT = Path(__file__).resolve().parents[2]
 GATE_FILE = ROOT / "backtest" / "v1.json"
-START = 1000.0
+START = 500.0                       # ejeren 8/12: startpuljen er $500
 BAR = 14400
 REVIEW_EVERY = 6 * 3600
 LABEL = {"trend": "Trend", "carry": "Carry"}
@@ -60,13 +60,20 @@ def gate():
         return {}
 
 
-def base_size(strat):
+def base_size(strat, st=None):
+    """Fuld størrelse når backtesten er bestået - eller når 30+ live-handler har PF >= 1,3 (bevist live)."""
     g = (gate().get(strat) or {})
-    return 1.0 if g.get("pass") else 0.25
+    if g.get("pass"):
+        return 1.0
+    if st is not None:
+        rs = (((st.get("v1") or {}).get("results") or {}).get(strat) or [])[-30:]
+        if len(rs) >= 30 and R.pf(rs) >= 1.3:
+            return 1.0
+    return 0.25
 
 
 def size_mult(st, strat):
-    return base_size(strat) * float(box(st)["size"].get(strat, 1.0))
+    return base_size(strat, st) * float(box(st)["size"].get(strat, 1.0))
 
 
 # ---------------------------------------------------------------- konto
@@ -265,9 +272,11 @@ def trend_bars(st, ctx, eq, entries_ok, marks):
         gross, net = exposure(st, marks)
         room_g = eq * R.MAX_GROSS_PCT / 100 - gross
         room_n = eq * R.MAX_NET_PCT / 100 - (net if sig == "long" else -net)
+        want = notional
         notional = min(notional, room_g, room_n, b["cash"] * 0.98)
-        if notional < 20:
-            say(st, "Risiko", f"Ingen plads til {sig} {coin}: lofterne er nået.", "risiko")
+        if notional < 5:
+            say(st, "Risiko", f"Ingen plads til {sig} {coin}: " + ("lofterne er nået." if want >= 5 else
+                f"positionen ville kun blive {want:.2f} $."), "risiko")
             continue
         stop = R.chandelier(px, a, sig)
         risk_usd = notional * abs(px - stop) / px
@@ -328,7 +337,7 @@ def carry(st, ctx, eq, entries_ok):
             cands.append((R.apr(a), coin, c))
     for a_apr, coin, c in sorted(cands, reverse=True)[:R.CARRY_MAX - len(mine)]:
         notional = min(eq * R.CARRY_POS_PCT / 100 * mult, b["cash"] * 0.98)
-        if notional < 20:
+        if notional < 5:
             break
         cost = notional * 2 * (R.PERP_COST + R.SPOT_COST) / 100
         days_be = cost / (notional * a_apr / 100 / 365)

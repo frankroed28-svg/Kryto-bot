@@ -20,9 +20,8 @@ from krypto.v1 import hl, rules as R  # noqa: E402
 LONG_FUND_APR = 10.0
 # Kun til information (påvirker ikke porten): robuste standard-varianter, ikke optimeret
 VARIANTS = {
-    "stop3.5": {"stop_atr": 3.5},
-    "langsom": {"pairs": ((16, 64), (32, 128), (64, 256)), "min_bars": 400},
-    "langsom_stop3.5": {"pairs": ((16, 64), (32, 128), (64, 256)), "min_bars": 400, "stop_atr": 3.5},
+    "hurtig_stop2.5 (v1-udkast)": {"pairs": ((8, 32), (16, 64), (32, 128)), "min_bars": 200, "stop_atr": 2.5},
+    "langsom_stop2.5": {"stop_atr": 2.5},
 }
 
 
