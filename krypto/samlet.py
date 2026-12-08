@@ -584,10 +584,16 @@ def tick(st, cfg, markets, rg, lh, winding, paused):
                   f"risiko {risk:g}% → ${size:.0f} ({bind}){'' if ok_bt else ' · ' + bt_why} | "
                   f"omkostning ~{cost:.1f}%{' inkl. lånegebyr' if side == 'short' else ''} | "
                   f"{'papir-short' if side == 'short' else 'long'} | uden rug-tjek")
+        from . import flip
+        orig_side = side
+        if flip.applies(sid):
+            side = flip.side(side)
+            reason = f"{flip.TAG} (signalet sagde {orig_side}, vi går {side}) " + reason
         pos = E.open_pos(a, m, size, arm, cfg, reason, {"strat": sid, "regime": score}, side=side)
         if not pos:
             continue
         pos["feat"] = feat
+        pos["orig_side"] = orig_side
         cap_left -= size
         fun["købt"] = fun.get("købt", 0) + 1
         sizes.append({"sym": m["symbol"], "ok": True, "note": f"${size:.0f} ({bind})", "acct": NAME,
