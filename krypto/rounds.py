@@ -133,7 +133,7 @@ def begin_round(st, cfg, keep_learning):
     if getattr(cfg, "mode", "") == "samlet":
         # Den samlede bot. Ejeren kalder den runde 3 (runde 2 blev aldrig kørt).
         from . import samlet
-        n = n if restart else max(n, int(getattr(cfg, "next_round", 0) or 0))
+        n = n if restart else max(int(prev.get("n") or 0) + 1, int(getattr(cfg, "next_round", 0) or 0))
         st["mode"] = "samlet"
         st["accounts"] = samlet.new_accounts(cfg)
         sb = samlet.box(st)
@@ -145,7 +145,7 @@ def begin_round(st, cfg, keep_learning):
             st.pop(key, None)
         board = [{"ts": start, "acct": "samlet", "text":
                   f"RUNDE {n} STARTER på $1.000. Ingen erfaring fra tidligere runder bruges. "
-                  "Alle må foreslå. Chefen og Strategen stemmer. Uenighed afgør Dommeren. "
+                  "Alle må foreslå. Skeptikeren og Strategen godkender. "
                   "Standard 1 % risiko, større kun ved enighed. Stop, mål, ingen tynde puljer."}]
     else:
         st["accounts"] = {name: new_account(name, cfg) for name in _account_names(cfg)}
