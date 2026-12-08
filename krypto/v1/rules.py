@@ -2,10 +2,12 @@
 import math
 
 COINS = ("BTC", "ETH", "SOL", "XRP", "DOGE", "ADA", "AVAX", "LINK", "LTC", "BCH", "DOT", "SUI")
-PAIRS = ((8, 32), (16, 64), (32, 128))      # EMA-par på 4t-lys: ca. 1-5, 3-11 og 5-21 døgn
-MIN_BARS = 200
+# Backtest 8/12 (2,2 år, 12 mønter): de langsomme par + stop 3,5 x ATR gav PF 1,28 og plus i begge halvdele;
+# de hurtige par (8/32, 16/64, 32/128) med stop 2,5 x ATR gav PF 1,07 og et stort fald. Langsomt vandt.
+PAIRS = ((16, 64), (32, 128), (64, 256))    # EMA-par på 4t-lys: ca. 3-11, 5-21 og 11-43 døgn
+MIN_BARS = 400
 ATR_N = 20
-STOP_ATR = 2.5
+STOP_ATR = 3.5
 RISK_PCT = 0.75
 MAX_POS_PCT = 20.0
 MAX_GROSS_PCT = 150.0
@@ -59,9 +61,9 @@ def trend_entry(rows):
     sc = trend_score(c)
     a = atr(rows)
     if sc >= 1:
-        return "long", a, "alle tre trendmål peger op (ca. 1-5, 3-11 og 5-21 døgn)"
+        return "long", a, "alle tre trendmål peger op (ca. 3-11, 5-21 og 11-43 døgn)"
     if sc <= -1:
-        return "short", a, "alle tre trendmål peger ned (ca. 1-5, 3-11 og 5-21 døgn)"
+        return "short", a, "alle tre trendmål peger ned (ca. 3-11, 5-21 og 11-43 døgn)"
     return None, a, f"blandet trend ({sc:+.2f})"
 
 
@@ -80,7 +82,7 @@ def chandelier(best, a, side):
 
 
 def trend_size(eq, price, a, mult):
-    """Notional så et stop på 2,5 x ATR koster 0,75 % af kassen (x størrelse), højst 20 % af kassen."""
+    """Notional så et stop på 3,5 x ATR koster 0,75 % af kassen (x størrelse), højst 20 % af kassen."""
     if a <= 0 or price <= 0:
         return 0.0
     stop_pct = STOP_ATR * a / price

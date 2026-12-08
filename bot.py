@@ -116,7 +116,7 @@ def _idle(st, label):
 
 
 def start_v1(st):
-    """Skift til Kryptobot v1: afslut runde 6 (sælg, gem historikken) og start runde 7 med $1.000."""
+    """Skift til Kryptobot v1: afslut runde 6 (sælg, gem historikken) og start runde 7 med v1's startpulje ($500)."""
     from krypto.v1 import core as v1
     n_old = int((st.get("round") or {}).get("n") or 6)
     try:
@@ -135,7 +135,7 @@ def start_v1(st):
     st["v1"] = v1.new_box(n_old + 1)
     st["round"] = {"n": n_old + 1, "start": now(), "end": None, "status": "running", "mode": "v1"}
     st["control"] = {"paused": False, "reason": f"runde {n_old + 1}: Kryptobot v1"}
-    v1.say(st, "Risiko", f"Runde {n_old + 1} starter med Kryptobot v1: $1.000 papirpenge, Trend og Carry på Hyperliquid.", "start")
+    v1.say(st, "Risiko", f"Runde {n_old + 1} starter med Kryptobot v1: ${v1.START:,.0f} papirpenge, Trend og Carry på Hyperliquid.", "start")
 
 
 def v1_tick(st):
@@ -519,6 +519,15 @@ def stop_all(why="manuel stop"):
     """Close ALL open paper positions in every account at the current price and pause new entries."""
     with state.lock(wait=True):
         st = state.load(cfg)
+        if st.get("mode") == "v1":
+            from krypto.v1 import core as v1
+            out = [f"{p_['coin']} {p_['side']}" for p_ in list(st["v1"]["positions"])]
+            for p_ in list(st["v1"]["positions"]):
+                v1.close_pos(st, p_, p_["last"], why)
+            st["control"] = {"paused": True, "since": now(), "reason": why}
+            state.save(st)
+            logger.event("CONTROL", f"STOP (v1): {len(out)} positioner lukket, nye køb pauset")
+            return out
         if st.get("mode") == "samlet":
             samlet.install(cfg)
         out = liquidate(st, why)
@@ -538,7 +547,7 @@ def start_trading():
             if st.get("mode") != "v1":
                 start_v1(st)
             else:
-                # Ny runde i v1: luk alt, gem runden, start forfra med $1.000
+                # Ny runde i v1: luk alt, gem runden, start forfra med startpuljen
                 b = st["v1"]
                 for p_ in list(b["positions"]):
                     v1.close_pos(st, p_, p_["last"], "runde slut")
@@ -550,7 +559,7 @@ def start_trading():
                 rounds.wipe_history()
                 st["v1"] = v1.new_box(n_old + 1)
                 st["round"] = {"n": n_old + 1, "start": now(), "end": None, "status": "running", "mode": "v1"}
-                v1.say(st, "Risiko", f"Runde {n_old + 1} starter: $1.000 papirpenge.", "start")
+                v1.say(st, "Risiko", f"Runde {n_old + 1} starter: ${v1.START:,.0f} papirpenge.", "start")
             st["control"] = {"paused": False, "reason": f"runde {st['round']['n']}: Kryptobot v1"}
             state.save(st)
             logger.event("CONTROL", f"START: runde {st['round']['n']} (Kryptobot v1)")
@@ -586,6 +595,10 @@ def start_trading():
 def status_text():
     st = state.load(cfg)
     c = st.get("control", {})
+    if st.get("mode") == "v1":
+        b = st["v1"]
+        return (("PAUSE — " if c.get("paused") else "KØRER — ") + f"Kryptobot v1 runde {b.get('round')} — kasse ${b.get('eq', b['cash']):.2f}"
+                + f" — {len(b['positions'])} åbne, {len(b['closed'])} lukkede" + (" — STOP (-10 %)" if b.get("halted") else ""))
     out = [("STOPPET (nye køb pauset) — " if c.get("paused") else "KØRER — ") + "PAPIRPENGE v2 — " + time.strftime("%Y-%m-%d %H:%M", time.localtime(st.get("last_tick") or now()))]
     rnd = st.get("round") or {}
     if rnd:

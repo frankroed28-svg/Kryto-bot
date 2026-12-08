@@ -985,11 +985,89 @@ function renderSheet(S, id) {
     </div>`;
 }
 
+
+/* ---------- Kryptobot v1 ---------- */
+function renderV1(S) {
+  const st = S.status;
+  const pill = st === "stop" ? `<span class="pill bad"><i></i>Stop (-10 %)</span>` : st === "pause" ? `<span class="pill warn"><i></i>Pause${S.pausedUntil ? " til " + esc(S.pausedUntil) : ""}</span>` : `<span class="pill run"><i></i>Kører</span>`;
+  const S2 = { curve: { t: arr(S.curve && S.curve.t), series: [{ id: "v1", label: "Kasse", values: arr(S.curve && S.curve.values) }] }, start: num(S.start, 500) };
+  const pos = arr(S.positions), closed = arr(S.closed), L = S.limits || {};
+  const wins = closed.filter((t) => t.pnl > 0).length;
+  const head = `
+    <div class="top"><h1>Kryptobot v1</h1>${pill}<span class="pill idle">Papir</span></div>
+    <section class="hero h2">
+      <div class="hrow">
+        <div style="min-width:0">
+          <div class="big ${cls(num(S.pnlUsd, 0))}">${esc(money(S.equity))}</div>
+          <div class="chg ${cls(num(S.pnlUsd, 0))}">${esc(moneySigned(S.pnlUsd))} · ${esc(pct(S.pnlPct))} <span class="mute" style="font-weight:400">af ${esc(money(S.start))}</span></div>
+        </div>
+        <div class="rclock"><div class="lbl">Runde ${esc((S.round || {}).n || "")} · startet ${esc((S.round || {}).startCph || "")}</div>
+          <div class="count" id="round-left" data-end="" data-since="${esc((S.round || {}).start || "")}">${esc(fmtSince((S.round || {}).start))}</div></div>
+      </div>
+      ${arr(S2.curve.t).length > 1 ? `<div class="chart mini">${lineChart(S2, null, 120)}</div>` : ""}
+      <div class="chips">
+        ${chip("I dag", esc(moneySigned(S.dayPnl)) + " / -" + esc(fmt(num(L.day, 3), 0)) + " %")}
+        ${chip("Fra top", esc(fmt(num(S.ddPct, 0), 1)) + " / " + esc(fmt(num(L.dd, 10), 0)) + " %")}
+        ${chip("Eksponering", "brutto " + esc(fmt(num(S.grossPct, 0), 0)) + " % · netto " + esc(fmt(num(S.netPct, 0), 0)) + " %")}
+        ${chip("Handler", esc(wins) + "/" + esc(closed.length - wins))}
+      </div>
+      ${arr(S.errors).length ? `<div class="banner">${esc(S.errors[0])}</div>` : ""}
+      <div id="stale" class="banner" hidden></div>
+      <div class="meta"><span>seneste tick ${esc(S.lastTickShort || "—")}</span><span>hentet <span id="fetched">lige nu</span></span></div>
+    </section>
+    <nav class="tabs" role="tablist">
+      ${[["handler", "Åbne" + (pos.length ? " " + pos.length : "")], ["lukket", "Lukkede"], ["agenter", "Agenter"], ["strat", "Strategier"], ["forsk", "Forskning"]]
+        .map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${tab === k}" class="${tab === k ? "on" : ""}">${esc(l)}</button>`).join("")}
+    </nav>`;
+  const ICON = { done: ["✓", "var(--green)"], next: ["●", "var(--amber)"], wait: ["○", "var(--mute)"] };
+  const sideTag = (x) => x.strat === "carry" ? '<span class="tg">carry</span>' : `<span class="tg ${x.side === "short" ? "warn" : "ok"}">${esc(x.side)}</span>`;
+  let body = "";
+  if (tab === "lukket") {
+    body = `<section class="card"><div class="lbl">Lukkede handler (${closed.length})</div>${closed.length ? `<div class="tlist">${closed.map((t) => {
+      const key = "v1c:" + t.id; const open = openRows.has(key);
+      return `<div class="trow${open ? " open" : ""}"><button type="button" data-toggle="${esc(key)}" aria-expanded="${open}">
+        <span style="min-width:0"><div class="sym">${esc(t.coin)} ${sideTag(t)}</div><div class="sub">${esc(money(t.notional))} · ${esc(t.exit_why)}</div></span>
+        <span class="res ${cls(t.pnl)}">${esc(moneySigned(t.pnl))}<small>${esc(rTxt(t.r))}</small></span></button>
+        <div class="more"><p>Ind ${esc(fmtPx(t.entry))} · ud ${esc(fmtPx(t.exit))} · gebyr ${esc(money(t.fees))} · funding ${esc(moneySigned(t.funding))}</p><p><span class="mute">Hvorfor:</span> ${esc(t.why)}</p></div></div>`;
+    }).join("")}</div>` : `<div class="empty">ingen lukkede handler endnu</div>`}</section>`;
+  } else if (tab === "agenter") {
+    const sk = S.skeptic || {};
+    body = `<section class="card"><div class="lbl">Skeptikeren</div><div class="l1" style="margin-top:4px"><span class="tg ok">${esc(sk.godkendt || 0)} godkendt</span> <span class="tg warn">${esc(sk.vent || 0)} vent</span> <span class="tg bad">${esc(sk.afvist || 0)} afvist</span></div></section>
+      <section class="card" style="margin-top:10px"><div class="lbl">Agenternes log</div>${arr(S.log).map((l) => `<div class="lrow2"><div class="l1"><b>${esc(l.agent)}</b><span class="tg">${esc(l.kind)}</span><span class="r mute">${esc(new Date(l.ts * 1000).toLocaleString("da-DK", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }))}</span></div><div class="l2">${esc(l.text)}</div></div>`).join("") || '<div class="empty">stille endnu</div>'}</section>`;
+  } else if (tab === "strat") {
+    const strat = arr(S.strategies).map((x) => { const g = x.gate || {}; return `<div class="lrow2">
+      <div class="l1"><b>${esc(x.label)}</b><span class="tg ${g.pass ? "ok" : "warn"}">${g.pass ? "backtest bestået" : g.n ? "backtest ikke bestået" : "venter på backtest"}</span><span class="r">størrelse ${esc(fmt(num(x.base, 0) * num(x.size, 1) * 100, 0))} %</span></div>
+      <div class="l2 mute">Backtest: ${g.n ? `${esc(g.n)} handler over ${esc(g.days)} dage · PF ${esc(fmt(num(g.pf, 0), 2))} · største fald ${esc(fmt(num(g.maxDD, 0), 1))} % · ${esc(pct(g.returnPct))}` : "—"}</div>
+      <div class="l2 mute">Live: ${x.n ? `${esc(x.n)} handler · PF ${esc(fmt(num(x.pf, 0), 2))} · ${esc(rTxt(x.sumR))}` : "ingen lukkede endnu"} · ${esc(x.open)} åbne</div></div>`; }).join("");
+    const tr = arr(S.trends).map((x) => `<div class="l2"><b>${esc(x.coin)}</b> <span class="${cls(x.score)}">${esc((num(x.score, 0) > 0 ? "+" : num(x.score, 0) < 0 ? "-" : "") + fmt(Math.abs(num(x.score, 0)), 2))}</span> <span class="mute">${x.sig ? esc(x.sig) + "-signal" : "intet signal"} · ATR ${esc(fmt(num(x.atrPct, 0), 1))} %</span></div>`).join("");
+    const fu = arr(S.funding).map((x) => `<span class="c2"><span class="mute">${esc(x.coin)}</span> <b>${esc(fmt(num(x.apr, 0), 0))} %</b></span>`).join(" ");
+    body = `<section class="card"><div class="lbl">Strategier</div>${strat}</section>
+      <section class="card" style="margin-top:10px"><div class="lbl">Trend · score pr. mønt (+1 alle op, -1 alle ned)</div>${tr || '<div class="empty">første 4t-lys kommer</div>'}</section>
+      <section class="card" style="margin-top:10px"><div class="lbl">Carry · højeste funding (24 t, % om året)</div><div class="chips">${fu || "—"}</div></section>
+      <section class="card" style="margin-top:10px"><div class="lbl">Regler</div><div class="l2">Risiko ${esc(L.risk)} % pr. handel · brutto højst ${esc(L.gross)} % · netto højst ${esc(L.net)} % · -${esc(L.day)} % på en dag = 24 t pause · -${esc(L.dd)} % fra toppen = stop</div></section>`;
+  } else if (tab === "forsk") {
+    const R0 = S.research || {}, H = R0.hive || {}, HS = H.shadow || {}, LB = R0.lab || {};
+    body = `<section class="card"><div class="lbl">🐝 The Hive (skygge)</div><div class="l2">${esc(H.whales || 0)} hvaler · ${HS.n ? esc(HS.n) + " skyggehandler · " + esc(rTxt(HS.sumR)) : "ingen skyggehandler endnu"}</div></section>
+      <section class="card" style="margin-top:10px"><div class="lbl">🧪 Laboratoriet (skygge)</div>${arr(LB.methods).filter((m) => m.type === "cex").map((m) => `<div class="l2"><b>${esc(m.label)}</b> <span class="mute">${m.n ? esc(m.n) + " handler · PF " + esc(fmt(num(m.pf, 0), 2)) + " · " + esc(rTxt(m.sumR)) : "ingen handler endnu"}</span></div>`).join("")}</section>`;
+  } else {
+    body = `<section class="card"><div class="lbl">Åbne positioner</div>${pos.length ? `<div class="tlist">${pos.map((x) => {
+      const key = "v1o:" + x.id; const open = openRows.has(key);
+      const plan = arr(x.plan).map((s2) => { const ic = ICON[s2.state] || ICON.wait; return `<div class="pstep"><span style="color:${ic[1]};flex:0 0 16px;text-align:center">${ic[0]}</span><span style="flex:1;min-width:0" class="${s2.state === "wait" ? "mute" : ""}">${esc(s2.t)}</span>${s2.px != null ? `<span style="white-space:nowrap">${esc(fmtPx(s2.px))}</span>` : ""}</div>`; }).join("");
+      return `<div class="trow${open ? " open" : ""}"><button type="button" data-toggle="${esc(key)}" aria-expanded="${open}">
+        <span style="min-width:0"><div class="sym">${esc(x.coin)} ${sideTag(x)}</div><div class="sub">${esc(money(x.notional))} · ${esc(fmt(num(x.heldH, 0), 0))} t · tryk for plan</div></span>
+        <span class="res ${cls(x.pnlUsd)}">${esc(moneySigned(x.pnlUsd))}<small>${esc(rTxt(x.r))}</small></span></button>
+        <div class="more"><p><span class="mute">Nu:</span> ${esc(fmtPx(x.last))} · ind ${esc(fmtPx(x.entry))}</p><div class="lbl" style="margin-top:6px">Planen</div>${plan}
+        <p style="margin-top:8px"><span class="mute">Hvorfor:</span> ${esc(x.why)}</p><p><a href="${esc(x.url)}" target="_blank" rel="noopener">Se kurs ↗</a></p></div></div>`;
+    }).join("")}</div>` : `<div class="empty">ingen åbne positioner · Trend vurderer hvert 4t-lys, Carry hver time</div>`}</section>`;
+  }
+  return head + `<div class="tabbody">${body}</div>`;
+}
+
 /* ---------- paint ---------- */
 function paint() {
   if (!snap) return;
   const openD = new Set([...document.querySelectorAll("details[data-d][open]")].map((d) => d.dataset.d));
-  document.getElementById("app").innerHTML = snap.mode === "samlet" ? renderSamlet(snap) : render(snap);
+  document.getElementById("app").innerHTML = snap.mode === "v1" ? renderV1(snap) : snap.mode === "samlet" ? renderSamlet(snap) : render(snap);
   openD.forEach((k) => { const d = document.querySelector(`details[data-d="${k}"]`); if (d) d.open = true; });
   paintSheet();
   paintChrome();
