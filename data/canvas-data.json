@@ -1,20 +1,20 @@
 {
   "mode": "samlet",
   "updated": "8. dec. 2026 kl. 08:57 (Europe/Copenhagen)",
-  "updatedTs": 1796716635.354918,
-  "lastTick": "8. dec. 2026 kl. 08:56 (Europe/Copenhagen)",
-  "lastTickTs": 1796716586.745285,
-  "lastTickShort": "8/12 08:56",
+  "updatedTs": 1796716649.6983933,
+  "lastTick": "8. dec. 2026 kl. 08:57 (Europe/Copenhagen)",
+  "lastTickTs": 1796716649.1317923,
+  "lastTickShort": "8/12 08:57",
   "running": true,
   "paused": false,
   "pauseReason": "runde 6",
   "start": 1000.0,
   "samlet": {
-    "equity": 988.43,
+    "equity": 973.99,
     "start": 1000.0,
-    "pnlPct": -1.16,
-    "pnlUsd": -11.57,
-    "cash": 828.05,
+    "pnlPct": -2.6,
+    "pnlUsd": -26.01,
+    "cash": 808.35,
     "pm": {
       "n": 2,
       "wins": 1,
@@ -262,18 +262,18 @@
         "model": "hale"
       },
       "live": true,
-      "open": 1,
-      "invested": 19.93
+      "open": 2,
+      "invested": 39.62
     },
     "realized": -4.87,
-    "fees": 1.31,
+    "fees": 1.51,
     "slip": 0.98,
     "wins": 1,
     "losses": 4,
     "band": "køligt",
     "capPct": 30.0,
-    "investedPct": 17.0,
-    "score": 45.9,
+    "investedPct": 16.9,
+    "score": 45.3,
     "strategies": [
       {
         "id": "mellem",
@@ -607,9 +607,19 @@
     ],
     "halted": false,
     "peak": 1001.02,
-    "ddPct": 1.26,
+    "ddPct": 2.7,
     "ddStop": 10.0,
     "log": [
+      {
+        "ts": 1796716649,
+        "kind": "køb",
+        "sym": "BTC 15m Down",
+        "strat": "polymarket",
+        "size": 19.69,
+        "usd": null,
+        "pct": null,
+        "why": "🔄 VENDT (modellen sagde Up, vi køber Down til 0.280) papir (Hale-modellen): BTC 15m Up til 0.740. Fair værdi 0.958 (470 vinduer, samme volatilitet, nedre hale xi 0.10; kursen +0.28 % siden start, 2 min tilbage), kant 20.8 cent efter gebyr. 1/4 Kelly: $19.50. Sælges når bogen indhenter fair værdi, el"
+      },
       {
         "ts": 1796716213,
         "kind": "køb",
@@ -795,13 +805,13 @@
       "symbol": "ETH",
       "chain": "cex",
       "size": 123.64,
-      "pnlPct": -0.5,
-      "r": -0.31,
+      "pnlPct": -0.2,
+      "r": -0.16,
       "heldMin": 41,
       "tp1": false,
       "trailing": false,
       "entry": 1436.371455,
-      "last": 1443,
+      "last": 1439.84,
       "stop": 0,
       "slPct": 1.5,
       "url": "https://www.coinbase.com/advanced-trade/spot/ETH-USD",
@@ -838,13 +848,13 @@
       "symbol": "XRP 15m Up",
       "chain": "polymarket",
       "size": 19.93,
-      "pnlPct": -25.6,
+      "pnlPct": -96.7,
       "r": null,
       "heldMin": 8,
       "tp1": false,
       "trailing": false,
       "entry": 0.7661486615214083,
-      "last": 0.5700000000000001,
+      "last": 0.025,
       "stop": 0,
       "slPct": null,
       "url": "https://polymarket.com/event/xrp-updown-15m-1796715900",
@@ -876,13 +886,13 @@
       "symbol": "LIANG",
       "chain": "solana",
       "size": 23.52,
-      "pnlPct": -3.3,
-      "r": -0.66,
+      "pnlPct": -1.9,
+      "r": -0.37,
       "heldMin": 7,
       "tp1": false,
       "trailing": false,
       "entry": 0.00033663451732067164,
-      "last": 0.0003256,
+      "last": 0.0003304,
       "stop": 0.00031980279145463805,
       "slPct": 5.0,
       "url": "https://dexscreener.com/solana/j7slumcedcfbzixsjs2lzxnmhsw7na4ywkevlqyvhqvi",
@@ -931,6 +941,44 @@
       ],
       "side": "long",
       "maxPct": -0.6
+    },
+    {
+      "acctId": "samlet",
+      "strat": "polymarket",
+      "stratLabel": "Polymarket",
+      "symbol": "BTC 15m Down",
+      "chain": "polymarket",
+      "size": 19.69,
+      "pnlPct": -3.6,
+      "r": null,
+      "heldMin": 0,
+      "tp1": false,
+      "trailing": false,
+      "entry": 0.28,
+      "last": 0.27,
+      "stop": 0,
+      "slPct": null,
+      "url": "https://polymarket.com/event/btc-updown-15m-1796715900",
+      "reason": "🔄 VENDT (modellen sagde Up, vi køber Down til 0.280) papir (Hale-modellen): BTC 15m Up til 0.740. Fair værdi 0.958 (470 vinduer, samme volatilitet, nedre hale xi 0.10; kursen +0.28 % siden start, 2 min tilbage), kant 20.8 cent efter gebyr. 1/4 Kelly: $19.50. Sælges når bogen indhenter fair værdi, eller når modellen skifter side.",
+      "plan": [
+        {
+          "t": "Købt Down til 0.28 pr. andel",
+          "px": 0.28,
+          "state": "done"
+        },
+        {
+          "t": "Sælg før tid, hvis buddet når 0.95 eller +30 % (0.36)",
+          "px": 0.36400000000000005,
+          "state": "next"
+        },
+        {
+          "t": "Ellers afgøres den ved vinduets slut: $1 pr. andel ved rigtigt, $0 ved forkert",
+          "px": null,
+          "state": "wait"
+        }
+      ],
+      "side": "long",
+      "maxPct": 0.0
     }
   ],
   "trades": [
@@ -1148,7 +1196,8 @@
       "08:53",
       "08:54",
       "08:55",
-      "08:56"
+      "08:56",
+      "08:57"
     ],
     "values": [
       1000.0,
@@ -1282,15 +1331,16 @@
       991.47,
       985.46,
       984.74,
-      988.43
+      988.43,
+      973.99
     ]
   },
   "regime": {
-    "score": 45.9,
+    "score": 45.3,
     "label": "neutral",
     "sol": -3.33,
     "eth": -3.17,
-    "text": "neutral 46/100 · SOL -3.3% ETH -3.2% (24t) · bredde 46% grønne (1t) · 80 aktive"
+    "text": "neutral 45/100 · SOL -3.3% ETH -3.2% (24t) · bredde 45% grønne (1t) · 83 aktive"
   },
   "round": {
     "n": 6,
@@ -1318,8 +1368,6 @@
     }
   ],
   "tail": [
-    "[12-08 08:45:09] [TICK    ] #121 308 markeder, 0 kandidater, humør køligt 44 (loft 30.0%, investeret 12.4%) | samlet=$995 (12s)",
-    "[12-08 08:46:10] [TICK    ] #122 308 markeder, 0 kandidater, humør køligt 44 (loft 30.0%, investeret 12.4%) | samlet=$995 (12s)",
     "[12-08 08:47:13] [TICK    ] #123 299 markeder, 0 kandidater, humør køligt 44 (loft 30.0%, investeret 12.4%) | samlet=$995 (12s)",
     "[12-08 08:48:12] [TICK    ] #124 293 markeder, 0 kandidater, humør køligt 47 (loft 30.0%, investeret 12.4%) | samlet=$995 (12s)",
     "[12-08 08:49:16] [POLYMARKET] KØB XRP 15m Up $19.93 @ 0.766 slip 0.81% | papir (Hale-modellen): XRP 15m Up til 0.760. Fair værdi 0.863 (161 vinduer, samme volatilitet og tid, midte; kursen +0.25 % siden start, 10 min tilbage), kant 10.2 cent efter gebyr. 1/4 Kelly: $19.89. Sælges når bogen indhenter fair værdi, eller når modellen skifter side.",
@@ -1331,19 +1379,21 @@
     "[12-08 08:53:27] [TICK    ] #129 306 markeder, 1 kandidater, humør køligt 47 (loft 30.0%, investeret 16.8%) | samlet=$991 (16s)",
     "[12-08 08:54:23] [TICK    ] #130 313 markeder, 1 kandidater, humør køligt 46 (loft 30.0%, investeret 16.9%) | samlet=$985 (12s)",
     "[12-08 08:55:28] [TICK    ] #131 313 markeder, 0 kandidater, humør køligt 46 (loft 30.0%, investeret 17.0%) | samlet=$985 (14s)",
-    "[12-08 08:56:26] [TICK    ] #132 306 markeder, 0 kandidater, humør køligt 46 (loft 30.0%, investeret 17.0%) | samlet=$988 (12s)"
+    "[12-08 08:56:26] [TICK    ] #132 306 markeder, 0 kandidater, humør køligt 46 (loft 30.0%, investeret 17.0%) | samlet=$988 (12s)",
+    "[12-08 08:57:29] [POLYMARKET] KØB BTC 15m Down $19.69 @ 0.280 slip 0.00% | 🔄 VENDT (modellen sagde Up, vi køber Down til 0.280) papir (Hale-modellen): BTC 15m Up til 0.740. Fair værdi 0.958 (470 vinduer, samme volatilitet, nedre hale xi 0.10; kursen +0.28 % siden start, 2 min tilbage), kant 20.8 cent efter gebyr. 1/4 Kelly: $19.50. Sælges når bogen indhenter fair værdi, eller når modellen skifter side.",
+    "[12-08 08:57:29] [TICK    ] #133 304 markeder, 0 kandidater, humør køligt 45 (loft 30.0%, investeret 16.9%) | samlet=$974 (11s)"
   ],
   "agents": {
     "scanner": {
-      "markets": 306,
-      "new": 54,
+      "markets": 304,
+      "new": 52,
       "errors": 0,
       "sources": {
-        "newpool": 126,
+        "newpool": 121,
         "trending": 95,
         "search": 55,
         "pumpfun": 43,
-        "profile": 21,
+        "profile": 20,
         "boost": 13,
         "topboost": 13,
         "ad": 12,
@@ -1352,7 +1402,7 @@
     },
     "regime": {
       "band": "køligt",
-      "score": 45.9,
+      "score": 45.3,
       "cap": 30.0,
       "allowed": [
         "trend",
@@ -1373,10 +1423,10 @@
     "signal": {
       "candidates": 0,
       "funnel": {
-        "set": 299,
-        "likviditet": 170,
-        "stabil": 164,
-        "signal": 8,
+        "set": 297,
+        "likviditet": 168,
+        "stabil": 162,
+        "signal": 11,
         "filtre": 0
       },
       "fails": [
@@ -1394,7 +1444,7 @@
         ],
         [
           "likviditet",
-          2
+          5
         ]
       ],
       "list": []
@@ -1412,22 +1462,22 @@
     "majors": {
       "coins": {
         "BTC": {
-          "px": 47638.53,
-          "rsi": 62.0,
+          "px": 47555.81,
+          "rsi": 59.0,
           "range24": 5.7,
-          "drop": 2.3,
+          "drop": 2.4,
           "grid": true,
           "dca": false,
           "emaUp": true,
           "emaCross": true,
           "short": false,
-          "funding": 6.7
+          "funding": 6.9
         },
         "ETH": {
-          "px": 1443,
-          "rsi": 49.0,
+          "px": 1439.84,
+          "rsi": 46.0,
           "range24": 6.5,
-          "drop": 4.9,
+          "drop": 5.1,
           "grid": true,
           "dca": false,
           "emaUp": false,
@@ -1436,15 +1486,15 @@
           "funding": 11.0
         },
         "SOL": {
-          "px": 59.62,
-          "rsi": 51.0,
+          "px": 59.42,
+          "rsi": 46.0,
           "range24": 7.1,
-          "drop": 5.3,
+          "drop": 5.6,
           "grid": true,
           "dca": false,
           "emaUp": false,
           "emaCross": false,
-          "short": false,
+          "short": true,
           "funding": 3.5
         }
       },
@@ -1461,42 +1511,52 @@
         "sentiment",
         "hive"
       ],
-      "ts": 1796716584
+      "ts": 1796716647
     },
     "pm": [
       {
-        "m": "BTC 15m",
-        "pUp": 0.903,
-        "raw": 0.903,
-        "askUp": 0.98,
+        "m": "ETH 15m",
+        "pUp": 0.98,
+        "raw": 0.98,
+        "askUp": 0.96,
         "askDown": null,
-        "min": 3
+        "min": 2
       },
       {
-        "m": "ETH 15m",
-        "pUp": 0.952,
-        "raw": 0.952,
-        "askUp": null,
-        "askDown": null,
-        "min": 3
+        "m": "BTC 15m",
+        "pUp": 0.958,
+        "raw": 0.958,
+        "askUp": 0.74,
+        "askDown": 0.28,
+        "min": 2
       },
       {
         "m": "SOL 15m",
-        "pUp": 0.865,
-        "raw": 0.865,
-        "askUp": 0.96,
-        "askDown": null,
-        "min": 3
+        "pUp": 0.909,
+        "raw": 0.909,
+        "askUp": null,
+        "askDown": 0.88,
+        "min": 2
       }
     ],
     "risk": {
       "dd": null,
-      "invested": 17.0,
+      "invested": 16.9,
       "cap": 30.0
     },
-    "tickS": 11.8
+    "tickS": 11.1
   },
   "feed": [
+    {
+      "t": "08:57",
+      "agent": "TICK",
+      "text": "#133 304 markeder, 0 kandidater, humør køligt 45 (loft 30.0%, investeret 16.9%) | samlet=$974 (11s)"
+    },
+    {
+      "t": "08:57",
+      "agent": "POLYMARK",
+      "text": "] KØB BTC 15m Down $19.69 @ 0.280 slip 0.00% | 🔄 VENDT (modellen sagde Up, vi køber Down til 0.280) papir (Hale-modellen): BTC 15m Up til 0.740. Fair værdi 0.958 (470 vinduer, samme volatilitet, nedre hale xi 0.10; kurs…"
+    },
     {
       "t": "08:56",
       "agent": "TICK",
@@ -1636,20 +1696,17 @@
       "t": "08:33",
       "agent": "TICK",
       "text": "#110 304 markeder, 0 kandidater, humør køligt 40 (loft 30.0%, investeret 12.4%) | samlet=$998 (13s)"
-    },
-    {
-      "t": "08:33",
-      "agent": "POLYMARK",
-      "text": "] KØB BTC 15m Up $20.20 @ 0.640 slip 0.00% | papir (Hale-modellen): BTC 15m Up til 0.640. Fair værdi 0.813 (443 vinduer, samme volatilitet, midte; kursen +0.29 % siden start, 11 min tilbage), kant 16.1 cent efter gebyr.…"
-    },
-    {
-      "t": "08:32",
-      "agent": "TICK",
-      "text": "#109 310 markeder, 0 kandidater, humør køligt 40 (loft 30.0%, investeret 12.4%) | samlet=$998 (11s)"
     }
   ],
   "forum": {
     "posts": [
+      {
+        "t": "08:57",
+        "agent": "polymarket",
+        "name": "🧪 polymarket",
+        "text": "Jeg købte BTC 15m Down. 🔄 VENDT (modellen sagde Up, vi køber Down til 0.280) papir (Hale-modellen): BTC 15m Up til 0.740. Fair værdi 0.958 (470 vinduer, samme volatilitet, nedre hale x",
+        "kind": "handel"
+      },
       {
         "t": "08:50",
         "agent": "dyk",
@@ -1942,7 +1999,8 @@
         "polymarket|XRP 15m Down|short|godkendt|1.0",
         "skep|dyk|LIANG|udfordret",
         "polymarket|XRP 15m Up|long|godkendt|1.0",
-        "dyk|LIANG|long|godkendt|1.0"
+        "dyk|LIANG|long|godkendt|1.0",
+        "polymarket|BTC 15m Up|long|godkendt|1.0"
       ],
       "decisions": [
         {
@@ -2015,6 +2073,15 @@
           "decision": "godkendt",
           "risk_pct": 1.0,
           "reason": "long LIANG · Skeptikeren ja (bekræftet efter 60 s: signalet holder (tynd pulje $42k)) · Strategen ja 1% (ingen dårlig historik de seneste 6 t, 1 %)",
+          "by": "strateg"
+        },
+        {
+          "ts": 1796716649,
+          "agent": "polymarket",
+          "side": "long",
+          "decision": "godkendt",
+          "risk_pct": 1.0,
+          "reason": "long BTC 15m Up · Skeptikeren ja (ikke en kursbaseret handel) · Strategen ja 1% (ingen dårlig historik de seneste 6 t, 1 %)",
           "by": "strateg"
         }
       ]
@@ -2469,7 +2536,7 @@
       }
     ]
   },
-  "markets": 306,
+  "markets": 304,
   "candidates": [],
   "marketFails": [
     [
@@ -2486,7 +2553,7 @@
     ],
     [
       "likviditet",
-      2
+      5
     ]
   ]
 }
