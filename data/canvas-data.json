@@ -1,20 +1,20 @@
 {
   "mode": "samlet",
   "updated": "8. dec. 2026 kl. 09:30 (Europe/Copenhagen)",
-  "updatedTs": 1796718607.2552125,
-  "lastTick": "8. dec. 2026 kl. 09:29 (Europe/Copenhagen)",
-  "lastTickTs": 1796718558.599864,
-  "lastTickShort": "8/12 09:29",
+  "updatedTs": 1796718621.886835,
+  "lastTick": "8. dec. 2026 kl. 09:30 (Europe/Copenhagen)",
+  "lastTickTs": 1796718621.2900002,
+  "lastTickShort": "8/12 09:30",
   "running": true,
   "paused": false,
   "pauseReason": "runde 6",
   "start": 1000.0,
   "samlet": {
-    "equity": 957.02,
+    "equity": 956.84,
     "start": 1000.0,
-    "pnlPct": -4.3,
-    "pnlUsd": -42.98,
-    "cash": 903.39,
+    "pnlPct": -4.32,
+    "pnlUsd": -43.16,
+    "cash": 903.09,
     "pm": {
       "n": 5,
       "wins": 2,
@@ -265,15 +265,15 @@
       "open": 0,
       "invested": 0
     },
-    "realized": -42.9,
-    "fees": 3.53,
-    "slip": 1.99,
+    "realized": -43.08,
+    "fees": 3.64,
+    "slip": 2.04,
     "wins": 2,
-    "losses": 30,
+    "losses": 32,
     "band": "køligt",
     "capPct": 30.0,
-    "investedPct": 7.6,
-    "score": 47.5,
+    "investedPct": 5.6,
+    "score": 46.1,
     "strategies": [
       {
         "id": "mellem",
@@ -465,14 +465,14 @@
         "label": "EMA/RSI-trend",
         "desc": "20 EMA over 50 EMA og RSI 50-70 på 15 min",
         "stats": {
-          "n": 25,
+          "n": 27,
           "winRate": 0.0,
           "avgWinR": 0.0,
           "avgLossR": -0.26,
           "pf": 0.0,
-          "sumR": -6.44
+          "sumR": -6.89
         },
-        "weight": 0.026,
+        "weight": 0.025,
         "active": true,
         "approved": false,
         "approvedWhy": "backtest PF 0,66 på 109 handler - ejeren tror på BTC: 60 % størrelse",
@@ -612,9 +612,43 @@
     ],
     "halted": false,
     "peak": 1001.02,
-    "ddPct": 4.4,
+    "ddPct": 4.41,
     "ddStop": 10.0,
     "log": [
+      {
+        "ts": 1796718619,
+        "kind": "køb",
+        "sym": "SOL",
+        "strat": "ema",
+        "size": 35.89,
+        "why": "🔄 VENDT (signalet sagde short, vi går long) [EMA/RSI-trend short] SOL: nedtrend: 20 EMA under 50 EMA, kurs under 20 EMA, 24t -5.3 %, RSI 42. Papir-short. Stop +1.5 % over indgang = 1R, mål -3.0 % = 2R, inkl. lånegebyr."
+      },
+      {
+        "ts": 1796718619,
+        "kind": "køb",
+        "sym": "ETH",
+        "strat": "ema",
+        "size": 71.78,
+        "why": "🔄 VENDT (signalet sagde short, vi går long) [EMA/RSI-trend short] ETH: nedtrend: 20 EMA under 50 EMA, kurs under 20 EMA, 24t -4.5 %, RSI 41. Papir-short. Stop +1.5 % over indgang = 1R, mål -3.0 % = 2R, inkl. lånegebyr."
+      },
+      {
+        "ts": 1796718619,
+        "kind": "luk",
+        "sym": "SOL",
+        "strat": "ema",
+        "pct": -0.4,
+        "r": -0.24,
+        "why": "lukkede under 20 EMA"
+      },
+      {
+        "ts": 1796718619,
+        "kind": "luk",
+        "sym": "ETH",
+        "strat": "ema",
+        "pct": -0.3,
+        "r": -0.21,
+        "why": "lukkede under 20 EMA"
+      },
       {
         "ts": 1796718558,
         "kind": "luk",
@@ -1100,44 +1134,6 @@
         "usd": -3.73,
         "pct": -18.63,
         "why": "modellen skiftede side: fair 0.49 - sælger til bud 0.42 (købt 0.51)"
-      },
-      {
-        "ts": 1796715293,
-        "kind": "køb",
-        "sym": "XRP 15m Down",
-        "strat": "polymarket",
-        "size": 20.02,
-        "usd": null,
-        "pct": null,
-        "why": "papir (Hale-modellen): XRP 15m Down til 0.500. Fair værdi 0.660 (150 vinduer, samme volatilitet og tid, midte; kursen -0.18 % siden start, 10 min tilbage), kant 15.7 cent efter gebyr. 1/4 Kelly: $19.97. Sælges når bogen indhenter fair værdi, eller når modellen skifter side."
-      },
-      {
-        "ts": 1796715292,
-        "kind": "luk",
-        "sym": "BTC 15m Up",
-        "strat": "polymarket",
-        "size": 20.2,
-        "usd": 0.47,
-        "pct": 2.35,
-        "why": "bogen har indhentet modellen: bud 0.67 >= fair 0.59 (købt 0.64)"
-      },
-      {
-        "ts": 1796715234,
-        "kind": "køb",
-        "sym": "BTC 15m Up",
-        "strat": "polymarket",
-        "size": 20.2,
-        "usd": null,
-        "pct": null,
-        "why": "papir (Hale-modellen): BTC 15m Up til 0.640. Fair værdi 0.813 (443 vinduer, samme volatilitet, midte; kursen +0.29 % siden start, 11 min tilbage), kant 16.1 cent efter gebyr. 1/4 Kelly: $19.97. Sælges når bogen indhenter fair værdi, eller når modellen skifter side."
-      },
-      {
-        "ts": 1796714180,
-        "kind": "køb",
-        "sym": "ETH",
-        "strat": "ema",
-        "size": 123.64,
-        "why": "[EMA/RSI-trend short] ETH: nedtrend: 20 EMA under 50 EMA, kurs under 20 EMA, 24t -3.1 %, RSI 42. Papir-short. Stop +1.5 % over indgang = 1R, mål -3.0 % = 2R, inkl. lånegebyr."
       }
     ],
     "reviews": [],
@@ -1206,27 +1202,27 @@
       "stratLabel": "EMA/RSI-trend",
       "symbol": "ETH",
       "chain": "cex",
-      "size": 35.81,
+      "size": 35.89,
       "pnlPct": -0.0,
       "r": -0.03,
-      "heldMin": 1,
+      "heldMin": 0,
       "tp1": false,
       "trailing": false,
-      "entry": 1436.4478649999999,
-      "last": 1435.73,
+      "entry": 1436.2677749999998,
+      "last": 1435.55,
       "stop": 0,
       "slPct": 1.5,
       "url": "https://www.coinbase.com/advanced-trade/spot/ETH-USD",
-      "reason": "🔄 VENDT (signalet sagde short, vi går long) [EMA/RSI-trend short] ETH: nedtrend: 20 EMA under 50 EMA, kurs under 20 EMA, 24t -4.3 %, RSI 42. Papir-short. Stop +1.5 % over indgang = 1R, mål -3.0 % = 2R, inkl. lånegebyr.",
+      "reason": "🔄 VENDT (signalet sagde short, vi går long) [EMA/RSI-trend short] ETH: nedtrend: 20 EMA under 50 EMA, kurs under 20 EMA, 24t -4.5 %, RSI 41. Papir-short. Stop +1.5 % over indgang = 1R, mål -3.0 % = 2R, inkl. lånegebyr.",
       "plan": [
         {
-          "t": "Købt 1,436.45",
-          "px": 1436.4478649999999,
+          "t": "Købt 1,436.27",
+          "px": 1436.2677749999998,
           "state": "done"
         },
         {
           "t": "Stop -1,5 % (2x ATR) = 1R",
-          "px": 1414.9011470249998,
+          "px": 1414.7237583749998,
           "state": "next"
         },
         {
@@ -1249,27 +1245,27 @@
       "stratLabel": "EMA/RSI-trend",
       "symbol": "SOL",
       "chain": "cex",
-      "size": 17.9,
+      "size": 17.94,
       "pnlPct": -0.0,
       "r": -0.03,
-      "heldMin": 1,
+      "heldMin": 0,
       "tp1": false,
       "trailing": false,
-      "entry": 59.319644999999994,
-      "last": 59.29,
+      "entry": 59.279624999999996,
+      "last": 59.25,
       "stop": 0,
       "slPct": 1.5,
       "url": "https://www.coinbase.com/advanced-trade/spot/SOL-USD",
-      "reason": "🔄 VENDT (signalet sagde short, vi går long) [EMA/RSI-trend short] SOL: nedtrend: 20 EMA under 50 EMA, kurs under 20 EMA, 24t -5.4 %, RSI 43. Papir-short. Stop +1.5 % over indgang = 1R, mål -3.0 % = 2R, inkl. lånegebyr.",
+      "reason": "🔄 VENDT (signalet sagde short, vi går long) [EMA/RSI-trend short] SOL: nedtrend: 20 EMA under 50 EMA, kurs under 20 EMA, 24t -5.3 %, RSI 42. Papir-short. Stop +1.5 % over indgang = 1R, mål -3.0 % = 2R, inkl. lånegebyr.",
       "plan": [
         {
-          "t": "Købt 59.32",
-          "px": 59.319644999999994,
+          "t": "Købt 59.28",
+          "px": 59.279624999999996,
           "state": "done"
         },
         {
           "t": "Stop -1,5 % (2x ATR) = 1R",
-          "px": 58.429850325,
+          "px": 58.39043062499999,
           "state": "next"
         },
         {
@@ -1288,6 +1284,38 @@
     }
   ],
   "trades": [
+    {
+      "time": "8/12 09:30",
+      "ts": 1796718618.8906536,
+      "acctId": "samlet",
+      "strat": "ema",
+      "stratLabel": "EMA/RSI-trend",
+      "symbol": "SOL",
+      "pnlPct": -0.4,
+      "pnlUsd": -0.07,
+      "r": -0.12,
+      "size": 17.9,
+      "heldMin": 1,
+      "exit": "lukkede under 20 EMA",
+      "entry": "🔄 VENDT (signalet sagde short, vi går long) [EMA/RSI-trend short] SOL: nedtrend: 20 EMA under 50 EMA, kurs under 20 EMA, 24t -5.4 %, RSI 43. Papir-short. Stop +1.5 % over indgang = 1R, mål -3.0 % = 2R, inkl. lånegebyr.",
+      "url": "https://www.coinbase.com/advanced-trade/spot/SOL-USD"
+    },
+    {
+      "time": "8/12 09:30",
+      "ts": 1796718618.8898065,
+      "acctId": "samlet",
+      "strat": "ema",
+      "stratLabel": "EMA/RSI-trend",
+      "symbol": "ETH",
+      "pnlPct": -0.3,
+      "pnlUsd": -0.11,
+      "r": -0.1,
+      "size": 35.81,
+      "heldMin": 1,
+      "exit": "lukkede under 20 EMA",
+      "entry": "🔄 VENDT (signalet sagde short, vi går long) [EMA/RSI-trend short] ETH: nedtrend: 20 EMA under 50 EMA, kurs under 20 EMA, 24t -4.3 %, RSI 42. Papir-short. Stop +1.5 % over indgang = 1R, mål -3.0 % = 2R, inkl. lånegebyr.",
+      "url": "https://www.coinbase.com/advanced-trade/spot/ETH-USD"
+    },
     {
       "time": "8/12 09:29",
       "ts": 1796718557.8421435,
@@ -1835,7 +1863,6 @@
       "07:11",
       "07:12",
       "07:13",
-      "07:14",
       "07:15",
       "07:16",
       "07:17",
@@ -1843,6 +1870,7 @@
       "07:19",
       "07:20",
       "07:21",
+      "07:22",
       "07:23",
       "07:25",
       "07:26",
@@ -1867,7 +1895,6 @@
       "07:45",
       "07:46",
       "07:47",
-      "07:48",
       "07:49",
       "07:50",
       "07:51",
@@ -1883,6 +1910,7 @@
       "08:01",
       "08:03",
       "08:04",
+      "08:05",
       "08:06",
       "08:07",
       "08:08",
@@ -1899,7 +1927,6 @@
       "08:19",
       "08:20",
       "08:21",
-      "08:22",
       "08:23",
       "08:24",
       "08:25",
@@ -1924,6 +1951,7 @@
       "08:45",
       "08:46",
       "08:47",
+      "08:48",
       "08:49",
       "08:50",
       "08:51",
@@ -1931,7 +1959,6 @@
       "08:53",
       "08:54",
       "08:55",
-      "08:56",
       "08:57",
       "08:58",
       "08:59",
@@ -1963,7 +1990,8 @@
       "09:26",
       "09:27",
       "09:28",
-      "09:29"
+      "09:29",
+      "09:30"
     ],
     "values": [
       1000.0,
@@ -2030,7 +2058,6 @@
       999.82,
       999.76,
       999.72,
-      999.73,
       999.78,
       999.77,
       999.74,
@@ -2046,6 +2073,7 @@
       1000.59,
       1001.03,
       1001.08,
+      1000.85,
       999.39,
       999.26,
       999.22,
@@ -2062,7 +2090,6 @@
       998.46,
       998.26,
       998.42,
-      998.58,
       998.63,
       998.58,
       998.44,
@@ -2087,6 +2114,7 @@
       994.95,
       994.84,
       994.79,
+      994.61,
       994.2,
       995.86,
       989.67,
@@ -2094,7 +2122,6 @@
       991.47,
       985.46,
       984.74,
-      988.43,
       973.99,
       954.68,
       952.92,
@@ -2126,15 +2153,16 @@
       947.83,
       954.97,
       954.84,
-      957.02
+      957.02,
+      956.84
     ]
   },
   "regime": {
-    "score": 47.5,
+    "score": 46.1,
     "label": "neutral",
     "sol": -4.45,
     "eth": -3.82,
-    "text": "neutral 48/100 · SOL -4.5% ETH -3.8% (24t) · bredde 51% grønne (1t) · 91 aktive"
+    "text": "neutral 46/100 · SOL -4.5% ETH -3.8% (24t) · bredde 49% grønne (1t) · 90 aktive"
   },
   "round": {
     "n": 6,
@@ -2162,9 +2190,6 @@
     }
   ],
   "tail": [
-    "[12-08 09:25:13] [TICK    ] #160 303 markeder, 0 kandidater, humør neutralt 51 (loft 45.0%, investeret 10.5%) | samlet=$948 (13s)",
-    "[12-08 09:26:14] [SAMLET  ] LUK ETH [EMA/RSI-trend] -0.32% ($-0.17) = -0.21R | lukkede under 20 EMA",
-    "[12-08 09:26:14] [SAMLET  ] LUK SOL [EMA/RSI-trend] -0.28% ($-0.08) = -0.19R | lukkede under 20 EMA",
     "[12-08 09:26:17] [TICK    ] #161 307 markeder, 0 kandidater, humør neutralt 51 (loft 45.0%, investeret 10.5%) | samlet=$948 (14s)",
     "[12-08 09:27:12] [SAMLET  ] LUK ETH [EMA/RSI-trend] -0.41% ($-0.22) = -0.27R | lukkede under 20 EMA",
     "[12-08 09:27:12] [SAMLET  ] LUK SOL [EMA/RSI-trend] -0.43% ($-0.12) = -0.29R | lukkede under 20 EMA",
@@ -2175,28 +2200,31 @@
     "[12-08 09:29:15] [SAMLET  ] LUK ETH [EMA/RSI-trend] -0.39% ($-0.14) = -0.26R | lukkede under 20 EMA",
     "[12-08 09:29:15] [SAMLET  ] LUK SOL [EMA/RSI-trend] -0.37% ($-0.07) = -0.24R | lukkede under 20 EMA",
     "[12-08 09:29:17] [POLYMARKET] LUK ETH 1h Down $+7.34 (+38.4%) | tog gevinst før afgørelsen: bud 0.82 mod købt 0.59 (+39 %), 30 min tilbage",
-    "[12-08 09:29:18] [TICK    ] #164 300 markeder, 0 kandidater, humør køligt 48 (loft 30.0%, investeret 7.6%) | samlet=$957 (12s)"
+    "[12-08 09:29:18] [TICK    ] #164 300 markeder, 0 kandidater, humør køligt 48 (loft 30.0%, investeret 7.6%) | samlet=$957 (12s)",
+    "[12-08 09:30:18] [SAMLET  ] LUK ETH [EMA/RSI-trend] -0.31% ($-0.11) = -0.21R | lukkede under 20 EMA",
+    "[12-08 09:30:18] [SAMLET  ] LUK SOL [EMA/RSI-trend] -0.37% ($-0.07) = -0.24R | lukkede under 20 EMA",
+    "[12-08 09:30:21] [TICK    ] #165 303 markeder, 0 kandidater, humør køligt 46 (loft 30.0%, investeret 5.6%) | samlet=$957 (11s)"
   ],
   "agents": {
     "scanner": {
-      "markets": 300,
-      "new": 54,
+      "markets": 303,
+      "new": 57,
       "errors": 0,
       "sources": {
-        "newpool": 125,
+        "newpool": 126,
         "trending": 95,
         "search": 56,
         "pumpfun": 41,
-        "profile": 22,
-        "boost": 15,
-        "topboost": 15,
+        "profile": 21,
+        "boost": 14,
+        "topboost": 14,
         "ad": 12,
         "takeover": 3
       }
     },
     "regime": {
       "band": "køligt",
-      "score": 47.5,
+      "score": 46.1,
       "cap": 30.0,
       "allowed": [
         "trend",
@@ -2217,23 +2245,23 @@
     "signal": {
       "candidates": 0,
       "funnel": {
-        "set": 293,
-        "likviditet": 175,
+        "set": 296,
+        "likviditet": 176,
         "stabil": 168,
-        "signal": 10,
+        "signal": 11,
         "filtre": 0
       },
       "fails": [
         [
           "likviditet under $40k",
-          118
-        ],
-        [
-          "for",
-          8
+          120
         ],
         [
           "ustabil likviditet",
+          8
+        ],
+        [
+          "for",
           7
         ],
         [
@@ -2254,14 +2282,14 @@
         {
           "acct": "samlet",
           "sym": "ETH",
-          "size": 71.61333946645662,
+          "size": 71.7766055672908,
           "side": "long",
           "strat": "ema"
         },
         {
           "acct": "samlet",
           "sym": "SOL",
-          "size": 35.80666973322831,
+          "size": 35.8883027836454,
           "side": "long",
           "strat": "ema"
         }
@@ -2270,8 +2298,8 @@
         {
           "acct": "samlet",
           "sym": "ETH",
-          "pnl": -0.14,
-          "pct": -0.39,
+          "pnl": -0.11,
+          "pct": -0.31,
           "why": "lukkede under 20 EMA",
           "strat": "ema"
         },
@@ -2288,20 +2316,20 @@
     "majors": {
       "coins": {
         "BTC": {
-          "px": 47401.41,
+          "px": 47392.5,
           "rsi": 51.0,
           "range24": 5.7,
-          "drop": 2.7,
+          "drop": 2.8,
           "grid": true,
           "dca": false,
           "emaUp": true,
           "emaCross": false,
           "short": false,
-          "funding": 8.6
+          "funding": 8.5
         },
         "ETH": {
-          "px": 1435.73,
-          "rsi": 42.0,
+          "px": 1435.55,
+          "rsi": 41.0,
           "range24": 6.5,
           "drop": 5.4,
           "grid": true,
@@ -2309,19 +2337,19 @@
           "emaUp": false,
           "emaCross": false,
           "short": true,
-          "funding": 9.5
+          "funding": 9.3
         },
         "SOL": {
-          "px": 59.29,
-          "rsi": 43.0,
+          "px": 59.25,
+          "rsi": 42.0,
           "range24": 7.1,
-          "drop": 5.8,
+          "drop": 5.9,
           "grid": true,
           "dca": false,
           "emaUp": false,
           "emaCross": false,
           "short": true,
-          "funding": -2.2
+          "funding": -2.5
         }
       },
       "fng": [
@@ -2337,50 +2365,65 @@
         "sentiment",
         "hive"
       ],
-      "ts": 1796718556
+      "ts": 1796718619
     },
     "pm": [
       {
         "m": "BTC 1h",
-        "pUp": 0.319,
-        "raw": 0.319,
+        "pUp": 0.293,
+        "raw": 0.293,
         "askUp": 0.21,
-        "askDown": 0.8,
-        "min": 30
+        "askDown": 0.81,
+        "min": 29
       },
       {
         "m": "ETH 1h",
-        "pUp": 0.238,
-        "raw": 0.238,
-        "askUp": 0.23,
-        "askDown": 0.83,
-        "min": 30
+        "pUp": 0.228,
+        "raw": 0.228,
+        "askUp": null,
+        "askDown": 0.85,
+        "min": 29
       },
       {
         "m": "SOL 1h",
-        "pUp": 0.358,
-        "raw": 0.358,
+        "pUp": 0.318,
+        "raw": 0.318,
         "askUp": null,
-        "askDown": 0.79,
-        "min": 30
+        "askDown": 0.83,
+        "min": 29
       },
       {
         "m": "XRP 1h",
-        "pUp": 0.303,
-        "raw": 0.303,
+        "pUp": 0.322,
+        "raw": 0.322,
         "askUp": null,
-        "askDown": 0.81,
-        "min": 30
+        "askDown": 0.83,
+        "min": 29
       }
     ],
     "risk": {
       "dd": null,
-      "invested": 7.6,
+      "invested": 5.6,
       "cap": 30.0
     },
-    "tickS": 11.9
+    "tickS": 11.2
   },
   "feed": [
+    {
+      "t": "09:30",
+      "agent": "TICK",
+      "text": "#165 303 markeder, 0 kandidater, humør køligt 46 (loft 30.0%, investeret 5.6%) | samlet=$957 (11s)"
+    },
+    {
+      "t": "09:30",
+      "agent": "SAMLET",
+      "text": "LUK SOL [EMA/RSI-trend] -0.37% ($-0.07) = -0.24R | lukkede under 20 EMA"
+    },
+    {
+      "t": "09:30",
+      "agent": "SAMLET",
+      "text": "LUK ETH [EMA/RSI-trend] -0.31% ($-0.11) = -0.21R | lukkede under 20 EMA"
+    },
     {
       "t": "09:29",
       "agent": "TICK",
@@ -2515,25 +2558,52 @@
       "t": "09:21",
       "agent": "SAMLET",
       "text": "LUK SOL [EMA/RSI-trend] -0.40% ($-0.11) = -0.27R | lukkede under 20 EMA"
-    },
-    {
-      "t": "09:21",
-      "agent": "SAMLET",
-      "text": "LUK ETH [EMA/RSI-trend] -0.37% ($-0.21) = -0.25R | lukkede under 20 EMA"
-    },
-    {
-      "t": "09:20",
-      "agent": "TICK",
-      "text": "#155 301 markeder, 0 kandidater, humør neutralt 56 (loft 45.0%, investeret 8.1%) | samlet=$950 (11s)"
-    },
-    {
-      "t": "09:20",
-      "agent": "SAMLET",
-      "text": "LUK SOL [EMA/RSI-trend] -0.43% ($-0.25) = -0.29R | lukkede under 20 EMA"
     }
   ],
   "forum": {
     "posts": [
+      {
+        "t": "09:30",
+        "agent": "ema",
+        "name": "〰️ EMA/RSI-trend",
+        "text": "Jeg købte SOL. 🔄 VENDT (signalet sagde short, vi går long) [EMA/RSI-trend short] SOL: nedtrend: 20 EMA under 50 EMA, kurs under 20 EMA, 24t -5.3 %, RSI 42. Papir-short. Stop +",
+        "kind": "handel"
+      },
+      {
+        "t": "09:30",
+        "agent": "ema",
+        "name": "〰️ EMA/RSI-trend",
+        "text": "Jeg købte ETH. 🔄 VENDT (signalet sagde short, vi går long) [EMA/RSI-trend short] ETH: nedtrend: 20 EMA under 50 EMA, kurs under 20 EMA, 24t -4.5 %, RSI 41. Papir-short. Stop +",
+        "kind": "handel"
+      },
+      {
+        "t": "09:30",
+        "agent": "ema",
+        "name": "〰️ EMA/RSI-trend",
+        "text": "Lukkede SOL -0.24R (lukkede under 20 EMA).",
+        "kind": "erfaring"
+      },
+      {
+        "t": "09:30",
+        "agent": "ema",
+        "name": "〰️ EMA/RSI-trend",
+        "text": "Lukkede ETH -0.21R (lukkede under 20 EMA).",
+        "kind": "erfaring"
+      },
+      {
+        "t": "09:30",
+        "agent": "obduktion",
+        "name": "🔬 Obduktionen",
+        "text": "SOL (EMA/RSI-trend) -0.24R. Forkert antagelse: at signalet holdt - markedet vendte (ingen enkelt fejl i dataene). Stop det næste gang: ingen regel - intet mønster i dataene.",
+        "kind": "obduktion"
+      },
+      {
+        "t": "09:30",
+        "agent": "obduktion",
+        "name": "🔬 Obduktionen",
+        "text": "ETH (EMA/RSI-trend) -0.21R. Forkert antagelse: at signalet holdt - markedet vendte (ingen enkelt fejl i dataene). Stop det næste gang: ingen regel - intet mønster i dataene.",
+        "kind": "obduktion"
+      },
       {
         "t": "09:29",
         "agent": "polymarket",
@@ -3051,48 +3121,6 @@
         "name": "🔬 Obduktionen",
         "text": "SOL (EMA/RSI-trend) -0.19R. Forkert antagelse: at signalet holdt - markedet vendte (ingen enkelt fejl i dataene). Stop det næste gang: ingen regel - intet mønster i dataene.",
         "kind": "obduktion"
-      },
-      {
-        "t": "09:15",
-        "agent": "regime",
-        "name": "🌡️ Markedshumør",
-        "text": "Markedet skifter fra køligt til neutralt (51). Tilladt nu: Mellem-pool-trend, Dyk i optrend, Trend-følger, EMA/RSI-trend, Store altcoins, Grid trading, Funding-arbitrage, Sentiment, The Hive.",
-        "kind": "info"
-      },
-      {
-        "t": "09:15",
-        "agent": "polymarket",
-        "name": "🧪 polymarket",
-        "text": "Jeg købte ETH 1h Down. 🔄 VENDT (modellen sagde Up, vi køber Down til 0.590) papir (Hale-modellen): ETH 1h Up til 0.420. Fair værdi 0.547 (172 vinduer, samme volatilitet og tid, midte;",
-        "kind": "handel"
-      },
-      {
-        "t": "09:15",
-        "agent": "ema",
-        "name": "〰️ EMA/RSI-trend",
-        "text": "Jeg købte SOL. 🔄 VENDT (signalet sagde short, vi går long) [EMA/RSI-trend short] SOL: nedtrend: 20 EMA under 50 EMA, kurs under 20 EMA, 24t -5.2 %, RSI 45. Papir-short. Stop +",
-        "kind": "handel"
-      },
-      {
-        "t": "09:15",
-        "agent": "strateg",
-        "name": "🧪 Strategen",
-        "text": "Godkendt long ETH 1h Up · 1% risiko. long ETH 1h Up · Skeptikeren ja (ikke en kursbaseret handel) · Strategen ja 1% (ingen dårlig historik de seneste 6 t, 1 %)",
-        "kind": "beslutning"
-      },
-      {
-        "t": "09:04",
-        "agent": "polymarket",
-        "name": "🧪 polymarket",
-        "text": "Lukkede BTC 15m Down +0.00R (afgjort Up: papir-udbetaling $1 pr. vindende andel, $0 pr. tabende).",
-        "kind": "erfaring"
-      },
-      {
-        "t": "08:58",
-        "agent": "polymarket",
-        "name": "🧪 polymarket",
-        "text": "Lukkede XRP 15m Up +0.00R (modellen skiftede side: fair 0.12 - sælger til bud 0.02 (købt 0.77)).",
-        "kind": "erfaring"
       }
     ],
     "chef": {
@@ -3124,6 +3152,8 @@
         "ema|ETH|short|godkendt|0.5",
         "ema|SOL|short|godkendt|0.5",
         "polymarket|ETH 15m Down|short|godkendt|1.0",
+        "ema|ETH|short|godkendt|0.5",
+        "ema|SOL|short|godkendt|0.5",
         "ema|ETH|short|godkendt|0.5",
         "ema|SOL|short|godkendt|0.5",
         "ema|ETH|short|godkendt|0.5",
@@ -3450,6 +3480,24 @@
           "risk_pct": 0.5,
           "reason": "short SOL · Skeptikeren ja (data holder) · Strategen ja 0.5% (egne handler -0.23R: ja, men halv risiko)",
           "by": "strateg"
+        },
+        {
+          "ts": 1796718619,
+          "agent": "ema",
+          "side": "short",
+          "decision": "godkendt",
+          "risk_pct": 0.5,
+          "reason": "short ETH · Skeptikeren ja (data holder) · Strategen ja 0.5% (egne handler -0.21R: ja, men halv risiko)",
+          "by": "strateg"
+        },
+        {
+          "ts": 1796718619,
+          "agent": "ema",
+          "side": "short",
+          "decision": "godkendt",
+          "risk_pct": 0.5,
+          "reason": "short SOL · Skeptikeren ja (data holder) · Strategen ja 0.5% (egne handler -0.21R: ja, men halv risiko)",
+          "by": "strateg"
         }
       ]
     },
@@ -3619,12 +3667,28 @@
     },
     "skeptiker": {
       "today": {
-        "godkendt": 29,
+        "godkendt": 31,
         "udfordret": 1,
         "afvist": 0
       },
       "last": [
         {
+          "ts": 1796718619,
+          "agent": "ema",
+          "sym": "SOL",
+          "side": "short",
+          "verdict": "godkendt",
+          "why": "data holder"
+        },
+        {
+          "ts": 1796718619,
+          "agent": "ema",
+          "sym": "ETH",
+          "side": "short",
+          "verdict": "godkendt",
+          "why": "data holder"
+        },
+        {
           "ts": 1796718556,
           "agent": "ema",
           "sym": "SOL",
@@ -3698,22 +3762,6 @@
         },
         {
           "ts": 1796718311,
-          "agent": "ema",
-          "sym": "ETH",
-          "side": "short",
-          "verdict": "godkendt",
-          "why": "data holder"
-        },
-        {
-          "ts": 1796718250,
-          "agent": "ema",
-          "sym": "SOL",
-          "side": "short",
-          "verdict": "godkendt",
-          "why": "data holder"
-        },
-        {
-          "ts": 1796718250,
           "agent": "ema",
           "sym": "ETH",
           "side": "short",
@@ -3723,6 +3771,46 @@
       ],
       "waiting": [],
       "post": [
+        {
+          "ts": 1796718619,
+          "sym": "SOL",
+          "agent": "ema",
+          "label": "EMA/RSI-trend",
+          "side": "long",
+          "r": -0.24,
+          "pct": -0.37,
+          "held_min": 1,
+          "peak": -0.05,
+          "exit": "lukkede under 20 EMA",
+          "entry": {
+            "px": 59.29,
+            "m5": -0.3,
+            "h1": 0.03,
+            "h24": -5.04
+          },
+          "failed": "at signalet holdt - markedet vendte (ingen enkelt fejl i dataene)",
+          "block": "ingen regel - intet mønster i dataene"
+        },
+        {
+          "ts": 1796718619,
+          "sym": "ETH",
+          "agent": "ema",
+          "label": "EMA/RSI-trend",
+          "side": "long",
+          "r": -0.21,
+          "pct": -0.31,
+          "held_min": 1,
+          "peak": -0.05,
+          "exit": "lukkede under 20 EMA",
+          "entry": {
+            "px": 1435.73,
+            "m5": -0.4,
+            "h1": -0.05,
+            "h24": -4.42
+          },
+          "failed": "at signalet holdt - markedet vendte (ingen enkelt fejl i dataene)",
+          "block": "ingen regel - intet mønster i dataene"
+        },
         {
           "ts": 1796718556,
           "sym": "SOL",
@@ -3842,46 +3930,6 @@
           },
           "failed": "at signalet holdt - markedet vendte (ingen enkelt fejl i dataene)",
           "block": "ingen regel - intet mønster i dataene"
-        },
-        {
-          "ts": 1796718375,
-          "sym": "SOL",
-          "agent": "ema",
-          "label": "EMA/RSI-trend",
-          "side": "long",
-          "r": -0.19,
-          "pct": -0.28,
-          "held_min": 1,
-          "peak": -0.03,
-          "exit": "lukkede under 20 EMA",
-          "entry": {
-            "px": 59.36,
-            "m5": -0.18,
-            "h1": 0.15,
-            "h24": -4.93
-          },
-          "failed": "at signalet holdt - markedet vendte (ingen enkelt fejl i dataene)",
-          "block": "ingen regel - intet mønster i dataene"
-        },
-        {
-          "ts": 1796718375,
-          "sym": "ETH",
-          "agent": "ema",
-          "label": "EMA/RSI-trend",
-          "side": "long",
-          "r": -0.21,
-          "pct": -0.32,
-          "held_min": 1,
-          "peak": -0.05,
-          "exit": "lukkede under 20 EMA",
-          "entry": {
-            "px": 1437.88,
-            "m5": -0.25,
-            "h1": 0.1,
-            "h24": -4.28
-          },
-          "failed": "at signalet holdt - markedet vendte (ingen enkelt fejl i dataene)",
-          "block": "ingen regel - intet mønster i dataene"
         }
       ],
       "rules": [
@@ -3933,19 +3981,19 @@
       }
     ]
   },
-  "markets": 300,
+  "markets": 303,
   "candidates": [],
   "marketFails": [
     [
       "likviditet under $40k",
-      118
-    ],
-    [
-      "for",
-      8
+      120
     ],
     [
       "ustabil likviditet",
+      8
+    ],
+    [
+      "for",
       7
     ],
     [
