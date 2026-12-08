@@ -11,7 +11,7 @@ DATA_DIR = Path(os.environ.get("KRYPTO_DATA_DIR", ROOT / "data"))
 
 DEFAULTS = {
     "version": 2,
-    "mode": "samlet",
+    "mode": "samlet",             # skiftes til "v1" når v1 er backtestet
     "next_round": 5,                     # runde 4 blev sprunget over; næste friske start er runde 5
     "round_hours": 0,                    # 0 = ingen tidsgrænse (runden kører til den stoppes)                    # nye runder: ÉN samlet bot (krypto/samlet.py). "multi" = de gamle 9 konti
     "start_balance": 1000.0,             # per account (LIVE + every shadow arm)

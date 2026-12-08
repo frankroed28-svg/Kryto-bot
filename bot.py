@@ -115,8 +115,49 @@ def _idle(st, label):
     state.save(st)
 
 
+def start_v1(st):
+    """Skift til Kryptobot v1: afslut runde 6 (sælg, gem historikken) og start runde 7 med $1.000."""
+    from krypto.v1 import core as v1
+    n_old = int((st.get("round") or {}).get("n") or 6)
+    try:
+        sold = liquidate(st, "runde slut (skift til v1)")
+        logger.event("CONTROL", f"Runde {n_old} slut før v1: {len(sold)} positioner solgt")
+    except Exception as exc:  # noqa
+        logger.event("CONTROL", f"salg ved skift til v1 sprang over: {exc}")
+    try:
+        samlet.install(cfg)
+        rounds.finish(st, cfg)
+    except Exception as exc:  # noqa
+        logger.event("CONTROL", f"afslutning af runde {n_old} sprang over: {exc}")
+    rounds.archive_history(n_old)
+    rounds.wipe_history()
+    st["mode"] = "v1"
+    st["v1"] = v1.new_box(n_old + 1)
+    st["round"] = {"n": n_old + 1, "start": now(), "end": None, "status": "running", "mode": "v1"}
+    st["control"] = {"paused": False, "reason": f"runde {n_old + 1}: Kryptobot v1"}
+    v1.say(st, "Risiko", f"Runde {n_old + 1} starter med Kryptobot v1: $1.000 papirpenge, Trend og Carry på Hyperliquid.", "start")
+
+
+def v1_tick(st):
+    from krypto.v1 import core as v1
+    if st.get("control", {}).get("paused"):
+        st["ticks"] = st.get("ticks", 0) + 1
+        st["last_tick"] = now()
+        state.save(st)
+        return st
+    v1.tick(st)
+    st["ticks"] = st.get("ticks", 0) + 1
+    st["last_tick"] = now()
+    state.save(st)
+    return st
+
+
 def tick():
     st = state.load(cfg)
+    if getattr(cfg, "mode", "") == "v1":
+        if st.get("mode") != "v1":
+            start_v1(st)
+        return v1_tick(st)
     phase = rounds.prepare(st, cfg)
     if st.get("mode") == "samlet":
         samlet.install(cfg)
@@ -492,6 +533,28 @@ def start_trading():
     """Afslut den nuværende runde (også hvis drawdown har stoppet den) og start den næste fra $1.000."""
     with state.lock(wait=True):
         st = state.load(cfg)
+        if getattr(cfg, "mode", "") == "v1":
+            from krypto.v1 import core as v1
+            if st.get("mode") != "v1":
+                start_v1(st)
+            else:
+                # Ny runde i v1: luk alt, gem runden, start forfra med $1.000
+                b = st["v1"]
+                for p_ in list(b["positions"]):
+                    v1.close_pos(st, p_, p_["last"], "runde slut")
+                n_old = int(b.get("round") or (st.get("round") or {}).get("n") or 7)
+                hist = st.setdefault("v1_history", [])
+                hist.append({"n": n_old, "start": b["start"], "end": round(now()), "equity": b.get("eq", b["cash"]),
+                             "closed": len(b["closed"]), "results": b.get("results") or {}})
+                rounds.archive_history(n_old)
+                rounds.wipe_history()
+                st["v1"] = v1.new_box(n_old + 1)
+                st["round"] = {"n": n_old + 1, "start": now(), "end": None, "status": "running", "mode": "v1"}
+                v1.say(st, "Risiko", f"Runde {n_old + 1} starter: $1.000 papirpenge.", "start")
+            st["control"] = {"paused": False, "reason": f"runde {st['round']['n']}: Kryptobot v1"}
+            state.save(st)
+            logger.event("CONTROL", f"START: runde {st['round']['n']} (Kryptobot v1)")
+            return
         if getattr(cfg, "mode", "") == "samlet" or st.get("mode") == "samlet":
             samlet.install(cfg)
         rnd = st.get("round") or {}
