@@ -1,20 +1,20 @@
 {
   "mode": "samlet",
-  "updated": "8. dec. 2026 kl. 08:49 (Europe/Copenhagen)",
-  "updatedTs": 1796716157.195657,
-  "lastTick": "8. dec. 2026 kl. 08:49 (Europe/Copenhagen)",
-  "lastTickTs": 1796716156.5935729,
-  "lastTickShort": "8/12 08:49",
+  "updated": "8. dec. 2026 kl. 08:51 (Europe/Copenhagen)",
+  "updatedTs": 1796716265.0061214,
+  "lastTick": "8. dec. 2026 kl. 08:50 (Europe/Copenhagen)",
+  "lastTickTs": 1796716216.4133947,
+  "lastTickShort": "8/12 08:50",
   "running": true,
   "paused": false,
   "pauseReason": "runde 6",
   "start": 1000.0,
   "samlet": {
-    "equity": 994.2,
+    "equity": 995.86,
     "start": 1000.0,
-    "pnlPct": -0.58,
-    "pnlUsd": -5.8,
-    "cash": 851.57,
+    "pnlPct": -0.41,
+    "pnlUsd": -4.14,
+    "cash": 828.05,
     "pm": {
       "n": 2,
       "wins": 1,
@@ -266,14 +266,14 @@
       "invested": 19.93
     },
     "realized": -4.87,
-    "fees": 1.2,
-    "slip": 0.84,
+    "fees": 1.31,
+    "slip": 0.98,
     "wins": 1,
     "losses": 4,
     "band": "køligt",
     "capPct": 30.0,
-    "investedPct": 12.4,
-    "score": 46.6,
+    "investedPct": 14.4,
+    "score": 47.9,
     "strategies": [
       {
         "id": "mellem",
@@ -322,7 +322,7 @@
         "approved": false,
         "approvedWhy": "backtest PF 0,54 på 53 handler - underkendt, 10 % størrelse",
         "sizeMult": 0.1,
-        "open": 0,
+        "open": 1,
         "backtest": {
           "n": 53,
           "winRate": 30.2,
@@ -607,9 +607,17 @@
     ],
     "halted": false,
     "peak": 1001.02,
-    "ddPct": 0.68,
+    "ddPct": 0.52,
     "ddStop": 10.0,
     "log": [
+      {
+        "ts": 1796716213,
+        "kind": "køb",
+        "sym": "LIANG",
+        "strat": "dyk",
+        "size": 23.52,
+        "why": "[Dyk i optrend] LONG dyk 5m -6.3% i optrend 1t +14.9% 24t +110% | humør køligt 48 (loft 30%) | stop 5% = 1R, mål 10% = 2R | risiko 1% → $24 (strategi-budget) · backtest PF 0,54 på 53 handler - underkendt, 10 % størrelse | omkostning ~3.5% | long | uden rug-tjek"
+      },
       {
         "ts": 1796716156,
         "kind": "køb",
@@ -788,12 +796,12 @@
       "chain": "cex",
       "size": 123.64,
       "pnlPct": -0.3,
-      "r": -0.19,
-      "heldMin": 33,
+      "r": -0.21,
+      "heldMin": 35,
       "tp1": false,
       "trailing": false,
       "entry": 1436.371455,
-      "last": 1440.52,
+      "last": 1440.82,
       "stop": 0,
       "slPct": 1.5,
       "url": "https://www.coinbase.com/advanced-trade/spot/ETH-USD",
@@ -830,13 +838,13 @@
       "symbol": "XRP 15m Up",
       "chain": "polymarket",
       "size": 19.93,
-      "pnlPct": -2.1,
+      "pnlPct": 7.7,
       "r": null,
-      "heldMin": 0,
+      "heldMin": 2,
       "tp1": false,
       "trailing": false,
       "entry": 0.7661486615214083,
-      "last": 0.75,
+      "last": 0.825,
       "stop": 0,
       "slPct": null,
       "url": "https://polymarket.com/event/xrp-updown-15m-1796715900",
@@ -860,6 +868,69 @@
       ],
       "side": "long",
       "maxPct": 0.0
+    },
+    {
+      "acctId": "samlet",
+      "strat": "dyk",
+      "stratLabel": "Dyk i optrend",
+      "symbol": "LIANG",
+      "chain": "solana",
+      "size": 23.52,
+      "pnlPct": -0.6,
+      "r": -0.12,
+      "heldMin": 1,
+      "tp1": false,
+      "trailing": false,
+      "entry": 0.00033663451732067164,
+      "last": 0.0003346,
+      "stop": 0.00031980279145463805,
+      "slPct": 5.0,
+      "url": "https://dexscreener.com/solana/j7slumcedcfbzixsjs2lzxnmhsw7na4ywkevlqyvhqvi",
+      "reason": "[Dyk i optrend] LONG dyk 5m -6.3% i optrend 1t +14.9% 24t +110% | humør køligt 48 (loft 30%) | stop 5% = 1R, mål 10% = 2R | risiko 1% → $24 (strategi-budget) · backtest PF 0,54 på 53 handler - underkendt, 10 % størrelse | omkostning ~3.5% | long | uden rug-tjek",
+      "plan": [
+        {
+          "t": "Købt",
+          "px": 0.00033663451732067164,
+          "state": "done"
+        },
+        {
+          "t": "Stop -5 % = 1R",
+          "px": 0.00031980279145463805,
+          "state": "next"
+        },
+        {
+          "t": "Trailing fra +3 %: stop følger toppen, højst 35 % af gevinsten gives tilbage",
+          "px": 0.0003467335528402918,
+          "state": "wait"
+        },
+        {
+          "t": "Sælg halvdelen ved +5 % (1R), stop til breakeven",
+          "px": 0.00035346624318670524,
+          "state": "wait"
+        },
+        {
+          "t": "Resten løber med trailing-stoppet; alt sælges ved +100 %",
+          "px": 0.0006732690346413433,
+          "state": "wait"
+        },
+        {
+          "t": "Tids-exit: ikke +1,5 % inden 50 min (om 49 min)",
+          "px": null,
+          "state": "wait"
+        },
+        {
+          "t": "Tids-stop efter 2 t",
+          "px": null,
+          "state": "wait"
+        },
+        {
+          "t": "Nødexit, hvis puljens likviditet styrtdykker (rug-vagt)",
+          "px": null,
+          "state": "wait"
+        }
+      ],
+      "side": "long",
+      "maxPct": -0.6
     }
   ],
   "trades": [
@@ -1070,7 +1141,8 @@
       "08:46",
       "08:47",
       "08:48",
-      "08:49"
+      "08:49",
+      "08:50"
     ],
     "values": [
       1000.0,
@@ -1197,15 +1269,16 @@
       994.84,
       994.79,
       994.61,
-      994.2
+      994.2,
+      995.86
     ]
   },
   "regime": {
-    "score": 46.6,
+    "score": 47.9,
     "label": "neutral",
-    "sol": -3.45,
-    "eth": -3.22,
-    "text": "neutral 47/100 · SOL -3.5% ETH -3.2% (24t) · bredde 47% grønne (1t) · 91 aktive"
+    "sol": -3.31,
+    "eth": -2.97,
+    "text": "neutral 48/100 · SOL -3.3% ETH -3.0% (24t) · bredde 49% grønne (1t) · 87 aktive"
   },
   "round": {
     "n": 6,
@@ -1233,8 +1306,6 @@
     }
   ],
   "tail": [
-    "[12-08 08:36:55] [TICK    ] #113 308 markeder, 0 kandidater, humør køligt 41 (loft 30.0%, investeret 12.4%) | samlet=$995 (10s)",
-    "[12-08 08:37:59] [TICK    ] #114 301 markeder, 0 kandidater, humør køligt 41 (loft 30.0%, investeret 12.4%) | samlet=$995 (12s)",
     "[12-08 08:39:00] [TICK    ] #115 292 markeder, 0 kandidater, humør køligt 42 (loft 30.0%, investeret 12.4%) | samlet=$995 (12s)",
     "[12-08 08:40:01] [TICK    ] #116 298 markeder, 0 kandidater, humør køligt 44 (loft 30.0%, investeret 12.4%) | samlet=$995 (13s)",
     "[12-08 08:41:05] [TICK    ] #117 310 markeder, 0 kandidater, humør køligt 44 (loft 30.0%, investeret 12.4%) | samlet=$995 (13s)",
@@ -1246,17 +1317,19 @@
     "[12-08 08:47:13] [TICK    ] #123 299 markeder, 0 kandidater, humør køligt 44 (loft 30.0%, investeret 12.4%) | samlet=$995 (12s)",
     "[12-08 08:48:12] [TICK    ] #124 293 markeder, 0 kandidater, humør køligt 47 (loft 30.0%, investeret 12.4%) | samlet=$995 (12s)",
     "[12-08 08:49:16] [POLYMARKET] KØB XRP 15m Up $19.93 @ 0.766 slip 0.81% | papir (Hale-modellen): XRP 15m Up til 0.760. Fair værdi 0.863 (161 vinduer, samme volatilitet og tid, midte; kursen +0.25 % siden start, 10 min tilbage), kant 10.2 cent efter gebyr. 1/4 Kelly: $19.89. Sælges når bogen indhenter fair værdi, eller når modellen skifter side.",
-    "[12-08 08:49:16] [TICK    ] #125 306 markeder, 1 kandidater, humør køligt 47 (loft 30.0%, investeret 12.4%) | samlet=$994 (12s)"
+    "[12-08 08:49:16] [TICK    ] #125 306 markeder, 1 kandidater, humør køligt 47 (loft 30.0%, investeret 12.4%) | samlet=$994 (12s)",
+    "[12-08 08:50:13] [SAMLET  ] KØB LIANG $23.52 [Dyk i optrend] | [Dyk i optrend] LONG dyk 5m -6.3% i optrend 1t +14.9% 24t +110% | humør køligt 48 (loft 30%) | stop 5% = 1R, mål 10% = 2R | risiko 1% → $24 (strategi-budget) · backtest PF 0,54 på 53 handler - underkendt, 10 % størrelse | omkostning ~3.5% | long | uden rug-tjek",
+    "[12-08 08:50:16] [TICK    ] #126 314 markeder, 1 kandidater, humør køligt 48 (loft 30.0%, investeret 14.4%) | samlet=$996 (12s)"
   ],
   "agents": {
     "scanner": {
-      "markets": 306,
-      "new": 63,
+      "markets": 314,
+      "new": 71,
       "errors": 0,
       "sources": {
-        "newpool": 127,
+        "newpool": 116,
         "trending": 95,
-        "search": 55,
+        "search": 54,
         "pumpfun": 43,
         "profile": 21,
         "boost": 13,
@@ -1267,7 +1340,7 @@
     },
     "regime": {
       "band": "køligt",
-      "score": 46.6,
+      "score": 47.9,
       "cap": 30.0,
       "allowed": [
         "trend",
@@ -1282,27 +1355,28 @@
         "hive"
       ],
       "label": "neutral",
-      "sol": -3.45,
-      "eth": -3.22
+      "sol": -3.31,
+      "eth": -2.97
     },
     "signal": {
       "candidates": 1,
       "funnel": {
-        "set": 299,
-        "likviditet": 173,
-        "stabil": 167,
-        "signal": 15,
+        "set": 307,
+        "likviditet": 169,
+        "stabil": 163,
+        "signal": 9,
         "filtre": 1,
-        "rug": 1
+        "rug": 1,
+        "købt": 1
       },
       "fails": [
         [
           "likviditet under $40k",
-          126
+          138
         ],
         [
           "for",
-          10
+          9
         ],
         [
           "ustabil likviditet",
@@ -1310,7 +1384,7 @@
         ],
         [
           "likviditet",
-          5
+          2
         ]
       ],
       "list": [
@@ -1330,16 +1404,32 @@
         "acct": "samlet"
       }
     },
-    "sizer": null,
+    "sizer": {
+      "sym": "LIANG",
+      "ok": true,
+      "note": "$24 (strategi-budget)",
+      "acct": "samlet",
+      "pct": 2.4
+    },
     "executor": {
-      "opens": [],
+      "opens": [
+        {
+          "acct": "samlet",
+          "sym": "LIANG",
+          "size": 23.519632094187354,
+          "slip": 0.6080446266203434,
+          "reason": "[Dyk i optrend] LONG dyk 5m -6.3% i optrend 1t +14.9% 24t +110% | humør køligt 48 (loft 30%) | stop 5% = 1R, mål 10% = 2R | risiko 1% → $24 (strategi-budget) · backtest PF 0,54 på 53 handler - underkendt, 10 % størrelse | omkostning ~3.5% | long | uden rug-tjek",
+          "side": "long",
+          "strat": "dyk"
+        }
+      ],
       "closes": []
     },
     "majors": {
       "coins": {
         "BTC": {
-          "px": 47577.54,
-          "rsi": 60.0,
+          "px": 47564.16,
+          "rsi": 59.0,
           "range24": 5.7,
           "drop": 2.4,
           "grid": true,
@@ -1347,10 +1437,10 @@
           "emaUp": true,
           "emaCross": true,
           "short": false,
-          "funding": 6.8
+          "funding": 6.7
         },
         "ETH": {
-          "px": 1440.52,
+          "px": 1440.82,
           "rsi": 47.0,
           "range24": 6.5,
           "drop": 5.1,
@@ -1362,8 +1452,8 @@
           "funding": 11.0
         },
         "SOL": {
-          "px": 59.58,
-          "rsi": 50.0,
+          "px": 59.6,
+          "rsi": 51.0,
           "range24": 7.1,
           "drop": 5.3,
           "grid": true,
@@ -1371,7 +1461,7 @@
           "emaUp": false,
           "emaCross": false,
           "short": false,
-          "funding": 3.2
+          "funding": 3.3
         }
       },
       "fng": [
@@ -1387,48 +1477,48 @@
         "sentiment",
         "hive"
       ],
-      "ts": 1796716153
+      "ts": 1796716214
     },
     "pm": [
       {
-        "m": "SOL 15m",
-        "pUp": 0.787,
-        "raw": 0.787,
-        "askUp": 0.76,
+        "m": "ETH 15m",
+        "pUp": 0.88,
+        "raw": 0.88,
+        "askUp": 0.85,
         "askDown": null,
-        "min": 10
+        "min": 9
       },
       {
-        "m": "XRP 15m",
-        "pUp": 0.863,
-        "raw": 0.863,
-        "askUp": 0.76,
+        "m": "SOL 15m",
+        "pUp": 0.743,
+        "raw": 0.743,
+        "askUp": 0.85,
         "askDown": null,
-        "min": 10
+        "min": 9
       },
       {
         "m": "BTC 1h",
-        "pUp": 0.592,
-        "raw": 0.592,
+        "pUp": 0.579,
+        "raw": 0.579,
         "askUp": null,
         "askDown": null,
-        "min": 10
+        "min": 9
       },
       {
         "m": "ETH 1h",
-        "pUp": 0.037,
-        "raw": 0.037,
+        "pUp": 0.031,
+        "raw": 0.031,
         "askUp": null,
         "askDown": null,
-        "min": 10
+        "min": 9
       },
       {
         "m": "SOL 1h",
-        "pUp": 0.197,
-        "raw": 0.197,
+        "pUp": 0.142,
+        "raw": 0.142,
         "askUp": null,
         "askDown": null,
-        "min": 10
+        "min": 9
       },
       {
         "m": "XRP 1h",
@@ -1436,17 +1526,27 @@
         "raw": 0.323,
         "askUp": null,
         "askDown": null,
-        "min": 10
+        "min": 9
       }
     ],
     "risk": {
       "dd": null,
-      "invested": 12.4,
+      "invested": 14.4,
       "cap": 30.0
     },
-    "tickS": 12.4
+    "tickS": 11.6
   },
   "feed": [
+    {
+      "t": "08:50",
+      "agent": "TICK",
+      "text": "#126 314 markeder, 1 kandidater, humør køligt 48 (loft 30.0%, investeret 14.4%) | samlet=$996 (12s)"
+    },
+    {
+      "t": "08:50",
+      "agent": "SAMLET",
+      "text": "KØB LIANG $23.52 [Dyk i optrend] | [Dyk i optrend] LONG dyk 5m -6.3% i optrend 1t +14.9% 24t +110% | humør køligt 48 (loft 30%) | stop 5% = 1R, mål 10% = 2R | risiko 1% → $24 (strategi-budget) · backtest PF 0,54 på 53 h…"
+    },
     {
       "t": "08:49",
       "agent": "TICK",
@@ -1586,20 +1686,24 @@
       "t": "08:26",
       "agent": "TICK",
       "text": "#103 301 markeder, 0 kandidater, humør køligt 37 (loft 30.0%, investeret 12.4%) | samlet=$998 (11s)"
-    },
-    {
-      "t": "08:25",
-      "agent": "TICK",
-      "text": "#102 307 markeder, 0 kandidater, humør køligt 38 (loft 30.0%, investeret 12.4%) | samlet=$998 (17s)"
-    },
-    {
-      "t": "08:24",
-      "agent": "TICK",
-      "text": "#101 295 markeder, 0 kandidater, humør køligt 38 (loft 30.0%, investeret 12.4%) | samlet=$999 (12s)"
     }
   ],
   "forum": {
     "posts": [
+      {
+        "t": "08:50",
+        "agent": "dyk",
+        "name": "🤿 Dyk i optrend",
+        "text": "Jeg købte LIANG. [Dyk i optrend] LONG dyk 5m -6.3% i optrend 1t +14.9% 24t +110% | humør køligt 48 (loft 30%) | stop 5% = 1R, mål 10% = 2R | risiko 1% → $24 (strategi-budget) · ",
+        "kind": "handel"
+      },
+      {
+        "t": "08:50",
+        "agent": "strateg",
+        "name": "🧪 Strategen",
+        "text": "Godkendt long LIANG · 1% risiko. long LIANG · Skeptikeren ja (bekræftet efter 60 s: signalet holder (tynd pulje $42k)) · Strategen ja 1% (ingen dårlig historik de seneste 6 t, 1 %)",
+        "kind": "beslutning"
+      },
       {
         "t": "08:49",
         "agent": "polymarket",
@@ -1877,7 +1981,8 @@
         "polymarket|BTC 15m Up|long|godkendt|1.0",
         "polymarket|XRP 15m Down|short|godkendt|1.0",
         "skep|dyk|LIANG|udfordret",
-        "polymarket|XRP 15m Up|long|godkendt|1.0"
+        "polymarket|XRP 15m Up|long|godkendt|1.0",
+        "dyk|LIANG|long|godkendt|1.0"
       ],
       "decisions": [
         {
@@ -1941,6 +2046,15 @@
           "decision": "godkendt",
           "risk_pct": 1.0,
           "reason": "long XRP 15m Up · Skeptikeren ja (ikke en kursbaseret handel) · Strategen ja 1% (ingen dårlig historik de seneste 6 t, 1 %)",
+          "by": "strateg"
+        },
+        {
+          "ts": 1796716213,
+          "agent": "dyk",
+          "side": "long",
+          "decision": "godkendt",
+          "risk_pct": 1.0,
+          "reason": "long LIANG · Skeptikeren ja (bekræftet efter 60 s: signalet holder (tynd pulje $42k)) · Strategen ja 1% (ingen dårlig historik de seneste 6 t, 1 %)",
           "by": "strateg"
         }
       ]
@@ -2082,7 +2196,7 @@
             "sumR": 0.0
           },
           "interest": 31.5,
-          "open": 4
+          "open": 5
         },
         {
           "id": "lab_meme_climb",
@@ -2111,11 +2225,19 @@
     },
     "skeptiker": {
       "today": {
-        "godkendt": 4,
+        "godkendt": 5,
         "udfordret": 1,
         "afvist": 0
       },
       "last": [
+        {
+          "ts": 1796716213,
+          "agent": "dyk",
+          "sym": "LIANG",
+          "side": "long",
+          "verdict": "godkendt",
+          "why": "bekræftet efter 60 s: signalet holder (tynd pulje $42k)"
+        },
         {
           "ts": 1796716153,
           "agent": "dyk",
@@ -2203,24 +2325,9 @@
           "side": "long",
           "verdict": "godkendt",
           "why": "data holder"
-        },
-        {
-          "ts": 1796678288,
-          "agent": "trend",
-          "sym": "mihao",
-          "side": "long",
-          "verdict": "godkendt",
-          "why": "data holder"
         }
       ],
-      "waiting": [
-        {
-          "key": "dyk|LIANG|long",
-          "ts": 1796716153,
-          "px": 0.0003334,
-          "why": "tynd pulje $42k"
-        }
-      ],
+      "waiting": [],
       "post": [
         {
           "ts": 1796714180,
@@ -2379,7 +2486,7 @@
         "last": []
       },
       "signals": [],
-      "events": 5,
+      "events": 4,
       "rule": "live efter 20 skyggehandler, plus i alt og PF 1.2+"
     }
   },
@@ -2402,7 +2509,7 @@
       }
     ]
   },
-  "markets": 306,
+  "markets": 314,
   "candidates": [
     {
       "sym": "LIANG",
@@ -2412,11 +2519,11 @@
   "marketFails": [
     [
       "likviditet under $40k",
-      126
+      138
     ],
     [
       "for",
-      10
+      9
     ],
     [
       "ustabil likviditet",
@@ -2424,7 +2531,7 @@
     ],
     [
       "likviditet",
-      5
+      2
     ]
   ]
 }
