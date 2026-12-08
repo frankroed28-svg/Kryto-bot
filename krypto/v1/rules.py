@@ -12,6 +12,7 @@ RISK_PCT = 0.75
 MAX_POS_PCT = 20.0
 MAX_GROSS_PCT = 150.0
 MAX_NET_PCT = 80.0
+MAX_SAME_DIR = 6                            # højst 6 Trend-positioner i samme retning (kryptomønter følges ad)
 PERP_COST = 0.045 + 0.05                    # % pr. side: taker-gebyr + slippage
 SPOT_COST = 0.10 + 0.05
 COOL_BARS = 2                               # ny handel samme mønt/retning tidligst 2 lys efter stop

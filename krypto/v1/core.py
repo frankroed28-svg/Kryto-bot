@@ -252,6 +252,10 @@ def trend_bars(st, ctx, eq, entries_ok, marks):
             continue
         if b["cool"].get(f"{coin}|{sig}", 0) > t:
             continue
+        same = sum(1 for p in b["positions"] if p["strat"] == "trend" and p["side"] == sig)
+        if same >= R.MAX_SAME_DIR:
+            b["last"][coin]["blocked"] = f"allerede {same} {sig}-positioner"
+            continue
         verdict, swhy = R.skeptic(closed, sig, (ctx.get(coin) or {}).get("funding"), t)
         if verdict == "vent" and b["wait"].get(coin) != sig:
             b["wait"][coin] = sig
