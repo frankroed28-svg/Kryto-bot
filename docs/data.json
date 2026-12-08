@@ -1,20 +1,20 @@
 {
   "mode": "samlet",
   "updated": "8. dec. 2026 kl. 08:49 (Europe/Copenhagen)",
-  "updatedTs": 1796716141.3673732,
-  "lastTick": "8. dec. 2026 kl. 08:48 (Europe/Copenhagen)",
-  "lastTickTs": 1796716092.717202,
-  "lastTickShort": "8/12 08:48",
+  "updatedTs": 1796716157.195657,
+  "lastTick": "8. dec. 2026 kl. 08:49 (Europe/Copenhagen)",
+  "lastTickTs": 1796716156.5935729,
+  "lastTickShort": "8/12 08:49",
   "running": true,
   "paused": false,
   "pauseReason": "runde 6",
   "start": 1000.0,
   "samlet": {
-    "equity": 994.61,
+    "equity": 994.2,
     "start": 1000.0,
-    "pnlPct": -0.54,
-    "pnlUsd": -5.39,
-    "cash": 871.49,
+    "pnlPct": -0.58,
+    "pnlUsd": -5.8,
+    "cash": 851.57,
     "pm": {
       "n": 2,
       "wins": 1,
@@ -262,18 +262,18 @@
         "model": "hale"
       },
       "live": true,
-      "open": 0,
-      "invested": 0
+      "open": 1,
+      "invested": 19.93
     },
     "realized": -4.87,
-    "fees": 1.16,
-    "slip": 0.68,
+    "fees": 1.2,
+    "slip": 0.84,
     "wins": 1,
     "losses": 4,
     "band": "køligt",
     "capPct": 30.0,
     "investedPct": 12.4,
-    "score": 46.8,
+    "score": 46.6,
     "strategies": [
       {
         "id": "mellem",
@@ -607,9 +607,19 @@
     ],
     "halted": false,
     "peak": 1001.02,
-    "ddPct": 0.64,
+    "ddPct": 0.68,
     "ddStop": 10.0,
     "log": [
+      {
+        "ts": 1796716156,
+        "kind": "køb",
+        "sym": "XRP 15m Up",
+        "strat": "polymarket",
+        "size": 19.93,
+        "usd": null,
+        "pct": null,
+        "why": "papir (Hale-modellen): XRP 15m Up til 0.760. Fair værdi 0.863 (161 vinduer, samme volatilitet og tid, midte; kursen +0.25 % siden start, 10 min tilbage), kant 10.2 cent efter gebyr. 1/4 Kelly: $19.89. Sælges når bogen indhenter fair værdi, eller når modellen skifter side."
+      },
       {
         "ts": 1796715358,
         "kind": "luk",
@@ -778,12 +788,12 @@
       "chain": "cex",
       "size": 123.64,
       "pnlPct": -0.3,
-      "r": -0.22,
+      "r": -0.19,
       "heldMin": 33,
       "tp1": false,
       "trailing": false,
       "entry": 1436.371455,
-      "last": 1441.04,
+      "last": 1440.52,
       "stop": 0,
       "slPct": 1.5,
       "url": "https://www.coinbase.com/advanced-trade/spot/ETH-USD",
@@ -812,6 +822,44 @@
       ],
       "side": "short",
       "maxPct": 0.3
+    },
+    {
+      "acctId": "samlet",
+      "strat": "polymarket",
+      "stratLabel": "Polymarket",
+      "symbol": "XRP 15m Up",
+      "chain": "polymarket",
+      "size": 19.93,
+      "pnlPct": -2.1,
+      "r": null,
+      "heldMin": 0,
+      "tp1": false,
+      "trailing": false,
+      "entry": 0.7661486615214083,
+      "last": 0.75,
+      "stop": 0,
+      "slPct": null,
+      "url": "https://polymarket.com/event/xrp-updown-15m-1796715900",
+      "reason": "papir (Hale-modellen): XRP 15m Up til 0.760. Fair værdi 0.863 (161 vinduer, samme volatilitet og tid, midte; kursen +0.25 % siden start, 10 min tilbage), kant 10.2 cent efter gebyr. 1/4 Kelly: $19.89. Sælges når bogen indhenter fair værdi, eller når modellen skifter side.",
+      "plan": [
+        {
+          "t": "Købt Up til 0.77 pr. andel",
+          "px": 0.7661486615214083,
+          "state": "done"
+        },
+        {
+          "t": "Sælg før tid, hvis buddet når 0.95 eller +30 % (1.00)",
+          "px": 0.95,
+          "state": "next"
+        },
+        {
+          "t": "Ellers afgøres den ved vinduets slut: $1 pr. andel ved rigtigt, $0 ved forkert",
+          "px": null,
+          "state": "wait"
+        }
+      ],
+      "side": "long",
+      "maxPct": 0.0
     }
   ],
   "trades": [
@@ -1021,7 +1069,8 @@
       "08:45",
       "08:46",
       "08:47",
-      "08:48"
+      "08:48",
+      "08:49"
     ],
     "values": [
       1000.0,
@@ -1147,15 +1196,16 @@
       994.95,
       994.84,
       994.79,
-      994.61
+      994.61,
+      994.2
     ]
   },
   "regime": {
-    "score": 46.8,
+    "score": 46.6,
     "label": "neutral",
     "sol": -3.45,
     "eth": -3.22,
-    "text": "neutral 47/100 · SOL -3.5% ETH -3.2% (24t) · bredde 47% grønne (1t) · 93 aktive"
+    "text": "neutral 47/100 · SOL -3.5% ETH -3.2% (24t) · bredde 47% grønne (1t) · 91 aktive"
   },
   "round": {
     "n": 6,
@@ -1183,8 +1233,6 @@
     }
   ],
   "tail": [
-    "[12-08 08:35:57] [POLYMARKET] LUK XRP 15m Down $-3.73 (-18.6%) | modellen skiftede side: fair 0.49 - sælger til bud 0.42 (købt 0.51)",
-    "[12-08 08:35:57] [TICK    ] #112 311 markeder, 0 kandidater, humør køligt 40 (loft 30.0%, investeret 14.4%) | samlet=$995 (13s)",
     "[12-08 08:36:55] [TICK    ] #113 308 markeder, 0 kandidater, humør køligt 41 (loft 30.0%, investeret 12.4%) | samlet=$995 (10s)",
     "[12-08 08:37:59] [TICK    ] #114 301 markeder, 0 kandidater, humør køligt 41 (loft 30.0%, investeret 12.4%) | samlet=$995 (12s)",
     "[12-08 08:39:00] [TICK    ] #115 292 markeder, 0 kandidater, humør køligt 42 (loft 30.0%, investeret 12.4%) | samlet=$995 (12s)",
@@ -1196,15 +1244,17 @@
     "[12-08 08:45:09] [TICK    ] #121 308 markeder, 0 kandidater, humør køligt 44 (loft 30.0%, investeret 12.4%) | samlet=$995 (12s)",
     "[12-08 08:46:10] [TICK    ] #122 308 markeder, 0 kandidater, humør køligt 44 (loft 30.0%, investeret 12.4%) | samlet=$995 (12s)",
     "[12-08 08:47:13] [TICK    ] #123 299 markeder, 0 kandidater, humør køligt 44 (loft 30.0%, investeret 12.4%) | samlet=$995 (12s)",
-    "[12-08 08:48:12] [TICK    ] #124 293 markeder, 0 kandidater, humør køligt 47 (loft 30.0%, investeret 12.4%) | samlet=$995 (12s)"
+    "[12-08 08:48:12] [TICK    ] #124 293 markeder, 0 kandidater, humør køligt 47 (loft 30.0%, investeret 12.4%) | samlet=$995 (12s)",
+    "[12-08 08:49:16] [POLYMARKET] KØB XRP 15m Up $19.93 @ 0.766 slip 0.81% | papir (Hale-modellen): XRP 15m Up til 0.760. Fair værdi 0.863 (161 vinduer, samme volatilitet og tid, midte; kursen +0.25 % siden start, 10 min tilbage), kant 10.2 cent efter gebyr. 1/4 Kelly: $19.89. Sælges når bogen indhenter fair værdi, eller når modellen skifter side.",
+    "[12-08 08:49:16] [TICK    ] #125 306 markeder, 1 kandidater, humør køligt 47 (loft 30.0%, investeret 12.4%) | samlet=$994 (12s)"
   ],
   "agents": {
     "scanner": {
-      "markets": 293,
-      "new": 53,
+      "markets": 306,
+      "new": 63,
       "errors": 0,
       "sources": {
-        "newpool": 122,
+        "newpool": 127,
         "trending": 95,
         "search": 55,
         "pumpfun": 43,
@@ -1217,7 +1267,7 @@
     },
     "regime": {
       "band": "køligt",
-      "score": 46.8,
+      "score": 46.6,
       "cap": 30.0,
       "allowed": [
         "trend",
@@ -1236,38 +1286,49 @@
       "eth": -3.22
     },
     "signal": {
-      "candidates": 0,
+      "candidates": 1,
       "funnel": {
-        "set": 286,
-        "likviditet": 166,
-        "stabil": 157,
-        "signal": 14,
-        "filtre": 0
+        "set": 299,
+        "likviditet": 173,
+        "stabil": 167,
+        "signal": 15,
+        "filtre": 1,
+        "rug": 1
       },
       "fails": [
         [
           "likviditet under $40k",
-          120
-        ],
-        [
-          "ustabil likviditet",
-          9
+          126
         ],
         [
           "for",
-          8
+          10
+        ],
+        [
+          "ustabil likviditet",
+          6
         ],
         [
           "likviditet",
-          6
+          5
         ]
       ],
-      "list": []
+      "list": [
+        {
+          "sym": "LIANG",
+          "strat": "dyk"
+        }
+      ]
     },
     "rug": {
       "fetched": 0,
       "rejected": [],
-      "last": null
+      "last": {
+        "sym": "LIANG",
+        "ok": true,
+        "note": "rug-tjek slået fra",
+        "acct": "samlet"
+      }
     },
     "sizer": null,
     "executor": {
@@ -1277,7 +1338,7 @@
     "majors": {
       "coins": {
         "BTC": {
-          "px": 47590.28,
+          "px": 47577.54,
           "rsi": 60.0,
           "range24": 5.7,
           "drop": 2.4,
@@ -1286,10 +1347,10 @@
           "emaUp": true,
           "emaCross": true,
           "short": false,
-          "funding": 7.0
+          "funding": 6.8
         },
         "ETH": {
-          "px": 1441.04,
+          "px": 1440.52,
           "rsi": 47.0,
           "range24": 6.5,
           "drop": 5.1,
@@ -1301,8 +1362,8 @@
           "funding": 11.0
         },
         "SOL": {
-          "px": 59.59,
-          "rsi": 51.0,
+          "px": 59.58,
+          "rsi": 50.0,
           "range24": 7.1,
           "drop": 5.3,
           "grid": true,
@@ -1310,7 +1371,7 @@
           "emaUp": false,
           "emaCross": false,
           "short": false,
-          "funding": 3.1
+          "funding": 3.2
         }
       },
       "fng": [
@@ -1326,56 +1387,56 @@
         "sentiment",
         "hive"
       ],
-      "ts": 1796716090
+      "ts": 1796716153
     },
     "pm": [
       {
         "m": "SOL 15m",
-        "pUp": 0.601,
-        "raw": 0.601,
-        "askUp": 0.79,
+        "pUp": 0.787,
+        "raw": 0.787,
+        "askUp": 0.76,
         "askDown": null,
-        "min": 11
+        "min": 10
       },
       {
         "m": "XRP 15m",
-        "pUp": 0.598,
-        "raw": 0.598,
-        "askUp": 0.83,
+        "pUp": 0.863,
+        "raw": 0.863,
+        "askUp": 0.76,
         "askDown": null,
-        "min": 11
+        "min": 10
       },
       {
         "m": "BTC 1h",
-        "pUp": 0.462,
-        "raw": 0.462,
+        "pUp": 0.592,
+        "raw": 0.592,
         "askUp": null,
         "askDown": null,
-        "min": 11
+        "min": 10
       },
       {
         "m": "ETH 1h",
-        "pUp": 0.021,
-        "raw": 0.021,
+        "pUp": 0.037,
+        "raw": 0.037,
         "askUp": null,
         "askDown": null,
-        "min": 11
+        "min": 10
       },
       {
         "m": "SOL 1h",
-        "pUp": 0.126,
-        "raw": 0.126,
+        "pUp": 0.197,
+        "raw": 0.197,
         "askUp": null,
         "askDown": null,
-        "min": 11
+        "min": 10
       },
       {
         "m": "XRP 1h",
-        "pUp": 0.151,
-        "raw": 0.151,
+        "pUp": 0.323,
+        "raw": 0.323,
         "askUp": null,
         "askDown": null,
-        "min": 11
+        "min": 10
       }
     ],
     "risk": {
@@ -1383,9 +1444,19 @@
       "invested": 12.4,
       "cap": 30.0
     },
-    "tickS": 11.6
+    "tickS": 12.4
   },
   "feed": [
+    {
+      "t": "08:49",
+      "agent": "TICK",
+      "text": "#125 306 markeder, 1 kandidater, humør køligt 47 (loft 30.0%, investeret 12.4%) | samlet=$994 (12s)"
+    },
+    {
+      "t": "08:49",
+      "agent": "POLYMARK",
+      "text": "] KØB XRP 15m Up $19.93 @ 0.766 slip 0.81% | papir (Hale-modellen): XRP 15m Up til 0.760. Fair værdi 0.863 (161 vinduer, samme volatilitet og tid, midte; kursen +0.25 % siden start, 10 min tilbage), kant 10.2 cent efter…"
+    },
     {
       "t": "08:48",
       "agent": "TICK",
@@ -1525,20 +1596,31 @@
       "t": "08:24",
       "agent": "TICK",
       "text": "#101 295 markeder, 0 kandidater, humør køligt 38 (loft 30.0%, investeret 12.4%) | samlet=$999 (12s)"
-    },
-    {
-      "t": "08:23",
-      "agent": "TICK",
-      "text": "#100 309 markeder, 0 kandidater, humør køligt 39 (loft 30.0%, investeret 12.4%) | samlet=$999 (12s)"
-    },
-    {
-      "t": "08:22",
-      "agent": "TICK",
-      "text": "#99 304 markeder, 0 kandidater, humør køligt 40 (loft 30.0%, investeret 12.4%) | samlet=$999 (16s)"
     }
   ],
   "forum": {
     "posts": [
+      {
+        "t": "08:49",
+        "agent": "polymarket",
+        "name": "🧪 polymarket",
+        "text": "Jeg købte XRP 15m Up. papir (Hale-modellen): XRP 15m Up til 0.760. Fair værdi 0.863 (161 vinduer, samme volatilitet og tid, midte; kursen +0.25 % siden start, 10 min tilbage), kant 1",
+        "kind": "handel"
+      },
+      {
+        "t": "08:49",
+        "agent": "strateg",
+        "name": "🧪 Strategen",
+        "text": "Godkendt long XRP 15m Up · 1% risiko. long XRP 15m Up · Skeptikeren ja (ikke en kursbaseret handel) · Strategen ja 1% (ingen dårlig historik de seneste 6 t, 1 %)",
+        "kind": "beslutning"
+      },
+      {
+        "t": "08:49",
+        "agent": "skeptiker",
+        "name": "🧐 Skeptikeren",
+        "text": "Udfordret: long LIANG (dyk). tynd pulje $42k - venter på bekræftelse",
+        "kind": "skeptiker"
+      },
       {
         "t": "08:43",
         "agent": "risk",
@@ -1793,7 +1875,9 @@
         "ema|SOL|short|godkendt|1.0",
         "ema|ETH|short|godkendt|1.0",
         "polymarket|BTC 15m Up|long|godkendt|1.0",
-        "polymarket|XRP 15m Down|short|godkendt|1.0"
+        "polymarket|XRP 15m Down|short|godkendt|1.0",
+        "skep|dyk|LIANG|udfordret",
+        "polymarket|XRP 15m Up|long|godkendt|1.0"
       ],
       "decisions": [
         {
@@ -1848,6 +1932,15 @@
           "decision": "godkendt",
           "risk_pct": 1.0,
           "reason": "short XRP 15m Down · Skeptikeren ja (ikke en kursbaseret handel) · Strategen ja 1% (ingen dårlig historik de seneste 6 t, 1 %)",
+          "by": "strateg"
+        },
+        {
+          "ts": 1796716156,
+          "agent": "polymarket",
+          "side": "long",
+          "decision": "godkendt",
+          "risk_pct": 1.0,
+          "reason": "long XRP 15m Up · Skeptikeren ja (ikke en kursbaseret handel) · Strategen ja 1% (ingen dårlig historik de seneste 6 t, 1 %)",
           "by": "strateg"
         }
       ]
@@ -2019,10 +2112,18 @@
     "skeptiker": {
       "today": {
         "godkendt": 4,
-        "udfordret": 0,
+        "udfordret": 1,
         "afvist": 0
       },
       "last": [
+        {
+          "ts": 1796716153,
+          "agent": "dyk",
+          "sym": "LIANG",
+          "side": "long",
+          "verdict": "udfordret",
+          "why": "tynd pulje $42k - venter på bekræftelse"
+        },
         {
           "ts": 1796714180,
           "agent": "ema",
@@ -2110,17 +2211,16 @@
           "side": "long",
           "verdict": "godkendt",
           "why": "data holder"
-        },
-        {
-          "ts": 1796678101,
-          "agent": "trend",
-          "sym": "mihao",
-          "side": "long",
-          "verdict": "godkendt",
-          "why": "data holder"
         }
       ],
-      "waiting": [],
+      "waiting": [
+        {
+          "key": "dyk|LIANG|long",
+          "ts": 1796716153,
+          "px": 0.0003334,
+          "why": "tynd pulje $42k"
+        }
+      ],
       "post": [
         {
           "ts": 1796714180,
@@ -2302,24 +2402,29 @@
       }
     ]
   },
-  "markets": 293,
-  "candidates": [],
+  "markets": 306,
+  "candidates": [
+    {
+      "sym": "LIANG",
+      "strat": "dyk"
+    }
+  ],
   "marketFails": [
     [
       "likviditet under $40k",
-      120
-    ],
-    [
-      "ustabil likviditet",
-      9
+      126
     ],
     [
       "for",
-      8
+      10
+    ],
+    [
+      "ustabil likviditet",
+      6
     ],
     [
       "likviditet",
-      6
+      5
     ]
   ]
 }
