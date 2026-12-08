@@ -1,10 +1,10 @@
 {
   "mode": "samlet",
   "updated": "8. dec. 2026 kl. 06:58 (Europe/Copenhagen)",
-  "updatedTs": 1796709484.1808643,
-  "lastTick": "8. dec. 2026 kl. 06:57 (Europe/Copenhagen)",
-  "lastTickTs": 1796709434.5620565,
-  "lastTickShort": "8/12 06:57",
+  "updatedTs": 1796709498.5281012,
+  "lastTick": "8. dec. 2026 kl. 06:58 (Europe/Copenhagen)",
+  "lastTickTs": 1796709497.9617622,
+  "lastTickShort": "8/12 06:58",
   "running": true,
   "paused": false,
   "pauseReason": "runde 6",
@@ -38,7 +38,7 @@
     "band": "neutralt",
     "capPct": 45.0,
     "investedPct": 0.0,
-    "score": 63.3,
+    "score": 63.1,
     "strategies": [
       {
         "id": "mellem",
@@ -443,9 +443,11 @@
       "06:54",
       "06:55",
       "06:56",
-      "06:57"
+      "06:57",
+      "06:58"
     ],
     "values": [
+      1000.0,
       1000.0,
       1000.0,
       1000.0,
@@ -465,11 +467,11 @@
     ]
   },
   "regime": {
-    "score": 63.3,
+    "score": 63.1,
     "label": "varm",
     "sol": -2.05,
     "eth": -2.15,
-    "text": "varm 63/100 · SOL -2.0% ETH -2.1% (24t) · bredde 70% grønne (1t) · 88 aktive"
+    "text": "varm 63/100 · SOL -2.0% ETH -2.1% (24t) · bredde 70% grønne (1t) · 85 aktive"
   },
   "round": {
     "n": 6,
@@ -493,7 +495,6 @@
     }
   ],
   "tail": [
-    "[12-08 06:43:54] [TICK    ] #3 289 markeder, 0 kandidater, humør neutralt 57 (loft 45.0%, investeret 0.0%) | samlet=$1000 (11s)",
     "[12-08 06:44:55] [TICK    ] #4 292 markeder, 0 kandidater, humør neutralt 56 (loft 45.0%, investeret 0.0%) | samlet=$1000 (12s)",
     "[12-08 06:45:58] [TICK    ] #5 289 markeder, 0 kandidater, humør neutralt 60 (loft 45.0%, investeret 0.0%) | samlet=$1000 (11s)",
     "[12-08 06:46:57] [TICK    ] #6 288 markeder, 0 kandidater, humør neutralt 60 (loft 45.0%, investeret 0.0%) | samlet=$1000 (11s)",
@@ -506,15 +507,16 @@
     "[12-08 06:54:11] [TICK    ] #13 306 markeder, 0 kandidater, humør neutralt 62 (loft 45.0%, investeret 0.0%) | samlet=$1000 (11s)",
     "[12-08 06:55:12] [TICK    ] #14 304 markeder, 0 kandidater, humør neutralt 64 (loft 45.0%, investeret 0.0%) | samlet=$1000 (12s)",
     "[12-08 06:56:15] [TICK    ] #15 294 markeder, 0 kandidater, humør neutralt 64 (loft 45.0%, investeret 0.0%) | samlet=$1000 (13s)",
-    "[12-08 06:57:14] [TICK    ] #16 294 markeder, 0 kandidater, humør neutralt 63 (loft 45.0%, investeret 0.0%) | samlet=$1000 (11s)"
+    "[12-08 06:57:14] [TICK    ] #16 294 markeder, 0 kandidater, humør neutralt 63 (loft 45.0%, investeret 0.0%) | samlet=$1000 (11s)",
+    "[12-08 06:58:17] [TICK    ] #17 296 markeder, 0 kandidater, humør neutralt 63 (loft 45.0%, investeret 0.0%) | samlet=$1000 (11s)"
   ],
   "agents": {
     "scanner": {
-      "markets": 294,
-      "new": 56,
+      "markets": 296,
+      "new": 60,
       "errors": 0,
       "sources": {
-        "newpool": 120,
+        "newpool": 125,
         "trending": 97,
         "search": 57,
         "pumpfun": 41,
@@ -527,7 +529,7 @@
     },
     "regime": {
       "band": "neutralt",
-      "score": 63.3,
+      "score": 63.1,
       "cap": 45.0,
       "allowed": [
         "mellem",
@@ -547,28 +549,28 @@
     "signal": {
       "candidates": 0,
       "funnel": {
-        "set": 287,
+        "set": 289,
         "likviditet": 162,
-        "stabil": 156,
-        "signal": 9,
+        "stabil": 157,
+        "signal": 8,
         "filtre": 0
       },
       "fails": [
         [
           "likviditet under $40k",
-          125
-        ],
-        [
-          "for",
-          7
-        ],
-        [
-          "ustabil likviditet",
-          6
+          127
         ],
         [
           "likviditet",
-          4
+          5
+        ],
+        [
+          "ustabil likviditet",
+          5
+        ],
+        [
+          "for",
+          3
         ]
       ],
       "list": []
@@ -586,10 +588,10 @@
     "majors": {
       "coins": {
         "BTC": {
-          "px": 47551.38,
+          "px": 47527.69,
           "rsi": 61.0,
           "range24": 5.7,
-          "drop": 2.4,
+          "drop": 2.5,
           "grid": true,
           "dca": false,
           "emaUp": false,
@@ -598,8 +600,8 @@
           "funding": 11.0
         },
         "ETH": {
-          "px": 1450.02,
-          "rsi": 60.0,
+          "px": 1449.24,
+          "rsi": 59.0,
           "range24": 6.5,
           "drop": 4.5,
           "grid": true,
@@ -610,8 +612,8 @@
           "funding": 11.0
         },
         "SOL": {
-          "px": 59.94,
-          "rsi": 62.0,
+          "px": 59.89,
+          "rsi": 61.0,
           "range24": 7.1,
           "drop": 4.8,
           "grid": true,
@@ -619,7 +621,7 @@
           "emaUp": false,
           "emaCross": false,
           "short": false,
-          "funding": 0.3
+          "funding": -0.0
         }
       },
       "fng": [
@@ -634,40 +636,40 @@
         "sentiment",
         "hive"
       ],
-      "ts": 1796709432
+      "ts": 1796709496
     },
     "pm": [
       {
         "m": "BTC 15m",
-        "pUp": 0.963,
-        "raw": 0.963,
-        "askUp": 0.991,
-        "askDown": 0.01,
-        "min": 2
+        "pUp": 0.976,
+        "raw": 0.976,
+        "askUp": 0.998,
+        "askDown": 0.003,
+        "min": 1
       },
       {
         "m": "ETH 15m",
-        "pUp": 0.912,
-        "raw": 0.912,
-        "askUp": 0.991,
-        "askDown": 0.01,
-        "min": 2
+        "pUp": 0.917,
+        "raw": 0.917,
+        "askUp": 0.999,
+        "askDown": 0.008,
+        "min": 1
       },
       {
         "m": "SOL 15m",
-        "pUp": 0.919,
-        "raw": 0.919,
-        "askUp": 0.977,
-        "askDown": 0.026,
-        "min": 2
+        "pUp": 0.852,
+        "raw": 0.852,
+        "askUp": 0.974,
+        "askDown": 0.045,
+        "min": 1
       },
       {
         "m": "XRP 15m",
-        "pUp": 0.987,
-        "raw": 0.987,
-        "askUp": 0.996,
-        "askDown": 0.008,
-        "min": 2
+        "pUp": 0.978,
+        "raw": 0.978,
+        "askUp": 0.999,
+        "askDown": 0.007,
+        "min": 1
       }
     ],
     "risk": {
@@ -675,9 +677,14 @@
       "invested": 0.0,
       "cap": 45.0
     },
-    "tickS": 11.1
+    "tickS": 11.3
   },
   "feed": [
+    {
+      "t": "06:58",
+      "agent": "TICK",
+      "text": "#17 296 markeder, 0 kandidater, humør neutralt 63 (loft 45.0%, investeret 0.0%) | samlet=$1000 (11s)"
+    },
     {
       "t": "06:57",
       "agent": "TICK",
@@ -1175,24 +1182,24 @@
       }
     ]
   },
-  "markets": 294,
+  "markets": 296,
   "candidates": [],
   "marketFails": [
     [
       "likviditet under $40k",
-      125
-    ],
-    [
-      "for",
-      7
-    ],
-    [
-      "ustabil likviditet",
-      6
+      127
     ],
     [
       "likviditet",
-      4
+      5
+    ],
+    [
+      "ustabil likviditet",
+      5
+    ],
+    [
+      "for",
+      3
     ]
   ]
 }
