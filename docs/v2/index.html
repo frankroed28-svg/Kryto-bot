@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v2 nat-bot</title>
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--ink:#141a26;--dim:#647086;--line:#dde2ec;--blue:#2457d6;--up:#12803f;--down:#c22a3e}
+@media(prefers-color-scheme:dark){:root{--bg:#0e121a;--card:#171d28;--ink:#eaeef6;--dim:#96a2b8;--line:#2a3343;--blue:#7ea2ff;--up:#4cc77c;--down:#ff7484}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:16px;display:grid;gap:12px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+h1{font-size:17px;margin:0}h2{font-size:15px;margin:0 0 10px}.dim{color:var(--dim);font-size:14px}
+.num,td:last-child{font-variant-numeric:tabular-nums}.big{font-size:44px;font-weight:700;line-height:1.15}
+.up{color:var(--up)}.down{color:var(--down)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stats b{display:block;font-size:21px}
+.two{display:grid;gap:12px}@media(min-width:720px){.two{grid-template-columns:1fr 1fr}}
+svg{display:block;width:100%}svg text{fill:var(--ink);font:13px system-ui,sans-serif;text-anchor:middle}
+table{width:100%;border-collapse:collapse}td{padding:8px 8px 8px 0;border-top:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+td:last-child{text-align:right;padding-right:0;white-space:nowrap}tr:first-child td{border-top:0}#log td:first-child{white-space:nowrap;color:var(--dim)}#log td:nth-child(2){width:100%}
+</style>
+</head>
+<body><main>
+<section><h1>v2 nat-bot · papirpenge</h1><div class="big num" id="eq">…</div><div id="sub" class="dim">Henter data</div></section>
+<section class="stats"><div><b class="num" id="scanned">–</b><span class="dim">Set</span></div><div><b class="num" id="passed">–</b><span class="dim">Godkendt</span></div><div><b class="num" id="blocked">–</b><span class="dim">Blokeret</span></div><div><b class="num" id="wl">–</b><span class="dim">Vundet/tabt</span></div></section>
+<div class="two">
+<section><h2>Agenternes bedste bud</h2><svg id="wheel" viewBox="0 0 360 320" role="img" aria-label="De 10 agenters score"></svg></section>
+<section><h2>Saldo gennem natten</h2><svg id="curve" viewBox="0 0 360 170" role="img" aria-label="Saldo over tid"></svg><h2 style="margin-top:16px">Åbne positioner</h2><table id="pos"></table></section>
+</div>
+<section><h2>Log</h2><table id="log"></table></section>
+<section><h2>Tidligere nætter</h2><table id="nights"></table></section>
+</main>
+<script>
+const SRC="https://raw.githubusercontent.com/frankroed28-svg/Kryto-bot/v2/v2/data/dashboard.json";
+const NAMES={laas:"Lås",skjold:"Skjold",holdere:"Holdere",dev:"Dev",launch:"Launch",volumen:"Volumen",kol:"KOL Watch",hvaler:"Hvaler",momentum:"Momentum",radar:"Radar"};
+const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg";
+const usd=x=>"$"+x.toLocaleString("da-DK",{minimumFractionDigits:2,maximumFractionDigits:2});
+const sign=x=>(x<0?"−":"+")+usd(Math.abs(x));
+const time=t=>new Date(t*1000).toLocaleTimeString("da-DK",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Copenhagen"});
+const date=t=>new Date(t*1000).toLocaleDateString("da-DK",{day:"numeric",month:"short",timeZone:"Europe/Copenhagen"});
+const S=(p,tag,a,text)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(text!=null)e.textContent=text;p.append(e);return e};
+// Møntnavne kommer udefra: altid textContent, aldrig innerHTML.
+function rows(id,list,empty){const t=$(id);t.replaceChildren();(list.length?list:[[empty]]).forEach(r=>{const tr=t.insertRow();r.forEach(c=>{const td=tr.insertCell();td.textContent=c?.v??c??"";if(c?.c!=null)td.className=c.c>=0?"up":"down"});if(r.length===1)tr.cells[0].style.textAlign="left",tr.cells[0].style.whiteSpace="normal"})}
+function wheel(b){const s=$("wheel");s.replaceChildren();Object.keys(NAMES).forEach((k,i)=>{const a=(i*36-90)*Math.PI/180,x=180+120*Math.cos(a),y=152+112*Math.sin(a),v=b?.agents[k]??0;
+ S(s,"circle",{cx:x,cy:y,r:17,fill:"none",stroke:"var(--line)","stroke-width":5});
+ if(v>0)S(s,"circle",{cx:x,cy:y,r:17,fill:"none",stroke:i<5?"var(--up)":"var(--blue)","stroke-width":5,"stroke-dasharray":`${v*106.8} 107`,transform:`rotate(-90 ${x} ${y})`});
+ S(s,"text",{x,y:y+36},NAMES[k])});
+ S(s,"text",{x:180,y:140,style:"font-size:17px;font-weight:600"},b?b.sym:"Leder");
+ if(b){S(s,"text",{x:180,y:172,style:"font-size:28px;font-weight:700"},b.score.toFixed(2).replace(".",","))}}
+function curve(c,start){const s=$("curve");s.replaceChildren();const v=c.map(p=>p[1]),lo=Math.min(start,...v)*.97,hi=Math.max(start,...v)*1.03,t0=c[0][0],t1=Math.max(c.at(-1)[0],t0+60);
+ const X=t=>6+(t-t0)/(t1-t0)*348,Y=q=>140-(q-lo)/(hi-lo)*125;
+ S(s,"line",{x1:6,x2:354,y1:Y(start),y2:Y(start),stroke:"var(--dim)","stroke-dasharray":"4 4"});
+ S(s,"polyline",{points:c.map(p=>X(p[0])+","+Y(p[1])).join(" "),fill:"none",stroke:"var(--blue)","stroke-width":2.5,"stroke-linejoin":"round"});
+ S(s,"text",{x:6,y:162,style:"text-anchor:start"},time(t0));S(s,"text",{x:354,y:162,style:"text-anchor:end"},time(c.at(-1)[0]))}
+async function load(){try{const r=await fetch(SRC+"?t="+Date.now());if(!r.ok)throw 0;const d=await r.json(),p=d.equity-d.start_usd,old=Date.now()/1000-d.updated>1800&&d.status==="kører";
+ $("eq").textContent=usd(d.equity);$("eq").className="big num "+(p>0?"up":p<0?"down":"");
+ $("sub").textContent=`${sign(p)} fra ${usd(d.start_usd)} · ${old?"stoppet uventet":d.status} · opdateret ${time(d.updated)}`;
+ for(const k of["scanned","passed","blocked"])$(k).textContent=d[k].toLocaleString("da-DK");$("wl").textContent=d.wins+"/"+d.losses;
+ wheel(d.best);curve(d.curve,d.start_usd);
+ rows("pos",d.pos.map(x=>{const q=x.value+x.got-x.cost;return[x.sym,x.why,{v:sign(q),c:q}]}),"Ingen lige nu");
+ rows("log",d.log.map(x=>[time(x.ts),`${x.kind} ${x.sym}: ${x.text}`,x.usd==null?"":{v:sign(x.usd),c:x.usd}]),"Ingen handler endnu");
+ rows("nights",d.nights.slice().reverse().map(n=>[date(n.start),`${n.wins} vundet, ${n.losses} tabt`,{v:sign(n.equity-n.start_usd),c:n.equity-n.start_usd}]),"Første nat er ikke slut endnu");
+}catch{$("sub").textContent="Kan ikke hente data lige nu. Prøver igen om et minut."}}
+wheel();load();setInterval(load,60000);
+</script></body></html>

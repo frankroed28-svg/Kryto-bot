@@ -1,0 +1,51 @@
+name: v2 nat-bot
+
+# Papirpenge. Starter, når v2/START ændres på branch v2. Kører 8,5 time i to job,
+# fordi GitHub stopper et job efter 6 timer. Rører ikke den anden bots data.
+on:
+  push:
+    branches: [v2]
+    paths: ["v2/START"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: krypto-v2
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+  XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+
+jobs:
+  foerste-halvdel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 275
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: v2}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -m pip install requests==2.34.2 pytest
+      - run: python -m pytest -q v2
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python v2/bot.py run --seconds 15300 --commit
+
+  anden-halvdel:
+    needs: foerste-halvdel
+    runs-on: ubuntu-latest
+    timeout-minutes: 275
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: v2}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -m pip install requests==2.34.2
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python v2/bot.py run --seconds 15300 --final --commit
