@@ -423,6 +423,11 @@ def samlet_tick(st, winding):
             del lh[k]
     rg = regime.update(st, markets, cfg)
     paused = st.get("control", {}).get("paused", False)
+    # Runden startet 8/12 06:40 fik fejlagtigt nummer 5 (samme som forrige): det er runde 6
+    rnd = st.get("round") or {}
+    if rnd.get("n") == 5 and float(rnd.get("start") or 0) > 1796700000:
+        rnd["n"] = 6
+        st["control"]["reason"] = "runde 6"
     # Chefen og Dommeren er fjernet (ejeren 7/12 18:21): ryd Chefens nyheds- og trendbillede
     fb = forum.box(st)
     if not fb.get("chef", {}).get("removed"):
