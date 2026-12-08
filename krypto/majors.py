@@ -262,6 +262,11 @@ def _open(acct, sym, px, usd, sid, reason, tag="", risk=None, side="long", st=No
         usd = min(usd * (float(verdict["risk_pct"]) / 1.0), acct["cash"] - 5)
         if usd < 5:
             return None
+    from . import flip
+    orig_side = side
+    if flip.applies(sid):
+        side = flip.side(side)
+        reason = f"{flip.TAG} (signalet sagde {orig_side}, vi går {side}) " + reason
     # En short sælger først: slippage trækker salgsprisen ned.
     fill = px * (1 - SLIP / 100) if side == "short" else px * (1 + SLIP / 100)
     fee = usd * FEE / 100
@@ -284,6 +289,7 @@ def _open(acct, sym, px, usd, sid, reason, tag="", risk=None, side="long", st=No
                         "arm": sid, "size_usd": usd, "entry_price": fill, "slippage_pct": SLIP, "fee_usd": fee,
                         "url": pos["url"], "side": side})
     pos["feat"] = feat
+    pos["orig_side"] = orig_side
     return pos
 
 
@@ -539,7 +545,7 @@ def tick(st, cfg, acct, allowed, budget_of, size_mult_of, cap_left, samlet_mod, 
                 break
     # 4 sentiment (BTC)
     # Opkøb: en åben sentiment-long i plus og over 20 EMA fyldes op til fuld størrelse én gang.
-    for p in mine(acct, "sentiment"):
+    for p in [x for x in mine(acct, "sentiment") if x.get("side") != "short"]:
         target = min(eq * 0.01 / 0.05, eq * 0.2) * size_mult_of("sentiment")
         c_btc = [x[4] for x in rows.get("BTC") or []]
         if (not p.get("topped") and len(c_btc) > 25 and px.get("BTC", 0) > p["entry_price"]

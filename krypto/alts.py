@@ -79,6 +79,8 @@ def signal(rows, trending=False, rows15=None):
 def exit_step(pos, px, t=None):
     """-> ('half'|'close'|None, grund). Opdaterer stop og top."""
     e, sl = pos["entry_price"], pos["sl_used"]
+    if pos.get("side") == "short":
+        return _exit_short(pos, px, t)
     pos["max_price"] = max(pos["max_price"], px)
     gain = (px / e - 1) * 100
     peak = (pos["max_price"] / e - 1) * 100
@@ -108,10 +110,45 @@ def exit_step(pos, px, t=None):
     return None, ""
 
 
+def _exit_short(pos, px, t=None):
+    """Spejlvendt exit for en vendt (short) alt-handel."""
+    e, sl = pos["entry_price"], pos["sl_used"]
+    pos["min_price"] = min(pos.get("min_price", px), px)
+    gain = (e / px - 1) * 100 if px else 0
+    peak = (e / pos["min_price"] - 1) * 100
+    stop_px = pos.get("stop_px") or e * (1 + sl / 100)
+    if px >= stop_px:
+        if pos.get("trail_on"):
+            return "close", f"trailing-stop (bund {-peak:.1f} %, lukket {gain:+.1f} %)"
+        if pos.get("tp1_done"):
+            return "close", "breakeven-stop efter halvt salg"
+        return "close", f"stop +{sl:.1f} % = 1R"
+    act = None
+    if not pos.get("tp1_done") and gain >= sl:
+        pos["tp1_done"] = True
+        stop_px = min(stop_px, e * (1 - MJ.COST_RT / 100))
+        act = ("half", f"halvt lukket ved {gain:+.1f} % (1R), stop til breakeven")
+    if peak >= 0.6 * sl:
+        trail = max(1.5, min(sl, peak * 0.35))
+        tt = pos["min_price"] * (1 + trail / 100)
+        if tt < stop_px:
+            stop_px = tt
+            pos["trail_on"] = True
+    pos["stop_px"] = stop_px
+    if act:
+        return act
+    if (t or now()) - pos["opened"] > TIME_H * 3600:
+        return "close", f"{TIME_H} timer gået"
+    return None, ""
+
+
 # ---------------- handel ----------------
 def _half(st, acct, pos, px, why):
     q = pos["qty"] * 0.5
-    gross = q * px * (1 - MJ.SLIP / 100)
+    if pos.get("side") == "short":
+        gross = max(0.0, q * (2 * pos["entry_price"] - px * (1 + MJ.SLIP / 100)))
+    else:
+        gross = q * px * (1 - MJ.SLIP / 100)
     fee = gross * MJ.FEE / 100
     acct["cash"] += gross - fee
     acct["fees_paid"] += fee

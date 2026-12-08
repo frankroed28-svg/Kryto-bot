@@ -439,6 +439,19 @@ def _model_buy(acct, m, books, limits, st=None):
             "summary": reason[:180],
             }):
                 continue
+        from . import flip
+        if flip.applies("polymarket"):
+            oside = next((s_ for s_ in m["sides"] if s_ is not side), None)
+            oq = _tradable(books.get(oside["token"]), oside.get("gamma")) if oside else None
+            if not oq or not oq.get("ask") or oq["ask"] >= 0.97:
+                continue
+            reason = f"{flip.TAG} (modellen sagde {side['name']}, vi køber {oside['name']} til {oq['ask']:.3f}) " + reason
+            if _fill(acct, m, oside, oq, usd, reason):
+                for pp in acct["positions"]:
+                    if pp.get("chain") == "polymarket" and pp.get("token") == oside["token"]:
+                        pp["flipped"] = True
+                return 1
+            continue
         if _fill(acct, m, side, q, usd, reason):
             return 1
     return 0
@@ -632,7 +645,7 @@ def _tick(st, cfg):
                 if bid and (bid >= TP_BID or bid >= avg * (1 + TP_GAIN)):
                     why = (f"tog gevinst før afgørelsen: bud {bid:.2f} mod købt {avg:.2f} "
                            f"({(bid / avg - 1) * 100:+.0f} %), {int((_end_ts(m) - now()) // 60)} min tilbage")
-                elif bid:
+                elif bid and not pos.get("flipped"):
                     # Hale-modellen: sælg når bogen har indhentet fair værdi, eller når modellen skifter side
                     from . import pm_evt
                     end = _end_ts(m)

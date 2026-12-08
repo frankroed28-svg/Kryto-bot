@@ -244,7 +244,7 @@ def tick(st, acct, eq, budget, samlet_mod, entries_ok):
         if kind == "half":
             _half(acct, p, px, why)
             continue
-        if not kind and still_holding(st, p["token"], p.get("side", "long"), p.get("addrs") or []) * 2 <= len(p.get("addrs") or [1]):
+        if not kind and still_holding(st, p["token"], p.get("orig_side") or p.get("side", "long"), p.get("addrs") or []) * 2 <= len(p.get("addrs") or [1]):
             kind, why = "close", "hvalerne lukker"
         if kind == "close":
             pnl, pct = MJ._close(st, acct, p, px, why, samlet_mod)
