@@ -1,8 +1,8 @@
 {
   "mode": "v1",
-  "generated": "2026-12-12T08:03:47Z",
-  "lastTick": "2026-12-12T08:03:47Z",
-  "lastTickShort": "12/12 09:03",
+  "generated": "2026-12-12T08:04:57Z",
+  "lastTick": "2026-12-12T08:04:56Z",
+  "lastTickShort": "12/12 09:04",
   "round": {
     "n": 7,
     "start": 1796731221,
@@ -501,6 +501,12 @@
   ],
   "log": [
     {
+      "ts": 1797062697,
+      "agent": "Dataagenten",
+      "text": "Hyperliquid svarer ikke: HTTPSConnectionPool(host='api.hyperliquid.xyz', port=443): Read timed out. (read",
+      "kind": "fejl"
+    },
+    {
       "ts": 1797062627,
       "agent": "Dataagenten",
       "text": "Hyperliquid svarer ikke: 502 Server Error: Bad Gateway for url: https://api.hyperliquid.xyz/info",
@@ -847,7 +853,7 @@
     }
   ],
   "errors": [
-    "Hyperliquid: 502 Server Error: Bad Gateway for url: https://api.hyperliquid.xyz/info"
+    "Hyperliquid: HTTPSConnectionPool(host='api.hyperliquid.xyz', port=443): Read timed out. (read timeout=10)"
   ],
   "curve": {
     "t": [
@@ -1893,7 +1899,7 @@
         "last": []
       },
       "signals": [],
-      "events": 56,
+      "events": 55,
       "rule": "live efter 20 skyggehandler, plus i alt og PF 1.2+"
     },
     "lab": {
