@@ -132,6 +132,26 @@ def main():
             res["coins"][coin]["carry"] = {"error": str(exc)[:100]}
         time.sleep(3.0)
         print(coin, res["coins"][coin], flush=True)
+    # Kandidater: kun til information, påvirker ikke porten eller live-handlen
+    res["candidates"] = {}
+    cand_tr = []
+    for coin in getattr(R, "CANDIDATES", ()):
+        try:
+            rows = hl.candles(coin, "4h", start_ms=end - 830 * 86400 * 1000, end_ms=end)
+            rows = [r for r in rows if r[0] + 14400 <= end / 1000]
+        except Exception as exc:  # noqa
+            res["candidates"][coin] = {"error": str(exc)[:100]}
+            continue
+        if len(rows) < R.MIN_BARS + 100:
+            res["candidates"][coin] = {"bars": len(rows), "error": "for kort historik"}
+            continue
+        tr = bt_trend(rows)
+        cand_tr.append((coin, tr))
+        res["candidates"][coin] = {"bars": len(rows), **summarize(tr, R.RISK_PCT)}
+        print("KANDIDAT", coin, res["candidates"][coin], flush=True)
+        time.sleep(2.0)
+    if cand_tr:
+        res["candidates_all"] = summarize([x for _, tr in cand_tr for x in tr], R.RISK_PCT)
     res["trend"] = summarize(all_trend, R.RISK_PCT)
     res["trend"]["long"] = summarize([x for x in all_trend if x["side"] == "long"], R.RISK_PCT)
     res["trend"]["short"] = summarize([x for x in all_trend if x["side"] == "short"], R.RISK_PCT)

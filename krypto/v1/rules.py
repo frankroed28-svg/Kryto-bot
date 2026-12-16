@@ -2,6 +2,9 @@
 import math
 
 COINS = ("BTC", "ETH", "SOL", "XRP", "DOGE", "ADA", "AVAX", "LINK", "LTC", "BCH", "DOT", "SUI")
+# Kandidater (store, ikke-meme): handles IKKE live; backtestes for sig, før de evt. flyttes til COINS
+CANDIDATES = ("BNB", "TRX", "TON", "NEAR", "APT", "ARB", "OP", "ATOM", "UNI", "AAVE", "FIL", "ETC", "INJ", "TIA",
+              "SEI", "HBAR", "XLM", "ICP", "LDO", "CRV", "RUNE", "STX", "TAO", "ENA", "ONDO", "HYPE", "WLD", "POL")
 # Backtest 8/12 (2,2 år, 12 mønter): de langsomme par + stop 3,5 x ATR gav PF 1,28 og plus i begge halvdele;
 # de hurtige par (8/32, 16/64, 32/128) med stop 2,5 x ATR gav PF 1,07 og et stort fald. Langsomt vandt.
 PAIRS = ((16, 64), (32, 128), (64, 256))    # EMA-par på 4t-lys: ca. 3-11, 5-21 og 11-43 døgn
@@ -12,7 +15,7 @@ RISK_PCT = 0.75
 MAX_POS_PCT = 20.0
 MAX_GROSS_PCT = 150.0
 MAX_NET_PCT = 80.0
-MAX_SAME_DIR = 6                            # højst 6 Trend-positioner i samme retning (kryptomønter følges ad)
+MAX_SAME_DIR = 20                           # ejeren 16/12: hævet fra 6 til 20, så flere mønter kan handles samtidig
 PERP_COST = 0.045 + 0.05                    # % pr. side: taker-gebyr + slippage
 SPOT_COST = 0.10 + 0.05
 COOL_BARS = 2                               # ny handel samme mønt/retning tidligst 2 lys efter stop
