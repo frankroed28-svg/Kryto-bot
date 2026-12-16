@@ -1,10 +1,12 @@
 """v1's regler som rene funktioner: bruges både live og i backtesten, så de er præcis ens."""
 import math
 
-COINS = ("BTC", "ETH", "SOL", "XRP", "DOGE", "ADA", "AVAX", "LINK", "LTC", "BCH", "DOT", "SUI")
+COINS = ("BTC", "ETH", "SOL", "XRP", "DOGE", "ADA", "AVAX", "LINK", "LTC", "BCH", "DOT", "SUI",
+         # 16/12: tilføjet efter backtest af 28 kandidater (hver: PF >= 1,3, plus i begge halvdele, fald < 25 %)
+         "SEI", "UNI", "ENA", "RUNE", "WLD", "AAVE", "STX", "BNB")
 # Kandidater (store, ikke-meme): handles IKKE live; backtestes for sig, før de evt. flyttes til COINS
-CANDIDATES = ("BNB", "TRX", "TON", "NEAR", "APT", "ARB", "OP", "ATOM", "UNI", "AAVE", "FIL", "ETC", "INJ", "TIA",
-              "SEI", "HBAR", "XLM", "ICP", "LDO", "CRV", "RUNE", "STX", "TAO", "ENA", "ONDO", "HYPE", "WLD", "POL")
+CANDIDATES = ("TRX", "TON", "NEAR", "APT", "ARB", "OP", "ATOM", "FIL", "ETC", "INJ", "TIA", "HBAR", "XLM", "ICP",
+              "LDO", "CRV", "TAO", "ONDO", "HYPE", "POL")
 # Backtest 8/12 (2,2 år, 12 mønter): de langsomme par + stop 3,5 x ATR gav PF 1,28 og plus i begge halvdele;
 # de hurtige par (8/32, 16/64, 32/128) med stop 2,5 x ATR gav PF 1,07 og et stort fald. Langsomt vandt.
 PAIRS = ((16, 64), (32, 128), (64, 256))    # EMA-par på 4t-lys: ca. 3-11, 5-21 og 11-43 døgn
