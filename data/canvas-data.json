@@ -1,8 +1,8 @@
 {
   "mode": "v1",
-  "generated": "2026-12-17T19:31:46Z",
-  "lastTick": "2026-12-17T19:31:45Z",
-  "lastTickShort": "17/12 20:31",
+  "generated": "2026-12-17T19:33:00Z",
+  "lastTick": "2026-12-17T19:33:00Z",
+  "lastTickShort": "17/12 20:33",
   "round": {
     "n": 7,
     "start": 1796731221,
@@ -669,6 +669,12 @@
   ],
   "log": [
     {
+      "ts": 1797535980,
+      "agent": "Dataagenten",
+      "text": "Hyperliquid svarer ikke: 429 Client Error: Too Many Requests for url: https://api.hyperliquid.xyz/info",
+      "kind": "fejl"
+    },
+    {
       "ts": 1797535673,
       "agent": "Dataagenten",
       "text": "Hyperliquid svarer ikke: 429 Client Error: Too Many Requests for url: https://api.hyperliquid.xyz/info",
@@ -1141,12 +1147,6 @@
       "agent": "Revisoren",
       "text": "Status: kasse 498.59 $ (-0.28 %), 11 åbne, 1 lukkede. ",
       "kind": "rapport"
-    },
-    {
-      "ts": 1796830637,
-      "agent": "Revisoren",
-      "text": "Obduktion ETH -0.50R: handlen var +3.1 % på det bedste, men trailing-stoppet gav det tilbage.",
-      "kind": "obduktion"
     }
   ],
   "skeptic": {
@@ -1358,7 +1358,9 @@
       "apr": 9.7
     }
   ],
-  "errors": [],
+  "errors": [
+    "Hyperliquid: 429 Client Error: Too Many Requests for url: https://api.hyperliquid.xyz/info"
+  ],
   "curve": {
     "t": [
       "08/12 13:00",
