@@ -1,8 +1,8 @@
 {
   "mode": "v1",
-  "generated": "2026-12-17T19:23:35Z",
-  "lastTick": "2026-12-17T19:23:35Z",
-  "lastTickShort": "17/12 20:23",
+  "generated": "2026-12-17T19:24:49Z",
+  "lastTick": "2026-12-17T19:24:48Z",
+  "lastTickShort": "17/12 20:24",
   "round": {
     "n": 7,
     "start": 1796731221,
@@ -669,6 +669,12 @@
   ],
   "log": [
     {
+      "ts": 1797535489,
+      "agent": "Dataagenten",
+      "text": "Hyperliquid svarer ikke: 429 Client Error: Too Many Requests for url: https://api.hyperliquid.xyz/info",
+      "kind": "fejl"
+    },
+    {
       "ts": 1797531650,
       "agent": "Revisoren",
       "text": "Status: kasse 493.24 $ (-1.35 %), 7 åbne, 17 lukkede. Trend PF 0.32 på 17 handler",
@@ -1141,12 +1147,6 @@
       "agent": "Udføreren",
       "text": "LUK short ETH (Trend): -0.47 $ = -0.50R efter 28 t. stop ramt (1535.94).",
       "kind": "luk"
-    },
-    {
-      "ts": 1796817804,
-      "agent": "Revisoren",
-      "text": "Status: kasse 501.05 $ (+0.21 %), 12 åbne, 0 lukkede. ",
-      "kind": "rapport"
     }
   ],
   "skeptic": {
@@ -1358,7 +1358,9 @@
       "apr": 9.7
     }
   ],
-  "errors": [],
+  "errors": [
+    "Hyperliquid: 429 Client Error: Too Many Requests for url: https://api.hyperliquid.xyz/info"
+  ],
   "curve": {
     "t": [
       "08/12 13:00",
