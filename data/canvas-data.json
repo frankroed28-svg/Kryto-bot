@@ -1,8 +1,8 @@
 {
   "mode": "v1",
-  "generated": "2026-12-17T19:26:39Z",
-  "lastTick": "2026-12-17T19:26:38Z",
-  "lastTickShort": "17/12 20:26",
+  "generated": "2026-12-17T19:27:53Z",
+  "lastTick": "2026-12-17T19:27:52Z",
+  "lastTickShort": "17/12 20:27",
   "round": {
     "n": 7,
     "start": 1796731221,
@@ -39,7 +39,7 @@
       "pnlPct": 3.75,
       "r": 0.31,
       "funding": 0.011,
-      "heldH": 223.4,
+      "heldH": 223.5,
       "why": "[Trend] short BTC: alle tre trendmål peger ned (ca. 3-11, 5-21 og 11-43 døgn). Stop 3.5 x ATR (12.0 %) følger kursen; ud når flertallet af trendmålene vender. Risiko 0.94 $ (0.75 % x størrelse 0.25). Skeptikeren: data friske, intet hop, funding normal.",
       "plan": [
         {
@@ -669,6 +669,12 @@
   ],
   "log": [
     {
+      "ts": 1797535673,
+      "agent": "Dataagenten",
+      "text": "Hyperliquid svarer ikke: 429 Client Error: Too Many Requests for url: https://api.hyperliquid.xyz/info",
+      "kind": "fejl"
+    },
+    {
       "ts": 1797535489,
       "agent": "Dataagenten",
       "text": "Hyperliquid svarer ikke: 429 Client Error: Too Many Requests for url: https://api.hyperliquid.xyz/info",
@@ -1141,12 +1147,6 @@
       "agent": "Revisoren",
       "text": "Obduktion ETH -0.50R: handlen var +3.1 % på det bedste, men trailing-stoppet gav det tilbage.",
       "kind": "obduktion"
-    },
-    {
-      "ts": 1796830637,
-      "agent": "Udføreren",
-      "text": "LUK short ETH (Trend): -0.47 $ = -0.50R efter 28 t. stop ramt (1535.94).",
-      "kind": "luk"
     }
   ],
   "skeptic": {
@@ -1358,7 +1358,9 @@
       "apr": 9.7
     }
   ],
-  "errors": [],
+  "errors": [
+    "Hyperliquid: 429 Client Error: Too Many Requests for url: https://api.hyperliquid.xyz/info"
+  ],
   "curve": {
     "t": [
       "08/12 13:00",
