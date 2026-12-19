@@ -1,8 +1,8 @@
 {
   "mode": "v1",
-  "generated": "2026-12-19T09:35:25Z",
-  "lastTick": "2026-12-19T09:34:24Z",
-  "lastTickShort": "19/12 10:34",
+  "generated": "2026-12-19T09:35:38Z",
+  "lastTick": "2026-12-19T09:35:37Z",
+  "lastTickShort": "19/12 10:35",
   "round": {
     "n": 7,
     "start": 1796731221,
@@ -744,6 +744,12 @@
   ],
   "log": [
     {
+      "ts": 1797672938,
+      "agent": "Dataagenten",
+      "text": "Hyperliquid svarer ikke: HTTPSConnectionPool(host='api.hyperliquid.xyz', port=443): Read timed out. (read",
+      "kind": "fejl"
+    },
+    {
       "ts": 1797672865,
       "agent": "Dataagenten",
       "text": "Hyperliquid svarer ikke: 502 Server Error: Bad Gateway for url: https://api.hyperliquid.xyz/info",
@@ -1216,12 +1222,6 @@
       "agent": "Udføreren",
       "text": "KØB short AVAX for 13 $ til 5.9753. alle tre trendmål peger ned (ca. 3-11, 5-21 og 11-43 døgn).",
       "kind": "køb"
-    },
-    {
-      "ts": 1797503663,
-      "agent": "Udføreren",
-      "text": "LUK short BCH (Trend): +0.13 $ = +0.14R efter 215 t. stop ramt (185.697).",
-      "kind": "luk"
     }
   ],
   "skeptic": {
@@ -1434,7 +1434,7 @@
     }
   ],
   "errors": [
-    "Hyperliquid: 502 Server Error: Bad Gateway for url: https://api.hyperliquid.xyz/info"
+    "Hyperliquid: HTTPSConnectionPool(host='api.hyperliquid.xyz', port=443): Read timed out. (read timeout=10)"
   ],
   "curve": {
     "t": [
