@@ -368,7 +368,7 @@ def review(st):
         new = cur
         if len(rs) >= 10:
             f = R.pf(rs)
-            if len(rs) >= 30 and f < 0.7:
+            if len(rs) >= 20 and f < 0.8:      # chef 19/12: parkér ved 20+ handler og PF < 0,8 (drejebogen)
                 new = 0.0
             elif f < 0.9:
                 new = max(0.25, cur * 0.5)
